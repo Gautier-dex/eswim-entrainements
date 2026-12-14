@@ -1,0 +1,155 @@
+// Eau de la piscine vue de dessus, rendue en WebGL :
+// carrelage du fond, lignes noires (avec leur T près des murs), reflets de lumière (caustiques)
+// et légère réfraction qui fait onduler le fond.
+
+const VERT = `
+attribute vec2 a;
+void main() { gl_Position = vec4(a, 0.0, 1.0); }
+`;
+
+const FRAG = `
+precision highp float;
+uniform vec2 uRes;      // taille en pixels CSS
+uniform float uScale;   // pixels du canvas par pixel CSS
+uniform float uTime;
+uniform float uLaneH;   // hauteur d'une ligne d'eau en pixels CSS
+uniform float uTop;     // décalage vertical des lignes (pixels CSS)
+uniform float uWall;    // largeur du mur de chaque côté
+
+float causticField(vec2 p, float t) {
+  float v = 0.0;
+  vec2 q = p;
+  mat2 r = mat2(0.8, -0.6, 0.6, 0.8);
+  for (int i = 0; i < 3; i++) {
+    q = r * q * 1.35 + vec2(t * 0.35, -t * 0.25);
+    v += sin(q.x + sin(q.y * 1.3 + t)) * cos(q.y + cos(q.x * 1.1 - t * 0.8));
+  }
+  return v;
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, uRes.y * uScale - gl_FragCoord.y) / uScale;
+  float t = uTime;
+
+  // réfraction : le fond ondule doucement
+  vec2 off = 1.3 * vec2(
+    sin(p.y * 0.021 + t * 0.9) + sin((p.x + p.y) * 0.013 - t * 0.7),
+    cos(p.x * 0.018 - t * 1.0) + sin((p.x - p.y) * 0.012 + t * 0.6)
+  );
+  vec2 q = p + off;
+
+  // carrelage
+  float tile = 22.0;
+  vec2 g = abs(fract(q / tile) - 0.5);
+  float grout = smoothstep(0.455, 0.5, max(g.x, g.y));
+  vec3 floorCol = mix(vec3(0.93, 0.985, 0.99), vec3(0.74, 0.88, 0.91), grout * 0.55);
+
+  // ligne noire au centre de chaque ligne d'eau, terminée par un T à 2 m du mur
+  float y = q.y - uTop;
+  float lane = floor(y / uLaneH);
+  float cy = (lane + 0.5) * uLaneH;
+  float dy = abs(y - cy);
+  float lineW = max(3.0, uLaneH * 0.045);
+  float poolW = uRes.x - 2.0 * uWall;
+  float endX = uWall + poolW * 0.08;
+  float x = q.x;
+  float inLen = step(endX, x) * step(x, uRes.x - endX);
+  float line = (1.0 - smoothstep(lineW - 1.0, lineW + 0.5, dy)) * inLen;
+  float barHalf = uLaneH * 0.2;
+  float bar = (1.0 - smoothstep(barHalf - 1.0, barHalf + 0.5, dy))
+    * (1.0 - smoothstep(lineW - 1.0, lineW + 0.5, min(abs(x - endX), abs(x - (uRes.x - endX)))));
+  float mark = clamp(line + bar, 0.0, 1.0);
+  floorCol = mix(floorCol, vec3(0.08, 0.17, 0.24), mark * 0.85);
+
+  // teinte de l'eau : plus profonde au centre
+  float depth = 0.5 + 0.5 * sin(p.x / uRes.x * 3.14159);
+  vec3 shallow = vec3(0.64, 0.91, 0.95);
+  vec3 deep = vec3(0.33, 0.78, 0.87);
+  vec3 tint = mix(shallow, deep, depth * 0.75);
+  vec3 col = floorCol * tint;
+
+  // caustiques
+  float c = causticField(q / 120.0, t * 0.55);
+  float caustic = pow(1.0 - min(abs(c) * 0.6, 1.0), 11.0);
+  float c2 = causticField(q / 70.0 + 3.1, t * 0.7);
+  caustic += 0.45 * pow(1.0 - min(abs(c2) * 0.6, 1.0), 12.0);
+  col += caustic * vec3(0.22, 0.27, 0.26);
+
+  // ombre douce le long des murs
+  float wallShade = smoothstep(0.0, 40.0, min(p.x - uWall, uRes.x - uWall - p.x));
+  col *= mix(0.8, 1.0, wallShade);
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+export interface WaterParams {
+  width: number;
+  height: number;
+  laneH: number;
+  top: number;
+  wall: number;
+}
+
+export class Water {
+  private gl: WebGLRenderingContext;
+  private prog: WebGLProgram;
+  private u: Record<string, WebGLUniformLocation | null> = {};
+  private scale = 1;
+  private params: WaterParams = { width: 1, height: 1, laneH: 100, top: 0, wall: 0 };
+
+  static create(canvas: HTMLCanvasElement): Water | null {
+    const gl = canvas.getContext("webgl", { antialias: false, alpha: false, preserveDrawingBuffer: false });
+    if (!gl) return null;
+    try {
+      return new Water(canvas, gl);
+    } catch {
+      return null;
+    }
+  }
+
+  private constructor(private canvas: HTMLCanvasElement, gl: WebGLRenderingContext) {
+    this.gl = gl;
+    const sh = (type: number, src: string) => {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) ?? "shader");
+      return s;
+    };
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link");
+    this.prog = prog;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "a");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    for (const n of ["uRes", "uScale", "uTime", "uLaneH", "uTop", "uWall"]) this.u[n] = gl.getUniformLocation(prog, n);
+  }
+
+  resize(p: WaterParams, scale: number) {
+    this.params = p;
+    this.scale = scale;
+    this.canvas.width = Math.round(p.width * scale);
+    this.canvas.height = Math.round(p.height * scale);
+    this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+  }
+
+  draw(time: number) {
+    const { gl, u, params: p } = this;
+    gl.useProgram(this.prog);
+    gl.uniform2f(u.uRes, p.width, p.height);
+    gl.uniform1f(u.uScale, this.scale);
+    gl.uniform1f(u.uTime, time);
+    gl.uniform1f(u.uLaneH, p.laneH);
+    gl.uniform1f(u.uTop, p.top);
+    gl.uniform1f(u.uWall, p.wall);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+}

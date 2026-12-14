@@ -1,5 +1,10 @@
 import "./style.css";
 import type { Seance } from "./types";
+import { monterPiscine } from "./pool";
+
+const ICONE_CROIX = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const ICONE_LOUPE = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const ICONE_FILTRES = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`;
 
 // ---------- Référentiels ----------
 
@@ -162,12 +167,24 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 
 function rendreSquelette() {
   app.innerHTML = `
-    <header class="top">
+    <div class="pool" id="piscine" aria-hidden="true"></div>
+
+    <header class="hero">
       <a class="brand" href="./" aria-label="ESWIM, accueil">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">ESWIM</span>
       </a>
-      <h1 class="top-title">Entraînements</h1>
+      <div class="hero-body">
+        <h1 class="hero-title">Entraînements</h1>
+        <div class="hero-card">
+          <p class="hero-sub" id="hero-sub">Les séances du club, à filtrer par distance, niveau, objectif et nage.</p>
+          <label class="hero-search">
+            <span class="visually-hidden">Rechercher une séance</span>
+            ${ICONE_LOUPE}
+            <input type="search" id="q" placeholder="Rechercher : coulées, pyramide…" autocomplete="off" enterkeyhint="search" />
+          </label>
+        </div>
+      </div>
     </header>
 
     <main class="layout">
@@ -175,13 +192,7 @@ function rendreSquelette() {
         <div class="filters-head">
           <h2>Filtres</h2>
           <button type="button" class="link" id="reset">Tout effacer</button>
-          <button type="button" class="close-filters" id="fermer-filtres" aria-label="Fermer les filtres">Voir les séances</button>
         </div>
-
-        <label class="search">
-          <span class="f-label">Recherche</span>
-          <input type="search" id="q" placeholder="coulées, 4 × 400, pyramide…" autocomplete="off" />
-        </label>
 
         <fieldset class="f-group">
           <legend class="f-label">Distance</legend>
@@ -215,12 +226,15 @@ function rendreSquelette() {
         ${groupe("Objectif", "objectifs", OBJECTIFS)}
         ${groupe("Nage principale", "nages", NAGES)}
         ${groupe("Matériel", "materiel", [...MATERIEL, SANS_MATERIEL])}
+        <div class="filters-foot">
+          <button type="button" class="close-filters" id="fermer-filtres">Voir les séances</button>
+        </div>
       </aside>
 
       <section class="results" aria-labelledby="compte">
         <div class="toolbar">
           <p id="compte" class="count" aria-live="polite"></p>
-          <button type="button" class="open-filters" id="ouvrir-filtres">Filtres <span id="nb-filtres"></span></button>
+          <button type="button" class="open-filters" id="ouvrir-filtres">${ICONE_FILTRES}Filtres <span id="nb-filtres"></span></button>
           <label class="sort">
             <span>Trier</span>
             <select id="tri">
@@ -298,6 +312,8 @@ function rendreListe() {
   const liste = document.getElementById("liste")!;
   document.getElementById("compte")!.textContent =
     res.length === 0 ? "Aucune séance" : `${res.length} séance${res.length > 1 ? "s" : ""}`;
+  document.getElementById("fermer-filtres")!.textContent =
+    res.length === 0 ? "Aucune séance" : `Voir ${res.length > 1 ? `les ${res.length} séances` : "la séance"}`;
   liste.innerHTML = res.length
     ? res.map(ligneSeance).join("")
     : `<li class="empty">
@@ -332,7 +348,7 @@ function rendreFiltresActifs() {
 }
 
 function pastille(cle: string, val: string, label: string) {
-  return `<button type="button" class="pill" data-retire="${cle}" data-val="${esc(val)}" aria-label="Retirer le filtre ${esc(label)}">${esc(label)}<span aria-hidden="true">×</span></button>`;
+  return `<button type="button" class="pill" data-retire="${cle}" data-val="${esc(val)}" aria-label="Retirer le filtre ${esc(label)}">${esc(label)}${ICONE_CROIX}</button>`;
 }
 
 function synchroniserControles() {
@@ -376,7 +392,7 @@ function rendreDetail(s: Seance) {
           <p class="sheet-meta">${esc(s.niveau)}</p>
         </div>
         <span class="sheet-dist">${metres(s.distance)}</span>
-        <button type="button" class="sheet-close" data-action="fermer" aria-label="Fermer">×</button>
+        <button type="button" class="sheet-close" data-action="fermer" aria-label="Fermer">${ICONE_CROIX}</button>
       </header>
 
       <div class="sheet-tags">
@@ -542,6 +558,7 @@ function brancher() {
 
 async function demarrer() {
   rendreSquelette();
+  monterPiscine(document.getElementById("piscine")!);
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/seances.json`);
     if (!r.ok) throw new Error(String(r.status));
@@ -552,6 +569,9 @@ async function demarrer() {
     return;
   }
   construireIndex();
+  const dists = seances.map((s) => s.distance);
+  document.getElementById("hero-sub")!.textContent =
+    `${seances.length} séances, de ${metres(Math.min(...dists))} à ${metres(Math.max(...dists))}. Ouvre une séance pour la lire en entier.`;
   brancher();
   maj();
   route();

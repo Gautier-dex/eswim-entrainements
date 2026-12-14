@@ -294,7 +294,7 @@ function rendreSquelette() {
     </header>
 
     <section class="hero" aria-labelledby="titre-page">
-      <div class="hero-plate">
+      <div class="hero-card">
         <h1 class="hero-title" id="titre-page">Entraînements</h1>
         <p class="hero-sub" id="hero-sub">Les séances du club, à choisir par objectif, distance, niveau et nage.</p>
       </div>
@@ -636,7 +636,18 @@ function montrerCategorie(cat: HTMLElement) {
 
 // ---------- Événements ----------
 
+/** La rangée des catégories s'arrondit en onglet quand elle reste collée sous la barre du haut. */
+function suivreCategoriesCollees() {
+  const cats = document.querySelector<HTMLElement>(".cats")!;
+  const barre = document.querySelector<HTMLElement>(".topbar")!;
+  const verifier = () => cats.toggleAttribute("data-colle", cats.getBoundingClientRect().top <= barre.offsetHeight + 1);
+  addEventListener("scroll", verifier, { passive: true });
+  addEventListener("resize", verifier);
+  verifier();
+}
+
 function brancher() {
+  suivreCategoriesCollees();
   const q = document.getElementById("q") as HTMLInputElement;
   let t: number | undefined;
   q.addEventListener("input", () => {

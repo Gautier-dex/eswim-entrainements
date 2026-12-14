@@ -39,6 +39,8 @@
   --bar-h: 68px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --max: 1320px;
+  --panel: rgba(255, 255, 255, 0.93);
+  --panel-blur: blur(18px) saturate(1.4);
 
   color-scheme: light;
   accent-color: var(--blue);
@@ -138,36 +140,34 @@ svg { flex: none; }
 }
 .login:hover { background: rgba(255, 255, 255, 0.26); }
 
-/* ---------- Bandeau : la piscine et le titre ---------- */
-.hero {
-  max-width: var(--max); margin: 0 auto;
-  min-height: clamp(170px, 24vh, 250px);
-  display: flex; align-items: flex-end;
-  padding: 2rem var(--gutter) 1.5rem;
-}
-.hero-plate {
-  padding: 0.7rem 1.3rem 0.95rem; color: #fff;
-  background: var(--navy); border-radius: var(--r-l);
-  box-shadow: 0 24px 50px -28px rgba(2, 20, 32, 0.8);
+/* ---------- Le panneau du catalogue ----------
+   Titre, catégories et filtres forment un seul panneau clair posé sur l'eau, de la largeur des cartes.
+   Ce sont trois éléments distincts pour que seule la rangée des catégories reste collée en descendant. */
+.hero { max-width: var(--max); margin: 0 auto; padding: clamp(1.75rem, 6vh, 3.25rem) var(--gutter) 0; }
+.hero-card {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.1rem;
+  padding: 1.4rem 1.5rem 0.55rem;
+  background: var(--panel); border-radius: var(--r-xl) var(--r-xl) 0 0;
+  -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur);
 }
 .hero-title {
-  margin: 0; font-family: var(--f-display); font-weight: 700;
-  font-size: clamp(2.8rem, 6.5vw, 4.6rem); line-height: 0.9; letter-spacing: -0.01em;
+  margin: 0; font-family: var(--f-display); font-weight: 700; color: var(--navy);
+  font-size: clamp(2.6rem, 5vw, 3.75rem); line-height: 0.95; letter-spacing: -0.01em;
 }
-.hero-sub { margin: 0.45rem 0 0; font-size: 0.92rem; color: #cfe6ee; }
+.hero-sub { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
 
-/* ---------- Barre de catégories (objectifs) ---------- */
-.cats {
-  position: sticky; top: var(--bar-h); z-index: 20;
-  background: #fff; border-bottom: 1px solid var(--line);
-  box-shadow: 0 10px 24px -22px rgba(4, 34, 54, 0.5);
-}
+/* Catégories (objectifs) : collées sous la barre du haut, en onglet arrondi une fois détachées du panneau */
+.cats { position: sticky; top: var(--bar-h); z-index: 20; padding-inline: var(--gutter); }
 .cats-inner {
-  max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter);
+  max-width: calc(var(--max) - 2 * var(--gutter)); margin: 0 auto; padding-right: 1.25rem;
   display: flex; align-items: center; gap: 1rem;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur);
+  transition: border-radius 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
+.cats[data-colle] .cats-inner { border-radius: 0 0 var(--r-l) var(--r-l); border-bottom-color: transparent; box-shadow: var(--lift); }
 .cats-scroll {
-  flex: 1; min-width: 0; display: flex; gap: 0.25rem;
+  flex: 1; min-width: 0; display: flex; gap: 0.25rem; padding-left: 0.85rem;
   overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
 }
 .cats-scroll::-webkit-scrollbar { display: none; }
@@ -198,15 +198,15 @@ svg { flex: none; }
 
 /* ---------- Catalogue ---------- */
 .catalogue { min-height: 100vh; }
-.catalogue-inner { max-width: var(--max); margin: 0 auto; padding: 1.25rem var(--gutter) 4rem; }
+.catalogue-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) 4rem; }
 
 .toolbar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
-  padding: 0.9rem 1rem 0.8rem;
-  background: rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
-  border-radius: var(--r-l); box-shadow: var(--lift);
+  padding: 0.95rem 1.5rem 0.85rem;
+  background: var(--panel);
+  -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur);
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  box-shadow: 0 28px 40px -30px rgba(4, 34, 54, 0.6);
 }
 .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .pill {
@@ -309,7 +309,7 @@ svg { flex: none; }
 
 /* ---------- Cartes de séance ---------- */
 .cards {
-  list-style: none; margin: 1rem 0 0; padding: 0;
+  list-style: none; margin: 1.5rem 0 0; padding: 0;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1.1rem;
 }
 .card {
@@ -510,28 +510,29 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
 
 /* ---------- Téléphone ---------- */
 @media (max-width: 640px) {
-  :root { --bar-h: 60px; }
+  :root { --bar-h: 60px; --gutter: 0.9rem; }
   .topbar { gap: 0.6rem; }
   .logo-mark { width: 36px; height: 36px; }
   .logo-name { display: none; }
   .search { height: 42px; padding-left: 0.85rem; }
   .search-key { display: none; }
 
-  .hero { min-height: 150px; padding: 1.5rem 0.9rem 1rem; }
-  .hero-plate { padding: 0.55rem 1rem 0.75rem; }
+  .hero { padding-top: 1.25rem; }
+  .hero-card { padding: 1rem 1rem 0.45rem; }
   .hero-sub { font-size: 0.85rem; }
 
-  .cats-inner { padding: 0 0 0 0.25rem; gap: 0; }
+  .cats-inner { padding: 0; gap: 0; }
+  .cats-scroll { padding-left: 0.3rem; }
   .cat { min-width: 72px; padding: 0.6rem 0.4rem 0.55rem; font-size: 0.74rem; }
   .filters-btn {
-    height: 100%; min-height: 64px; padding: 0 0.9rem; border: 0; border-left: 1px solid var(--line); border-radius: 0;
-    flex-direction: column; gap: 0.2rem; font-size: 0.74rem; position: relative;
+    align-self: stretch; height: auto; min-height: 64px; padding: 0 0.9rem; background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0;
+    flex-direction: column; justify-content: center; gap: 0.2rem; font-size: 0.74rem; position: relative;
   }
   .filters-btn .badge:not(:empty) { position: absolute; top: 6px; right: 8px; }
 
-  .catalogue-inner { padding: 1rem 0.9rem 3rem; }
-  .toolbar { gap: 0.75rem; padding: 0.75rem; }
-  .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -0.75rem; padding: 0 0.75rem; width: calc(100% + 1.5rem); }
+  .catalogue-inner { padding-bottom: 3rem; }
+  .toolbar { gap: 0.75rem; padding: 0.75rem 1rem; }
+  .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem; width: calc(100% + 2rem); }
   .pills::-webkit-scrollbar { display: none; }
   .pill { flex: none; }
   .toolbar-end { margin-left: 0; width: 100%; justify-content: space-between; }

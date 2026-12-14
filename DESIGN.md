@@ -14,8 +14,8 @@ Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jo
 Organisation reprise des grands sites de catalogue (Airbnb pour les catégories et la fenêtre de filtres, les applis de sport pour les pastilles et les cartes de séance).
 
 - **Barre du haut** (collante, verre bleu nuit sur la piscine) : logo ESWIM à gauche, recherche au centre, bouton « Espace entraîneurs » à droite (une fenêtre explique que la connexion n'est pas encore ouverte).
-- **Bandeau** : le titre « Entraînements » sur une plaque bleu nuit, posé sur l'eau. La piscine reste visible derrière toute la page : la barre de filtres et la note du bas sont sur des surfaces claires, les cartes sont blanches.
-- **Barre de catégories** (collante, blanche) : une icône par objectif (Toutes, Endurance, Vitesse, Technique…). Un seul objectif à la fois. Le bouton « Filtres » est au bout de la barre.
+- **Panneau du catalogue** : un seul panneau clair (blanc légèrement translucide), de la largeur des cartes, posé sur l'eau. Il contient le titre « Entraînements » en bleu marine, la rangée des catégories, puis les pastilles, le nombre de séances et le tri. La piscine reste visible autour et entre les cartes ; aucune bande ne traverse toute la largeur de l'écran.
+- **Rangée de catégories** : une icône par objectif (Toutes, Endurance, Vitesse, Technique…). Un seul objectif à la fois. Le bouton « Filtres » est au bout. Quand on descend, seule cette rangée reste collée sous la barre du haut, en onglet aux coins arrondis.
 - **Pastilles** : Distance, Niveau, Nage, Matériel. Sur ordinateur, chacune ouvre un petit menu ; sur téléphone, elle ouvre la fenêtre Filtres à la bonne section. Une pastille utilisée devient bleu nuit et résume son choix.
 - **Fenêtre Filtres** : tous les critères au même endroit, le nombre de séances à côté de chaque option (une option qui ne donnerait rien est grisée), et « Afficher les N séances » pour fermer.
 - **Distance en quatre tranches** qui collent aux séances (moins de 3 000, 3 000–3 500, 3 500–4 000, 4 000 et plus), car 364 séances sur 381 font entre 3 000 et 4 500 m.

@@ -1,6 +1,7 @@
 import "./style.css";
 import type { Seance } from "./types";
 import { monterPiscine } from "./pool";
+import { ambianceActuelle, suivreAmbiance } from "./ambiance";
 
 // ---------- Icônes (SVG dessinés, un seul trait) ----------
 
@@ -780,7 +781,8 @@ function brancher() {
 
 async function demarrer() {
   rendreSquelette();
-  monterPiscine(document.getElementById("piscine")!);
+  const piscine = monterPiscine(document.getElementById("piscine")!, ambianceActuelle() === "nuit");
+  suivreAmbiance((a) => piscine.definirNuit(a === "nuit"));
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/seances.json`);
     if (!r.ok) throw new Error(String(r.status));

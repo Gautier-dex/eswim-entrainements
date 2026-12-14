@@ -1,6 +1,7 @@
 // Eau de la piscine vue de dessus, rendue en WebGL :
 // carrelage du fond, lignes noires (avec leur T près des murs), reflets de lumière (caustiques)
 // et légère réfraction qui fait onduler le fond.
+// La nuit, l'eau n'est plus éclairée que par des projecteurs encastrés dans les murs, un en face de chaque ligne.
 
 const VERT = `
 attribute vec2 a;
@@ -15,6 +16,7 @@ uniform float uTime;
 uniform float uLaneH;   // hauteur d'une ligne d'eau en pixels CSS
 uniform float uTop;     // décalage vertical des lignes (pixels CSS)
 uniform float uWall;    // largeur du mur de chaque côté
+uniform float uNuit;    // 0 le jour, 1 la nuit
 
 float causticField(vec2 p, float t) {
   float v = 0.0;
@@ -79,6 +81,26 @@ void main() {
   float wallShade = smoothstep(0.0, 40.0, min(p.x - uWall, uRes.x - uWall - p.x));
   col *= mix(0.8, 1.0, wallShade);
 
+  // ---- la nuit : un projecteur dans chaque mur, en face du centre de chaque ligne ----
+  if (uNuit > 0.0) {
+    float face = 0.5 + 0.5 * cos(6.28318 * ((q.y - uTop) / uLaneH - 0.5)); // 1 en face d'un projecteur
+    float lum = 0.0;   // lumière qui arrive au fond
+    float coeur = 0.0; // le projecteur lui-même
+    for (int s = 0; s < 2; s++) {
+      float dx = max(s == 0 ? q.x - uWall : uRes.x - uWall - q.x, 0.0);
+      float d = dx / uLaneH; // distance au mur, en largeurs de ligne
+      // faisceau étroit contre le mur, qui s'ouvre et se fond avec les voisins en s'éloignant
+      float faisceau = mix(1.0, pow(face, 1.0 + 9.0 / (1.0 + 2.0 * d)), exp(-0.45 * d));
+      lum += faisceau * (0.75 * exp(-dx / (poolW * 0.16)) + 0.35 * exp(-dx / (poolW * 0.45)));
+      coeur += exp(-d * 7.0) * pow(face, 30.0);
+    }
+    vec3 nuit = floorCol * (vec3(0.03, 0.12, 0.22) + lum * vec3(0.2, 0.52, 0.62));
+    nuit += caustic * (0.03 + 0.32 * lum) * vec3(0.45, 0.85, 0.95);
+    nuit += lum * vec3(0.01, 0.035, 0.045);
+    nuit += coeur * vec3(0.75, 0.97, 1.0);
+    col = mix(col, nuit, uNuit);
+  }
+
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -130,7 +152,7 @@ export class Water {
     const loc = gl.getAttribLocation(prog, "a");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ["uRes", "uScale", "uTime", "uLaneH", "uTop", "uWall"]) this.u[n] = gl.getUniformLocation(prog, n);
+    for (const n of ["uRes", "uScale", "uTime", "uLaneH", "uTop", "uWall", "uNuit"]) this.u[n] = gl.getUniformLocation(prog, n);
   }
 
   resize(p: WaterParams, scale: number) {
@@ -141,7 +163,7 @@ export class Water {
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
   }
 
-  draw(time: number) {
+  draw(time: number, nuit = 0) {
     const { gl, u, params: p } = this;
     gl.useProgram(this.prog);
     gl.uniform2f(u.uRes, p.width, p.height);
@@ -150,6 +172,7 @@ export class Water {
     gl.uniform1f(u.uLaneH, p.laneH);
     gl.uniform1f(u.uTop, p.top);
     gl.uniform1f(u.uWall, p.wall);
+    gl.uniform1f(u.uNuit, nuit);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 }

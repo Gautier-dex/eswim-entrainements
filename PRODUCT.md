@@ -31,7 +31,7 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 ## Brand Commitments
 
 - Nom : ESWIM.
-- Thème demandé par le responsable : une piscine vue de dessus en fond de toute la page, eau claire de journée, lignes d'eau, et des nageurs qui font des allers-retours.
+- Thème demandé par le responsable : une piscine vue de dessus en fond de toute la page, eau claire de journée, lignes d'eau, et des nageurs qui font des allers-retours en changeant de nage au hasard. De 18 h à 7 h, le site passe tout seul en mode nuit : piscine éclairée par les projecteurs dans l'eau.
 - Langue : français, ton simple et direct.
 
 ## Evidence on Hand

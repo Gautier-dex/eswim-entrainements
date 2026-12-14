@@ -1,16 +1,24 @@
 # Design
 
-Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jour.
+Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jour, et la nuit éclairée par ses projecteurs.
 
 ## Le fond
 
 - La piscine est fixe derrière toute la page (`src/pool/`). Le fond du bassin carrelé, les lignes noires terminées par un T, les reflets de lumière et l'ondulation sont rendus en WebGL (`water.ts`). Les lignes d'eau, les nageurs et l'écume sont dessinés en canvas 2D (`swimmers.ts`).
 - Les lignes d'eau sont rouges sur les 5 m près des murs, et bleues et blanches au milieu.
-- Les nageurs font des longueurs dans les quatre nages : crawl, dos, brasse et papillon (les nages changent d'une ligne à l'autre, pour qu'on les voie toutes). Ils nagent à droite de leur ligne.
+- Les nageurs font des longueurs dans les quatre nages : crawl, dos, brasse et papillon. Chacun garde sa nage 1 à 4 longueurs (au hasard), puis en change au mur pour une autre, tirée au hasard : pas de cycle. Ils nagent à droite de leur ligne, et un nageur plus rapide se cale derrière celui de devant au lieu de le traverser.
 - En crawl et en dos, ils font une vraie culbute au mur : la tête plonge, le corps s'enroule, les jambes passent par-dessus, les pieds se posent au mur. Ils poussent sur le dos, puis se remettent sur le ventre pendant la coulée (les nageurs de dos restent sur le dos).
 - En brasse et en papillon, comme le veut le règlement, ils touchent le mur des deux mains en même temps, ramènent les genoux en pivotant sur le côté (un bras repasse par-dessus l'eau, l'autre par-dessous), puis poussent sur le côté et se remettent sur le ventre.
 - Chaque nageur est un petit squelette en 3D vu du dessus (tronc, tête, bras, jambes). Ce qui est sous l'eau prend la couleur de l'eau, ce qui en sort grossit un peu et projette une ombre plus loin sur le fond.
 - Si l'utilisateur a demandé à réduire les animations, le fond reste immobile. L'animation s'arrête aussi quand l'onglet est caché.
+
+## La nuit
+
+- De 18 h à 7 h (heure de l'appareil), le site passe tout seul en mode nuit ; le visiteur ne choisit pas. La règle est dans `src/ambiance.ts` et, pour éviter un flash de jour, recopiée dans `index.html`. Pour vérifier à toute heure : `?ambiance=nuit` ou `?ambiance=jour`.
+- Si la page est ouverte au moment du passage, l'eau passe du jour à la nuit en fondu de 4 s.
+- La piscine n'est plus éclairée que par des projecteurs encastrés dans les murs, un en face de chaque ligne : faisceau étroit contre le mur qui s'ouvre vers le milieu du bassin, reflets de lumière seulement là où la lumière arrive, eau bleu nuit au centre. La plage devient sombre, les lignes d'eau et les nageurs s'assombrissent, moins près des murs.
+- L'interface garde la même organisation. Les surfaces deviennent bleu nuit (`#0f2a3e`, panneau translucide `rgba(8, 28, 46, 0.86)`), le texte clair (`#e4f2f7`), et la couleur des choix actifs et des boutons prend celle des projecteurs, `#7ddcec`, avec un texte bleu nuit dessus. Les couleurs des nages et le bloc « corps de séance » sont éclaircies pour rester lisibles. Tout passe par les variables CSS de `:root[data-ambiance="nuit"]`.
+- Une fiche imprimée la nuit reste noir sur blanc.
 
 ## L'interface
 

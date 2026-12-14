@@ -1,12 +1,19 @@
 import { Water } from "./water";
 import { Bassin, type Geometrie } from "./swimmers";
 
+export interface Piscine {
+  /** Passe la piscine de jour à nuit (ou l'inverse), en fondu de quelques secondes. */
+  definirNuit(nuit: boolean): void;
+}
+
+const DUREE_FONDU = 4; // s, passage du jour à la nuit
+
 /**
  * Monte la piscine animée en fond de page.
  * Deux canvas fixes : l'eau (WebGL) et, par-dessus, lignes d'eau + nageurs (2D).
  * Animation coupée si l'utilisateur préfère réduire les animations, et en pause quand l'onglet est caché.
  */
-export function monterPiscine(hote: HTMLElement) {
+export function monterPiscine(hote: HTMLElement, nuitDepart = false): Piscine {
   const eau = document.createElement("canvas");
   const vie = document.createElement("canvas");
   eau.className = "pool-water";
@@ -20,6 +27,9 @@ export function monterPiscine(hote: HTMLElement) {
 
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
   let geo: Geometrie | null = null;
+  let nuit = nuitDepart ? 1 : 0;
+  let nuitCible = nuit;
+  const ambiance = () => nuit * nuit * (3 - 2 * nuit);
 
   const geometrie = (): Geometrie => {
     const width = hote.clientWidth;
@@ -49,17 +59,18 @@ export function monterPiscine(hote: HTMLElement) {
     const dt = (now - precedent) / 1000;
     precedent = now;
     const t = (now - t0) / 1000;
+    if (nuit !== nuitCible) nuit = nuitCible > nuit ? Math.min(nuitCible, nuit + dt / DUREE_FONDU) : Math.max(nuitCible, nuit - dt / DUREE_FONDU);
     bassin.update(dt);
-    water?.draw(t);
-    bassin.draw(t);
+    water?.draw(t, ambiance());
+    bassin.draw(t, ambiance());
     raf = requestAnimationFrame(image);
   };
 
   const dessinerFixe = () => {
     // une image immobile mais vivante : on avance la simulation de quelques secondes
     for (let i = 0; i < 120; i++) bassin.update(1 / 30);
-    water?.draw(3);
-    bassin.draw(3);
+    water?.draw(3, ambiance());
+    bassin.draw(3, ambiance());
   };
 
   const demarrer = () => {
@@ -85,4 +96,18 @@ export function monterPiscine(hote: HTMLElement) {
   if (reduit.matches) dessinerFixe();
   t0 = performance.now();
   demarrer();
+
+  const piscine: Piscine = {
+    definirNuit(v: boolean) {
+      nuitCible = v ? 1 : 0;
+      if (!reduit.matches && !document.hidden) return; // le fondu se fait dans l'animation
+      nuit = nuitCible;
+      if (reduit.matches) {
+        water?.draw(3, ambiance());
+        bassin.draw(3, ambiance());
+      }
+    },
+  };
+  if (import.meta.env.DEV) (window as unknown as { __piscine: Piscine }).__piscine = piscine;
+  return piscine;
 }

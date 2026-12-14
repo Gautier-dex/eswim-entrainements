@@ -85,6 +85,7 @@ interface Nageur {
   couleeTotal: number;
   couleeReste: number;
   coups: number;
+  longueurs: number; // longueurs à faire avant de changer de nage
   motif: number; // respiration tous les 2 ou 3 mouvements de bras (crawl), tous les 1 ou 2 cycles (papillon)
   respBras: number; // crawl : bras du côté où l'on respire (-1 : aucun)
   respire: boolean; // papillon : ce cycle-ci, on lève la tête
@@ -131,6 +132,7 @@ const PEAUX = ["#efc09b", "#d79a6e", "#b27650", "#8a573a", "#f3cdb0", "#6e4630"]
 const MAILLOTS = ["#0f1c33", "#1e3a8a", "#7f1d1d", "#14243a", "#134e4a", "#3b0764"];
 const NAGES: Nage[] = ["crawl", "dos", "brasse", "papillon"];
 const EAU: RGB = [96, 198, 220];
+const EAU_NUIT: RGB = [34, 104, 138]; // l'eau de nuit, éclairée par les projecteurs
 
 const TAU = Math.PI * 2;
 const DECLENCHE = 0.61; // distance du centre du nageur au mur (en S) où la culbute commence
@@ -149,6 +151,7 @@ const lisse = (a: number, b: number, x: number) => {
 };
 const bosse = (a: number, b: number, x: number) => (x <= a || x >= b ? 0 : Math.sin((Math.PI * (x - a)) / (b - a)));
 const lerp3 = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const couleur = (c: RGB) => `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
 const rgb = (hex: string): RGB => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as RGB;
 
 // ---------- Trajets des mains, un cycle de bras (y est donné pour le bras droit, s = 1) ----------
@@ -371,6 +374,7 @@ export class Bassin {
   private cote = 160; // taille du calque de chaque nageur, en px
   private flotteurs: Record<string, HTMLCanvasElement> = {};
   private dpr = 1;
+  private eau: RGB = EAU;
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext("2d")!;
@@ -401,19 +405,13 @@ export class Bassin {
     this.nageurs = [];
     this.ecume = [];
     const poolW = width - 2 * wall;
-    const decalage = Math.floor(Math.random() * 4);
     for (let k = 0; k < lanes; k++) {
       const r = Math.random();
       const combien = r < 0.15 ? 0 : r < 0.7 ? 1 : 2;
-      // les quatre nages tournent d'une ligne à l'autre : on les voit toutes à l'écran
-      const nage = NAGES[(k + decalage) % 4];
-      const duree = nage === "crawl" ? rand(13, 19) : nage === "dos" ? rand(16, 21) : nage === "papillon" ? rand(15, 20) : rand(20, 26);
-      const vitesse = poolW / duree;
-      const cadence =
-        nage === "crawl" ? rand(0.75, 0.95) : nage === "dos" ? rand(0.6, 0.75) : nage === "papillon" ? rand(0.7, 0.85) : rand(0.6, 0.72);
       const depart = Math.random();
       for (let i = 0; i < combien; i++) {
-        // deux nageurs : même nage et même allure, une demi-longueur d'écart
+        // deux nageurs dans une ligne : une demi-longueur d'écart, chacun dans sa nage
+        const nage = pick(NAGES);
         const pos = (depart + i * 0.5) % 1;
         const dir: 1 | -1 = pos < 0.5 ? 1 : -1;
         const u = pos < 0.5 ? pos * 2 : (pos - 0.5) * 2;
@@ -427,8 +425,8 @@ export class Bassin {
           y,
           cap: dir === 1 ? 0 : Math.PI,
           nage,
-          vitesse,
-          cadence,
+          vitesse: 0,
+          cadence: 1,
           phase: Math.random(),
           etat: "nage",
           t: 0,
@@ -445,7 +443,8 @@ export class Bassin {
           couleeTotal: 1,
           couleeReste: 0,
           coups: 0,
-          motif: nage === "papillon" ? (Math.random() < 0.5 ? 1 : 2) : Math.random() < 0.5 ? 2 : 3,
+          longueurs: 1,
+          motif: 2,
           respBras: -1,
           respire: true,
           pose: null as unknown as Pose,
@@ -466,6 +465,7 @@ export class Bassin {
           sil: null as unknown as HTMLCanvasElement,
           sx: null as unknown as CanvasRenderingContext2D,
         };
+        this.allure(n, nage);
         n.pose = this.poseNage(n);
         this.projeter(n);
         n.mainsZ = n.monde.mains.map((m) => m[2]);
@@ -473,6 +473,39 @@ export class Bassin {
         this.nageurs.push(n);
       }
     }
+  }
+
+  /** Allure propre à chaque nage : temps pour une longueur, cadence des bras, rythme de respiration. */
+  private allure(n: Nageur, nage: Nage) {
+    const poolW = this.g.width - 2 * this.g.wall;
+    const duree = nage === "crawl" ? rand(13, 19) : nage === "dos" ? rand(16, 21) : nage === "papillon" ? rand(15, 20) : rand(20, 26);
+    n.nage = nage;
+    n.vitesse = poolW / duree;
+    n.cadence =
+      nage === "crawl" ? rand(0.75, 0.95) : nage === "dos" ? rand(0.6, 0.75) : nage === "papillon" ? rand(0.7, 0.85) : rand(0.6, 0.72);
+    n.motif = nage === "papillon" ? (Math.random() < 0.5 ? 1 : 2) : Math.random() < 0.5 ? 2 : 3;
+    n.coups = 0;
+    n.respire = true;
+    n.respBras = -1;
+    n.longueurs = 1 + Math.floor(Math.random() * 4);
+  }
+
+  /** Au mur, le nageur garde sa nage quelques longueurs (1 à 4, au hasard), puis en prend une autre au hasard. */
+  private prochaineNage(n: Nageur) {
+    n.longueurs--;
+    if (n.longueurs > 0) return;
+    this.allure(n, pick(NAGES.filter((x) => x !== n.nage)));
+  }
+
+  /** Dans une ligne, on ne double pas : un nageur plus rapide se cale derrière celui de devant. */
+  private sillage(n: Nageur, v: number) {
+    const S = this.S;
+    for (const m of this.nageurs) {
+      if (m === n || m.lane !== n.lane || m.dir !== n.dir) continue;
+      const ecart = (m.x - n.x) * n.dir;
+      if (ecart > 0 && ecart < 3 * S) v = Math.min(v, Math.max(0, (m.vitesse * (ecart - 1.15 * S)) / (0.65 * S)));
+    }
+    return v;
   }
 
   /** Chaque nageur se dessine dans son propre calque, puis on le pose sur la piscine (et son ombre au fond). */
@@ -509,6 +542,7 @@ export class Bassin {
         let v = n.vitesse;
         if (n.nage === "brasse") v *= profilBrasse(n.phase);
         else if (n.nage === "papillon") v *= profilPapillon(n.phase);
+        v = this.sillage(n, v);
         n.x += n.dir * v * dt;
         const reste = n.dir === 1 ? width - wall - n.x : n.x - wall;
         const virageMains = n.nage === "brasse" || n.nage === "papillon";
@@ -540,7 +574,7 @@ export class Bassin {
       } else {
         const t0 = n.t;
         n.t += dt;
-        const v = n.vitesse * (1.15 + 1.4 * Math.exp(-n.t / 0.45));
+        const v = this.sillage(n, n.vitesse * (1.15 + 1.4 * Math.exp(-n.t / 0.45)));
         n.x += n.dir * v * dt;
         n.couleeReste -= v * dt;
         if (t0 < 0.05 && n.t >= 0.05) {
@@ -629,6 +663,7 @@ export class Bassin {
     n.depuis = null;
     n.couleeTotal = n.couleeReste = poolW * rand(0.1, 0.15);
     n.roulisDebut = Math.PI;
+    this.prochaineNage(n);
     n.roulisFin = n.nage === "dos" ? Math.PI : Math.random() < 0.5 ? 0 : TAU;
   }
 
@@ -641,7 +676,8 @@ export class Bassin {
     n.depuis = null;
     n.couleeTotal = n.couleeReste = poolW * rand(0.08, 0.12);
     n.roulisDebut = (n.sens * Math.PI) / 2;
-    n.roulisFin = 0;
+    this.prochaineNage(n);
+    n.roulisFin = n.nage === "dos" ? n.sens * Math.PI : 0;
   }
 
   private sortieDeCoulee(n: Nageur) {
@@ -650,7 +686,8 @@ export class Bassin {
     n.phase = 0;
     n.respBras = -1;
     const p = copier(n.pose);
-    if (n.nage !== "dos") p.roulis -= TAU * Math.round(p.roulis / TAU);
+    const base = n.nage === "dos" ? Math.PI : 0;
+    p.roulis -= TAU * Math.round((p.roulis - base) / TAU);
     n.depuis = p;
     n.fondu = 0;
     n.fonduDuree = 0.35;
@@ -961,16 +998,18 @@ export class Bassin {
 
   // ---------- Rendu ----------
 
-  draw(t: number) {
+  /** nuit : 0 en plein jour, 1 la nuit (entre les deux pendant le passage de l'un à l'autre). */
+  draw(t: number, nuit = 0) {
     const { ctx, g } = this;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, g.width, g.height);
+    this.eau = lerp3(EAU, EAU_NUIT, nuit);
 
-    this.dessinerMurs();
+    this.dessinerMurs(nuit);
     for (const n of this.nageurs) this.peindre(n);
     // ombres des nageurs sur le fond (sous les lignes d'eau) : plus courtes quand le nageur est près du fond
     const c = this.cote, S = this.S;
-    ctx.globalAlpha = 0.11;
+    ctx.globalAlpha = 0.11 * (1 - 0.35 * nuit);
     for (const n of this.nageurs) {
       const k = lerp(0.45, 1, lisse(-0.3 * S, 0, n.monde.tronc[2]));
       ctx.drawImage(n.sil, n.x - c / 2 + S * 0.07 * k, n.y - c / 2 + S * 0.11 * k, c, c);
@@ -983,15 +1022,33 @@ export class Bassin {
       ctx.drawImage(n.img, n.x - c / 2, n.y - c / 2, c, c);
     }
     ctx.globalAlpha = 1;
+
+    if (nuit > 0) {
+      // la nuit, tout ce qui flotte s'assombrit, sauf près des murs où sont les projecteurs
+      const grad = ctx.createLinearGradient(0, 0, g.width, 0);
+      const bord = Math.min(0.3, (this.S * 4) / g.width);
+      const voile = (a: number) => `rgba(3, 18, 38, ${a * nuit})`;
+      grad.addColorStop(0, voile(0.2));
+      grad.addColorStop(bord, voile(0.5));
+      grad.addColorStop(1 - bord, voile(0.5));
+      grad.addColorStop(1, voile(0.2));
+      ctx.globalCompositeOperation = "source-atop";
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, g.width, g.height);
+      ctx.globalCompositeOperation = "source-over";
+    }
   }
 
-  private dessinerMurs() {
+  private dessinerMurs(nuit: number) {
     const { ctx, g } = this;
+    // la plage de la piscine : claire le jour, sombre la nuit avec le bord éclairé par l'eau
+    const dehors = couleur(lerp3(rgb("#f4f8f8"), rgb("#14273a"), nuit));
+    const bord = couleur(lerp3(rgb("#9cc6cf"), rgb("#2a6077"), nuit));
     for (const x of [0, g.width - g.wall]) {
       const grad = ctx.createLinearGradient(x, 0, x + g.wall, 0);
       const versBassin = x === 0;
-      grad.addColorStop(0, versBassin ? "#f4f8f8" : "#9cc6cf");
-      grad.addColorStop(1, versBassin ? "#9cc6cf" : "#f4f8f8");
+      grad.addColorStop(0, versBassin ? dehors : bord);
+      grad.addColorStop(1, versBassin ? bord : dehors);
       ctx.fillStyle = grad;
       ctx.fillRect(x, 0, g.wall, g.height);
     }
@@ -1075,7 +1132,8 @@ export class Bassin {
   /** Couleur vue à travers l'eau : plus c'est profond, plus elle tire vers l'eau. */
   private teinte(c: RGB, z: number) {
     const k = clamp01(-z / (0.7 * this.S)) * 0.45;
-    return `rgb(${Math.round(lerp(c[0], EAU[0], k))},${Math.round(lerp(c[1], EAU[1], k))},${Math.round(lerp(c[2], EAU[2], k))})`;
+    const e = this.eau;
+    return `rgb(${Math.round(lerp(c[0], e[0], k))},${Math.round(lerp(c[1], e[1], k))},${Math.round(lerp(c[2], e[2], k))})`;
   }
 
   /** Ce qui est plus près de la surface (ou au-dessus) paraît un peu plus gros. */

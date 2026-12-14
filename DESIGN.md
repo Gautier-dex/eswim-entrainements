@@ -7,7 +7,8 @@ Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jo
 - La piscine est fixe derrière toute la page (`src/pool/`). Le fond du bassin carrelé, les lignes noires terminées par un T, les reflets de lumière et l'ondulation sont rendus en WebGL (`water.ts`). Les lignes d'eau, les nageurs et l'écume sont dessinés en canvas 2D (`swimmers.ts`).
 - Les lignes d'eau sont rouges sur les 5 m près des murs, et bleues et blanches au milieu.
 - Les nageurs font des longueurs dans les quatre nages : crawl, dos, brasse et papillon (les nages changent d'une ligne à l'autre, pour qu'on les voie toutes). Ils nagent à droite de leur ligne.
-- Au mur, ils font une vraie culbute : la tête plonge, le corps s'enroule, les jambes passent par-dessus, les pieds se posent au mur. Ils poussent sur le dos, puis se remettent sur le ventre pendant la coulée (les nageurs de dos restent sur le dos).
+- En crawl et en dos, ils font une vraie culbute au mur : la tête plonge, le corps s'enroule, les jambes passent par-dessus, les pieds se posent au mur. Ils poussent sur le dos, puis se remettent sur le ventre pendant la coulée (les nageurs de dos restent sur le dos).
+- En brasse et en papillon, comme le veut le règlement, ils touchent le mur des deux mains en même temps, ramènent les genoux en pivotant sur le côté (un bras repasse par-dessus l'eau, l'autre par-dessous), puis poussent sur le côté et se remettent sur le ventre.
 - Chaque nageur est un petit squelette en 3D vu du dessus (tronc, tête, bras, jambes). Ce qui est sous l'eau prend la couleur de l'eau, ce qui en sort grossit un peu et projette une ombre plus loin sur le fond.
 - Si l'utilisateur a demandé à réduire les animations, le fond reste immobile. L'animation s'arrête aussi quand l'onglet est caché.
 

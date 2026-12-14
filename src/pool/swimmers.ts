@@ -6,11 +6,14 @@
 // de l'eau, ce qui en sort grossit un peu. C'est ce qui permet une vraie culbute au mur :
 // la tête plonge, le nageur s'enroule, les jambes passent par-dessus, les pieds se posent au mur,
 // il pousse sur le dos, puis se remet sur le ventre pendant la coulée (le dos reste sur le dos).
+// En brasse et en papillon, comme le veut le règlement, le virage se fait en touchant le mur
+// des deux mains : le nageur ramène les genoux, pivote sur le côté, un bras repasse par-dessus
+// l'eau, l'autre par-dessous, puis il pousse sur le côté et se remet sur le ventre.
 //
 // Repère du corps, en longueurs de nageur (S) : x vers la tête, y sur le côté, z vers le dos.
 
 type Nage = "crawl" | "dos" | "brasse" | "papillon";
-type Etat = "nage" | "culbute" | "coulee";
+type Etat = "nage" | "culbute" | "touche" | "coulee";
 type V3 = [number, number, number];
 type RGB = [number, number, number];
 /** Point de passage d'une main : moment du cycle (0 à 1), puis x, y, z dans le repère du corps. */
@@ -68,12 +71,17 @@ interface Nageur {
   cadence: number; // cycles de bras par seconde
   phase: number; // 0..1
   etat: Etat;
-  t: number; // avancement de la culbute (0..1) ou temps passé en coulée (s)
+  t: number; // avancement du virage (0..1) ou temps passé en coulée (s)
   xDepart: number;
   yDepart: number;
   yCible: number;
   roulisCulbute: number;
+  roulisDebut: number; // roulis au début de la coulée (π après une culbute, sur le côté après un virage à deux mains)
   roulisFin: number;
+  sens: 1 | -1; // virage à deux mains : sens dans lequel le nageur pivote
+  capDepart: number;
+  xMur: number;
+  dDepart: number;
   couleeTotal: number;
   couleeReste: number;
   coups: number;
@@ -128,6 +136,8 @@ const TAU = Math.PI * 2;
 const DECLENCHE = 0.61; // distance du centre du nageur au mur (en S) où la culbute commence
 const DERIVE = 0.12; // ce que le nageur avance encore pendant la roulade (en S)
 const DUREE_CULBUTE = 1; // s
+const DECLENCHE_TOUCHE = 0.75; // brasse et papillon : distance où l'on allonge les bras vers le mur
+const DUREE_TOUCHE = 1.25; // s
 
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
@@ -189,17 +199,8 @@ const PAPILLON: Cle[] = [
   [0.95, 0.52, 0.25, 0.05],
 ];
 
-/** Position sur un trajet bouclé (spline de Catmull-Rom). */
-function chemin(cles: Cle[], u: number, s: number): V3 {
-  const n = cles.length;
-  let i = 0;
-  for (let k = 0; k < n; k++) if (cles[k][0] <= u) i = k;
-  const a = cles[i];
-  const b = cles[(i + 1) % n];
-  const p0 = cles[(i - 1 + n) % n];
-  const p3 = cles[(i + 2) % n];
-  const ub = i + 1 < n ? b[0] : b[0] + 1;
-  const t = clamp01((u - a[0]) / (ub - a[0]));
+/** Spline de Catmull-Rom entre a et b (p0 et p3 donnent les tangentes). */
+function catmull(p0: Cle, a: Cle, b: Cle, p3: Cle, t: number, s: number): V3 {
   const r: V3 = [0, 0, 0];
   for (let c = 0; c < 3; c++) {
     const v0 = p0[c + 1], v1 = a[c + 1], v2 = b[c + 1], v3 = p3[c + 1];
@@ -208,6 +209,45 @@ function chemin(cles: Cle[], u: number, s: number): V3 {
   r[1] *= s;
   return r;
 }
+
+/** Position sur un trajet bouclé (un cycle de bras). */
+function chemin(cles: Cle[], u: number, s: number): V3 {
+  const n = cles.length;
+  let i = 0;
+  for (let k = 0; k < n; k++) if (cles[k][0] <= u) i = k;
+  const a = cles[i];
+  const b = cles[(i + 1) % n];
+  const ub = i + 1 < n ? b[0] : b[0] + 1;
+  return catmull(cles[(i - 1 + n) % n], a, b, cles[(i + 2) % n], clamp01((u - a[0]) / (ub - a[0])), s);
+}
+
+/** Position sur un trajet qui ne boucle pas (un virage). */
+function trajet(cles: Cle[], u: number, s: number): V3 {
+  const n = cles.length;
+  let i = 0;
+  for (let k = 0; k < n - 1; k++) if (cles[k][0] <= u) i = k;
+  const a = cles[i], b = cles[i + 1];
+  return catmull(cles[Math.max(i - 1, 0)], a, b, cles[Math.min(i + 2, n - 1)], clamp01((u - a[0]) / (b[0] - a[0])), s);
+}
+
+// Virage à deux mains : les deux mains touchent le mur, puis l'une repasse par-dessus l'eau
+// (le corps est sur le côté, ce côté-là est en haut), l'autre par-dessous, et les bras se rejoignent devant.
+const TOUCHE_HAUT: Cle[] = [
+  [0, 0.6, 0.12, 0],
+  [0.3, 0.6, 0.12, 0],
+  [0.48, 0.32, 0.24, 0.06],
+  [0.66, 0.28, 0.36, 0.04],
+  [0.84, 0.5, 0.16, -0.02],
+  [1, 0.55, 0.07, -0.06],
+];
+const TOUCHE_BAS: Cle[] = [
+  [0, 0.6, 0.12, 0],
+  [0.25, 0.6, 0.12, 0],
+  [0.42, 0.2, 0.2, -0.1],
+  [0.62, 0.02, 0.17, -0.14],
+  [0.84, 0.42, 0.1, -0.08],
+  [1, 0.55, 0.07, -0.06],
+];
 
 const epaule = (s: number): V3 => [0.21, s * 0.13, 0];
 const hanche = (s: number): V3 => [-0.2, s * 0.05, 0];
@@ -396,7 +436,12 @@ export class Bassin {
           yDepart: y,
           yCible: y,
           roulisCulbute: 0,
+          roulisDebut: Math.PI,
           roulisFin: 0,
+          sens: 1,
+          capDepart: 0,
+          xMur: 0,
+          dDepart: DECLENCHE_TOUCHE,
           couleeTotal: 1,
           couleeReste: 0,
           coups: 0,
@@ -466,7 +511,22 @@ export class Bassin {
         else if (n.nage === "papillon") v *= profilPapillon(n.phase);
         n.x += n.dir * v * dt;
         const reste = n.dir === 1 ? width - wall - n.x : n.x - wall;
-        if (reste <= DECLENCHE * S) this.commencerCulbute(n);
+        const virageMains = n.nage === "brasse" || n.nage === "papillon";
+        if (virageMains && reste <= DECLENCHE_TOUCHE * S) this.commencerTouche(n, reste);
+        else if (!virageMains && reste <= DECLENCHE * S) this.commencerCulbute(n);
+      } else if (n.etat === "touche") {
+        const t0 = n.t;
+        n.t = Math.min(1, n.t + dt / DUREE_TOUCHE);
+        // on finit d'arriver au mur, mains tendues, puis on ramène le corps en pivotant
+        const d = n.t < 0.25 ? lerp(n.dDepart, 0.63, lisse(0, 0.25, n.t)) : lerp(0.63, 0.49, lisse(0.25, 1, n.t));
+        n.x = n.xMur - n.dir * d * S;
+        n.y = n.yDepart + (n.yCible - n.yDepart) * lisse(0.3, 1, n.t);
+        n.cap = n.capDepart + n.sens * Math.PI * lisse(0.35, 0.9, n.t);
+        if (t0 < 0.22 && n.t >= 0.22) {
+          // les deux mains touchent le mur en même temps
+          for (const h of n.monde.mains) this.gerbe(n.x + h[0], n.y + h[1], 5, 0.7);
+        }
+        if (n.t >= 1) this.finTouche(n, poolW);
       } else if (n.etat === "culbute") {
         const t0 = n.t;
         n.t = Math.min(1, n.t + dt / DUREE_CULBUTE);
@@ -491,7 +551,8 @@ export class Bassin {
         if (n.couleeReste <= 0 && n.t > 0.6) this.sortieDeCoulee(n);
       }
 
-      let pose = n.etat === "nage" ? this.poseNage(n) : n.etat === "culbute" ? this.poseCulbute(n) : this.poseCoulee(n);
+      let pose =
+        n.etat === "nage" ? this.poseNage(n) : n.etat === "culbute" ? this.poseCulbute(n) : n.etat === "touche" ? this.poseTouche(n) : this.poseCoulee(n);
       if (n.depuis) {
         n.fondu += dt / n.fonduDuree;
         if (n.fondu >= 1) n.depuis = null;
@@ -544,6 +605,21 @@ export class Bassin {
     n.piedsDehors = false;
   }
 
+  private commencerTouche(n: Nageur, reste: number) {
+    n.etat = "touche";
+    n.t = 0;
+    n.dDepart = reste / this.S;
+    n.xMur = n.dir === 1 ? this.g.width - this.g.wall : this.g.wall;
+    n.yDepart = n.y;
+    n.yCible = this.yCote(n.lane, (n.dir * -1) as 1 | -1);
+    n.capDepart = n.cap;
+    // la tête passe du côté de la ligne où l'on va repartir
+    n.sens = (n.dir * Math.sign(n.yCible - n.yDepart) || 1) as 1 | -1;
+    n.depuis = copier(n.pose);
+    n.fondu = 0;
+    n.fonduDuree = 0.3;
+  }
+
   /** Fin de la roulade : le nageur regarde de l'autre côté, sur le dos, les pieds au mur. */
   private retournement(n: Nageur, poolW: number) {
     n.dir = (n.dir * -1) as 1 | -1;
@@ -552,7 +628,20 @@ export class Bassin {
     n.t = 0;
     n.depuis = null;
     n.couleeTotal = n.couleeReste = poolW * rand(0.1, 0.15);
+    n.roulisDebut = Math.PI;
     n.roulisFin = n.nage === "dos" ? Math.PI : Math.random() < 0.5 ? 0 : TAU;
+  }
+
+  /** Fin du virage à deux mains : sur le côté, les pieds au mur, les bras devant. */
+  private finTouche(n: Nageur, poolW: number) {
+    n.dir = (n.dir * -1) as 1 | -1;
+    n.cap = (((n.capDepart + n.sens * Math.PI) % TAU) + TAU) % TAU;
+    n.etat = "coulee";
+    n.t = 0;
+    n.depuis = null;
+    n.couleeTotal = n.couleeReste = poolW * rand(0.08, 0.12);
+    n.roulisDebut = (n.sens * Math.PI) / 2;
+    n.roulisFin = 0;
   }
 
   private sortieDeCoulee(n: Nageur) {
@@ -698,6 +787,33 @@ export class Bassin {
     };
   }
 
+  /** Virage à deux mains (brasse, papillon). */
+  private poseTouche(n: Nageur): Pose {
+    const t = n.t, sg = n.sens;
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      const haut = s === sg;
+      const [c, h] = bras(epaule(s), trajet(haut ? TOUCHE_HAUT : TOUCHE_BAS, t, s), haut ? [0, s, 0.6] : [0.2, s * 0.4, -1]);
+      coudes.push(c);
+      mains.push(h);
+    }
+    // les genoux remontent sous le corps pendant qu'il pivote, puis les pieds se posent au mur
+    const repli = lisse(0.3, 0.7, t), serre = bosse(0.35, 0.9, t);
+    const j = this.jambes((s) => jambe(s, 1.6 * repli + 0.3 * serre, 1.75 * repli + 0.5 * serre, 0.03, 0.02, 0, 0));
+    const leve = bosse(0.1, 0.55, t); // on respire au mur
+    return {
+      roulis: ((sg * Math.PI) / 2) * lisse(0.35, 0.75, t),
+      tangage: 0,
+      zc: -0.3 * lisse(0.55, 1, t),
+      tete: lerp3([0.37 + 0.02 * leve, 0, 0.13 * leve - 0.01], [0.33, 0, -0.06], lisse(0.6, 1, t)),
+      teteRoulis: 0,
+      mains,
+      coudes,
+      ...j,
+      ondulation: [0.04 * leve, -0.02 * leve],
+    };
+  }
+
   /** Poussée sur le dos, bras en flèche, ondulations sous l'eau, et l'on se remet sur le ventre. */
   private poseCoulee(n: Nageur): Pose {
     const tau = n.t;
@@ -715,7 +831,7 @@ export class Bassin {
     const j = this.jambes((s) => jambe(s, alpha, beta, 0.03, 0.02, 0, 0));
     const avance = 1 - n.couleeReste / n.couleeTotal;
     return {
-      roulis: n.nage === "dos" ? Math.PI : lerp(Math.PI, n.roulisFin, lisse(0.25, 1.2, tau)),
+      roulis: lerp(n.roulisDebut, n.roulisFin, lisse(0.25, 1.2, tau)),
       tangage: 0,
       zc: -0.3 + 0.22 * lisse(0.3, 1, avance),
       tete: lerp3([0.33, 0, -0.06], [0.34, 0, -0.01], p),
@@ -781,7 +897,7 @@ export class Bassin {
     const m = n.monde, S = this.S;
     for (const i of [0, 1]) {
       const z = m.mains[i][2], z0 = n.mainsZ[i];
-      if (n.etat === "nage") {
+      if (n.etat === "nage" || n.etat === "touche") {
         const x = n.x + m.mains[i][0], y = n.y + m.mains[i][1];
         if (z0 >= 0 && z < 0) this.gerbe(x, y, n.nage === "papillon" ? 6 : 5, 0.7); // la main entre dans l'eau
         else if (z0 < 0 && z >= 0) this.gerbe(x, y, 3, 0.45); // elle en sort
@@ -822,6 +938,8 @@ export class Bassin {
       if (dehors && !n.piedsDehors) this.gerbe(px, py, 9, 1.05);
       n.piedsDehors = dehors;
       if (Math.random() < 0.3) this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
+    } else if (n.etat === "touche") {
+      if (n.t > 0.6 && Math.random() < 0.25) this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
     } else if (Math.random() < 0.25) {
       if (Math.random() < 0.5) this.bulle(px, py);
       else this.bulle(n.x + m.tete[0], n.y + m.tete[1]);

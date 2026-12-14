@@ -1,30 +1,102 @@
 // Lignes d'eau, nageurs vus du dessus et écume, dessinés en canvas 2D au-dessus de l'eau.
-// Chaque nageur fait des longueurs, nage du côté droit de sa ligne (on « tourne » dans la ligne),
-// fait un virage au mur puis une coulée sous l'eau avant de reprendre sa nage.
+//
+// Chaque nageur est un petit squelette en 3D : tronc, tête, bras et jambes. À chaque image,
+// on place les articulations selon la nage (crawl, dos, brasse, papillon), on tourne le corps
+// (cap, roulis, tangage), puis on le regarde d'en haut. Ce qui est sous l'eau prend la couleur
+// de l'eau, ce qui en sort grossit un peu. C'est ce qui permet une vraie culbute au mur :
+// la tête plonge, le nageur s'enroule, les jambes passent par-dessus, les pieds se posent au mur,
+// il pousse sur le dos, puis se remet sur le ventre pendant la coulée (le dos reste sur le dos).
+//
+// Repère du corps, en longueurs de nageur (S) : x vers la tête, y sur le côté, z vers le dos.
 
-type Nage = "crawl" | "dos" | "brasse";
-type Etat = "nage" | "virage" | "coulee";
+type Nage = "crawl" | "dos" | "brasse" | "papillon";
+type Etat = "nage" | "culbute" | "coulee";
+type V3 = [number, number, number];
+type RGB = [number, number, number];
+/** Point de passage d'une main : moment du cycle (0 à 1), puis x, y, z dans le repère du corps. */
+type Cle = [number, number, number, number];
+
+interface Pose {
+  roulis: number; // rotation autour de l'axe du corps (0 : sur le ventre, π : sur le dos)
+  tangage: number; // rotation de la roulade (0 à π pendant la culbute)
+  zc: number; // profondeur du centre du corps (négatif : sous l'eau)
+  tete: V3;
+  teteRoulis: number; // la tête tourne en plus du corps pour respirer en crawl
+  mains: V3[];
+  coudes: V3[];
+  genoux: V3[];
+  chevilles: V3[];
+  orteils: V3[];
+  ondulation: [number, number]; // le haut et le bas du tronc montent ou descendent (papillon, brasse)
+}
+
+/** Articulations une fois le corps tourné, en px autour du centre du nageur (z : hauteur par rapport à la surface). */
+interface Monde {
+  ex: V3;
+  ey: V3;
+  ez: V3;
+  tronc: V3;
+  cou: V3;
+  tete: V3;
+  epaules: V3[];
+  coudes: V3[];
+  mains: V3[];
+  hanches: V3[];
+  genoux: V3[];
+  chevilles: V3[];
+  orteils: V3[];
+}
+
+interface Repere {
+  cr: number;
+  sr: number;
+  ct: number;
+  st: number;
+  ch: number;
+  sh: number;
+  zc: number;
+}
 
 interface Nageur {
   lane: number;
   dir: 1 | -1;
   x: number;
   y: number;
-  heading: number; // angle de la tête (0 = vers la droite)
+  cap: number; // direction de la tête sur l'écran (0 = vers la droite)
   nage: Nage;
   vitesse: number; // px/s en nage
-  cadence: number; // cycles par seconde
+  cadence: number; // cycles de bras par seconde
   phase: number; // 0..1
   etat: Etat;
-  etatT: number;
-  couleeReste: number;
+  t: number; // avancement de la culbute (0..1) ou temps passé en coulée (s)
+  xDepart: number;
   yDepart: number;
   yCible: number;
-  bonnet: string;
-  peau: string;
-  maillot: string;
+  roulisCulbute: number;
+  roulisFin: number;
+  couleeTotal: number;
+  couleeReste: number;
+  coups: number;
+  motif: number; // respiration tous les 2 ou 3 mouvements de bras (crawl), tous les 1 ou 2 cycles (papillon)
+  respBras: number; // crawl : bras du côté où l'on respire (-1 : aucun)
+  respire: boolean; // papillon : ce cycle-ci, on lève la tête
+  pose: Pose;
+  depuis: Pose | null; // pose de départ pendant un fondu entre deux mouvements
+  fondu: number;
+  fonduDuree: number;
+  rep: Repere;
+  monde: Monde;
+  mainsZ: number[];
+  piedsDehors: boolean;
+  alpha: number;
+  peau: RGB;
+  maillot: RGB;
+  bonnet: RGB;
   unePiece: boolean;
-  respiration: number; // nombre de cycles avant la prochaine respiration
+  img: HTMLCanvasElement;
+  ix: CanvasRenderingContext2D;
+  sil: HTMLCanvasElement;
+  sx: CanvasRenderingContext2D;
 }
 
 interface Ecume {
@@ -49,10 +121,206 @@ export interface Geometrie {
 const BONNETS = ["#e63946", "#ffd23f", "#1d4ed8", "#ffffff", "#141b2d", "#f97316", "#16a34a", "#db2777", "#7c3aed"];
 const PEAUX = ["#efc09b", "#d79a6e", "#b27650", "#8a573a", "#f3cdb0", "#6e4630"];
 const MAILLOTS = ["#0f1c33", "#1e3a8a", "#7f1d1d", "#14243a", "#134e4a", "#3b0764"];
+const NAGES: Nage[] = ["crawl", "dos", "brasse", "papillon"];
+const EAU: RGB = [96, 198, 220];
+
+const TAU = Math.PI * 2;
+const DECLENCHE = 0.61; // distance du centre du nageur au mur (en S) où la culbute commence
+const DERIVE = 0.12; // ce que le nageur avance encore pendant la roulade (en S)
+const DUREE_CULBUTE = 1; // s
 
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
-const TAU = Math.PI * 2;
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const lisse = (a: number, b: number, x: number) => {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+const bosse = (a: number, b: number, x: number) => (x <= a || x >= b ? 0 : Math.sin((Math.PI * (x - a)) / (b - a)));
+const lerp3 = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const rgb = (hex: string): RGB => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as RGB;
+
+// ---------- Trajets des mains, un cycle de bras (y est donné pour le bras droit, s = 1) ----------
+
+const CRAWL: Cle[] = [
+  [0.0, 0.6, 0.12, -0.02], // entrée devant l'épaule
+  [0.12, 0.6, 0.12, -0.13], // allongement, prise d'appui
+  [0.28, 0.32, 0.06, -0.3], // traction sous la poitrine
+  [0.45, 0.0, 0.08, -0.24], // poussée
+  [0.55, -0.16, 0.15, -0.05], // fin de poussée à la cuisse
+  [0.62, -0.13, 0.18, 0.08], // sortie
+  [0.78, 0.1, 0.23, 0.15], // retour coude haut
+  [0.92, 0.42, 0.16, 0.07],
+];
+
+// Sur le dos, z vers le dos du corps pointe vers le fond : le retour du bras se fait en z négatif.
+const DOS: Cle[] = [
+  [0.0, 0.6, 0.17, 0.02], // entrée derrière la tête
+  [0.12, 0.52, 0.26, 0.15],
+  [0.3, 0.22, 0.33, 0.18], // traction coude plié, sur le côté
+  [0.47, -0.1, 0.22, 0.14], // poussée vers la cuisse
+  [0.55, -0.18, 0.16, 0.02],
+  [0.66, -0.08, 0.26, -0.25], // retour bras tendu
+  [0.76, 0.21, 0.33, -0.34], // bras à la verticale au-dessus de l'épaule (le corps est roulé)
+  [0.88, 0.48, 0.28, -0.22],
+];
+
+const BRASSE: Cle[] = [
+  [0.0, 0.62, 0.05, -0.06], // glisse, bras tendus
+  [0.1, 0.58, 0.19, -0.08], // écartement
+  [0.2, 0.46, 0.29, -0.12],
+  [0.3, 0.3, 0.21, -0.22], // ramené, coudes hauts
+  [0.38, 0.25, 0.06, -0.15], // mains jointes sous le menton
+  [0.48, 0.47, 0.04, -0.07], // les bras repartent devant
+  [0.56, 0.62, 0.05, -0.05],
+  [0.8, 0.62, 0.05, -0.06],
+];
+
+const PAPILLON: Cle[] = [
+  [0.0, 0.58, 0.16, -0.02], // entrée des deux mains, largeur d'épaules
+  [0.1, 0.56, 0.22, -0.14],
+  [0.25, 0.32, 0.12, -0.3], // traction en trou de serrure
+  [0.4, 0.02, 0.07, -0.25],
+  [0.5, -0.16, 0.17, -0.06], // fin de poussée aux hanches
+  [0.57, -0.15, 0.25, 0.07], // sortie
+  [0.7, -0.02, 0.44, 0.13], // retour large, au ras de l'eau
+  [0.85, 0.3, 0.42, 0.12],
+  [0.95, 0.52, 0.25, 0.05],
+];
+
+/** Position sur un trajet bouclé (spline de Catmull-Rom). */
+function chemin(cles: Cle[], u: number, s: number): V3 {
+  const n = cles.length;
+  let i = 0;
+  for (let k = 0; k < n; k++) if (cles[k][0] <= u) i = k;
+  const a = cles[i];
+  const b = cles[(i + 1) % n];
+  const p0 = cles[(i - 1 + n) % n];
+  const p3 = cles[(i + 2) % n];
+  const ub = i + 1 < n ? b[0] : b[0] + 1;
+  const t = clamp01((u - a[0]) / (ub - a[0]));
+  const r: V3 = [0, 0, 0];
+  for (let c = 0; c < 3; c++) {
+    const v0 = p0[c + 1], v1 = a[c + 1], v2 = b[c + 1], v3 = p3[c + 1];
+    r[c] = 0.5 * (2 * v1 + (v2 - v0) * t + (2 * v0 - 5 * v1 + 4 * v2 - v3) * t * t + (3 * v1 - v0 - 3 * v2 + v3) * t * t * t);
+  }
+  r[1] *= s;
+  return r;
+}
+
+const epaule = (s: number): V3 => [0.21, s * 0.13, 0];
+const hanche = (s: number): V3 => [-0.2, s * 0.05, 0];
+
+/** Bras de deux segments égaux : on place le coude du côté indiqué par « pole ». */
+function bras(ep: V3, cible: V3, pole: V3): [V3, V3] {
+  const L = 0.2;
+  const dx = cible[0] - ep[0], dy = cible[1] - ep[1], dz = cible[2] - ep[2];
+  const d = Math.hypot(dx, dy, dz) || 1e-4;
+  const ux = dx / d, uy = dy / d, uz = dz / d;
+  const dd = Math.min(d, 2 * L * 0.995);
+  const h = Math.sqrt(Math.max(0, L * L - (dd / 2) * (dd / 2)));
+  const pd = pole[0] * ux + pole[1] * uy + pole[2] * uz;
+  let px = pole[0] - pd * ux, py = pole[1] - pd * uy, pz = pole[2] - pd * uz;
+  const pn = Math.hypot(px, py, pz) || 1;
+  px /= pn;
+  py /= pn;
+  pz /= pn;
+  const coude: V3 = [ep[0] + (ux * dd) / 2 + px * h, ep[1] + (uy * dd) / 2 + py * h, ep[2] + (uz * dd) / 2 + pz * h];
+  const main: V3 = [ep[0] + ux * dd, ep[1] + uy * dd, ep[2] + uz * dd];
+  return [coude, main];
+}
+
+/**
+ * Jambe donnée par ses angles : alpha plie la hanche (la cuisse part vers le ventre),
+ * beta plie le genou (le talon remonte vers les fesses), pied tourne la cheville.
+ */
+function jambe(s: number, alpha: number, beta: number, ecartCuisse: number, ecartPied: number, pied: number, piedCote: number): V3[] {
+  const dir = (a: number, lat: number): V3 => {
+    const v: V3 = [-Math.cos(a), s * lat, -Math.sin(a)];
+    const m = Math.hypot(v[0], v[1], v[2]);
+    return [v[0] / m, v[1] / m, v[2] / m];
+  };
+  const h = hanche(s);
+  const dc = dir(alpha, ecartCuisse);
+  const genou: V3 = [h[0] + dc[0] * 0.2, h[1] + dc[1] * 0.2, h[2] + dc[2] * 0.2];
+  const dj = dir(alpha - beta, ecartPied);
+  const cheville: V3 = [genou[0] + dj[0] * 0.2, genou[1] + dj[1] * 0.2, genou[2] + dj[2] * 0.2];
+  const dp = dir(alpha - beta - pied, ecartPied + piedCote);
+  const orteil: V3 = [cheville[0] + dp[0] * 0.075, cheville[1] + dp[1] * 0.075, cheville[2] + dp[2] * 0.075];
+  return [genou, cheville, orteil];
+}
+
+function profilBrasse(u: number) {
+  // poussée après le ciseau de jambes, petite relance pendant les bras
+  const ciseau = Math.exp(-Math.pow((u - 0.68) / 0.12, 2));
+  const tirage = Math.exp(-Math.pow((u - 0.2) / 0.1, 2));
+  return 0.45 + 1.05 * ciseau + 0.45 * tirage;
+}
+
+function profilPapillon(u: number) {
+  // le corps accélère pendant la traction des deux bras
+  return (0.7 + 0.6 * bosse(0.12, 0.55, u)) / 0.85;
+}
+
+function copier(p: Pose): Pose {
+  const c = (l: V3[]) => l.map((v) => [v[0], v[1], v[2]] as V3);
+  return {
+    ...p,
+    tete: [p.tete[0], p.tete[1], p.tete[2]],
+    mains: c(p.mains),
+    coudes: c(p.coudes),
+    genoux: c(p.genoux),
+    chevilles: c(p.chevilles),
+    orteils: c(p.orteils),
+    ondulation: [p.ondulation[0], p.ondulation[1]],
+  };
+}
+
+function melanger(a: Pose, b: Pose, t: number): Pose {
+  const l = (x: V3[], y: V3[]) => x.map((v, i) => lerp3(v, y[i], t));
+  return {
+    roulis: lerp(a.roulis, b.roulis, t),
+    tangage: lerp(a.tangage, b.tangage, t),
+    zc: lerp(a.zc, b.zc, t),
+    tete: lerp3(a.tete, b.tete, t),
+    teteRoulis: lerp(a.teteRoulis, b.teteRoulis, t),
+    mains: l(a.mains, b.mains),
+    coudes: l(a.coudes, b.coudes),
+    genoux: l(a.genoux, b.genoux),
+    chevilles: l(a.chevilles, b.chevilles),
+    orteils: l(a.orteils, b.orteils),
+    ondulation: [lerp(a.ondulation[0], b.ondulation[0], t), lerp(a.ondulation[1], b.ondulation[1], t)],
+  };
+}
+
+// Le tronc, du cou aux fesses : position sur l'axe du corps, demi-largeur, demi-épaisseur (en S).
+const TRONC: [number, number, number][] = [
+  [0.29, 0.05, 0.04],
+  [0.255, 0.105, 0.055],
+  [0.21, 0.14, 0.065], // épaules
+  [0.15, 0.135, 0.068],
+  [0.08, 0.112, 0.066],
+  [0.01, 0.094, 0.062],
+  [-0.05, 0.087, 0.058], // taille
+  [-0.11, 0.092, 0.062],
+  [-0.17, 0.099, 0.066], // bassin
+  [-0.22, 0.092, 0.062],
+  [-0.255, 0.068, 0.05],
+  [-0.28, 0.03, 0.03],
+];
+
+/** Largeur et épaisseur du tronc à une position donnée sur l'axe du corps. */
+function profil(x: number): [number, number] {
+  for (let i = 0; i < TRONC.length - 1; i++) {
+    const a = TRONC[i], b = TRONC[i + 1];
+    if (x <= a[0] && x >= b[0]) {
+      const t = (a[0] - x) / (a[0] - b[0]);
+      return [lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+    }
+  }
+  return x > TRONC[0][0] ? [TRONC[0][1], TRONC[0][2]] : [TRONC[TRONC.length - 1][1], TRONC[TRONC.length - 1][2]];
+}
 
 export class Bassin {
   private ctx: CanvasRenderingContext2D;
@@ -60,9 +328,9 @@ export class Bassin {
   private nageurs: Nageur[] = [];
   private ecume: Ecume[] = [];
   private S = 80; // longueur d'un nageur en px
+  private cote = 160; // taille du calque de chaque nageur, en px
   private flotteurs: Record<string, HTMLCanvasElement> = {};
   private dpr = 1;
-  private peau = "#e6b896";
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext("2d")!;
@@ -75,8 +343,10 @@ export class Bassin {
     this.canvas.height = Math.round(g.height * dpr);
     const poolW = g.width - 2 * g.wall;
     this.S = Math.max(40, Math.min(104, poolW * 0.07, g.laneH * 0.8));
+    this.cote = Math.ceil(this.S * 1.9);
     this.preparerFlotteurs();
     if (!garderNageurs) this.peupler();
+    else for (const n of this.nageurs) this.calques(n);
   }
 
   /** Positions des nageurs (outil de mise au point). */
@@ -91,45 +361,84 @@ export class Bassin {
     this.nageurs = [];
     this.ecume = [];
     const poolW = width - 2 * wall;
+    const decalage = Math.floor(Math.random() * 4);
     for (let k = 0; k < lanes; k++) {
       const r = Math.random();
-      const n = r < 0.22 ? 0 : r < 0.75 ? 1 : 2;
-      const nage: Nage = Math.random() < 0.6 ? "crawl" : Math.random() < 0.5 ? "dos" : "brasse";
-      const duree =
-        nage === "crawl" ? rand(13, 19) : nage === "dos" ? rand(16, 21) : rand(20, 26); // secondes par longueur
+      const combien = r < 0.15 ? 0 : r < 0.7 ? 1 : 2;
+      // les quatre nages tournent d'une ligne à l'autre : on les voit toutes à l'écran
+      const nage = NAGES[(k + decalage) % 4];
+      const duree = nage === "crawl" ? rand(13, 19) : nage === "dos" ? rand(16, 21) : nage === "papillon" ? rand(15, 20) : rand(20, 26);
       const vitesse = poolW / duree;
+      const cadence =
+        nage === "crawl" ? rand(0.75, 0.95) : nage === "dos" ? rand(0.6, 0.75) : nage === "papillon" ? rand(0.7, 0.85) : rand(0.6, 0.72);
       const depart = Math.random();
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < combien; i++) {
         // deux nageurs : même nage et même allure, une demi-longueur d'écart
         const pos = (depart + i * 0.5) % 1;
         const dir: 1 | -1 = pos < 0.5 ? 1 : -1;
         const u = pos < 0.5 ? pos * 2 : (pos - 0.5) * 2;
-        const marge = this.S * 0.4;
+        const marge = this.S * 0.7;
         const x = dir === 1 ? wall + marge + u * (poolW - 2 * marge) : width - wall - marge - u * (poolW - 2 * marge);
         const y = this.yCote(k, dir);
-        this.nageurs.push({
+        const n: Nageur = {
           lane: k,
           dir,
           x,
           y,
-          heading: dir === 1 ? 0 : Math.PI,
+          cap: dir === 1 ? 0 : Math.PI,
           nage,
           vitesse,
-          cadence: nage === "crawl" ? rand(0.75, 0.95) : nage === "dos" ? rand(0.6, 0.75) : rand(0.6, 0.72),
+          cadence,
           phase: Math.random(),
           etat: "nage",
-          etatT: 0,
-          couleeReste: 0,
+          t: 0,
+          xDepart: x,
           yDepart: y,
           yCible: y,
-          bonnet: pick(BONNETS),
-          peau: pick(PEAUX),
-          maillot: pick(MAILLOTS),
+          roulisCulbute: 0,
+          roulisFin: 0,
+          couleeTotal: 1,
+          couleeReste: 0,
+          coups: 0,
+          motif: nage === "papillon" ? (Math.random() < 0.5 ? 1 : 2) : Math.random() < 0.5 ? 2 : 3,
+          respBras: -1,
+          respire: true,
+          pose: null as unknown as Pose,
+          depuis: null,
+          fondu: 0,
+          fonduDuree: 0.3,
+          rep: { cr: 1, sr: 0, ct: 1, st: 0, ch: 1, sh: 0, zc: 0 },
+          monde: null as unknown as Monde,
+          mainsZ: [0, 0],
+          piedsDehors: false,
+          alpha: 1,
+          peau: rgb(pick(PEAUX)),
+          maillot: rgb(pick(MAILLOTS)),
+          bonnet: rgb(pick(BONNETS)),
           unePiece: Math.random() < 0.45,
-          respiration: Math.floor(rand(1, 3)),
-        });
+          img: null as unknown as HTMLCanvasElement,
+          ix: null as unknown as CanvasRenderingContext2D,
+          sil: null as unknown as HTMLCanvasElement,
+          sx: null as unknown as CanvasRenderingContext2D,
+        };
+        n.pose = this.poseNage(n);
+        this.projeter(n);
+        n.mainsZ = n.monde.mains.map((m) => m[2]);
+        this.calques(n);
+        this.nageurs.push(n);
       }
     }
+  }
+
+  /** Chaque nageur se dessine dans son propre calque, puis on le pose sur la piscine (et son ombre au fond). */
+  private calques(n: Nageur) {
+    const taille = Math.ceil(this.cote * this.dpr);
+    n.img = document.createElement("canvas");
+    n.img.width = n.img.height = taille;
+    n.ix = n.img.getContext("2d")!;
+    n.sil = document.createElement("canvas");
+    n.sil.width = n.sil.height = taille;
+    n.sx = n.sil.getContext("2d")!;
   }
 
   /** On nage à droite de la ligne : vers la droite de l'écran = moitié basse. */
@@ -145,52 +454,52 @@ export class Bassin {
     dt = Math.min(dt, 0.05);
     const { width, wall } = this.g;
     const poolW = width - 2 * wall;
+    const S = this.S;
     for (const n of this.nageurs) {
       const avant = n.phase;
       n.phase = (n.phase + dt * n.cadence) % 1;
-      const finCycle = n.phase < avant;
 
       if (n.etat === "nage") {
+        this.compterRespiration(n, avant);
         let v = n.vitesse;
-        if (n.nage === "brasse") v *= this.profilBrasse(n.phase);
+        if (n.nage === "brasse") v *= profilBrasse(n.phase);
+        else if (n.nage === "papillon") v *= profilPapillon(n.phase);
         n.x += n.dir * v * dt;
-        if (finCycle) n.respiration--;
-        if (n.respiration < 0) n.respiration = Math.floor(rand(1, 3));
-        this.ecumeNage(n, dt, avant);
-        const tete = n.x + n.dir * this.S * 0.42;
-        if ((n.dir === 1 && tete >= width - wall - 2) || (n.dir === -1 && tete <= wall + 2)) {
-          n.etat = "virage";
-          n.etatT = 0;
-          n.yDepart = n.y;
-          n.yCible = this.yCote(n.lane, (n.dir * -1) as 1 | -1);
-          this.gerbe(n.x + n.dir * this.S * 0.4, n.y, 10, 1.4);
+        const reste = n.dir === 1 ? width - wall - n.x : n.x - wall;
+        if (reste <= DECLENCHE * S) this.commencerCulbute(n);
+      } else if (n.etat === "culbute") {
+        const t0 = n.t;
+        n.t = Math.min(1, n.t + dt / DUREE_CULBUTE);
+        n.x = n.xDepart + n.dir * DERIVE * S * (1 - (1 - n.t) * (1 - n.t));
+        n.y = n.yDepart + (n.yCible - n.yDepart) * lisse(0.25, 1, n.t);
+        if (t0 < 0.12 && n.t >= 0.12) {
+          const m = n.monde;
+          this.gerbe(n.x + m.tete[0], n.y + m.tete[1], 6, 0.85);
         }
-      } else if (n.etat === "virage") {
-        const duree = n.nage === "brasse" ? 0.55 : 0.75;
-        n.etatT += dt / duree;
-        const e = Math.min(1, n.etatT);
-        const s = e * e * (3 - 2 * e);
-        const h0 = n.dir === 1 ? 0 : Math.PI;
-        n.heading = h0 + Math.PI * s * (n.dir === 1 ? 1 : -1);
-        n.y = n.yDepart + (n.yCible - n.yDepart) * s;
-        if (e >= 1) {
-          n.dir = (n.dir * -1) as 1 | -1;
-          n.heading = n.dir === 1 ? 0 : Math.PI;
-          n.etat = "coulee";
-          n.couleeReste = poolW * rand(0.12, 0.18);
-          this.gerbe(n.x - n.dir * this.S * 0.2, n.y, 6, 0.9);
-        }
+        if (n.t >= 1) this.retournement(n, poolW);
       } else {
-        const v = n.vitesse * 1.35;
+        const t0 = n.t;
+        n.t += dt;
+        const v = n.vitesse * (1.15 + 1.4 * Math.exp(-n.t / 0.45));
         n.x += n.dir * v * dt;
         n.couleeReste -= v * dt;
-        if (Math.random() < 0.25) this.bulle(n.x - n.dir * this.S * 0.5, n.y);
-        if (n.couleeReste <= 0) {
-          n.etat = "nage";
-          n.phase = n.nage === "brasse" ? 0 : 0.5;
-          this.gerbe(n.x + n.dir * this.S * 0.35, n.y, 8, 1.1);
+        if (t0 < 0.05 && n.t >= 0.05) {
+          // poussée sur le mur
+          const m = n.monde;
+          this.gerbe(n.x + (m.orteils[0][0] + m.orteils[1][0]) / 2, n.y + (m.orteils[0][1] + m.orteils[1][1]) / 2, 7, 0.9);
         }
+        if (n.couleeReste <= 0 && n.t > 0.6) this.sortieDeCoulee(n);
       }
+
+      let pose = n.etat === "nage" ? this.poseNage(n) : n.etat === "culbute" ? this.poseCulbute(n) : this.poseCoulee(n);
+      if (n.depuis) {
+        n.fondu += dt / n.fonduDuree;
+        if (n.fondu >= 1) n.depuis = null;
+        else pose = melanger(n.depuis, pose, lisse(0, 1, n.fondu));
+      }
+      n.pose = pose;
+      this.projeter(n);
+      this.ecumeNageur(n, dt, avant);
     }
 
     for (const p of this.ecume) {
@@ -205,41 +514,317 @@ export class Bassin {
     if (this.ecume.length > 900) this.ecume.splice(0, this.ecume.length - 900);
   }
 
-  private profilBrasse(u: number) {
-    // poussée après le ciseau de jambes, petite relance pendant les bras
-    const ciseau = Math.exp(-Math.pow((u - 0.68) / 0.12, 2));
-    const bras = Math.exp(-Math.pow((u - 0.2) / 0.1, 2));
-    return 0.45 + 1.05 * ciseau + 0.45 * bras;
-  }
-
-  private ecumeNage(n: Nageur, dt: number, avant: number) {
-    const S = this.S;
-    const cos = Math.cos(n.heading), sin = Math.sin(n.heading);
-    const monde = (lx: number, ly: number) => ({ x: n.x + lx * cos - ly * sin, y: n.y + lx * sin + ly * cos });
-    if (n.nage !== "brasse") {
-      // battements de jambes : mousse continue aux pieds
-      const k = Math.random() < dt * 40 ? 1 : 0;
-      for (let i = 0; i < k; i++) {
-        const p = monde(-S * 0.62, rand(-0.06, 0.06) * S);
-        this.ecume.push({ x: p.x, y: p.y, vx: -n.dir * rand(4, 14), vy: rand(-10, 10), r: rand(1.2, 2.6) * (S / 80), vie: 0, max: rand(0.6, 1.3) });
-      }
-      // entrée de la main dans l'eau
-      for (const decal of [0, 0.5]) {
-        const a = (avant + decal) % 1, b = (n.phase + decal) % 1;
-        if (b < a) {
-          const cote = decal === 0 ? 1 : -1;
-          const p = monde(S * (n.nage === "dos" ? 0.62 : 0.56), cote * S * 0.12);
-          this.gerbe(p.x, p.y, 5, 0.7);
+  private compterRespiration(n: Nageur, avant: number) {
+    if (n.nage === "crawl") {
+      for (const i of [0, 1]) {
+        const a = (avant + i * 0.5) % 1, b = (n.phase + i * 0.5) % 1;
+        if (a < 0.6 && b >= 0.6) {
+          n.coups++;
+          if (n.coups % n.motif === 0) n.respBras = i;
+          else if (n.respBras === i) n.respBras = -1;
         }
       }
-    } else if (avant < 0.6 && n.phase >= 0.6) {
-      const p = monde(-S * 0.55, 0);
-      this.gerbe(p.x, p.y, 7, 0.8);
+    } else if (n.nage === "papillon" && n.phase < avant) {
+      n.coups++;
+      n.respire = n.coups % n.motif === 0;
     }
-    // vague d'étrave devant la tête
-    if (Math.random() < dt * 14) {
-      const p = monde(S * 0.5, rand(-0.12, 0.12) * S);
-      this.ecume.push({ x: p.x, y: p.y, vx: rand(-6, 6), vy: rand(-12, 12), r: rand(1, 2) * (S / 80), vie: 0, max: rand(0.4, 0.8) });
+  }
+
+  private commencerCulbute(n: Nageur) {
+    n.etat = "culbute";
+    n.t = 0;
+    n.xDepart = n.x;
+    n.yDepart = n.y;
+    n.yCible = this.yCote(n.lane, (n.dir * -1) as 1 | -1);
+    // on part sur le ventre (le nageur de dos se retourne pendant son dernier mouvement)
+    n.roulisCulbute = Math.round(n.pose.roulis / TAU) * TAU;
+    n.depuis = copier(n.pose);
+    n.fondu = 0;
+    n.fonduDuree = n.nage === "dos" ? 0.45 : 0.28;
+    n.piedsDehors = false;
+  }
+
+  /** Fin de la roulade : le nageur regarde de l'autre côté, sur le dos, les pieds au mur. */
+  private retournement(n: Nageur, poolW: number) {
+    n.dir = (n.dir * -1) as 1 | -1;
+    n.cap = (n.cap + Math.PI) % TAU;
+    n.etat = "coulee";
+    n.t = 0;
+    n.depuis = null;
+    n.couleeTotal = n.couleeReste = poolW * rand(0.1, 0.15);
+    n.roulisFin = n.nage === "dos" ? Math.PI : Math.random() < 0.5 ? 0 : TAU;
+  }
+
+  private sortieDeCoulee(n: Nageur) {
+    const m = n.monde;
+    n.etat = "nage";
+    n.phase = 0;
+    n.respBras = -1;
+    const p = copier(n.pose);
+    if (n.nage !== "dos") p.roulis -= TAU * Math.round(p.roulis / TAU);
+    n.depuis = p;
+    n.fondu = 0;
+    n.fonduDuree = 0.35;
+    this.gerbe(n.x + m.tete[0], n.y + m.tete[1], 8, 1.1);
+  }
+
+  // ---------- Poses ----------
+
+  private poseNage(n: Nageur): Pose {
+    if (n.nage === "crawl") return this.poseAlternee(n, CRAWL, false);
+    if (n.nage === "dos") return this.poseAlternee(n, DOS, true);
+    if (n.nage === "brasse") return this.poseBrasse(n);
+    return this.posePapillon(n);
+  }
+
+  private jambes(f: (s: number, i: number) => V3[]) {
+    const j = [f(1, 0), f(-1, 1)];
+    return { genoux: [j[0][0], j[1][0]], chevilles: [j[0][1], j[1][1]], orteils: [j[0][2], j[1][2]] };
+  }
+
+  /** Crawl et dos : bras alternés, roulis des épaules, battements de jambes. */
+  private poseAlternee(n: Nageur, cles: Cle[], dos: boolean): Pose {
+    const u = n.phase;
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const i of [0, 1]) {
+      const s = i === 0 ? 1 : -1;
+      const ui = (u + i * 0.5) % 1;
+      const retour = dos ? lisse(0.55, 0.62, ui) * (1 - lisse(0.95, 1, ui)) : lisse(0.55, 0.65, ui) * (1 - lisse(0.9, 1, ui));
+      const pole = dos ? lerp3([-0.2, s * 0.3, 1], [0, s, 0], retour) : lerp3([0, s, 0.5], [-0.3, s * 0.7, 1], retour);
+      const [c, m] = bras(epaule(s), chemin(cles, ui, s), pole);
+      coudes.push(c);
+      mains.push(m);
+    }
+    const j = this.jambes((s, i) => {
+      const k = Math.sin(TAU * 3 * u + i * Math.PI);
+      return jambe(s, 0.1 * k, 0.2 + 0.25 * Math.max(0, k), 0.03, 0.03, 0, 0);
+    });
+    let teteRoulis = 0;
+    if (!dos && n.respBras >= 0) {
+      const ur = (u + n.respBras * 0.5) % 1;
+      teteRoulis = (n.respBras === 0 ? 1 : -1) * 1.05 * bosse(0.58, 0.97, ur);
+    }
+    return {
+      roulis: dos ? Math.PI + 0.55 * Math.cos(TAU * (u - 0.3)) : 0.6 * Math.cos(TAU * (u - 0.78)),
+      tangage: 0,
+      zc: 0,
+      tete: dos ? [0.36, 0, -0.03] : [0.36, 0, -0.01],
+      teteRoulis,
+      mains,
+      coudes,
+      ...j,
+      ondulation: [0, 0],
+    };
+  }
+
+  private poseBrasse(n: Nageur): Pose {
+    const u = n.phase;
+    const leve = bosse(0.2, 0.5, u);
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      const [c, m] = bras(epaule(s), chemin(BRASSE, u, s), [0.1, s, 0.6]);
+      coudes.push(c);
+      mains.push(m);
+    }
+    // jambes : talons aux fesses, pieds tournés vers l'extérieur, puis le fouet qui ramène les pieds
+    const ramene = lisse(0.35, 0.55, u) - lisse(0.55, 0.7, u);
+    const fouet = bosse(0.52, 0.72, u);
+    const j = this.jambes((s) => jambe(s, 0.45 * ramene, 2 * ramene, 0.04 + 0.12 * ramene, 0.04 + 0.4 * ramene + 0.5 * fouet, -ramene, 0.9 * ramene));
+    return {
+      roulis: 0,
+      tangage: 0,
+      zc: 0,
+      tete: [0.37 + 0.02 * leve, 0, 0.13 * leve - 0.01],
+      teteRoulis: 0,
+      mains,
+      coudes,
+      ...j,
+      ondulation: [0.05 * leve, -0.02 * leve],
+    };
+  }
+
+  private posePapillon(n: Nageur): Pose {
+    const u = n.phase;
+    const retour = lisse(0.5, 0.6, u) * (1 - lisse(0.92, 1, u));
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      const [c, m] = bras(epaule(s), chemin(PAPILLON, u, s), lerp3([0, s, 0.5], [0, s * 0.4, 1], retour));
+      coudes.push(c);
+      mains.push(m);
+    }
+    // deux coups de jambes en dauphin par cycle, le corps ondule
+    const k = Math.sin(TAU * 2 * u + 0.6);
+    const j = this.jambes((s) => jambe(s, 0.22 * k, 0.35 + 0.35 * Math.max(0, -k), 0.02, 0.02, 0, 0));
+    const leve = n.respire ? bosse(0.42, 0.8, u) : 0;
+    return {
+      roulis: 0,
+      tangage: 0,
+      zc: 0,
+      tete: [0.37 + 0.03 * leve, 0, 0.14 * leve - 0.01],
+      teteRoulis: 0,
+      mains,
+      coudes,
+      ...j,
+      ondulation: [0.05 * Math.sin(TAU * u) + 0.04 * leve, 0.05 * Math.sin(TAU * u - 1.8)],
+    };
+  }
+
+  /** La roulade : la tête plonge, le corps s'enroule et tourne d'un demi-tour vers l'avant. */
+  private poseCulbute(n: Nageur): Pose {
+    const t = n.t;
+    const alpha = t < 0.45 ? 2.2 * Math.sin(((t / 0.45) * Math.PI) / 2) : lerp(2.2, 1.6, (t - 0.45) / 0.55);
+    const beta = t < 0.4 ? 2.5 * Math.sin(((t / 0.4) * Math.PI) / 2) : lerp(2.5, 1.75, (t - 0.4) / 0.6);
+    const m = lisse(0.4, 1, t);
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      // les mains restent aux hanches, puis viennent se placer près de la tête pour la poussée
+      const A: V3 = [-0.18, s * 0.15, -0.03], B: V3 = [0.08, s * 0.19, -0.3], C: V3 = [0.55, s * 0.07, -0.06];
+      const cible = m < 0.5 ? lerp3(A, B, m * 2) : lerp3(B, C, m * 2 - 1);
+      const [c, h] = bras(epaule(s), cible, [0.2, s * 0.4, -1]);
+      coudes.push(c);
+      mains.push(h);
+    }
+    const j = this.jambes((s) => jambe(s, alpha, beta, 0.03, 0.02, 0, 0));
+    return {
+      roulis: n.roulisCulbute,
+      tangage: (Math.PI * (1 - Math.cos(Math.PI * t))) / 2,
+      zc: -0.3 * Math.sin((Math.min(1, t / 0.6) * Math.PI) / 2),
+      tete: [0.33, 0, -0.06],
+      teteRoulis: 0,
+      mains,
+      coudes,
+      ...j,
+      ondulation: [-0.03 * bosse(0, 1, t), 0],
+    };
+  }
+
+  /** Poussée sur le dos, bras en flèche, ondulations sous l'eau, et l'on se remet sur le ventre. */
+  private poseCoulee(n: Nageur): Pose {
+    const tau = n.t;
+    const p = lisse(0, 0.32, tau);
+    const battement = lisse(0.35, 0.6, tau);
+    const k = Math.sin(TAU * 2.3 * (tau - 0.35));
+    const alpha = lerp(1.6, 0, p) + 0.2 * k * battement;
+    const beta = lerp(1.75, 0, p) + 0.3 * Math.max(0, -k) * battement;
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      const [c, h] = bras(epaule(s), lerp3([0.55, s * 0.07, -0.06], [0.64, s * 0.03, 0], p), [0.2, s * 0.4, -1]);
+      coudes.push(c);
+      mains.push(h);
+    }
+    const j = this.jambes((s) => jambe(s, alpha, beta, 0.03, 0.02, 0, 0));
+    const avance = 1 - n.couleeReste / n.couleeTotal;
+    return {
+      roulis: n.nage === "dos" ? Math.PI : lerp(Math.PI, n.roulisFin, lisse(0.25, 1.2, tau)),
+      tangage: 0,
+      zc: -0.3 + 0.22 * lisse(0.3, 1, avance),
+      tete: lerp3([0.33, 0, -0.06], [0.34, 0, -0.01], p),
+      teteRoulis: 0,
+      mains,
+      coudes,
+      ...j,
+      ondulation: [0.03 * k * battement, -0.03 * k * battement],
+    };
+  }
+
+  // ---------- Projection : du repère du corps à la piscine vue du dessus ----------
+
+  private vers(r: Repere, v: V3): V3 {
+    const S = this.S;
+    const y1 = v[1] * r.cr - v[2] * r.sr, z1 = v[1] * r.sr + v[2] * r.cr;
+    const x2 = v[0] * r.ct + z1 * r.st, z2 = -v[0] * r.st + z1 * r.ct;
+    return [(x2 * r.ch - y1 * r.sh) * S, (x2 * r.sh + y1 * r.ch) * S, z2 * S + r.zc];
+  }
+
+  private axe(r: Repere, v: V3): V3 {
+    const y1 = v[1] * r.cr - v[2] * r.sr, z1 = v[1] * r.sr + v[2] * r.cr;
+    const x2 = v[0] * r.ct + z1 * r.st, z2 = -v[0] * r.st + z1 * r.ct;
+    return [x2 * r.ch - y1 * r.sh, x2 * r.sh + y1 * r.ch, z2];
+  }
+
+  private projeter(n: Nageur) {
+    const p = n.pose, r = n.rep, S = this.S;
+    r.cr = Math.cos(p.roulis);
+    r.sr = Math.sin(p.roulis);
+    r.ct = Math.cos(p.tangage);
+    r.st = Math.sin(p.tangage);
+    r.ch = Math.cos(n.cap);
+    r.sh = Math.sin(n.cap);
+    r.zc = p.zc * S;
+    const [o1, o2] = p.ondulation;
+    const haut = (v: V3): V3 => this.vers(r, [v[0], v[1], v[2] + o1]);
+    const bas = (v: V3): V3 => this.vers(r, [v[0], v[1], v[2] + o2]);
+    const m: Monde = {
+      ex: this.axe(r, [1, 0, 0]),
+      ey: this.axe(r, [0, 1, 0]),
+      ez: this.axe(r, [0, 0, 1]),
+      tronc: this.vers(r, [0, 0, (o1 + o2) / 2]),
+      cou: haut([0.27, 0, 0]),
+      tete: haut(p.tete),
+      epaules: [haut(epaule(1)), haut(epaule(-1))],
+      coudes: p.coudes.map(haut),
+      mains: p.mains.map(haut),
+      hanches: [bas(hanche(1)), bas(hanche(-1))],
+      genoux: p.genoux.map(bas),
+      chevilles: p.chevilles.map(bas),
+      orteils: p.orteils.map(bas),
+    };
+    n.monde = m;
+    // plus le nageur est au fond, plus on voit l'eau à travers lui
+    const zmax = Math.max(m.tete[2], m.tronc[2], m.mains[0][2], m.mains[1][2], m.orteils[0][2], m.orteils[1][2]);
+    n.alpha = 0.62 + 0.38 * lisse(-0.24 * S, -0.05 * S, zmax);
+  }
+
+  // ---------- Écume ----------
+
+  private ecumeNageur(n: Nageur, dt: number, avant: number) {
+    const m = n.monde, S = this.S;
+    for (const i of [0, 1]) {
+      const z = m.mains[i][2], z0 = n.mainsZ[i];
+      if (n.etat === "nage") {
+        const x = n.x + m.mains[i][0], y = n.y + m.mains[i][1];
+        if (z0 >= 0 && z < 0) this.gerbe(x, y, n.nage === "papillon" ? 6 : 5, 0.7); // la main entre dans l'eau
+        else if (z0 < 0 && z >= 0) this.gerbe(x, y, 3, 0.45); // elle en sort
+      }
+      n.mainsZ[i] = z;
+    }
+    const px = n.x + (m.orteils[0][0] + m.orteils[1][0]) / 2;
+    const py = n.y + (m.orteils[0][1] + m.orteils[1][1]) / 2;
+
+    if (n.etat === "nage") {
+      const u = n.phase;
+      if (n.nage === "crawl" || n.nage === "dos") {
+        // battements de jambes : mousse continue aux pieds
+        if (Math.random() < dt * 40) {
+          this.ecume.push({ x: px, y: py + rand(-0.05, 0.05) * S, vx: -n.dir * rand(4, 14), vy: rand(-10, 10), r: rand(1.2, 2.6) * (S / 80), vie: 0, max: rand(0.6, 1.3) });
+        }
+      } else if (n.nage === "papillon") {
+        if ((avant < 0.05 && u >= 0.05) || (avant < 0.55 && u >= 0.55)) this.gerbe(px, py, 6, 0.85);
+      } else if (avant < 0.6 && u >= 0.6) {
+        this.gerbe(px, py, 7, 0.8);
+      }
+      // vague d'étrave devant la tête
+      if (Math.random() < dt * 14) {
+        const hx = n.x + m.tete[0] + m.ex[0] * S * 0.12, hy = n.y + m.tete[1] + m.ex[1] * S * 0.12;
+        this.ecume.push({ x: hx + rand(-0.1, 0.1) * S, y: hy + rand(-0.1, 0.1) * S, vx: rand(-6, 6), vy: rand(-12, 12), r: rand(1, 2) * (S / 80), vie: 0, max: rand(0.4, 0.8) });
+      }
+    } else if (n.etat === "culbute") {
+      // les pieds passent par-dessus l'eau
+      let haut = -Infinity;
+      for (const i of [0, 1]) {
+        const o = m.orteils[i];
+        haut = Math.max(haut, o[2]);
+        if (o[2] > -0.03 * S && Math.random() < dt * 45) {
+          this.ecume.push({ x: n.x + o[0], y: n.y + o[1], vx: rand(-14, 14), vy: rand(-14, 14), r: rand(1.4, 2.8) * (S / 80), vie: 0, max: rand(0.5, 1) });
+        }
+      }
+      const dehors = haut > -0.02 * S;
+      if (dehors && !n.piedsDehors) this.gerbe(px, py, 9, 1.05);
+      n.piedsDehors = dehors;
+      if (Math.random() < 0.3) this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
+    } else if (Math.random() < 0.25) {
+      if (Math.random() < 0.5) this.bulle(px, py);
+      else this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
     }
   }
 
@@ -264,11 +849,22 @@ export class Bassin {
     ctx.clearRect(0, 0, g.width, g.height);
 
     this.dessinerMurs();
-    // ombres des nageurs sur le fond (sous les lignes d'eau)
-    for (const n of this.nageurs) this.ombre(n);
+    for (const n of this.nageurs) this.peindre(n);
+    // ombres des nageurs sur le fond (sous les lignes d'eau) : plus courtes quand le nageur est près du fond
+    const c = this.cote, S = this.S;
+    ctx.globalAlpha = 0.11;
+    for (const n of this.nageurs) {
+      const k = lerp(0.45, 1, lisse(-0.3 * S, 0, n.monde.tronc[2]));
+      ctx.drawImage(n.sil, n.x - c / 2 + S * 0.07 * k, n.y - c / 2 + S * 0.11 * k, c, c);
+    }
+    ctx.globalAlpha = 1;
     this.dessinerLignes(t);
     this.dessinerEcume();
-    for (const n of this.nageurs) this.dessinerNageur(n);
+    for (const n of this.nageurs) {
+      ctx.globalAlpha = n.alpha;
+      ctx.drawImage(n.img, n.x - c / 2, n.y - c / 2, c, c);
+    }
+    ctx.globalAlpha = 1;
   }
 
   private dessinerMurs() {
@@ -356,278 +952,211 @@ export class Bassin {
     ctx.globalAlpha = 1;
   }
 
-  private ombre(n: Nageur) {
-    const { ctx } = this;
-    const S = this.S;
-    const sous = n.etat !== "nage";
-    ctx.save();
-    ctx.translate(n.x + S * (sous ? 0.03 : 0.07), n.y + S * (sous ? 0.05 : 0.11));
-    ctx.rotate(n.heading);
-    ctx.fillStyle = sous ? "rgba(6, 48, 73, 0.08)" : "rgba(6, 48, 73, 0.11)";
-    this.cheminCorps(1);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(-S * 0.42, 0, S * 0.22, S * 0.07, 0, 0, TAU);
-    ctx.ellipse(S * 0.36, 0, S * 0.085, S * 0.085, 0, 0, TAU);
-    ctx.fill();
-    ctx.restore();
+  // ---------- Dessin d'un nageur dans son calque ----------
+
+  /** Couleur vue à travers l'eau : plus c'est profond, plus elle tire vers l'eau. */
+  private teinte(c: RGB, z: number) {
+    const k = clamp01(-z / (0.7 * this.S)) * 0.45;
+    return `rgb(${Math.round(lerp(c[0], EAU[0], k))},${Math.round(lerp(c[1], EAU[1], k))},${Math.round(lerp(c[2], EAU[2], k))})`;
   }
 
-  private dessinerNageur(n: Nageur) {
-    const { ctx } = this;
-    const S = this.S;
-    this.peau = n.peau;
-    ctx.save();
-    ctx.translate(n.x, n.y);
-    ctx.rotate(n.heading);
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    if (n.etat === "virage") {
-      // sous l'eau, regroupé
-      ctx.globalAlpha = 0.5;
-      ctx.scale(0.78, 1);
-      this.corps(n, 0, 1);
-      this.jambes(n, S * 0.05, S * 0.05, S * 0.05, S * 0.05);
-      ctx.restore();
-      return;
-    }
-    if (n.etat === "coulee") {
-      // coulée : bras tendus en flèche, ondulation
-      ctx.globalAlpha = 0.55;
-      const ond = Math.sin(performance.now() / 120) * 0.02 * S;
-      this.jambes(n, ond, ond, ond, ond);
-      this.corps(n, 0, 1);
-      this.bras(S * 0.22, S * 0.1, S * 0.66, S * 0.025, false, 0.9);
-      this.bras(S * 0.22, -S * 0.1, S * 0.66, -S * 0.025, false, 0.9);
-      this.tete(n, 0, false);
-      ctx.restore();
-      return;
-    }
-
-    if (n.nage === "brasse") this.brasse(n);
-    else this.alterne(n);
-    ctx.restore();
+  /** Ce qui est plus près de la surface (ou au-dessus) paraît un peu plus gros. */
+  private persp(z: number) {
+    return Math.max(0.86, Math.min(1.16, 1 + (0.3 * z) / this.S));
   }
 
-  /** Crawl et dos : bras alternés. */
-  private alterne(n: Nageur) {
-    const S = this.S;
-    const dos = n.nage === "dos";
-    const L = S * 0.4;
-    const sx = S * 0.22;
-    const kick = Math.sin(n.phase * TAU * 3) * S * 0.018;
-    const roll = Math.cos(n.phase * TAU);
+  private peindre(n: Nageur) {
+    const c = n.ix, d = this.dpr, S = this.S, m = n.monde;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, n.img.width, n.img.height);
+    c.setTransform(d, 0, 0, d, (this.cote * d) / 2, (this.cote * d) / 2);
+    c.lineCap = "round";
+    c.lineJoin = "round";
 
-    const brasInfos = [0, 0.5].map((decal) => {
-      const cote = decal === 0 ? 1 : -1;
-      const u = (n.phase + decal) % 1;
-      const sy = cote * S * 0.12;
-      if (u < 0.55) {
-        const a = (u / 0.55) * Math.PI;
-        return { cote, sy, tx: sx + L * Math.cos(a), ty: cote * (S * 0.12 + S * (dos ? 0.1 : 0.04) * Math.sin(a)), dessus: false, coude: 0 };
+    // on dessine du plus profond au plus haut
+    const parts: [number, () => void][] = [];
+    parts.push([m.tronc[2], () => this.tronc(c, n)]);
+    parts.push([m.tete[2] + 0.05 * S, () => this.tete(c, n)]);
+    for (const i of [0, 1]) {
+      const ep = m.epaules[i], co = m.coudes[i], ma = m.mains[i];
+      parts.push([(ep[2] + co[2]) / 2 - 0.015 * S, () => this.membre(c, n.peau, ep, co, 0.066)]);
+      parts.push([
+        (co[2] + ma[2]) / 2,
+        () => {
+          this.membre(c, n.peau, co, ma, 0.056);
+          if (ma[2] > 0.02 * S) {
+            // gouttes qui tombent de la main hors de l'eau
+            c.fillStyle = "rgba(255,255,255,0.8)";
+            c.beginPath();
+            c.arc(ma[0], ma[1], S * 0.03, 0, TAU);
+            c.fill();
+          }
+        },
+      ]);
+      const h = m.hanches[i], g = m.genoux[i], ch = m.chevilles[i], o = m.orteils[i];
+      parts.push([(h[2] + g[2]) / 2 - 0.03 * S, () => this.membre(c, n.peau, h, g, 0.086)]);
+      parts.push([(g[2] + ch[2]) / 2 - 0.02 * S, () => this.membre(c, n.peau, g, ch, 0.062)]);
+      parts.push([(ch[2] + o[2]) / 2 - 0.02 * S, () => this.membre(c, n.peau, ch, o, 0.046)]);
+    }
+    parts.sort((a, b) => a[0] - b[0]);
+    for (const [, dessiner] of parts) dessiner();
+
+    // silhouette du nageur, pour son ombre au fond du bassin
+    const sx = n.sx;
+    sx.globalCompositeOperation = "copy";
+    sx.drawImage(n.img, 0, 0);
+    sx.globalCompositeOperation = "source-in";
+    sx.fillStyle = "#063049";
+    sx.fillRect(0, 0, n.sil.width, n.sil.height);
+    sx.globalCompositeOperation = "source-over";
+  }
+
+  private membre(c: CanvasRenderingContext2D, couleur: RGB, a: V3, b: V3, w: number) {
+    const z = (a[2] + b[2]) / 2;
+    c.strokeStyle = this.teinte(couleur, z);
+    c.lineWidth = w * this.S * this.persp(z);
+    c.beginPath();
+    c.moveTo(a[0], a[1]);
+    c.lineTo(b[0], b[1]);
+    c.stroke();
+  }
+
+  /**
+   * Ajoute au chemin courant la partie du tronc comprise entre x0 et x1 (x0 < x1), vue du dessus.
+   * Le tronc est une suite de sections elliptiques (largeur sur le côté, épaisseur vers le dos) :
+   * on trace chaque section projetée, et entre deux sections le quadrilatère qui relie leurs bords.
+   * Ça reste juste quand le corps est à plat, roulé sur le côté ou à la verticale pendant la roulade.
+   */
+  private ruban(c: CanvasRenderingContext2D, n: Nageur, x0: number, x1: number, gonfle = 1) {
+    const m = n.monde, S = this.S;
+    const [o1, o2] = n.pose.ondulation;
+    const xs = [x1, ...TRONC.map((e) => e[0]).filter((x) => x < x1 && x > x0), x0];
+    // direction perpendiculaire à l'axe du corps, sur l'écran
+    const al = Math.hypot(m.ex[0], m.ex[1]);
+    const nx = al > 0.12 ? -m.ex[1] / al : 0, ny = al > 0.12 ? m.ex[0] / al : 0;
+    let prec: [number, number, number, number] | null = null;
+    for (const x of xs) {
+      const [b, e] = profil(x);
+      const p = this.vers(n.rep, [x, 0, lerp(o1, o2, clamp01((0.21 - x) / 0.43))]);
+      const k = S * this.persp(p[2]) * gonfle;
+      const Bx = m.ey[0] * b * k, By = m.ey[1] * b * k, Cx = m.ez[0] * e * k, Cy = m.ez[1] * e * k;
+      // l'ellipse de la section : demi-diamètres conjugués B et C
+      const m11 = Bx * Bx + Cx * Cx, m22 = By * By + Cy * Cy, m12 = Bx * By + Cx * Cy;
+      const tr = (m11 + m22) / 2;
+      const disc = Math.sqrt(Math.max(0, tr * tr - (m11 * m22 - m12 * m12)));
+      const r1 = Math.sqrt(tr + disc), r2 = Math.sqrt(Math.max(1e-6, tr - disc));
+      const ang = 0.5 * Math.atan2(2 * m12, m11 - m22);
+      c.moveTo(p[0] + r1 * Math.cos(ang), p[1] + r1 * Math.sin(ang));
+      c.ellipse(p[0], p[1], r1, r2, ang, 0, TAU);
+      if (al <= 0.12) continue;
+      // bord de la section le plus loin dans la direction perpendiculaire à l'axe
+      const bn = Bx * nx + By * ny, cn = Cx * nx + Cy * ny;
+      const l = Math.hypot(bn, cn) || 1;
+      const sx = (Bx * bn + Cx * cn) / l, sy = (By * bn + Cy * cn) / l;
+      const cur: [number, number, number, number] = [p[0], p[1], sx, sy];
+      if (prec) {
+        const q = [
+          [prec[0] + prec[2], prec[1] + prec[3]],
+          [cur[0] + cur[2], cur[1] + cur[3]],
+          [cur[0] - cur[2], cur[1] - cur[3]],
+          [prec[0] - prec[2], prec[1] - prec[3]],
+        ];
+        // même sens de parcours que les ellipses, pour que tout s'additionne au remplissage
+        let aire = 0;
+        for (let i = 0; i < 4; i++) aire += q[i][0] * q[(i + 1) % 4][1] - q[(i + 1) % 4][0] * q[i][1];
+        if (aire < 0) q.reverse();
+        c.moveTo(q[0][0], q[0][1]);
+        for (let i = 1; i < 4; i++) c.lineTo(q[i][0], q[i][1]);
+        c.closePath();
       }
-      const v = (u - 0.55) / 0.45;
-      const tx = sx - L * Math.cos(Math.PI * v);
-      const ty = dos ? sy : cote * (S * 0.12 + S * 0.2 * Math.sin(Math.PI * v));
-      return { cote, sy, tx, ty, dessus: true, coude: dos ? 0 : cote * S * 0.1 * Math.sin(Math.PI * v) };
-    });
-
-    // bras sous l'eau d'abord (vus à travers l'eau), puis jambes, corps, tête, bras au-dessus de l'eau
-    for (const b of brasInfos) if (!b.dessus) this.bras(sx, b.sy, b.tx, b.ty, false, 0.55);
-    this.jambes(n, kick, -kick, kick * 0.6, -kick * 0.6);
-    this.corps(n, roll, 0.8 + 0.2 * Math.abs(roll));
-    const respire = !dos && n.respiration === 0 && n.phase > 0.35 && n.phase < 0.75;
-    this.tete(n, respire ? S * 0.025 : 0, dos);
-    for (const b of brasInfos) if (b.dessus) this.brasDessus(sx, b.sy, b.tx, b.ty, b.coude);
-  }
-
-  private brasse(n: Nageur) {
-    const S = this.S;
-    const u = n.phase;
-    const L = S * 0.42;
-    const sx = S * 0.22;
-    let hx: number, hy: number;
-    if (u < 0.3) {
-      const w = u / 0.3;
-      hx = sx + L * (1 - 0.85 * w);
-      hy = S * (0.03 + 0.3 * Math.sin(Math.PI * w));
-    } else if (u < 0.5) {
-      const w = (u - 0.3) / 0.2;
-      hx = sx + L * (0.15 + 0.85 * w);
-      hy = S * 0.04;
-    } else {
-      hx = sx + L;
-      hy = S * 0.03;
-    }
-    // jambes : ramené puis ciseau
-    let fx = -S * 0.62, fy = S * 0.045;
-    if (u >= 0.35 && u < 0.55) {
-      const w = (u - 0.35) / 0.2;
-      fx = -S * (0.62 - 0.2 * w);
-      fy = S * (0.045 + 0.17 * w);
-    } else if (u >= 0.55 && u < 0.72) {
-      const w = (u - 0.55) / 0.17;
-      fx = -S * (0.42 + 0.22 * w);
-      fy = S * (0.215 - 0.17 * w);
-    }
-    this.bras(sx, S * 0.12, hx, hy, false, 0.6);
-    this.bras(sx, -S * 0.12, hx, -hy, false, 0.6);
-    this.jambesPos(n, fx, fy);
-    this.corps(n, 0, 1);
-    const leve = u > 0.12 && u < 0.45;
-    this.tete(n, 0, false, leve ? 1.08 : 1, leve ? 1 : 0.8);
-  }
-
-  /** Silhouette du buste vue de dessus : épaules larges, taille plus fine, bassin arrondi. */
-  private cheminCorps(largeur: number) {
-    const { ctx } = this;
-    const S = this.S;
-    const sw = S * 0.14 * largeur, ww = S * 0.085, hw = S * 0.095;
-    ctx.beginPath();
-    ctx.moveTo(S * 0.3, 0);
-    for (const k of [-1, 1]) {
-      if (k === 1) ctx.moveTo(S * 0.3, 0);
-      ctx.bezierCurveTo(S * 0.3, k * sw * 0.55, S * 0.27, k * sw, S * 0.2, k * sw);
-      ctx.bezierCurveTo(S * 0.1, k * sw, S * 0.03, k * ww, -S * 0.05, k * ww);
-      ctx.bezierCurveTo(-S * 0.12, k * ww, -S * 0.19, k * hw, -S * 0.23, k * hw * 0.75);
-      ctx.bezierCurveTo(-S * 0.265, k * hw * 0.4, -S * 0.265, 0, -S * 0.265, 0);
-    }
-    ctx.closePath();
-  }
-
-  private corps(n: Nageur, _roll: number, largeur: number) {
-    const { ctx } = this;
-    const S = this.S;
-    ctx.fillStyle = n.peau;
-    this.cheminCorps(largeur);
-    ctx.fill();
-    ctx.save();
-    ctx.clip();
-    // maillot : short de bain ou maillot une pièce
-    ctx.fillStyle = n.maillot;
-    if (n.unePiece) ctx.fillRect(-S * 0.3, -S * 0.2, S * 0.47, S * 0.4);
-    else ctx.fillRect(-S * 0.3, -S * 0.2, S * 0.235, S * 0.4);
-    // colonne vertébrale et omoplates : un léger relief (de dos seulement)
-    if (n.nage === "dos" && n.etat === "nage") {
-      ctx.restore();
-      return;
-    }
-    ctx.strokeStyle = "rgba(60, 25, 10, 0.14)";
-    ctx.lineWidth = S * 0.018;
-    ctx.beginPath();
-    ctx.moveTo(S * 0.24, 0);
-    ctx.lineTo(-S * 0.04, 0);
-    ctx.stroke();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
-    for (const k of [-1, 1]) {
-      ctx.beginPath();
-      ctx.ellipse(S * 0.16, k * S * 0.07 * largeur, S * 0.06, S * 0.035, 0, 0, TAU);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  private jambes(n: Nageur, d1: number, d2: number, k1: number, k2: number) {
-    const S = this.S;
-    this.membre(n.peau, -S * 0.2, S * 0.048, -S * 0.4, S * 0.045 + k1, S * 0.08);
-    this.membre(n.peau, -S * 0.2, -S * 0.048, -S * 0.4, -S * 0.045 + k2, S * 0.08);
-    this.membre(n.peau, -S * 0.4, S * 0.045 + k1, -S * 0.6, S * 0.04 + d1, S * 0.055);
-    this.membre(n.peau, -S * 0.4, -S * 0.045 + k2, -S * 0.6, -S * 0.04 + d2, S * 0.055);
-    // pieds en extension
-    this.membre(n.peau, -S * 0.6, S * 0.04 + d1, -S * 0.67, S * 0.038 + d1, S * 0.045);
-    this.membre(n.peau, -S * 0.6, -S * 0.04 + d2, -S * 0.67, -S * 0.038 + d2, S * 0.045);
-  }
-
-  private jambesPos(n: Nageur, fx: number, fy: number) {
-    const S = this.S;
-    const gx = (-S * 0.14 + fx) / 2 + S * 0.05, gy = fy + S * 0.06;
-    for (const s of [1, -1]) {
-      this.membre(n.peau, -S * 0.2, s * S * 0.048, gx, s * gy, S * 0.08);
-      this.membre(n.peau, gx, s * gy, fx, s * fy, S * 0.055);
+      prec = cur;
     }
   }
 
-  private membre(couleur: string, x1: number, y1: number, x2: number, y2: number, w: number) {
-    const { ctx } = this;
-    ctx.strokeStyle = couleur;
-    ctx.lineWidth = w;
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
+  private tronc(c: CanvasRenderingContext2D, n: Nageur) {
+    const m = n.monde, S = this.S, z = m.tronc[2];
+    const [o1, o2] = n.pose.ondulation;
+
+    c.fillStyle = this.teinte(n.peau, z);
+    c.beginPath();
+    this.ruban(c, n, -0.28, 0.29);
+    c.fill();
+
+    // maillot : short de bain, ou maillot une pièce qui laisse les épaules nues
+    c.fillStyle = this.teinte(n.maillot, z);
+    c.beginPath();
+    this.ruban(c, n, -0.28, n.unePiece ? 0.13 : -0.08, 1.012);
+    c.fill();
+
+    // de dos, on devine la colonne et les omoplates
+    const dos = m.ez[2];
+    if (dos > 0.35) {
+      const a = (dos - 0.35) / 0.65;
+      const p1 = this.vers(n.rep, [0.24, 0, o1 + 0.06]), p2 = this.vers(n.rep, [-0.04, 0, lerp(o1, o2, 0.6) + 0.055]);
+      c.strokeStyle = `rgba(60, 25, 10, ${0.14 * a})`;
+      c.lineWidth = S * 0.018;
+      c.beginPath();
+      c.moveTo(p1[0], p1[1]);
+      c.lineTo(p2[0], p2[1]);
+      c.stroke();
+      c.fillStyle = `rgba(255, 255, 255, ${0.16 * a})`;
+      for (const s of [1, -1]) {
+        const o = this.vers(n.rep, [0.16, s * 0.07, o1 + 0.07]);
+        c.beginPath();
+        c.ellipse(o[0], o[1], S * 0.055, S * 0.032 * Math.max(0.3, Math.abs(m.ey[1]) + Math.abs(m.ey[0]) * 0.2), Math.atan2(m.ex[1], m.ex[0]), 0, TAU);
+        c.fill();
+      }
+    }
   }
 
-  private bras(sx: number, sy: number, tx: number, ty: number, _dessus: boolean, alpha: number) {
-    const { ctx } = this;
-    const S = this.S;
-    const a = ctx.globalAlpha;
-    ctx.globalAlpha = a * alpha;
-    this.membre(this.peau, sx, sy, tx, ty, S * 0.055);
-    ctx.globalAlpha = a;
-  }
+  private tete(c: CanvasRenderingContext2D, n: Nageur) {
+    const m = n.monde, p = n.pose, r0 = n.rep, S = this.S;
+    this.membre(c, n.peau, m.cou, m.tete, 0.07);
+    const h = m.tete;
+    const r = 0.082 * S * this.persp(h[2]);
 
-  private brasDessus(sx: number, sy: number, tx: number, ty: number, coude: number) {
-    const { ctx } = this;
-    const S = this.S;
-    const ex = (sx + tx) / 2, ey = (sy + ty) / 2 + coude;
-    // ombre du bras hors de l'eau
-    ctx.strokeStyle = "rgba(6, 48, 73, 0.18)";
-    ctx.lineWidth = S * 0.06;
-    ctx.beginPath();
-    ctx.moveTo(sx + S * 0.08, sy + S * 0.14);
-    ctx.lineTo(ex + S * 0.1, ey + S * 0.18);
-    ctx.lineTo(tx + S * 0.12, ty + S * 0.2);
-    ctx.stroke();
-    ctx.strokeStyle = this.peau;
-    ctx.lineWidth = S * 0.06;
-    ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.lineTo(ex, ey);
-    ctx.lineTo(tx, ty);
-    ctx.stroke();
-    // gouttes qui tombent de la main
-    ctx.fillStyle = "rgba(255,255,255,0.8)";
-    ctx.beginPath();
-    ctx.arc(tx, ty, S * 0.03, 0, TAU);
-    ctx.fill();
-  }
+    // où regarde le visage : vers le fond (on ne voit que le bonnet), sur le côté (respiration) ou vers le ciel (dos)
+    const rho = p.roulis + p.teteRoulis;
+    const y1 = Math.sin(rho), z1 = -Math.cos(rho);
+    const x2 = z1 * r0.st;
+    const vx = x2 * r0.ch - y1 * r0.sh, vy = x2 * r0.sh + y1 * r0.ch, vz = z1 * r0.ct;
+    const pendantRoulade = 1 - Math.abs(r0.st);
+    const face = clamp01(vz + 0.35) * pendantRoulade;
+    const cote = lisse(-0.6, 0, vz) * pendantRoulade;
+    const fn = Math.hypot(m.ex[0], m.ex[1]) || 1;
+    const fx = m.ex[0] / fn, fy = m.ex[1] / fn;
+    const bx = h[0] + fx * r * 1.25 * face - vx * r * 0.85 * cote;
+    const by = h[1] + fy * r * 1.25 * face - vy * r * 0.85 * cote;
 
-  private tete(n: Nageur, dy: number, dos: boolean, echelle = 1, alpha = 1) {
-    const { ctx } = this;
-    const S = this.S;
-    const r = S * 0.08 * echelle;
-    const x = S * 0.36;
-    const a = ctx.globalAlpha;
-    ctx.globalAlpha = a * alpha;
-    if (dos) {
-      // sur le dos : on voit le visage, le bonnet couvre le haut du crâne
-      ctx.fillStyle = n.peau;
-      ctx.beginPath();
-      ctx.arc(x, dy, r, 0, TAU);
-      ctx.fill();
-      ctx.fillStyle = n.bonnet;
-      ctx.beginPath();
-      ctx.arc(x, dy, r, -Math.PI / 2, Math.PI / 2);
-      ctx.fill();
-    } else {
-      ctx.fillStyle = n.bonnet;
-      ctx.beginPath();
-      ctx.ellipse(x, dy, r * 1.08, r, 0, 0, TAU);
-      ctx.fill();
-      if (dy !== 0) {
-        // respiration : le visage sort de l'eau sur le côté
-        ctx.fillStyle = n.peau;
-        ctx.beginPath();
-        ctx.arc(x - r * 0.1, dy + Math.sign(dy) * r * 0.55, r * 0.55, 0, TAU);
-        ctx.fill();
+    c.save();
+    c.beginPath();
+    c.arc(h[0], h[1], r, 0, TAU);
+    c.fillStyle = this.teinte(n.peau, h[2]);
+    c.fill();
+    c.clip();
+    c.fillStyle = this.teinte(n.bonnet, h[2]);
+    c.beginPath();
+    c.arc(bx, by, r * 1.02, 0, TAU);
+    c.fill();
+    if (vz > 0.45 && pendantRoulade > 0.5) {
+      // sur le dos : les lunettes
+      const ln = Math.hypot(m.ey[0], m.ey[1]) || 1;
+      const lx = m.ey[0] / ln, ly = m.ey[1] / ln;
+      c.fillStyle = "rgba(20, 36, 58, 0.85)";
+      for (const s of [1, -1]) {
+        c.beginPath();
+        c.arc(h[0] - fx * r * 0.02 + lx * s * r * 0.36, h[1] - fy * r * 0.02 + ly * s * r * 0.36, r * 0.16, 0, TAU);
+        c.fill();
       }
     }
     // reflet sur le bonnet
-    ctx.fillStyle = "rgba(255,255,255,0.35)";
-    ctx.beginPath();
-    ctx.ellipse(x + r * 0.2, dy - r * 0.35, r * 0.4, r * 0.22, 0, 0, TAU);
-    ctx.fill();
-    ctx.globalAlpha = a;
+    c.beginPath();
+    c.arc(bx, by, r * 1.02, 0, TAU);
+    c.clip();
+    c.fillStyle = "rgba(255,255,255,0.35)";
+    c.beginPath();
+    c.ellipse(bx + fx * r * 0.2 + fy * r * 0.3, by + fy * r * 0.2 - fx * r * 0.3, r * 0.4, r * 0.22, Math.atan2(fy, fx), 0, TAU);
+    c.fill();
+    c.restore();
   }
 }

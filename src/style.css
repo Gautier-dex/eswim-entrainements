@@ -1,6 +1,6 @@
 /* ESWIM — une piscine vue de dessus, en plein jour.
-   L'eau se voit en haut de page, sous une barre en verre bleu nuit. En dessous, le catalogue
-   se pose sur un fond clair et calme : barre de catégories, pastilles de filtres, cartes de séances. */
+   L'eau vit derrière toute la page. Par-dessus : une barre en verre bleu nuit, une barre de catégories
+   blanche, puis le catalogue posé sur l'eau en surfaces claires (barre de filtres, cartes de séances). */
 
 :root {
   --navy: #063049;
@@ -197,10 +197,17 @@ svg { flex: none; }
 }
 
 /* ---------- Catalogue ---------- */
-.catalogue { background: var(--page); min-height: 100vh; }
+.catalogue { min-height: 100vh; }
 .catalogue-inner { max-width: var(--max); margin: 0 auto; padding: 1.25rem var(--gutter) 4rem; }
 
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
+  padding: 0.9rem 1rem 0.8rem;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-radius: var(--r-l); box-shadow: var(--lift);
+}
 .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .pill {
   display: inline-flex; align-items: center; gap: 0.4rem;
@@ -240,7 +247,8 @@ svg { flex: none; }
 
 .legend-profile {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem;
-  margin: 1rem 0 0; font-size: 0.78rem; color: var(--ink-3);
+  flex-basis: 100%; margin: 0; padding-top: 0.7rem; border-top: 1px solid var(--line);
+  font-size: 0.78rem; color: var(--ink-3);
 }
 .legend-profile span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .legend-profile .legend-title { color: var(--ink-2); }
@@ -307,12 +315,12 @@ svg { flex: none; }
 .card {
   display: flex; flex-direction: column; height: 100%; overflow: hidden;
   color: var(--ink); text-decoration: none;
-  background: #fff; border: 1px solid var(--line); border-radius: var(--r-l);
-  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s;
+  background: #fff; border-radius: var(--r-l); box-shadow: var(--lift);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
 .card:focus-visible { outline-offset: 3px; }
 @media (hover: hover) {
-  .card:hover { transform: translateY(-3px); box-shadow: var(--lift-hi); border-color: transparent; }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--lift-hi); }
   .card:hover .card-title { color: var(--blue); }
 }
 
@@ -342,13 +350,17 @@ svg { flex: none; }
 
 .empty {
   grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center;
-  background: #fff; border: 1px solid var(--line); border-radius: var(--r-l);
+  background: #fff; border-radius: var(--r-l); box-shadow: var(--lift);
 }
 .empty p { margin: 0 0 0.4rem; color: var(--ink-2); }
 .empty .empty-title { font-weight: 600; font-size: 1.15rem; color: var(--ink); }
 .empty .btn { margin-top: 0.9rem; }
 
-.footnote { margin: 2rem 0 0; font-size: 0.8rem; line-height: 1.55; color: var(--ink-2); max-width: 80ch; }
+.footnote {
+  margin: 2rem 0 0; padding: 1rem 1.2rem; max-width: 80ch;
+  font-size: 0.8rem; line-height: 1.55; color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.88); border-radius: var(--r-m);
+}
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
@@ -518,8 +530,8 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
   .filters-btn .badge:not(:empty) { position: absolute; top: 6px; right: 8px; }
 
   .catalogue-inner { padding: 1rem 0.9rem 3rem; }
-  .toolbar { gap: 0.75rem; }
-  .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -0.9rem; padding: 0 0.9rem; width: calc(100% + 1.8rem); }
+  .toolbar { gap: 0.75rem; padding: 0.75rem; }
+  .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -0.75rem; padding: 0 0.75rem; width: calc(100% + 1.5rem); }
   .pills::-webkit-scrollbar { display: none; }
   .pill { flex: none; }
   .toolbar-end { margin-left: 0; width: 100%; justify-content: space-between; }

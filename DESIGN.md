@@ -14,7 +14,7 @@ Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jo
 Organisation reprise des grands sites de catalogue (Airbnb pour les catégories et la fenêtre de filtres, les applis de sport pour les pastilles et les cartes de séance).
 
 - **Barre du haut** (collante, verre bleu nuit sur la piscine) : logo ESWIM à gauche, recherche au centre, bouton « Espace entraîneurs » à droite (une fenêtre explique que la connexion n'est pas encore ouverte).
-- **Bandeau** : la piscine se voit en haut de page, avec le titre « Entraînements » sur une plaque bleu nuit. En dessous, le catalogue se pose sur un fond clair et calme (`--page`).
+- **Bandeau** : le titre « Entraînements » sur une plaque bleu nuit, posé sur l'eau. La piscine reste visible derrière toute la page : la barre de filtres et la note du bas sont sur des surfaces claires, les cartes sont blanches.
 - **Barre de catégories** (collante, blanche) : une icône par objectif (Toutes, Endurance, Vitesse, Technique…). Un seul objectif à la fois. Le bouton « Filtres » est au bout de la barre.
 - **Pastilles** : Distance, Niveau, Nage, Matériel. Sur ordinateur, chacune ouvre un petit menu ; sur téléphone, elle ouvre la fenêtre Filtres à la bonne section. Une pastille utilisée devient bleu nuit et résume son choix.
 - **Fenêtre Filtres** : tous les critères au même endroit, le nombre de séances à côté de chaque option (une option qui ne donnerait rien est grisée), et « Afficher les N séances » pour fermer.

@@ -335,8 +335,8 @@ function rendreSquelette() {
               </select>
             </label>
           </div>
+          <p class="legend-profile"><span class="legend-title">Profil de la séance :</span>${legendeProfil()}</p>
         </div>
-        <p class="legend-profile"><span class="legend-title">Profil de la séance :</span>${legendeProfil()}</p>
         <ul class="cards" id="liste"></ul>
         <p class="footnote">
           Séances traduites de la série « Daily Swim Coach Workout » de SwimSwam. La plupart sont écrites pour un

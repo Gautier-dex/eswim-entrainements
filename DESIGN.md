@@ -11,17 +11,17 @@ Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jo
 
 ## L'interface
 
-- **Deux profondeurs.** Ce qui est en haut de la page (la barre avec le logo, la plaque du titre) est en verre sombre, comme de l'eau profonde : bleu nuit translucide avec un flou d'arrière-plan. Ce qui sert à travailler (filtres, barre des résultats, cartes) est en verre clair, presque opaque, pour rester lisible.
-- **Immersion.** Quand on descend vers les séances, la piscine se floute (`body.immerge`) : le fond reste présent mais ne gêne plus la lecture.
-- La barre du haut reste fixe : logo ESWIM à gauche, bouton « Espace entraîneurs » à droite (une fenêtre explique que la connexion n'est pas encore ouverte).
-- **Polices :** Barlow Condensed (graisse 700) pour les titres, les distances et les numéros, comme un tableau d'affichage de piscine ; Lexend pour le texte courant.
-- **Couleurs :** bleu marine `#063049` (encre, verre sombre, boutons), bleu `#1d5fd0` (actions, focus, nombre de résultats), rouge `#e0323f` (bouts des lignes d'eau, blocs de vitesse), jaune `#ffd23f` (sélection de texte, focus de la recherche, tri actif sur téléphone).
+Organisation reprise des grands sites de catalogue (Airbnb pour les catégories et la fenêtre de filtres, les applis de sport pour les pastilles et les cartes de séance).
+
+- **Barre du haut** (collante, verre bleu nuit sur la piscine) : logo ESWIM à gauche, recherche au centre, bouton « Espace entraîneurs » à droite (une fenêtre explique que la connexion n'est pas encore ouverte).
+- **Bandeau** : la piscine se voit en haut de page, avec le titre « Entraînements » sur une plaque bleu nuit. En dessous, le catalogue se pose sur un fond clair et calme (`--page`).
+- **Barre de catégories** (collante, blanche) : une icône par objectif (Toutes, Endurance, Vitesse, Technique…). Un seul objectif à la fois. Le bouton « Filtres » est au bout de la barre.
+- **Pastilles** : Distance, Niveau, Nage, Matériel. Sur ordinateur, chacune ouvre un petit menu ; sur téléphone, elle ouvre la fenêtre Filtres à la bonne section. Une pastille utilisée devient bleu nuit et résume son choix.
+- **Fenêtre Filtres** : tous les critères au même endroit, le nombre de séances à côté de chaque option (une option qui ne donnerait rien est grisée), et « Afficher les N séances » pour fermer.
+- **Distance en quatre tranches** qui collent aux séances (moins de 3 000, 3 000–3 500, 3 500–4 000, 4 000 et plus), car 364 séances sur 381 font entre 3 000 et 4 500 m.
+- **Cartes** : le profil de la séance en haut, puis le niveau, le titre, la distance en grand et la nage principale. Rien d'autre.
+- **Polices :** Barlow Condensed (graisse 700) pour les titres, les distances et les nombres, comme un tableau d'affichage de piscine ; Lexend pour le texte courant.
+- **Couleurs :** bleu marine `#063049` (encre, barre du haut, choix actifs), bleu `#1d5fd0` (nombre de résultats, focus), rouge `#e0323f` (bouts des lignes d'eau, blocs de vitesse), jaune `#ffd23f` (sélection de texte, focus de la recherche), eau pâle `#e3f4f8` (fond du profil).
 - **Couleurs des nages :** crawl `#1d5fd0`, dos `#0e9a8f`, brasse `#dd8616`, papillon `#c2347a`, 4 nages `#063049`, spécialité `#7f93a1`. « Mixte » mélange les quatre.
-- **Élévation :** `--lift` pour tout ce qui flotte, `--lift-hi` au survol d'une carte.
-- **Signatures :**
-  - la distance en grand chiffre condensé sur chaque carte, comme un tableau d'affichage ;
-  - la répartition des nages en ligne de couleur au pied de chaque carte ;
-  - le niveau en barres qui montent (M pour les Masters) ;
-  - le curseur de distance dessiné comme une ligne d'eau, surmonté d'un histogramme des séances disponibles ;
-  - chaque option de filtre affiche combien de séances elle donnerait ; une option qui ne donnerait rien est grisée ;
-  - la fiche d'une séance montre son déroulé (échauffement, éducatifs, corps, vitesse, fin) en barre proportionnelle.
+- **Signature : le profil de la séance.** Une barre par bloc, large selon son volume, haute selon son intensité, colorée selon sa famille : échauffement `#7fd0dc`, technique `#8a7cf0`, jambes `#f2b84b`, corps de séance `#0b4366`, vitesse `#e0323f`, retour au calme `#b9d6df`. Il remplace la photo que les grands sites mettent en haut de chaque carte. La famille est devinée d'après le titre du bloc.
+- Le niveau se lit avec des barres qui montent (M pour les Masters).

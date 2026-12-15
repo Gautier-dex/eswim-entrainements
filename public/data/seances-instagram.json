@@ -2103,9 +2103,8 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 67,
-      "4 nages": 17,
-      "spécialité": 16
+      "crawl": 83,
+      "4 nages": 17
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -2978,8 +2977,7 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 68,
-      "spécialité": 18,
+      "crawl": 86,
       "4 nages": 14
     },
     "nagePrincipale": "Crawl",
@@ -3813,9 +3811,8 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 81,
-      "4 nages": 12,
-      "spécialité": 7
+      "crawl": 88,
+      "4 nages": 12
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -4382,8 +4379,7 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 62,
-      "spécialité": 21,
+      "crawl": 83,
       "4 nages": 17
     },
     "nagePrincipale": "Crawl",
@@ -6076,9 +6072,8 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 70,
-      "4 nages": 20,
-      "spécialité": 10
+      "crawl": 80,
+      "4 nages": 20
     },
     "nagePrincipale": "Crawl",
     "source": {

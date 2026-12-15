@@ -52,11 +52,13 @@ const CATEGORIES: { val: string; label: string; icone: string }[] = [
   { val: "Affûtage", label: "Affûtage", icone: svg(`<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 13v4M8.5 20h7M10 17h4"/>`, 24) },
   { val: "Récupération", label: "Récupération", icone: svg(`<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l7-7"/>`, 24) },
   { val: "Instagram", label: "Instagram", icone: svg(`<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="0.6"/>`, 24) },
+  { val: "Internet", label: "Internet", icone: svg(`<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/>`, 24) },
 ];
 
-/** Tranches de distance : 364 séances sur 381 font entre 3 000 et 4 500 m. */
+/** Tranches de distance : celles du club font surtout 3 000 à 4 500 m, celles d'Internet souvent moins de 3 000 m. */
 const TRANCHES = [
-  { val: "moins-3000", label: "Moins de 3 000 m", tuile: "Moins de 3 000", a: 0, b: 3000 },
+  { val: "moins-2000", label: "Moins de 2 000 m", tuile: "Moins de 2 000", a: 0, b: 2000 },
+  { val: "2000-3000", label: "2 000 à 3 000 m", tuile: "2 000 – 3 000", a: 2000, b: 3000 },
   { val: "3000-3500", label: "3 000 à 3 500 m", tuile: "3 000 – 3 500", a: 3000, b: 3500 },
   { val: "3500-4000", label: "3 500 à 4 000 m", tuile: "3 500 – 4 000", a: 3500, b: 4000 },
   { val: "4000-plus", label: "4 000 m et plus", tuile: "4 000 et plus", a: 4000, b: Infinity },
@@ -193,7 +195,7 @@ function construireIndex() {
       s.titre,
       s.notes.join(" "),
       s.materielTexte ?? "",
-      s.source ? `instagram ${s.source.compte}` : "",
+      s.source ? `${s.source.site ?? "instagram"} ${s.source.compte}` : "",
       ...s.blocs.map((b) => b.titre + " " + b.lignes.map((l) => l.texte).join(" ")),
     ].join(" ");
     index.set(s.id, norm(texte));
@@ -321,7 +323,7 @@ function rendreSquelette() {
         <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
         <p class="footnote">
           Séances traduites de la série « Daily Swim Coach Workout » de SwimSwam, plus quelques séances reprises
-          d'Instagram (catégorie Instagram, avec le lien vers chaque publication). La plupart sont écrites pour un
+          d'Instagram et d'autres sites (catégories Instagram et Internet, avec le lien vers chaque source). La plupart sont écrites pour un
           bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance en plus.
           Les objectifs, la nage principale et le matériel sont calculés automatiquement et peuvent se tromper.
         </p>
@@ -569,7 +571,9 @@ function rendreDetail(s: Seance) {
         ${s.notes.map((n) => `<p class="sheet-note">${esc(n)}</p>`).join("")}
         ${
           s.source
-            ? `<p class="sheet-note"><b>Source :</b> publiée par <a href="${esc(s.source.url)}" target="_blank" rel="noopener">@${esc(s.source.compte)} sur Instagram</a>.</p>`
+            ? `<p class="sheet-note"><b>Source :</b> publiée par <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${
+              s.source.site ? `${esc(s.source.compte)} (${esc(s.source.site)})` : `@${esc(s.source.compte)} sur Instagram`
+            }</a>.</p>`
             : ""
         }
 
@@ -833,9 +837,11 @@ async function demarrer() {
     const r = await fetch(`${import.meta.env.BASE_URL}data/seances.json`);
     if (!r.ok) throw new Error(String(r.status));
     seances = await r.json();
-    // Les séances d'Instagram sont dans un fichier à part, que l'import du Word ne réécrit pas.
-    const ri = await fetch(`${import.meta.env.BASE_URL}data/seances-instagram.json`).catch(() => null);
-    if (ri?.ok) seances.push(...((await ri.json()) as Seance[]));
+    // Les séances d'Instagram et des autres sites sont dans un fichier à part, que l'import du Word ne réécrit pas.
+    for (const f of ["seances-instagram.json", "seances-web.json"]) {
+      const ri = await fetch(`${import.meta.env.BASE_URL}data/${f}`).catch(() => null);
+      if (ri?.ok) seances.push(...((await ri.json()) as Seance[]));
+    }
   } catch {
     document.getElementById("liste")!.innerHTML =
       `<li class="empty"><p class="empty-title">Les séances n'ont pas pu être chargées.</p><p>Recharge la page.</p></li>`;

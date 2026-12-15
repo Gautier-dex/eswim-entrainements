@@ -13,6 +13,8 @@ const ICONE_LOUPE = svg(`<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.
 const ICONE_FILTRES = svg(`<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>`, 18);
 const ICONE_COMPTE = svg(`<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/>`, 20);
 const ICONE_CHEVRON = svg(`<path d="M6 9l6 6 6-6"/>`, 16);
+const ICONE_PRECEDENT = svg(`<path d="M15 6l-6 6 6 6"/>`, 18);
+const ICONE_SUIVANT = svg(`<path d="M9 6l6 6-6 6"/>`, 18);
 const ICONE_IMPRIMER = svg(`<path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><path d="M7 14h10v6H7z"/>`, 18);
 const ICONE_LIEN = svg(`<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>`, 18);
 
@@ -110,9 +112,13 @@ interface Etat {
   nages: string[];
   materiel: string[];
   tri: "distance" | "distance-desc" | "niveau";
+  page: number;
 }
 
-const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], niveaux: [], nages: [], materiel: [], tri: "distance" });
+/** 24 cartes par page : six rangées de quatre sur ordinateur, et un compte rond à deux ou trois colonnes. */
+const PAR_PAGE = 24;
+
+const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], niveaux: [], nages: [], materiel: [], tri: "distance", page: 1 });
 
 function lireUrl(): Etat {
   const p = new URLSearchParams(location.search);
@@ -127,6 +133,7 @@ function lireUrl(): Etat {
   e.materiel = liste("materiel");
   const tri = p.get("tri");
   if (tri === "distance-desc" || tri === "niveau") e.tri = tri;
+  e.page = Math.max(1, Math.floor(Number(p.get("page"))) || 1);
   return e;
 }
 
@@ -139,6 +146,7 @@ function ecrireUrl(e: Etat) {
   if (e.nages.length) p.set("nage", e.nages.join("|"));
   if (e.materiel.length) p.set("materiel", e.materiel.join("|"));
   if (e.tri !== "distance") p.set("tri", e.tri);
+  if (e.page > 1) p.set("page", String(e.page));
   const qs = p.toString();
   history.replaceState(null, "", (qs ? "?" + qs : location.pathname) + location.hash);
 }
@@ -338,7 +346,8 @@ function rendreSquelette() {
           </div>
           <p class="legend-profile"><span class="legend-title">Profil de la séance :</span>${legendeProfil()}</p>
         </div>
-        <ul class="cards" id="liste"></ul>
+        <ul class="cards" id="liste" tabindex="-1"></ul>
+        <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
         <p class="footnote">
           Séances traduites de la série « Daily Swim Coach Workout » de SwimSwam. La plupart sont écrites pour un
           bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance en plus.
@@ -420,15 +429,49 @@ function carte(s: Seance) {
     </li>`;
 }
 
+/** Les numéros à montrer, 0 pour « … » : toujours sept places au plus, pour que la barre ne saute pas. */
+function numerosPages(n: number, c: number): number[] {
+  if (n <= 7) return Array.from({ length: n }, (_, i) => i + 1);
+  if (c <= 4) return [1, 2, 3, 4, 5, 0, n];
+  if (c >= n - 3) return [1, 0, n - 4, n - 3, n - 2, n - 1, n];
+  return [1, 0, c - 1, c, c + 1, 0, n];
+}
+
+function barrePages(n: number, c: number) {
+  const nav = document.getElementById("pages")!;
+  nav.hidden = n <= 1;
+  if (n <= 1) {
+    nav.innerHTML = "";
+    return;
+  }
+  const numeros = numerosPages(n, c)
+    .map((p) =>
+      p === 0
+        ? `<li class="pager-gap" aria-hidden="true">…</li>`
+        : `<li><button type="button" class="pager-n" data-page="${p}" aria-label="Page ${p}"${p === c ? ` aria-current="page"` : ""}>${p}</button></li>`,
+    )
+    .join("");
+  nav.innerHTML = `
+    <button type="button" class="pager-step" data-page="${c - 1}"${c === 1 ? " disabled" : ""} aria-label="Page précédente">${ICONE_PRECEDENT}<span class="pager-word">Précédente</span></button>
+    <ol class="pager-nums">${numeros}</ol>
+    <span class="pager-where">Page ${c} sur ${n}</span>
+    <button type="button" class="pager-step" data-page="${c + 1}"${c === n ? " disabled" : ""} aria-label="Page suivante"><span class="pager-word">Suivante</span>${ICONE_SUIVANT}</button>`;
+}
+
 function rendreListe() {
   const res = filtrer();
+  const nbPages = Math.max(1, Math.ceil(res.length / PAR_PAGE));
+  etat.page = Math.min(Math.max(1, etat.page), nbPages);
+  const debut = (etat.page - 1) * PAR_PAGE;
+  const page = res.slice(debut, debut + PAR_PAGE);
   document.getElementById("compte")!.innerHTML = res.length
     ? `<span class="count-n">${res.length}</span> séance${res.length > 1 ? "s" : ""}`
     : "Aucune séance";
   document.getElementById("voir-n")!.textContent =
     res.length === 0 ? "Aucune séance" : res.length === 1 ? "Afficher la séance" : `Afficher les ${res.length} séances`;
+  barrePages(nbPages, etat.page);
   document.getElementById("liste")!.innerHTML = res.length
-    ? res.map(carte).join("")
+    ? page.map(carte).join("")
     : `<li class="empty">
          <p class="empty-title">Aucune séance ne correspond.</p>
          <p>Retire un filtre ou choisis une autre catégorie.</p>
@@ -477,11 +520,22 @@ function synchroniserControles() {
   document.getElementById("effacer")!.hidden = n === 0 && !etat.q;
 }
 
-function maj(remonter = true) {
-  ecrireUrl(etat);
+/** Après un changement de filtre, de recherche ou de tri : on repart de la première page. */
+function maj(remonter = true, garderPage = false) {
+  if (!garderPage) etat.page = 1;
   synchroniserControles();
   rendreListe();
+  ecrireUrl(etat);
   if (remonter && !document.querySelector("dialog[open]")) remonterAuxResultats();
+}
+
+/** Change de page sans toucher aux filtres, remonte en haut de la liste et y place le focus du clavier. */
+function allerPage(p: number) {
+  etat.page = p;
+  rendreListe();
+  ecrireUrl(etat);
+  remonterAuxResultats();
+  document.getElementById("liste")!.focus({ preventScroll: true });
 }
 
 /** Après un changement, si le haut de la liste est passé sous les barres collantes, on y revient. */
@@ -675,6 +729,11 @@ function brancher() {
     maj();
   });
 
+  document.getElementById("pages")!.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-page]");
+    if (b && !b.disabled) allerPage(Number(b.dataset.page));
+  });
+
   document.getElementById("tri")!.addEventListener("change", (e) => {
     etat.tri = (e.target as HTMLSelectElement).value as Etat["tri"];
     maj();
@@ -797,7 +856,7 @@ async function demarrer() {
   document.getElementById("hero-sub")!.textContent =
     `${seances.length} séances du club, de ${metres(Math.min(...dists))} à ${metres(Math.max(...dists))}.`;
   brancher();
-  maj(false);
+  maj(false, true);
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");
   if (active) montrerCategorie(active);
   route();

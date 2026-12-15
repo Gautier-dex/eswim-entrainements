@@ -16,7 +16,8 @@ const ICONE_CHEVRON = svg(`<path d="M6 9l6 6 6-6"/>`, 16);
 const ICONE_PRECEDENT = svg(`<path d="M15 6l-6 6 6 6"/>`, 18);
 const ICONE_SUIVANT = svg(`<path d="M9 6l6 6-6 6"/>`, 18);
 const ICONE_IMPRIMER = svg(`<path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><path d="M7 14h10v6H7z"/>`, 18);
-const ICONE_LIEN = svg(`<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>`, 18);
+const ICONE_SAC = svg(`<path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5M9 15h6"/>`, 16);
+const ICONE_LIEN =svg(`<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>`, 18);
 
 const LOGO = `<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
   <rect width="40" height="40" rx="11" fill="#ffffff"/>
@@ -85,16 +86,6 @@ const NAGE_INFO: Record<string, { label: string; cls: string }> = {
   papillon: { label: "Papillon", cls: "n-pap" },
   "4 nages": { label: "4 nages", cls: "n-4n" },
   "spécialité": { label: "Spécialité", cls: "n-spe" },
-};
-
-/** Familles de blocs pour le profil d'une séance : couleur + hauteur (intensité). */
-const FAMILLES: Record<string, { label: string; h: number }> = {
-  "b-echauff": { label: "Échauffement", h: 38 },
-  "b-tech": { label: "Technique", h: 55 },
-  "b-jambes": { label: "Jambes", h: 62 },
-  "b-corps": { label: "Corps de séance", h: 80 },
-  "b-vitesse": { label: "Vitesse", h: 100 },
-  "b-fin": { label: "Retour au calme", h: 26 },
 };
 
 type Groupe = "distances" | "niveaux" | "nages" | "materiel";
@@ -170,40 +161,22 @@ function volumeBloc(v: string): number {
   return (Number(m[1] ?? 1) || 1) * Number(m[2].replace(",", "."));
 }
 
-/** Famille d'un bloc, d'après son titre. */
-function familleBloc(titre: string): string {
-  const t = norm(titre);
-  if (/echauff|avant|pre-serie|preparation/.test(t)) return "b-echauff";
-  if (/\bfin\b|recup|retour|souple|pour finir|calme/.test(t)) return "b-fin";
-  if (/vitesse|sprint|depart|virage|relais|allure|course/.test(t)) return "b-vitesse";
-  if (/jambe|palmes|coulee/.test(t)) return "b-jambes";
-  if (/educ|technique|pull|plaquette|respiration|amplitude/.test(t)) return "b-tech";
-  return "b-corps";
+/** Les blocs d'une séance qui ont une distance, pour le résumé « Déroulé » de la fiche. */
+function blocsMesures(s: Seance) {
+  const blocs = s.blocs.map((b) => ({ titre: b.titre, m: volumeBloc(b.volume) })).filter((b) => b.titre && b.m > 0);
+  return blocs.length ? blocs : [{ titre: "Séance", m: s.distance }];
 }
 
-function blocsProfil(s: Seance) {
-  const blocs = s.blocs
-    .map((b) => ({ titre: b.titre, m: volumeBloc(b.volume), f: familleBloc(b.titre) }))
-    .filter((b) => b.titre && b.m > 0);
-  return blocs.length ? blocs : [{ titre: "Séance", m: s.distance, f: "b-corps" }];
-}
-
-/** Le profil d'une séance : une barre par bloc, large selon le volume, haute selon l'intensité. */
-function profilHtml(s: Seance, grand = false) {
-  const blocs = blocsProfil(s);
-  const barres = blocs
-    .map((b) => `<span class="${b.f}" style="flex-grow:${b.m};height:${FAMILLES[b.f].h}%"></span>`)
+/** Ce que la séance travaille, avec l'icône de sa catégorie. */
+const objectifsHtml = (s: Seance, cls: string) =>
+  s.objectifs
+    .map((o) => CATEGORIES.find((c) => c.val === o))
+    .filter((c) => c !== undefined)
+    .map((c) => `<span class="${cls}">${c.icone}${esc(c.label)}</span>`)
     .join("");
-  if (!grand) return `<span class="profile" aria-hidden="true">${barres}</span>`;
-  const label = blocs.map((b) => `${b.titre} ${metres(Math.round(b.m))}`).join(", ");
-  return `<span class="profile profile-lg" role="img" aria-label="Déroulé : ${esc(label)}">${barres}</span>`;
-}
 
-function legendeProfil() {
-  return Object.entries(FAMILLES)
-    .map(([cls, f]) => `<span><i class="dot ${cls}"></i>${esc(f.label)}</span>`)
-    .join("");
-}
+/** « Palmes, tuba » : le premier en majuscule, les suivants en minuscules. */
+const listeMateriel = (m: string[]) => m.map((x, i) => (i ? x.toLowerCase() : x)).join(", ");
 
 function barresNiveau(i: number) {
   if (i >= 4) return `<span class="lvl-bars lvl-m" aria-hidden="true">M</span>`;
@@ -344,14 +317,13 @@ function rendreSquelette() {
               </select>
             </label>
           </div>
-          <p class="legend-profile"><span class="legend-title">Profil de la séance :</span>${legendeProfil()}</p>
         </div>
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
         <p class="footnote">
           Séances traduites de la série « Daily Swim Coach Workout » de SwimSwam. La plupart sont écrites pour un
           bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance en plus.
-          Les objectifs, la nage principale, le matériel et le profil sont calculés automatiquement et peuvent se tromper.
+          Les objectifs, la nage principale et le matériel sont calculés automatiquement et peuvent se tromper.
         </p>
       </div>
     </main>
@@ -412,11 +384,13 @@ function barreNages(s: Seance) {
     .join("")}</span>`;
 }
 
+/** Une carte : en haut ce que la séance travaille, en bas ce qu'il faut apporter. */
 function carte(s: Seance) {
+  const materiel = s.materiel.length ? esc(listeMateriel(s.materiel)) : SANS_MATERIEL;
   return `
     <li>
       <a href="#/seance/${s.id}" class="card">
-        ${profilHtml(s)}
+        <span class="card-top">${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
           <span class="card-level">${barresNiveau(s.niveauIndex)}${esc(NIVEAUX_COURTS[s.niveau] ?? s.niveau)}</span>
           <span class="card-title">${esc(s.titre)}</span>
@@ -424,6 +398,7 @@ function carte(s: Seance) {
             <span class="card-dist">${nombre(s.distance)}<small>m</small></span>
             <span class="card-stroke"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(s.nagePrincipale)}</span>
           </span>
+          <span class="card-kit">${ICONE_SAC}<span class="visually-hidden">Matériel : </span>${materiel}</span>
         </span>
       </a>
     </li>`;
@@ -550,7 +525,7 @@ function remonterAuxResultats() {
 
 function rendreDetail(s: Seance) {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
-  const blocs = blocsProfil(s);
+  const blocs = blocsMesures(s);
   const legendeNages = Object.entries(s.nages)
     .filter(([, v]) => v > 0)
     .sort((a, b) => b[1] - a[1])
@@ -567,7 +542,7 @@ function rendreDetail(s: Seance) {
         <div class="sheet-facts">
           <span class="sheet-dist">${nombre(s.distance)}<small>m</small></span>
           <span class="sheet-fact"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(s.nagePrincipale)}</span>
-          ${s.objectifs.map((o) => `<span class="sheet-fact">${esc(o)}</span>`).join("")}
+          ${objectifsHtml(s, "sheet-fact")}
         </div>
       </header>
 
@@ -575,9 +550,8 @@ function rendreDetail(s: Seance) {
         <div class="sheet-overview">
           <div>
             <h3 class="sheet-h">Déroulé</h3>
-            ${profilHtml(s, true)}
-            <ol class="legend">
-              ${blocs.map((b) => `<li><i class="dot ${b.f}"></i><span>${esc(b.titre)}</span><b>${metres(Math.round(b.m))}</b></li>`).join("")}
+            <ol class="legend legend-plan">
+              ${blocs.map((b) => `<li><span>${esc(b.titre)}</span><b>${metres(Math.round(b.m))}</b></li>`).join("")}
             </ol>
           </div>
           <div>
@@ -599,7 +573,7 @@ function rendreDetail(s: Seance) {
             .map(
               (b) => `
             <section class="bloc">
-              ${b.titre ? `<h3><span class="bloc-name"><i class="dot ${familleBloc(b.titre)}"></i>${esc(b.titre)}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(b.volume)}</span>` : ""}</h3>` : ""}
+              ${b.titre ? `<h3><span class="bloc-name">${esc(b.titre)}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(b.volume)}</span>` : ""}</h3>` : ""}
               ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${esc(b.volume)}</p>` : ""}
               ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${esc(l.texte)}</li>`).join("")}</ul>` : ""}
             </section>`,

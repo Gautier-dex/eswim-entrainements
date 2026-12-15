@@ -28,7 +28,6 @@
   --on-fill-soft: #a9d3e0;
   --topbar: rgba(4, 34, 54, 0.66);
   --placeholder: #6b8796;
-  --b-corps: var(--navy-2);
 
   --n-crawl: #1d5fd0;
   --n-dos: #0e9a8f;
@@ -90,7 +89,6 @@
   --n-pap: #e0589c;
   --n-4n: #d6e8ef;
   --n-spe: #8fa5b3;
-  --b-corps: #3d87c9;
 
   --lift: 0 18px 40px -20px rgba(0, 6, 14, 0.85), 0 2px 6px -2px rgba(0, 6, 14, 0.45);
   --lift-hi: 0 26px 48px -22px rgba(0, 6, 14, 0.9), 0 4px 10px -4px rgba(0, 6, 14, 0.5);
@@ -132,12 +130,6 @@ svg { flex: none; }
 .n-4n { background: var(--n-4n); }
 .n-spe { background: var(--n-spe); }
 .n-mixte { background: conic-gradient(var(--n-crawl) 0 25%, var(--n-dos) 0 50%, var(--n-brasse) 0 75%, var(--n-pap) 0); }
-.b-echauff { background: #7fd0dc; }
-.b-tech { background: #8a7cf0; }
-.b-jambes { background: #f2b84b; }
-.b-corps { background: var(--b-corps); }
-.b-vitesse { background: var(--red); }
-.b-fin { background: #b9d6df; }
 
 /* ---------- La piscine en fond ---------- */
 .pool {
@@ -299,14 +291,6 @@ svg { flex: none; }
 }
 .sort select:hover { border-color: var(--ink-3); }
 
-.legend-profile {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem;
-  flex-basis: 100%; margin: 0; padding-top: 0.7rem; border-top: 1px solid var(--line);
-  font-size: 0.78rem; color: var(--ink-3);
-}
-.legend-profile span { display: inline-flex; align-items: center; gap: 0.4rem; }
-.legend-profile .legend-title { color: var(--ink-2); }
-
 /* Menus des pastilles */
 .pop {
   position: absolute; z-index: 25; width: 360px; max-width: calc(100vw - 24px);
@@ -366,8 +350,11 @@ svg { flex: none; }
   list-style: none; margin: 1.5rem 0 0; padding: 0;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1.1rem;
 }
+/* La carte et son bandeau partagent les rangées de la grille :
+   sur une même ligne, les bandeaux ont la même hauteur et les titres s'alignent. */
+.cards > li:not(.empty) { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 .card {
-  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; overflow: hidden;
   color: var(--ink); text-decoration: none;
   background: var(--surface); border-radius: var(--r-l); box-shadow: var(--lift);
   transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
@@ -377,16 +364,20 @@ svg { flex: none; }
   .card:hover { transform: translateY(-3px); box-shadow: var(--lift-hi); }
   .card:hover .card-title { color: var(--blue); }
 }
+.cards:focus { outline: none; }
 
-/* Profil : une barre par bloc, large selon le volume, haute selon l'intensité */
-.profile {
-  display: flex; align-items: flex-end; gap: 2px;
-  height: 76px; padding: 14px 14px 0; background: var(--water-pale);
+/* Ce que la séance travaille, avec les mêmes icônes que la barre des catégories */
+.card-top {
+  display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.4rem;
+  min-height: 3.6rem; padding: 0.85rem 1rem; background: var(--water-pale);
 }
-.profile > span { min-width: 3px; border-radius: 3px 3px 0 0; }
-.profile-lg { height: 104px; padding: 16px 16px 0; border-radius: var(--r-m); background: var(--surface); box-shadow: inset 0 -2px 0 var(--line); }
+.goal {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.7rem 0.28rem 0.5rem;
+  border-radius: 999px; background: var(--surface); color: var(--heading); font-size: 0.78rem; font-weight: 600;
+}
+.goal svg { flex: none; width: 16px; height: 16px; color: var(--blue); }
 
-.card-body { flex: 1; display: flex; flex-direction: column; padding: 0.85rem 1rem 1rem; }
+.card-body { display: flex; flex-direction: column; padding: 0.85rem 1rem 1rem; }
 .card-level { display: flex; align-items: center; gap: 0.45rem; font-size: 0.76rem; font-weight: 600; color: var(--ink-2); }
 .card-title {
   margin: 0.35rem 0 0.9rem;
@@ -402,7 +393,12 @@ svg { flex: none; }
 .card-dist small { font-size: 1rem; font-weight: 600; color: var(--ink-3); margin-left: 0.2rem; }
 .card-stroke { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
 
-.cards:focus { outline: none; }
+/* Ce qu'il faut apporter */
+.card-kit {
+  display: flex; align-items: center; gap: 0.45rem; margin-top: 0.9rem; padding-top: 0.7rem;
+  border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-2);
+}
+.card-kit svg { flex: none; color: var(--ink-3); }
 
 /* Pages : une capsule sous les cartes, la page en cours remplie comme un filtre choisi */
 .pager {
@@ -532,6 +528,7 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
   min-height: 30px; padding: 0 0.75rem; border-radius: 999px;
   font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.13);
 }
+.sheet-fact svg { flex: none; width: 16px; height: 16px; }
 .sheet-fact .dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
 .sheet-fact .n-4n { background: radial-gradient(circle, var(--navy) 0 30%, #fff 36%); }
 
@@ -541,6 +538,9 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
 .legend { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.86rem; }
 .legend li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.55rem; }
 .legend b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.legend-plan { margin-top: 0; gap: 0; }
+.legend-plan li { grid-template-columns: minmax(0, 1fr) auto; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+.legend-plan li:last-child { border-bottom: 0; }
 .legend-empty { margin: 0.6rem 0 0; font-size: 0.86rem; color: var(--ink-2); }
 .rope { display: flex; width: 100%; height: 14px; border-radius: 7px; overflow: hidden; gap: 3px; }
 .rope > span { min-width: 3px; }
@@ -556,7 +556,6 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
   font-family: var(--f-display); font-size: 1.4rem; font-weight: 700; line-height: 1.1;
 }
 .bloc-name { display: inline-flex; align-items: center; gap: 0.55rem; }
-.bloc-name .dot { width: 0.7rem; height: 0.7rem; }
 .bloc-vol { color: var(--blue); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bloc ul { list-style: none; margin: 0; padding: 0; }
 .bloc-note { margin: 0 0 0.3rem; font-size: 0.95rem; color: var(--ink-2); max-width: 70ch; }
@@ -629,7 +628,6 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
   .pill { flex: none; }
   .toolbar-end { margin-left: 0; width: 100%; justify-content: space-between; }
   .count { font-size: 1.5rem; }
-  .legend-profile { font-size: 0.72rem; gap: 0.3rem 0.8rem; }
   .cards { gap: 0.8rem; }
   .pager { width: 100%; justify-content: space-between; margin-top: 1.5rem; }
   .pager-nums { display: none; }

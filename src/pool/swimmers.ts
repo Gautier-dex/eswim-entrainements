@@ -15,12 +15,17 @@
 // D'autres arrivent par l'allée, montent sur un plot, attendent que la ligne soit libre, se mettent
 // en position et plongent.
 //
+// De temps en temps aussi, le requin d'ESWIM (voir requin.ts) vient croquer un nageur, là où l'eau se voit
+// entre les cartes. Le nageur s'enfonce dans sa gueule, son bonnet reste à flotter, et un autre plongera
+// plus tard pour le remplacer.
+//
 // Repère du corps, en longueurs de nageur (S) : x vers la tête, y sur le côté, z vers le dos.
 
 import { Plages, allee, pxm, xEau, yLigne, PLOT_AVANCE, type Cote } from "./plage";
+import { Requin } from "./requin";
 
 type Nage = "crawl" | "dos" | "brasse" | "papillon";
-type Etat = "nage" | "culbute" | "touche" | "coulee" | "sortie" | "marche" | "plot" | "plongeon";
+type Etat = "nage" | "culbute" | "touche" | "coulee" | "sortie" | "marche" | "plot" | "plongeon" | "mange";
 type V3 = [number, number, number];
 type RGB = [number, number, number];
 /** Point de passage d'une main : moment du cycle (0 à 1), puis x, y, z dans le repère du corps. */
@@ -124,6 +129,30 @@ interface Nageur {
   sortira: boolean; // sortira de l'eau au bout de cette longueur
   partant: boolean; // il sort de l'eau et s'en va
   parti: boolean;
+  // croqué par le requin
+  figee: Pose | null; // sa pose au moment où il est attrapé
+  efface: number; // 1 : visible, 0 : avalé
+  attache: [number, number]; // sa place par rapport à la gueule, dans le repère de la tête du requin
+  capRel: number;
+  bonnetLache: boolean;
+}
+
+/** Le bonnet d'un nageur croqué, qui flotte quelques secondes. */
+interface Bonnet {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  ang: number;
+  c: RGB;
+  vie: number;
+  max: number;
+}
+
+/** Réglages du requin : souvent (pour le montrer), et visible(x, y) : l'eau se voit-elle là, entre les cartes ? */
+export interface OptionsRequin {
+  souvent?: boolean;
+  visible?: (x: number, y: number) => boolean;
 }
 
 interface Trace {
@@ -143,6 +172,7 @@ interface Ecume {
   r: number;
   vie: number;
   max: number;
+  haut?: boolean; // éclaboussure dessinée par-dessus les nageurs et le requin
 }
 
 export interface Geometrie {
@@ -464,6 +494,11 @@ export class Bassin {
   private traces: Trace[] = [];
   private cible = 0; // nombre de nageurs voulus dans l'eau
   private attente = 0; // s avant qu'un nouveau nageur arrive au plot
+  private requin: Requin | null = null;
+  private proie: Nageur | null = null;
+  private optRequin: OptionsRequin | null = null;
+  private requinAttente = 60; // s avant le prochain passage du requin
+  private bonnets: Bonnet[] = [];
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext("2d")!;
@@ -479,8 +514,15 @@ export class Bassin {
     this.cote = Math.ceil(this.S * 1.9);
     this.preparerFlotteurs();
     this.plages.preparer(g, dpr, !garderNageurs);
-    if (!garderNageurs) this.peupler();
-    else for (const n of this.nageurs) this.calques(n);
+    if (!garderNageurs) {
+      this.requin = null;
+      this.proie = null;
+      this.bonnets = [];
+      this.peupler();
+    } else {
+      for (const n of this.nageurs) this.calques(n);
+      this.requin?.calques(dpr);
+    }
   }
 
   /** Repeint les plages (quand la police des numéros des plots est chargée). */
@@ -501,6 +543,28 @@ export class Bassin {
   /** Mise au point : un nageur arrive tout de suite au plot. */
   forcerArrivee() {
     this.arrivee();
+  }
+
+  /** Le requin d'ESWIM passe de temps en temps ; null : jamais (par exemple quand on réduit les animations). */
+  requinPasse(options: OptionsRequin | null) {
+    this.optRequin = options;
+    this.requin = null;
+    this.proie = null;
+    if (options) this.requinAttente = options.souvent ? 2.5 : rand(40, 80);
+  }
+
+  /** Mise au point : le requin arrive dès qu'il trouve un nageur visible. */
+  forcerRequin() {
+    this.optRequin ??= {};
+    this.requinAttente = 0;
+  }
+
+  /** Mise au point : où en est le requin. */
+  etatRequin() {
+    const r = this.requin;
+    if (!r) return { attente: this.requinAttente };
+    const [bx, by] = r.bouche();
+    return { etat: r.etat, t: r.t, bouche: [bx, by], proie: this.proie ? { x: this.proie.x, y: this.proie.y } : null };
   }
 
   // ---------- Population ----------
@@ -590,6 +654,11 @@ export class Bassin {
       sortira: false,
       partant: false,
       parti: false,
+      figee: null,
+      efface: 1,
+      attache: [0, 0],
+      capRel: 0,
+      bonnetLache: false,
     };
     this.allure(n, nage);
     n.pose = this.poseNage(n);
@@ -725,6 +794,8 @@ export class Bassin {
       }
     }
 
+    this.majRequin(dt);
+
     for (const n of this.nageurs) {
       const avant = n.phase;
       n.phase = (n.phase + dt * n.cadence) % 1;
@@ -738,7 +809,7 @@ export class Bassin {
         n.x += n.dir * v * dt;
         const reste = n.dir === 1 ? width - wall - n.x : n.x - wall;
         const virageMains = n.nage === "brasse" || n.nage === "papillon";
-        if (n.sortira && reste <= DECLENCHE_TOUCHE * S) {
+        if (n.sortira && n !== this.proie && reste <= DECLENCHE_TOUCHE * S) {
           if (this.peutSortir()) this.commencerSortie(n, reste);
           n.sortira = false;
         }
@@ -754,6 +825,8 @@ export class Bassin {
         this.avancerPlot(n, dt);
       } else if (n.etat === "plongeon") {
         this.avancerPlongeon(n, dt, poolW);
+      } else if (n.etat === "mange") {
+        this.avancerMange(n, dt);
       } else if (n.etat === "touche") {
         const t0 = n.t;
         n.t = Math.min(1, n.t + dt / DUREE_TOUCHE);
@@ -799,8 +872,19 @@ export class Bassin {
       }
       n.pose = pose;
       this.projeter(n);
+      if (n.etat === "mange") n.alpha *= n.efface;
       this.ecumeNageur(n, dt, avant);
     }
+
+    for (const b of this.bonnets) {
+      b.vie += dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.vx *= Math.exp(-0.7 * dt);
+      b.vy *= Math.exp(-0.7 * dt);
+      b.ang += dt * 0.25;
+    }
+    if (this.bonnets.length) this.bonnets = this.bonnets.filter((b) => b.vie < b.max);
 
     for (const p of this.ecume) {
       p.vie += dt;
@@ -835,7 +919,162 @@ export class Bassin {
         return this.posePlot(n);
       case "plongeon":
         return this.posePlongeon(n);
+      case "mange":
+        return this.poseMange(n);
     }
+  }
+
+  // ---------- Le requin ----------
+
+  /**
+   * Le requin choisit un nageur qui nage tout droit, sans personne juste derrière lui, et un moment
+   * (dans 3,5 à 6,5 s) où ce nageur sera là où l'eau se voit bien, entre les cartes : au-dessus du
+   * catalogue, ou le long d'un mur sur un grand écran. Il arrive du bord de l'écran le plus proche.
+   */
+  private lancerRequin() {
+    const g = this.g, S = this.S, L = 2.1 * S;
+    const voit = this.optRequin?.visible ?? (() => true);
+    const x0 = g.wall + 0.35 * L, x1 = g.width - g.wall - 0.35 * L;
+    // l'endroit de la morsure doit se voir sur une bonne surface, pas seulement par une fente entre deux cartes :
+    // toute la ligne du nageur (ou presque), et au moins une partie de l'eau de part et d'autre
+    const surface = (x: number, y: number) => {
+      if (!voit(x, y)) return 0;
+      let ligne = 0, autour = 0;
+      for (const dx of [-0.5, -0.25, 0.25, 0.5]) if (voit(x + dx * S, y)) ligne++;
+      if (ligne < 3) return 0;
+      for (const dy of [-0.2, 0.2]) for (const dx of [-0.5, -0.25, 0, 0.25, 0.5]) if (voit(x + dx * S, y + dy * S)) autour++;
+      return autour >= 6 ? 1 + ligne + autour : 0;
+    };
+    const choix: [Nageur, number, number, number][] = [];
+    for (const n of this.nageurs) {
+      if (n.etat !== "nage" || n.partant || n.sortira) continue;
+      if (n.y < 0.7 * S || n.y > g.height - 0.7 * S) continue;
+      const suivi = this.nageurs.some(
+        (m) => m !== n && m.lane === n.lane && dansLEau(m) && Math.abs(m.y - n.y) < 0.3 * S && (n.x - m.x) * n.dir > 0 && (n.x - m.x) * n.dir < 3.2 * S,
+      );
+      if (suivi) continue;
+      const reste = n.dir === 1 ? g.width - g.wall - n.x : n.x - g.wall;
+      const moyenne = n.nage === "brasse" ? 0.75 : 1; // la brasse avance par à-coups
+      let meilleur = 0, tMeilleur = 0, xMeilleur = 0;
+      for (let T = 3.5; T <= 6.5; T += 0.5) {
+        // il doit encore nager tout droit quand le requin mord (une demi-seconde après la fin de l'approche)
+        if (reste < n.vitesse * (T + 0.8) + 1.0 * S) break;
+        const xb = n.x + n.dir * n.vitesse * moyenne * (T + 0.5);
+        const derriere = xb - n.dir * (0.6 * S + 0.55 * L);
+        if (derriere < x0 || derriere > x1) continue;
+        const vus = surface(xb, n.y);
+        if (vus > meilleur) [meilleur, tMeilleur, xMeilleur] = [vus, T, xb];
+      }
+      if (meilleur > 0) choix.push([n, tMeilleur, xMeilleur, meilleur]);
+    }
+    if (!choix.length) return false;
+    // parmi les endroits les mieux dégagés
+    const top = Math.max(...choix.map((c) => c[3]));
+    const [n, T, xb] = pick(choix.filter((c) => c[3] >= top - 2));
+    const duHaut = n.y < g.height / 2;
+    const depart: [number, number] = [
+      Math.min(x1, Math.max(x0, xb - n.dir * rand(1.2, 2.4) * L)),
+      duHaut ? -0.8 * L : g.height + 0.8 * L,
+    ];
+    // il finit son approche juste derrière le nageur, dans son sillage
+    this.requin = new Requin(L, S, this.dpr, depart, duHaut ? 1 : -1, T, 0);
+    this.proie = n;
+    n.sortira = false;
+    return true;
+  }
+
+  private majRequin(dt: number) {
+    if (!this.optRequin) return;
+    const r = this.requin;
+    if (!r) {
+      this.requinAttente -= dt;
+      if (this.requinAttente <= 0) {
+        const souvent = !!this.optRequin.souvent;
+        this.requinAttente = this.lancerRequin() ? (souvent ? rand(14, 20) : rand(120, 240)) : 3;
+      }
+      return;
+    }
+    const g = this.g, S = this.S, f = S / 80;
+    const n = this.proie;
+    const cible = n && n.etat === "nage" ? { x: n.x, y: n.y, dir: n.dir, vitesse: n.vitesse } : null;
+    const bornes = { x0: g.wall + 0.35 * r.L, x1: g.width - g.wall - 0.35 * r.L, h: g.height };
+    if (r.avancer(dt, cible, bornes) === "croque" && n) this.croquer(n, r);
+    if (n && n.etat !== "mange" && r.etat === "depart") this.proie = null; // il a renoncé
+
+    // l'aileron fend l'eau : un sillage en V
+    const a = r.aileron();
+    if (a.dehors && (r.etat === "approche" || r.etat === "attaque") && Math.random() < dt * 50) {
+      const cx = Math.cos(r.cap), cy = Math.sin(r.cap);
+      const sg = Math.random() < 0.5 ? 1 : -1, v = rand(8, 24) * f;
+      this.ecume.push({ x: a.x, y: a.y, vx: -cy * sg * v - cx * rand(2, 8), vy: cx * sg * v - cy * rand(2, 8), r: rand(1.2, 2.6) * f, vie: 0, max: rand(0.6, 1.2) });
+    }
+    if (r.etat === "festin" && r.t < 0.9 && Math.random() < dt * 40) {
+      // il se débat dans la gueule
+      const [bx, by] = r.bouche();
+      const ang = Math.random() * TAU, v = rand(10, 30) * f;
+      this.ecume.push({ x: bx + rand(-0.25, 0.25) * S, y: by + rand(-0.25, 0.25) * S, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, r: rand(1.4, 3) * f, vie: 0, max: rand(0.4, 0.9), haut: true });
+    }
+    if (r.etat === "depart" && r.prof < 0.8 && Math.random() < dt * 8) this.bulle(r.x, r.y);
+    if (r.etat === "fini") {
+      this.requin = null;
+      this.proie = null;
+    }
+  }
+
+  /** Le requin referme la gueule sur le nageur : grande gerbe, et le nageur suit désormais sa tête. */
+  private croquer(n: Nageur, r: Requin) {
+    const [bx, by] = r.bouche();
+    n.etat = "mange";
+    n.t = 0;
+    n.partant = true;
+    n.sortira = false;
+    n.depuis = null;
+    n.figee = copier(n.pose);
+    n.efface = 1;
+    n.xDepart = n.x;
+    n.yDepart = n.y;
+    const a = r.capTete, dx = n.x - bx, dy = n.y - by;
+    n.attache = [dx * Math.cos(a) + dy * Math.sin(a), -dx * Math.sin(a) + dy * Math.cos(a)];
+    n.capRel = n.cap - a;
+    n.bonnetLache = false;
+    const f = this.S / 80;
+    for (let i = 0; i < 36; i++) {
+      const ang = Math.random() * TAU, v = rand(14, 60) * f;
+      this.ecume.push({ x: bx + rand(-0.15, 0.15) * this.S, y: by + rand(-0.15, 0.15) * this.S, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, r: rand(1.6, 3.6) * f, vie: 0, max: rand(0.6, 1.3), haut: true });
+    }
+  }
+
+  /** Dans la gueule : il suit la tête du requin qui le secoue, s'enfonce, puis disparaît. Son bonnet remonte. */
+  private avancerMange(n: Nageur, dt: number) {
+    const r = this.requin;
+    n.t = Math.min(1, n.t + dt / 1.1);
+    if (r) {
+      const [bx, by] = r.bouche();
+      const a = r.capTete;
+      const k = 1 - lisse(0.25, 1, n.t);
+      const ax = n.attache[0] * k, ay = n.attache[1] * k;
+      const px = bx + ax * Math.cos(a) - ay * Math.sin(a), py = by + ax * Math.sin(a) + ay * Math.cos(a);
+      const [fx, fy] = r.en(0.24, 0);
+      const avale = 0.6 * lisse(0.3, 1, n.t);
+      n.x = lerp(px, fx, avale);
+      n.y = lerp(py, fy, avale);
+      n.cap = n.capRel + a;
+    }
+    n.efface = 1 - lisse(0.45, 1, n.t);
+    if (!n.bonnetLache && n.t > 0.5) {
+      n.bonnetLache = true;
+      this.bonnets.push({ x: n.xDepart, y: n.yDepart, vx: rand(-6, 6), vy: rand(-6, 6), ang: Math.random() * TAU, c: n.bonnet, vie: 0, max: 9 });
+    }
+    if (n.t >= 1) n.parti = true;
+  }
+
+  /** Il se débat, puis s'enfonce. */
+  private poseMange(n: Nageur): Pose {
+    const f = n.figee ?? n.pose;
+    const p = copier(f);
+    p.zc = lerp(f.zc, -0.55, lisse(0.1, 0.9, n.t));
+    p.roulis = f.roulis + Math.sin(n.t * 30) * 0.4 * (1 - n.t);
+    return p;
   }
 
   // ---------- Sortir de l'eau, marcher, plonger ----------
@@ -1505,6 +1744,8 @@ export class Bassin {
       }
     } else if (n.etat === "plongeon" && n.t > 0.8 && Math.random() < 0.4) {
       this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
+    } else if (n.etat === "mange" && n.t < 0.9 && Math.random() < 0.5) {
+      this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
     }
   }
 
@@ -1533,21 +1774,34 @@ export class Bassin {
     this.plages.dessiner(ctx, nuit);
     this.dessinerTraces();
     for (const n of this.nageurs) this.peindre(n);
+    // le requin passe sous les lignes d'eau, sauf quand il mord : il est alors par-dessus les nageurs
+    const r = this.requin, dessus = !!r && r.enSurface;
+    r?.preparer(this.eau);
     // ombres des nageurs sur le fond (sous les lignes d'eau) : plus courtes quand le nageur est près du fond
     const c = this.cote, S = this.S;
-    ctx.globalAlpha = 0.11 * (1 - 0.35 * nuit);
+    const ombre = 0.11 * (1 - 0.35 * nuit);
     for (const n of this.nageurs) {
       const k = lerp(0.45, 1, lisse(-0.3 * S, 0, n.monde.tronc[2]));
+      ctx.globalAlpha = n.etat === "mange" ? ombre * n.efface : ombre;
       ctx.drawImage(n.sil, n.x - c / 2 + S * 0.07 * k, n.y - c / 2 + S * 0.11 * k, c, c);
     }
     ctx.globalAlpha = 1;
+    r?.dessinerOmbre(ctx, ombre * 1.2);
+    if (r && !dessus) r.dessinerCorps(ctx);
     this.dessinerLignes(t);
-    this.dessinerEcume();
+    this.dessinerEcume(false);
+    if (r && !dessus) r.dessinerAileron(ctx, this.eau);
+    this.dessinerBonnets();
     for (const n of this.nageurs) {
       ctx.globalAlpha = n.alpha;
       ctx.drawImage(n.img, n.x - c / 2, n.y - c / 2, c, c);
     }
     ctx.globalAlpha = 1;
+    if (r && dessus) {
+      r.dessinerCorps(ctx);
+      r.dessinerAileron(ctx, this.eau);
+    }
+    this.dessinerEcume(true);
 
     if (nuit > 0) {
       // la nuit, tout ce qui flotte s'assombrit, sauf près des murs où sont les projecteurs ;
@@ -1641,10 +1895,48 @@ export class Bassin {
     }
   }
 
-  private dessinerEcume() {
+  /** Le bonnet vide d'un nageur croqué, qui flotte en faisant des ronds dans l'eau, puis s'efface. */
+  private dessinerBonnets() {
+    const { ctx } = this, S = this.S;
+    for (const b of this.bonnets) {
+      const a = lisse(0, 0.4, b.vie) * (1 - lisse(b.max - 2.5, b.max, b.vie));
+      const rb = 0.1 * S * (1 + 0.05 * Math.sin(b.vie * 3.1));
+      for (const decal of [0, 0.8]) {
+        const onde = ((b.vie + decal) % 1.6) / 1.6;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(0.55 * (1 - onde) * a).toFixed(3)})`;
+        ctx.lineWidth = Math.max(1, S * 0.012);
+        ctx.beginPath();
+        ctx.ellipse(b.x, b.y, rb * (1.3 + 2.2 * onde), rb * (1.3 + 2.2 * onde) * 0.92, 0, 0, TAU);
+        ctx.stroke();
+      }
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.ang);
+      ctx.fillStyle = `rgb(${b.c[0]}, ${b.c[1]}, ${b.c[2]})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rb * 1.1, rb * 0.88, 0, 0, TAU);
+      ctx.fill();
+      ctx.clip();
+      // l'ouverture du bonnet, plus sombre, et un reflet
+      ctx.fillStyle = "rgba(8, 24, 40, 0.28)";
+      ctx.beginPath();
+      ctx.ellipse(rb * 0.35, rb * 0.15, rb * 0.75, rb * 0.6, 0.3, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
+      ctx.beginPath();
+      ctx.ellipse(-rb * 0.4, -rb * 0.35, rb * 0.42, rb * 0.2, -0.5, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /** haut : les éclaboussures du requin, par-dessus les nageurs ; sinon toute l'écume ordinaire. */
+  private dessinerEcume(haut: boolean) {
     const { ctx } = this;
     ctx.fillStyle = "#ffffff";
     for (const p of this.ecume) {
+      if (!!p.haut !== haut) continue;
       const a = 1 - p.vie / p.max;
       ctx.globalAlpha = a * a * 0.75;
       ctx.beginPath();

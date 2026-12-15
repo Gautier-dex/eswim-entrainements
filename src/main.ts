@@ -811,7 +811,15 @@ function brancher() {
 
 async function demarrer() {
   rendreSquelette();
-  const piscine = monterPiscine(document.getElementById("piscine")!, ambianceActuelle() === "nuit");
+  // la bande d'eau qu'on voit en haut de la page, entre la barre et le panneau du catalogue
+  const bandeClaire = () => {
+    const barre = document.querySelector(".topbar"), panneau = document.querySelector(".hero-card");
+    if (!barre || !panneau) return null;
+    const bas = barre.getBoundingClientRect().height;
+    const haut = panneau.getBoundingClientRect().top + window.scrollY;
+    return haut - bas > 8 ? (bas + haut) / 2 : null;
+  };
+  const piscine = monterPiscine(document.getElementById("piscine")!, ambianceActuelle() === "nuit", bandeClaire);
   suivreAmbiance((a) => piscine.definirNuit(a === "nuit"));
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/seances.json`);

@@ -13,7 +13,7 @@ const DUREE_FONDU = 4; // s, passage du jour à la nuit
  * Deux canvas fixes : l'eau (WebGL) et, par-dessus, lignes d'eau + nageurs (2D).
  * Animation coupée si l'utilisateur préfère réduire les animations, et en pause quand l'onglet est caché.
  */
-export function monterPiscine(hote: HTMLElement, nuitDepart = false): Piscine {
+export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire?: () => number | null): Piscine {
   const eau = document.createElement("canvas");
   const vie = document.createElement("canvas");
   eau.className = "pool-water";
@@ -26,6 +26,24 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false): Piscine {
   if (import.meta.env.DEV) (window as unknown as { __bassin: Bassin }).__bassin = bassin;
 
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Le requin d'ESWIM croque un nageur de temps en temps, là où l'eau se voit entre les cartes.
+  // ?requin le fait venir tout de suite, puis souvent.
+  const souvent = new URLSearchParams(location.search).has("requin");
+  const eauVisible = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) return false;
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el === document.documentElement || el === document.body) continue;
+      const s = getComputedStyle(el);
+      if (s.backgroundImage !== "none") return false;
+      const v = s.backgroundColor.match(/[\d.]+/g);
+      if (v && (v.length < 4 || parseFloat(v[3]) > 0.35)) return false; // une carte, un panneau, la barre du haut
+    }
+    return true;
+  };
+  const reglerRequin = () => bassin.requinPasse(reduit.matches ? null : { souvent, visible: eauVisible });
+  reglerRequin();
+
   let geo: Geometrie | null = null;
   let nuit = nuitDepart ? 1 : 0;
   let nuitCible = nuit;
@@ -37,14 +55,22 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false): Piscine {
     // dix lignes d'eau de 2,5 m, et de chaque côté une plage d'environ 2,3 m pour les plots et le matériel
     const laneH = Math.round(Math.max(68, Math.min(150, width / 11.8)));
     const wall = Math.round(Math.min(laneH * 0.92, width * 0.13));
-    const lanes = Math.ceil(height / laneH) + 1;
-    const top = Math.round((height - lanes * laneH) / 2);
+    let lanes = Math.ceil(height / laneH) + 1;
+    let top = Math.round((height - lanes * laneH) / 2);
+    // En haut de la page, entre la barre et le panneau du catalogue, on voit une bande d'eau :
+    // on décale les lignes pour que des nageurs passent au milieu de cette bande (et le requin les y trouve).
+    const y = bandeClaire?.();
+    if (y != null && Number.isFinite(y) && y > 0 && y < height) {
+      const base = y - 0.3 * laneH; // ligne où l'on nage vers la gauche : 0,3 ligne sous le haut de la ligne d'eau
+      top = Math.round(base - Math.ceil(base / laneH) * laneH);
+      lanes = Math.ceil((height - top) / laneH);
+    }
     return { width, height, laneH, top, wall, lanes };
   };
 
   const dimensionner = () => {
     const g = geometrie();
-    const garder = !!geo && geo.width === g.width && geo.lanes === g.lanes && geo.laneH === g.laneH;
+    const garder = !!geo && geo.width === g.width && geo.lanes === g.lanes && geo.laneH === g.laneH && geo.top === g.top;
     geo = g;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     water?.resize({ width: g.width, height: g.height, laneH: g.laneH, top: g.top, wall: g.wall }, Math.min(dpr, 1.25) * 0.75);
@@ -90,6 +116,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false): Piscine {
 
   document.addEventListener("visibilitychange", demarrer);
   reduit.addEventListener("change", () => {
+    reglerRequin();
     if (reduit.matches) dessinerFixe();
     demarrer();
   });

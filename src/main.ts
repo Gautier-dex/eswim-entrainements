@@ -75,7 +75,7 @@ const NAGE_CLASSE: Record<string, string> = {
   Spécialité: "n-spe",
   Mixte: "n-mixte",
 };
-const MATERIEL = ["Palmes", "Plaquettes", "Pull-buoy", "Tuba", "Planche", "Balle"];
+const MATERIEL = ["Palmes", "Plaquettes", "Pull-buoy", "Planche"];
 const SANS_MATERIEL = "Sans matériel";
 
 // clé dans le JSON -> libellé + couleur de nage

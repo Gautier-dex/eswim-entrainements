@@ -535,6 +535,35 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
 .sheet-fact .dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
 .sheet-fact .n-4n { background: radial-gradient(circle, var(--navy) 0 30%, #fff 36%); }
 
+/* Les trois versions d'une séance : l'originale, vers 2 000 m, vers 1 000 m */
+.versions { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 1.4rem 0 0; padding: 0; }
+.version {
+  display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 0.7rem 0.9rem 0.75rem;
+  border-radius: var(--r-m); color: #fff; text-decoration: none;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+a.version:not([aria-current]):hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.34); }
+a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
+.version[aria-current] { background: #fff; border-color: #fff; color: var(--navy); }
+.version-nom { font-size: 0.8rem; font-weight: 600; color: #cfe6ee; white-space: nowrap; }
+.version[aria-current] .version-nom { color: #3d5e70; }
+.version-dist { font-family: var(--f-display); font-size: 1.7rem; font-weight: 700; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.version-dist small { font-size: 0.95rem; margin-left: 0.15rem; color: #9cc6d6; }
+.version[aria-current] .version-dist small { color: #3d5e70; }
+@media screen {
+  [data-ambiance="nuit"] .version[aria-current] { background: #7ddcec; border-color: #7ddcec; color: #04263a; }
+  [data-ambiance="nuit"] .version[aria-current] :is(.version-nom, .version-dist small) { color: rgba(4, 38, 58, 0.72); }
+}
+.version-off { background: none; border-style: dashed; border-color: rgba(255, 255, 255, 0.2); }
+@media (max-width: 640px) {
+  .versions { gap: 0.4rem; }
+  .version { padding: 0.6rem 0.6rem 0.65rem; }
+  .version-nom { font-size: 0.72rem; }
+  .version-dist { font-size: 1.45rem; }
+}
+.version-absente { font-family: var(--f-text); font-size: 0.78rem; font-weight: 500; line-height: 1.3; color: #9cc6d6; }
+
 .sheet-body { padding: 1.5rem 1.6rem 1.2rem; }
 .sheet-overview { display: grid; grid-template-columns: 3fr 2fr; gap: 1.75rem; }
 .sheet-h { margin: 0 0 0.7rem; font-size: 0.92rem; font-weight: 600; color: var(--ink-2); }
@@ -674,7 +703,9 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
   .pool, .topbar, .hero, .cats, .catalogue, .pop { display: none; }
   .sheet-dialog { position: static; box-shadow: none; width: 100%; max-height: none; background: #fff; }
   .sheet-dialog::backdrop { display: none; }
-  .sheet-close, .sheet-actions { display: none; }
+  .sheet-close, .sheet-actions, .version:not([aria-current]) { display: none; }
+  .versions { display: block; margin-top: 0.8rem; }
+  .version { display: inline-flex; flex-direction: row; align-items: baseline; padding: 0; background: none; border: 0; color: var(--ink); }
   .sheet-head { background: #fff; color: var(--ink); border-bottom: 2px solid var(--ink); }
   .sheet-fact { background: none; border: 1px solid var(--ink); }
   .sheet-total { background: #fff; color: var(--ink); border: 2px solid var(--ink); }

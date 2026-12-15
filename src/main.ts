@@ -1,5 +1,5 @@
 import "./style.css";
-import type { Seance } from "./types";
+import type { Seance, Versions } from "./types";
 import { monterPiscine } from "./pool";
 import { ambianceActuelle, suivreAmbiance } from "./ambiance";
 
@@ -186,6 +186,9 @@ function barresNiveau(i: number) {
 // ---------- Données et filtres ----------
 
 let seances: Seance[] = [];
+/** Les versions courtes (vers 2 000 m et vers 1 000 m), chargées à part : la liste n'en a pas besoin. */
+let versions: Versions = {};
+type Version = "originale" | "2000" | "1000";
 const index = new Map<string, string>();
 let etat = lireUrl();
 
@@ -525,8 +528,29 @@ function remonterAuxResultats() {
 
 // ---------- Fiche d'une séance ----------
 
-function rendreDetail(s: Seance) {
+/** Les trois cartes en haut de la fiche : l'originale, la version vers 2 000 m et celle vers 1 000 m. */
+function cartesVersions(o: Seance, active: Version) {
+  const v = versions[o.id] ?? {};
+  const carteV = (cle: Version, nom: string, dist: number | undefined, absente: string) => {
+    if (dist === undefined)
+      return `<li><span class="version version-off"><span class="version-nom">${nom}</span><span class="version-dist version-absente">${absente}</span></span></li>`;
+    const href = cle === "originale" ? `#/seance/${o.id}` : `#/seance/${o.id}/${cle}`;
+    return `<li><a class="version" href="${href}" data-version${cle === active ? ` aria-current="page"` : ""}>
+      <span class="version-nom">${nom}</span><span class="version-dist">${nombre(dist)}<small>m</small></span></a></li>`;
+  };
+  // pas de version 2 000 m quand l'originale en est déjà proche, ni de version 1 000 m pour une séance déjà courte
+  const absente = (seuil: number) => (o.distance < seuil ? "Déjà proche de l'originale" : "Pas encore écrite");
+  return `<ul class="versions" aria-label="Versions de la séance">
+    ${carteV("originale", "Originale", o.distance, "")}
+    ${carteV("2000", "Vers 2 000 m", v["2000"]?.distance, o.distance < 2000 ? "Plus courte que 2 000 m" : absente(2400))}
+    ${carteV("1000", "Vers 1 000 m", v["1000"]?.distance, absente(1250))}
+  </ul>`;
+}
+
+function rendreDetail(o: Seance, version: Version = "originale") {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
+  const v = version === "originale" ? undefined : versions[o.id]?.[version];
+  const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre, materielTexte: undefined } : o;
   const blocs = blocsMesures(s);
   const legendeNages = Object.entries(s.nages)
     .filter(([, v]) => v > 0)
@@ -546,6 +570,7 @@ function rendreDetail(s: Seance) {
           <span class="sheet-fact"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(s.nagePrincipale)}</span>
           ${objectifsHtml(s, "sheet-fact")}
         </div>
+        ${cartesVersions(o, v ? version : "originale")}
       </header>
 
       <div class="sheet-body">
@@ -604,13 +629,13 @@ function rendreDetail(s: Seance) {
 }
 
 function route() {
-  const m = location.hash.match(/^#\/seance\/(\d+)$/);
+  const m = location.hash.match(/^#\/seance\/(\d+)(?:\/(2000|1000))?$/);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const s = m ? seances.find((x) => x.id === m[1]) : undefined;
   if (s) {
     fermerPop(false);
-    rendreDetail(s);
-    document.title = `${s.titre} · ESWIM`;
+    rendreDetail(s, (m![2] as Version | undefined) ?? "originale");
+    document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
   } else {
     if (dlg.open) dlg.close();
     document.title = "ESWIM · Entraînements";
@@ -792,7 +817,14 @@ function brancher() {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   dlg.addEventListener("click", async (e) => {
     const el = e.target as HTMLElement;
-    if (el === dlg || el.closest("[data-action=fermer]")) fermerDetail();
+    const lienVersion = el.closest<HTMLAnchorElement>("a[data-version]");
+    if (lienVersion) {
+      // changer de version ne s'empile pas dans l'historique : « retour » ferme la fiche
+      e.preventDefault();
+      history.replaceState(null, "", lienVersion.getAttribute("href"));
+      route();
+      dlg.querySelector<HTMLElement>(`a[data-version][aria-current]`)?.focus();
+    } else if (el === dlg || el.closest("[data-action=fermer]")) fermerDetail();
     else if (el.closest("[data-action=imprimer]")) window.print();
     else if (el.closest("[data-action=lien]")) {
       const texte = el.closest("[data-action=lien]")!.querySelector("span")!;
@@ -823,6 +855,10 @@ function brancher() {
 
 async function demarrer() {
   rendreSquelette();
+  // Les versions courtes ne servent qu'à la fiche : on les charge en parallèle, sans retarder la liste.
+  const chargementVersions = fetch(`${import.meta.env.BASE_URL}data/versions.json`)
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}));
   // la bande d'eau qu'on voit en haut de la page, entre la barre et le panneau du catalogue
   const bandeClaire = () => {
     const barre = document.querySelector(".topbar"), panneau = document.querySelector(".hero-card");
@@ -856,6 +892,9 @@ async function demarrer() {
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");
   if (active) montrerCategorie(active);
   route();
+  versions = (await chargementVersions) as Versions;
+  // une fiche déjà ouverte (lien direct vers une version) se redessine avec ses versions
+  if ((document.getElementById("detail") as HTMLDialogElement).open) route();
 }
 
 demarrer();

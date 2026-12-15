@@ -36,7 +36,7 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 
 ## Evidence on Hand
 
-- Contenu réel : les 381 séances du Word. Aucune photo, logo officiel ou témoignage fourni ; ne pas en inventer.
+- Contenu réel : les 381 séances du Word. Le logo du club (le requin ESWIM) a été fourni par le club. Aucune photo ni témoignage fourni ; ne pas en inventer.
 
 ## Product Principles
 

@@ -19,11 +19,8 @@ const ICONE_IMPRIMER = svg(`<path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0
 const ICONE_SAC = svg(`<path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5M9 15h6"/>`, 16);
 const ICONE_LIEN =svg(`<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>`, 18);
 
-const LOGO = `<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-  <rect width="40" height="40" rx="11" fill="#ffffff"/>
-  <path d="M7 13.5c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 4.4-2.4 6.6 0 4.4 2.4 6.6 0" fill="none" stroke="#1d5fd0" stroke-width="3" stroke-linecap="round"/>
-  <path d="M18 18.5h4v11.5h5.5v3.5h-15v-3.5H18z" fill="#063049"/>
-</svg>`;
+// le requin du club, détouré (fond transparent) ; le lien qui l'entoure porte déjà le nom
+const LOGO = `<img class="logo-mark" src="${import.meta.env.BASE_URL}logo-eswim.webp" alt="" width="58" height="58" decoding="async">`;
 
 // ---------- Référentiels ----------
 

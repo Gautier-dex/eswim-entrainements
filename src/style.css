@@ -548,6 +548,7 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
 
 .sheet-note { margin: 1.25rem 0 0; padding: 0.75rem 1rem; background: var(--surface); border-radius: var(--r-m); font-size: 0.93rem; }
 .sheet-note b { font-weight: 600; }
+.sheet-note a { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
 .blocs { margin-top: 1.25rem; padding: 0.2rem 1.3rem; background: var(--surface); border-radius: var(--r-l); border: 1px solid var(--line); }
 .bloc { padding: 1rem 0 0.75rem; }
 .bloc + .bloc { border-top: 1px solid var(--line); }

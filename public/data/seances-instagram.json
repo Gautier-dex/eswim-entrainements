@@ -1,0 +1,509 @@
+[
+  {
+    "id": "1001",
+    "numero": 1001,
+    "titre": "Éducatifs, pull et accélérations",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "1500 à 2000 m",
+    "distance": 1600,
+    "notes": [
+      "Distances, récupérations et intensité à adapter à ton niveau.",
+      "Éducatifs proposés : godilles, grand chien, touché épaule, rattrapé."
+    ],
+    "blocs": [
+      {
+        "titre": "Échauffement",
+        "volume": "500 m",
+        "lignes": [
+          { "niveau": 1, "texte": "2 × (100 crawl, 50 dos)" },
+          { "niveau": 1, "texte": "4 × 50 jambes avec palmes : 25 ondulations, 25 battements" }
+        ]
+      },
+      {
+        "titre": "Corps",
+        "volume": "1000 m",
+        "lignes": [
+          { "niveau": 1, "texte": "200 avec tuba frontal ou palmes : 4 × (25 éducatif, 25 crawl)" },
+          { "niveau": 1, "texte": "4 × 100 pull-buoy, en soignant la nage" },
+          { "niveau": 1, "texte": "200 avec tuba frontal ou palmes : 4 × (25 autre éducatif, 25 crawl)" },
+          { "niveau": 1, "texte": "4 × 50 : 25 vite, 25 lent" }
+        ]
+      },
+      {
+        "titre": "Récupération",
+        "volume": "100 m",
+        "lignes": [{ "niveau": 1, "texte": "100 au choix" }]
+      }
+    ],
+    "objectifs": ["Technique", "Vitesse / sprint", "Instagram"],
+    "materiel": ["Palmes", "Pull-buoy", "Tuba"],
+    "nages": { "crawl": 94, "dos": 6 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "laauura_dem", "url": "https://www.instagram.com/p/DYrsPkYswo2/" }
+  },
+  {
+    "id": "1002",
+    "numero": 1002,
+    "titre": "Sprints courts et crawl bien nagé",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "2000 à 2500 m",
+    "distance": 2000,
+    "notes": ["Distances, récupérations et intensité à adapter à ton niveau."],
+    "blocs": [
+      {
+        "titre": "Échauffement",
+        "volume": "2 × 400 m",
+        "repetitions": 2,
+        "lignes": [
+          { "niveau": 1, "texte": "200 : 75 crawl, 25 dos, 25 crawl, 75 dos" },
+          { "niveau": 1, "texte": "200 avec palmes : 50 éducatif, 50 crawl" }
+        ]
+      },
+      {
+        "titre": "Corps",
+        "volume": "1200 m",
+        "lignes": [
+          { "niveau": 1, "texte": "6 × 50 : 15 à fond, 35 lent" },
+          { "niveau": 1, "texte": "300 crawl bien nagé" },
+          { "niveau": 1, "texte": "3 × 100 avec palmes : 2 × (25 vite, 25 lent)" },
+          { "niveau": 1, "texte": "300 pull-buoy bien nagé" }
+        ]
+      }
+    ],
+    "objectifs": ["Vitesse / sprint", "Technique", "Instagram"],
+    "materiel": ["Palmes", "Pull-buoy"],
+    "nages": { "crawl": 90, "dos": 10 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "laauura_dem", "url": "https://www.instagram.com/p/DYrsPkYswo2/" }
+  },
+  {
+    "id": "1003",
+    "numero": 1003,
+    "titre": "Respiration, jambes dos et accélérations",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "1500 à 2000 m",
+    "distance": 1600,
+    "notes": [
+      "Distances, récupérations et intensité à adapter à ton niveau.",
+      "Le corps de séance peut se faire deux fois pour monter autour de 2 200 m."
+    ],
+    "blocs": [
+      {
+        "titre": "Échauffement",
+        "volume": "1000 m",
+        "lignes": [
+          { "niveau": 1, "texte": "4 × 150 :" },
+          { "niveau": 2, "texte": "1er et 3e : 100 crawl, 50 dos" },
+          { "niveau": 2, "texte": "2e et 4e : 100 crawl, 50 brasse" },
+          { "niveau": 1, "texte": "4 × 100 avec palmes : 25 en respirant le moins possible, 25 jambes dos" }
+        ]
+      },
+      {
+        "titre": "Corps",
+        "volume": "600 m",
+        "lignes": [
+          { "niveau": 1, "texte": "4 × 50 :" },
+          { "niveau": 2, "texte": "1er et 3e : 15 vite, 35 lent" },
+          { "niveau": 2, "texte": "2e et 4e : 25 vite, 25 lent" },
+          { "niveau": 1, "texte": "100 : 2 × (25 éducatif, 25 crawl)" },
+          { "niveau": 1, "texte": "4 × 50 avec palmes :" },
+          { "niveau": 2, "texte": "1er et 3e : 25 vite, 25 lent" },
+          { "niveau": 2, "texte": "2e et 4e : 50 vite" },
+          { "niveau": 1, "texte": "100 : 2 × (25 éducatif, 25 crawl)" }
+        ]
+      }
+    ],
+    "objectifs": ["Vitesse / sprint", "Jambes", "Instagram"],
+    "materiel": ["Palmes"],
+    "nages": { "crawl": 75, "dos": 19, "brasse": 6 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "laauura_dem", "url": "https://www.instagram.com/p/DYrsPkYswo2/" }
+  },
+  {
+    "id": "1004",
+    "numero": 1004,
+    "titre": "Souffle, pull plaquettes et jambes à fond",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "2500 à 3000 m",
+    "distance": 2800,
+    "notes": ["Annoncée à 3 000 m par l'auteur ; le détail ci-dessous fait 2 800 m."],
+    "blocs": [
+      {
+        "titre": "Échauffement",
+        "volume": "800 m",
+        "lignes": [{ "niveau": 1, "texte": "800 au choix : variations de nage, jambes, matériel, éducatifs" }]
+      },
+      {
+        "titre": "Série 1",
+        "volume": "900 m",
+        "lignes": [
+          { "niveau": 1, "texte": "3 × 300 crawl allure facile, 45 s de récup" },
+          { "niveau": 2, "texte": "respirer tous les 3 à 5 mouvements : facile pour la nage, dur pour le souffle" }
+        ]
+      },
+      {
+        "titre": "Récupération",
+        "volume": "100 m",
+        "lignes": [{ "niveau": 1, "texte": "100 souple" }]
+      },
+      {
+        "titre": "Série 2",
+        "volume": "500 m",
+        "lignes": [{ "niveau": 1, "texte": "10 × 50 crawl pull-buoy et plaquettes, allure moyenne, 20 s de récup" }]
+      },
+      {
+        "titre": "Récupération",
+        "volume": "100 m",
+        "lignes": [{ "niveau": 1, "texte": "100 souple" }]
+      },
+      {
+        "titre": "Jambes",
+        "volume": "200 m",
+        "lignes": [{ "niveau": 1, "texte": "8 × 25 battements à fond, 30 s de récup" }]
+      },
+      {
+        "titre": "Retour au calme",
+        "volume": "200 m",
+        "lignes": [{ "niveau": 1, "texte": "200 au choix, tranquille" }]
+      }
+    ],
+    "objectifs": ["Endurance", "Jambes", "Instagram"],
+    "materiel": ["Pull-buoy", "Plaquettes"],
+    "nages": { "crawl": 100 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "basidream", "url": "https://www.instagram.com/p/DTkW_eVCNEl/" }
+  },
+  {
+    "id": "1005",
+    "numero": 1005,
+    "titre": "Changements d'allure",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "2000 à 2500 m",
+    "distance": 2000,
+    "notes": [
+      "But : passer d'une allure élevée à une allure moyenne sans redescendre à une allure très lente pour récupérer."
+    ],
+    "blocs": [
+      {
+        "titre": "Échauffement",
+        "volume": "500 m",
+        "lignes": [{ "niveau": 1, "texte": "500 au choix" }]
+      },
+      {
+        "titre": "Corps",
+        "volume": "4 × 300 m",
+        "lignes": [
+          { "niveau": 1, "texte": "300 : 6 × (25 progressif, 25 allure moyenne)" },
+          { "niveau": 1, "texte": "300 : 2 × (100 allure moyenne, 50 allure appuyée)" },
+          { "niveau": 1, "texte": "300 : 50 progressif, 50 lent, 50 moyen, 50 lent, 50 moyen, 50 appuyé" },
+          { "niveau": 1, "texte": "300 : 100 à fond, 100 allure moyenne, 100 en relançant comme en fin de course" }
+        ]
+      },
+      {
+        "titre": "Retour au calme",
+        "volume": "300 m",
+        "lignes": [{ "niveau": 1, "texte": "300 souple avec palmes" }]
+      }
+    ],
+    "objectifs": ["Allure course", "Vitesse / sprint", "Instagram"],
+    "materiel": ["Palmes"],
+    "nages": { "crawl": 100 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "basidream", "url": "https://www.instagram.com/p/DgW7vRsIZUT/" }
+  },
+  {
+    "id": "1006",
+    "numero": 1006,
+    "titre": "Crawl : technique et vitesse (version courte)",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "Moins de 1500 m",
+    "distance": 1000,
+    "notes": ["Zones d'intensité : de 1 (très facile) à 5 (sprint)."],
+    "blocs": [
+      {
+        "titre": "Échauffement",
+        "volume": "300 m",
+        "lignes": [
+          { "niveau": 1, "texte": "100 crawl souple" },
+          { "niveau": 1, "texte": "100 dos" },
+          { "niveau": 1, "texte": "4 × 25 éducatifs : rattrapé, battements, allongé, crawl complet" }
+        ]
+      },
+      {
+        "titre": "Technique",
+        "volume": "200 m",
+        "lignes": [
+          { "niveau": 1, "texte": "4 × 50 éducatifs :" },
+          { "niveau": 2, "texte": "1 : rattrapé avec planche" },
+          { "niveau": 2, "texte": "2 : poussée sous-marine" },
+          { "niveau": 2, "texte": "3 : retour coude haut" },
+          { "niveau": 2, "texte": "4 : nage complète en allongeant" }
+        ]
+      },
+      {
+        "titre": "Corps",
+        "volume": "400 m",
+        "lignes": [
+          { "niveau": 1, "texte": "2 × 100 zone 3, 30 s de récup" },
+          { "niveau": 1, "texte": "4 × 50 sprint zone 5, 20 s de récup" }
+        ]
+      },
+      {
+        "titre": "Récupération",
+        "volume": "100 m",
+        "lignes": [{ "niveau": 1, "texte": "100 crawl souple ou dos à deux bras" }]
+      }
+    ],
+    "objectifs": ["Technique", "Vitesse / sprint", "Instagram"],
+    "materiel": ["Planche"],
+    "nages": { "crawl": 85, "dos": 15 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "_nagerpassion.com_", "url": "https://www.instagram.com/p/DMzkZKPoxhO/" }
+  },
+  {
+    "id": "1007",
+    "numero": 1007,
+    "titre": "Crawl : technique et vitesse (version moyenne)",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "2000 à 2500 m",
+    "distance": 2000,
+    "notes": ["Zones d'intensité : de 1 (très facile) à 5 (sprint)."],
+    "blocs": [
+      {
+        "titre": "Échauffement",
+        "volume": "400 m",
+        "lignes": [
+          { "niveau": 1, "texte": "200 crawl souple" },
+          { "niveau": 1, "texte": "2 × 50 battements avec planche" },
+          { "niveau": 1, "texte": "2 × 50 éducatifs : doigts qui frottent, semi-rattrapé" }
+        ]
+      },
+      {
+        "titre": "Technique",
+        "volume": "400 m",
+        "lignes": [{ "niveau": 1, "texte": "8 × 50 éducatifs variés : battements avec tuba, roulis, poussée, bras devant" }]
+      },
+      {
+        "titre": "Corps",
+        "volume": "1000 m",
+        "lignes": [
+          { "niveau": 1, "texte": "4 × 200 crawl zone 3, 30 s de récup" },
+          { "niveau": 1, "texte": "4 × 50 sprint zone 5, 20 s de récup" }
+        ]
+      },
+      {
+        "titre": "Récupération",
+        "volume": "200 m",
+        "lignes": [{ "niveau": 1, "texte": "200 dos et crawl relâché" }]
+      }
+    ],
+    "objectifs": ["Technique", "Vitesse / sprint", "Instagram"],
+    "materiel": ["Planche", "Tuba"],
+    "nages": { "crawl": 95, "dos": 5 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "_nagerpassion.com_", "url": "https://www.instagram.com/p/DMzkZKPoxhO/" }
+  },
+  {
+    "id": "1008",
+    "numero": 1008,
+    "titre": "Crawl : technique et vitesse (version longue)",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "3500 à 4000 m",
+    "distance": 3600,
+    "notes": [
+      "Annoncée à 3 000 m par l'auteur ; le détail ci-dessous fait 3 600 m.",
+      "Zones d'intensité : de 1 (très facile) à 5 (sprint)."
+    ],
+    "blocs": [
+      {
+        "titre": "Échauffement",
+        "volume": "800 m",
+        "lignes": [
+          { "niveau": 1, "texte": "200 crawl souple" },
+          { "niveau": 1, "texte": "4 × 50 battements avec planche" },
+          { "niveau": 1, "texte": "4 × 50 éducatifs crawl" },
+          { "niveau": 1, "texte": "200 crawl et dos en alternance" }
+        ]
+      },
+      {
+        "titre": "Technique",
+        "volume": "600 m",
+        "lignes": [
+          {
+            "niveau": 1,
+            "texte": "6 × 100 éducatifs : doigts qui frottent, semi-rattrapé, roulis, battements bras devant, poussée, nage complète"
+          }
+        ]
+      },
+      {
+        "titre": "Corps",
+        "volume": "1800 m",
+        "lignes": [
+          { "niveau": 1, "texte": "4 × 200 crawl zone 3, 30 s de récup" },
+          { "niveau": 1, "texte": "8 × 50 sprint, 20 s de récup" },
+          { "niveau": 1, "texte": "4 × 100 progressifs, de la zone 1 à la zone 4" },
+          { "niveau": 1, "texte": "200 éducatif et nage complète" }
+        ]
+      },
+      {
+        "titre": "Récupération",
+        "volume": "400 m",
+        "lignes": [
+          { "niveau": 1, "texte": "200 dos" },
+          { "niveau": 1, "texte": "200 crawl relâché, respiration tous les 3, 5 puis 7 temps" }
+        ]
+      }
+    ],
+    "objectifs": ["Technique", "Vitesse / sprint", "Instagram"],
+    "materiel": ["Planche"],
+    "nages": { "crawl": 92, "dos": 8 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "_nagerpassion.com_", "url": "https://www.instagram.com/p/DMzkZKPoxhO/" }
+  },
+  {
+    "id": "1009",
+    "numero": 1009,
+    "titre": "Technique et seuil",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "1500 à 2000 m",
+    "distance": 1800,
+    "notes": ["Échauffement au choix, non compté dans le total."],
+    "blocs": [
+      { "titre": "Échauffement", "volume": "Au choix", "lignes": [] },
+      {
+        "titre": "Corps",
+        "volume": "1800 m",
+        "lignes": [
+          { "niveau": 1, "texte": "200 technique" },
+          { "niveau": 1, "texte": "400 nage souple" },
+          { "niveau": 1, "texte": "200 technique" },
+          { "niveau": 1, "texte": "2 × 200 tempo" },
+          { "niveau": 1, "texte": "200 technique" },
+          { "niveau": 1, "texte": "4 × 100 au seuil" }
+        ]
+      }
+    ],
+    "objectifs": ["Technique", "Seuil / lactique", "Instagram"],
+    "materiel": [],
+    "nages": { "crawl": 100 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "mathistri_", "url": "https://www.instagram.com/p/DgVoInUtcrF/" }
+  },
+  {
+    "id": "1010",
+    "numero": 1010,
+    "titre": "Vitesse sur 50 m",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "2000 à 2500 m",
+    "distance": 2000,
+    "notes": ["Échauffement au choix, non compté dans le total."],
+    "blocs": [
+      { "titre": "Échauffement", "volume": "Au choix", "lignes": [] },
+      {
+        "titre": "Corps",
+        "volume": "2000 m",
+        "lignes": [
+          { "niveau": 1, "texte": "16 × 50, 5 s de récup, 1 sur 4 rapide" },
+          { "niveau": 1, "texte": "12 × 50, 10 s de récup, 1 sur 3 rapide" },
+          { "niveau": 1, "texte": "8 × 50, 15 s de récup, 1 sur 2 rapide" },
+          { "niveau": 1, "texte": "4 × 50, 20 s de récup, tous rapides" }
+        ]
+      }
+    ],
+    "objectifs": ["Vitesse / sprint", "Instagram"],
+    "materiel": [],
+    "nages": { "crawl": 100 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "mathistri_", "url": "https://www.instagram.com/p/DgVoInUtcrF/" }
+  },
+  {
+    "id": "1011",
+    "numero": 1011,
+    "titre": "Endurance 100 et pull plaquettes",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "2000 à 2500 m",
+    "distance": 2000,
+    "notes": ["Échauffement au choix, non compté dans le total."],
+    "blocs": [
+      { "titre": "Échauffement", "volume": "Au choix", "lignes": [] },
+      {
+        "titre": "Corps",
+        "volume": "2000 m",
+        "lignes": [
+          { "niveau": 1, "texte": "10 × 100, 10 s de récup au plus" },
+          { "niveau": 1, "texte": "5 × 200 pull-buoy et plaquettes, 20 s de récup" }
+        ]
+      }
+    ],
+    "objectifs": ["Endurance", "Instagram"],
+    "materiel": ["Pull-buoy", "Plaquettes"],
+    "nages": { "crawl": 100 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "mathistri_", "url": "https://www.instagram.com/p/DgVoInUtcrF/" }
+  },
+  {
+    "id": "1012",
+    "numero": 1012,
+    "titre": "Pyramide de Noël",
+    "niveau": "Masters (adultes)",
+    "niveauIndex": 4,
+    "niveauSlug": "masters-adultes",
+    "tranche": "3000 à 3500 m",
+    "distance": 3350,
+    "notes": ["Une répétition de plus à chaque série : 1 × 100, 2 × 75, 3 × 50… jusqu'à 9 × 100."],
+    "blocs": [
+      {
+        "titre": "Échauffement",
+        "volume": "300 m",
+        "lignes": [{ "niveau": 1, "texte": "300 au choix" }]
+      },
+      {
+        "titre": "Corps",
+        "volume": "2900 m",
+        "lignes": [
+          { "niveau": 1, "texte": "100 facile" },
+          { "niveau": 1, "texte": "2 × 75 pull-buoy" },
+          { "niveau": 1, "texte": "3 × 50, départ toutes les 1'50" },
+          { "niveau": 1, "texte": "4 × 25 sprint" },
+          { "niveau": 1, "texte": "5 × 100, départ toutes les 1'55" },
+          { "niveau": 1, "texte": "6 × 75 pull-buoy" },
+          { "niveau": 1, "texte": "7 × 50, départ toutes les 1'50" },
+          { "niveau": 1, "texte": "8 × 25 jambes" },
+          { "niveau": 1, "texte": "9 × 100 crawl avec palmes" }
+        ]
+      },
+      {
+        "titre": "Retour au calme",
+        "volume": "150 m",
+        "lignes": [{ "niveau": 1, "texte": "75, 50 puis 25 souple" }]
+      }
+    ],
+    "objectifs": ["Endurance", "Vitesse / sprint", "Instagram"],
+    "materiel": ["Pull-buoy", "Palmes"],
+    "nages": { "crawl": 100 },
+    "nagePrincipale": "Crawl",
+    "source": { "compte": "nicole_ironmom", "url": "https://www.instagram.com/p/DgxpBdGT0H5/" }
+  }
+]

@@ -6,7 +6,7 @@ import { ambianceActuelle, suivreAmbiance } from "./ambiance";
 // ---------- Icônes (SVG dessinés, un seul trait) ----------
 
 const svg = (path: string, size = 20) =>
-  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+  `<svg viewBox="0 0 24 24" width="${size / 16}rem" height="${size / 16}rem" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 
 const ICONE_CROIX = svg(`<path d="M6 6l12 12M18 6L6 18"/>`, 18);
 const ICONE_LOUPE = svg(`<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>`, 18);

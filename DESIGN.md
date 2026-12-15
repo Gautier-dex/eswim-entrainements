@@ -30,6 +30,8 @@ Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jo
 
 Organisation reprise des grands sites de catalogue (Airbnb pour les catégories et la fenêtre de filtres, les applis de sport pour les pastilles et les cartes de séance).
 
+- **Échelle** : sur ordinateur, tout est dessiné à 75 %, comme avec le zoom du navigateur à 75 % (demande du club). Les tailles sont en rem ; le texte de base fait 16 px jusqu’à 1024 px de large, puis descend jusqu’à 12 px à 1280 px et au-delà. Les lignes d’eau de la piscine suivent la même échelle. Sur téléphone et tablette, rien ne change. Le zoom du navigateur s’ajoute par-dessus pour qui veut plus grand.
+
 - **Barre du haut** (collante, verre bleu nuit sur la piscine) : logo du club à gauche (le requin ESWIM, détouré, `public/logo-eswim.webp`, qui sert aussi d'icône d'onglet), recherche au centre, bouton « Espace entraîneurs » à droite (une fenêtre explique que la connexion n'est pas encore ouverte).
 - **Panneau du catalogue** : un seul panneau clair (blanc légèrement translucide), de la largeur des cartes, posé sur l'eau. Il contient le titre « Entraînements » en bleu marine, la rangée des catégories, puis les pastilles, le nombre de séances et le tri. La piscine reste visible autour et entre les cartes ; aucune bande ne traverse toute la largeur de l'écran.
 - **Rangée de catégories** : une icône par objectif (Toutes, Endurance, Vitesse, Technique…). Un seul objectif à la fois. Le bouton « Filtres » est au bout. Quand on descend, seule cette rangée reste collée sous la barre du haut, en onglet aux coins arrondis.

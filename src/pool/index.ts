@@ -52,8 +52,10 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
   const geometrie = (): Geometrie => {
     const width = hote.clientWidth;
     const height = hote.clientHeight;
-    // dix lignes d'eau de 2,5 m, et de chaque côté une plage d'environ 2,3 m pour les plots et le matériel
-    const laneH = Math.round(Math.max(68, Math.min(150, width / 11.8)));
+    // dix lignes d'eau de 2,5 m, et de chaque côté une plage d'environ 2,3 m pour les plots et le matériel ;
+    // sur ordinateur la page est dessinée à 75 % (taille du texte de base, voir style.css) : la piscine aussi
+    const echelle = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+    const laneH = Math.round(Math.max(68 * echelle, Math.min(150 * echelle, width / 11.8)));
     const wall = Math.round(Math.min(laneH * 0.92, width * 0.13));
     let lanes = Math.ceil(height / laneH) + 1;
     let top = Math.round((height - lanes * laneH) / 2);

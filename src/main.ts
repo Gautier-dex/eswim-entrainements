@@ -51,6 +51,7 @@ const CATEGORIES: { val: string; label: string; icone: string }[] = [
   { val: "Seuil / lactique", label: "Seuil", icone: svg(`<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.8 1.2 2.8 2.5 3 0-3-.5-5.5 0-8z"/>`, 24) },
   { val: "Affûtage", label: "Affûtage", icone: svg(`<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 13v4M8.5 20h7M10 17h4"/>`, 24) },
   { val: "Récupération", label: "Récupération", icone: svg(`<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l7-7"/>`, 24) },
+  { val: "Instagram", label: "Instagram", icone: svg(`<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="0.6"/>`, 24) },
 ];
 
 /** Tranches de distance : 364 séances sur 381 font entre 3 000 et 4 500 m. */
@@ -192,6 +193,7 @@ function construireIndex() {
       s.titre,
       s.notes.join(" "),
       s.materielTexte ?? "",
+      s.source ? `instagram ${s.source.compte}` : "",
       ...s.blocs.map((b) => b.titre + " " + b.lignes.map((l) => l.texte).join(" ")),
     ].join(" ");
     index.set(s.id, norm(texte));
@@ -318,7 +320,8 @@ function rendreSquelette() {
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
         <p class="footnote">
-          Séances traduites de la série « Daily Swim Coach Workout » de SwimSwam. La plupart sont écrites pour un
+          Séances traduites de la série « Daily Swim Coach Workout » de SwimSwam, plus quelques séances reprises
+          d'Instagram (catégorie Instagram, avec le lien vers chaque publication). La plupart sont écrites pour un
           bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance en plus.
           Les objectifs, la nage principale et le matériel sont calculés automatiquement et peuvent se tromper.
         </p>
@@ -564,6 +567,11 @@ function rendreDetail(s: Seance) {
             : ""
         }
         ${s.notes.map((n) => `<p class="sheet-note">${esc(n)}</p>`).join("")}
+        ${
+          s.source
+            ? `<p class="sheet-note"><b>Source :</b> publiée par <a href="${esc(s.source.url)}" target="_blank" rel="noopener">@${esc(s.source.compte)} sur Instagram</a>.</p>`
+            : ""
+        }
 
         <div class="blocs">
           ${s.blocs
@@ -825,6 +833,9 @@ async function demarrer() {
     const r = await fetch(`${import.meta.env.BASE_URL}data/seances.json`);
     if (!r.ok) throw new Error(String(r.status));
     seances = await r.json();
+    // Les séances d'Instagram sont dans un fichier à part, que l'import du Word ne réécrit pas.
+    const ri = await fetch(`${import.meta.env.BASE_URL}data/seances-instagram.json`).catch(() => null);
+    if (ri?.ok) seances.push(...((await ri.json()) as Seance[]));
   } catch {
     document.getElementById("liste")!.innerHTML =
       `<li class="empty"><p class="empty-title">Les séances n'ont pas pu être chargées.</p><p>Recharge la page.</p></li>`;

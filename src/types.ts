@@ -26,4 +26,6 @@ export interface Seance {
   materiel: string[];
   nages: Record<string, number>;
   nagePrincipale: string;
+  /** Séance reprise d'une publication Instagram : le compte et le lien vers la publication. */
+  source?: { compte: string; url: string };
 }

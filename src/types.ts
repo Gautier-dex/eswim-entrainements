@@ -29,3 +29,17 @@ export interface Seance {
   /** Séance reprise d'ailleurs : l'auteur et le lien. Sans `site`, c'est une publication Instagram. */
   source?: { compte: string; url: string; site?: string };
 }
+
+/** Une version raccourcie d'une séance (vers 2 000 m ou vers 1 000 m) : elle remplace ces champs de l'originale. */
+export interface VersionSeance {
+  /** Seulement quand le titre de l'originale n'est plus vrai (« 20 × 50 » devenu 12 × 50). */
+  titre?: string;
+  distance: number;
+  notes: string[];
+  blocs: Bloc[];
+  materiel: string[];
+  nages: Record<string, number>;
+}
+
+/** `public/data/versions.json` : pour chaque id de séance, ses versions courtes. */
+export type Versions = Record<string, { "2000"?: VersionSeance; "1000"?: VersionSeance }>;

@@ -10,10 +10,17 @@
 // des deux mains : le nageur ramène les genoux, pivote sur le côté, un bras repasse par-dessus
 // l'eau, l'autre par-dessous, puis il pousse sur le côté et se remet sur le ventre.
 //
+// La piscine a ses plages (voir plage.ts). De temps en temps, un nageur sort par le mur : mains sur le bord,
+// il se hisse, pose un genou, se relève et s'en va par l'allée en laissant des traces de pas mouillées.
+// D'autres arrivent par l'allée, montent sur un plot, attendent que la ligne soit libre, se mettent
+// en position et plongent.
+//
 // Repère du corps, en longueurs de nageur (S) : x vers la tête, y sur le côté, z vers le dos.
 
+import { Plages, allee, pxm, xEau, yLigne, PLOT_AVANCE, type Cote } from "./plage";
+
 type Nage = "crawl" | "dos" | "brasse" | "papillon";
-type Etat = "nage" | "culbute" | "touche" | "coulee";
+type Etat = "nage" | "culbute" | "touche" | "coulee" | "sortie" | "marche" | "plot" | "plongeon";
 type V3 = [number, number, number];
 type RGB = [number, number, number];
 /** Point de passage d'une main : moment du cycle (0 à 1), puis x, y, z dans le repère du corps. */
@@ -106,6 +113,26 @@ interface Nageur {
   ix: CanvasRenderingContext2D;
   sil: HTMLCanvasElement;
   sx: CanvasRenderingContext2D;
+  // hors de l'eau
+  cote: Cote; // plage où il marche, ou mur par lequel il sort
+  chemin: [number, number][]; // marche : points de passage
+  apres: "plot" | "partir"; // au bout du chemin : monter sur le plot, ou sortir de l'écran
+  sol: number; // hauteur du sol sous ses pieds, au-dessus de l'eau (en S)
+  amp: number; // amplitude de la marche (0 à l'arrêt)
+  pret: number; // sur le plot : temps depuis « à vos marques » (-1 : il attend)
+  mouille: number; // pas mouillés qu'il lui reste à laisser
+  sortira: boolean; // sortira de l'eau au bout de cette longueur
+  partant: boolean; // il sort de l'eau et s'en va
+  parti: boolean;
+}
+
+interface Trace {
+  x: number;
+  y: number;
+  ang: number;
+  vie: number;
+  max: number;
+  force: number;
 }
 
 interface Ecume {
@@ -141,6 +168,46 @@ const DUREE_CULBUTE = 1; // s
 const DECLENCHE_TOUCHE = 0.75; // brasse et papillon : distance où l'on allonge les bras vers le mur
 const DUREE_TOUCHE = 1.25; // s
 
+const CHANCE_SORTIE = 0.07; // à chaque longueur, la chance de sortir de l'eau au bout
+const DUREE_SORTIE = 2.8; // s
+const DUREE_MARQUES = 0.75; // s, de debout sur le plot à la position de départ
+const DUREE_PLONGEON = 1.1; // s
+const SOL = 0.03; // hauteur de la plage au-dessus de l'eau (en S)
+const HAUT_PLOT = 0.42; // hauteur du dessus du plot (en S)
+const DEBOUT = 0.62; // hauteur du centre du corps au-dessus du sol, debout
+const MARCHE = 0.72; // vitesse de marche (S/s)
+const B_PLOT = -0.22; // où l'on se tient sur le plot, par rapport au bord de l'eau (en S, positif vers l'eau)
+
+// Sortie par le mur : t, distance au mur (a, en S, positive sur la plage), hauteur du centre, tangage,
+// puis la jambe droite (flexion de hanche, de genou) et la gauche. La première distance est celle d'arrivée.
+const SORTIE = [
+  [0, -0.75, 0, 0, 0.05, 0.25, 0.05, 0.25],
+  [0.2, -0.62, 0, -0.08, 0.1, 0.3, 0.1, 0.3],
+  [0.45, -0.3, 0.2, -1.1, 0.12, 0.35, 0.08, 0.3],
+  [0.66, 0, 0.33, -0.8, 1.6, 2.3, 0.35, 0.55],
+  [0.84, 0.24, 0.5, -1.25, 0.8, 1.1, 0.45, 0.6],
+  [1, 0.36, SOL + DEBOUT, -1.5, 0.04, 0.08, 0.04, 0.08],
+];
+
+// « À vos marques » sur le plot : avancement, position (b, en S, vers l'eau), hauteur au-dessus du plot, tangage, jambes.
+// En position, le dos est à plat, la tête plus bas que les hanches et les épaules au-dessus de l'eau :
+// la jambe droite devant (genou replié vers la poitrine, pied au bord du plot), la gauche derrière, sur la cale.
+const MARQUES = [
+  [0, B_PLOT, DEBOUT, -1.5, 0.04, 0.08, 0.04, 0.08],
+  [0.5, -0.09, 0.48, -0.55, 1.5, 0.7, 0.9, 0.6],
+  [1, 0.07, 0.31, 0.35, 2.5, 0.6, 1.5, 0.6],
+];
+
+// Le plongeon : t, position (b), hauteur du centre, tangage, jambes, puis les bras (0 : mains au plot, 1 : en flèche).
+const PLONGEON = [
+  [0, 0.07, HAUT_PLOT + 0.31, 0.35, 2.5, 0.6, 1.5, 0.6, 0],
+  [0.16, 0.3, HAUT_PLOT + 0.4, 0.1, 1.1, 0.35, 0.7, 0.4, 0.55],
+  [0.32, 0.6, HAUT_PLOT + 0.42, -0.08, 0.05, 0.05, 0.1, 0.1, 1],
+  [0.55, 1.08, HAUT_PLOT + 0.18, 0.28, 0, 0, 0, 0, 1],
+  [0.78, 1.58, 0, 0.58, 0, 0, 0, 0, 1],
+  [1, 1.98, -0.3, 0.12, 0.05, 0.05, 0.05, 0.05, 1],
+];
+
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -151,8 +218,23 @@ const lisse = (a: number, b: number, x: number) => {
 };
 const bosse = (a: number, b: number, x: number) => (x <= a || x >= b ? 0 : Math.sin((Math.PI * (x - a)) / (b - a)));
 const lerp3 = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-const couleur = (c: RGB) => `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
 const rgb = (hex: string): RGB => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as RGB;
+const dansLEau = (n: Nageur) => n.etat === "nage" || n.etat === "culbute" || n.etat === "touche" || n.etat === "coulee";
+/** Angle ramené entre -π et π. */
+const angle = (a: number) => ((((a + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
+
+/** Valeurs d'une suite de poses clés (première colonne : le temps), lissées par une spline de Catmull-Rom. */
+function courbe(tab: number[][], t: number): number[] {
+  const n = tab.length;
+  let i = 0;
+  while (i < n - 2 && t > tab[i + 1][0]) i++;
+  const a = tab[i], b = tab[i + 1], p0 = tab[Math.max(0, i - 1)], p3 = tab[Math.min(n - 1, i + 2)];
+  const u = clamp01((t - a[0]) / (b[0] - a[0]));
+  const u2 = u * u, u3 = u2 * u;
+  return a.map((v1, c) =>
+    c === 0 ? t : 0.5 * (2 * v1 + (b[c] - p0[c]) * u + (2 * p0[c] - 5 * v1 + 4 * b[c] - p3[c]) * u2 + (3 * v1 - p0[c] - 3 * b[c] + p3[c]) * u3),
+  );
+}
 
 // ---------- Trajets des mains, un cycle de bras (y est donné pour le bras droit, s = 1) ----------
 
@@ -294,6 +376,9 @@ function jambe(s: number, alpha: number, beta: number, ecartCuisse: number, ecar
   return [genou, cheville, orteil];
 }
 
+/** Rotation de cheville qui garde le pied à plat sur le sol (pointe devant), quel que soit le tangage du corps. */
+const piedAPlat = (alpha: number, beta: number, tangage: number) => alpha - beta - Math.PI - tangage;
+
 function profilBrasse(u: number) {
   // poussée après le ciseau de jambes, petite relance pendant les bras
   const ciseau = Math.exp(-Math.pow((u - 0.68) / 0.12, 2));
@@ -375,6 +460,10 @@ export class Bassin {
   private flotteurs: Record<string, HTMLCanvasElement> = {};
   private dpr = 1;
   private eau: RGB = EAU;
+  private plages = new Plages();
+  private traces: Trace[] = [];
+  private cible = 0; // nombre de nageurs voulus dans l'eau
+  private attente = 0; // s avant qu'un nouveau nageur arrive au plot
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext("2d")!;
@@ -389,13 +478,29 @@ export class Bassin {
     this.S = Math.max(40, Math.min(104, poolW * 0.07, g.laneH * 0.8));
     this.cote = Math.ceil(this.S * 1.9);
     this.preparerFlotteurs();
+    this.plages.preparer(g, dpr, !garderNageurs);
     if (!garderNageurs) this.peupler();
     else for (const n of this.nageurs) this.calques(n);
   }
 
+  /** Repeint les plages (quand la police des numéros des plots est chargée). */
+  repeindrePlages() {
+    if (this.g) this.plages.peindre();
+  }
+
   /** Positions des nageurs (outil de mise au point). */
   positions() {
-    return this.nageurs.map((n) => ({ x: n.x, y: n.y, nage: n.nage, etat: n.etat }));
+    return this.nageurs.map((n) => ({ x: n.x, y: n.y, nage: n.nage, etat: n.etat, lane: n.lane, t: n.t }));
+  }
+
+  /** Mise au point : le prochain nageur qui arrive à un mur sortira de l'eau. */
+  forcerSortie() {
+    for (const n of this.nageurs) if (n.etat === "nage") n.sortira = true;
+  }
+
+  /** Mise au point : un nageur arrive tout de suite au plot. */
+  forcerArrivee() {
+    this.arrivee();
   }
 
   // ---------- Population ----------
@@ -404,6 +509,7 @@ export class Bassin {
     const { lanes, width, wall } = this.g;
     this.nageurs = [];
     this.ecume = [];
+    this.traces = [];
     const poolW = width - 2 * wall;
     for (let k = 0; k < lanes; k++) {
       const r = Math.random();
@@ -411,68 +517,143 @@ export class Bassin {
       const depart = Math.random();
       for (let i = 0; i < combien; i++) {
         // deux nageurs dans une ligne : une demi-longueur d'écart, chacun dans sa nage
-        const nage = pick(NAGES);
         const pos = (depart + i * 0.5) % 1;
         const dir: 1 | -1 = pos < 0.5 ? 1 : -1;
         const u = pos < 0.5 ? pos * 2 : (pos - 0.5) * 2;
         const marge = this.S * 0.7;
         const x = dir === 1 ? wall + marge + u * (poolW - 2 * marge) : width - wall - marge - u * (poolW - 2 * marge);
-        const y = this.yCote(k, dir);
-        const n: Nageur = {
-          lane: k,
-          dir,
-          x,
-          y,
-          cap: dir === 1 ? 0 : Math.PI,
-          nage,
-          vitesse: 0,
-          cadence: 1,
-          phase: Math.random(),
-          etat: "nage",
-          t: 0,
-          xDepart: x,
-          yDepart: y,
-          yCible: y,
-          roulisCulbute: 0,
-          roulisDebut: Math.PI,
-          roulisFin: 0,
-          sens: 1,
-          capDepart: 0,
-          xMur: 0,
-          dDepart: DECLENCHE_TOUCHE,
-          couleeTotal: 1,
-          couleeReste: 0,
-          coups: 0,
-          longueurs: 1,
-          motif: 2,
-          respBras: -1,
-          respire: true,
-          pose: null as unknown as Pose,
-          depuis: null,
-          fondu: 0,
-          fonduDuree: 0.3,
-          rep: { cr: 1, sr: 0, ct: 1, st: 0, ch: 1, sh: 0, zc: 0 },
-          monde: null as unknown as Monde,
-          mainsZ: [0, 0],
-          piedsDehors: false,
-          alpha: 1,
-          peau: rgb(pick(PEAUX)),
-          maillot: rgb(pick(MAILLOTS)),
-          bonnet: rgb(pick(BONNETS)),
-          unePiece: Math.random() < 0.45,
-          img: null as unknown as HTMLCanvasElement,
-          ix: null as unknown as CanvasRenderingContext2D,
-          sil: null as unknown as HTMLCanvasElement,
-          sx: null as unknown as CanvasRenderingContext2D,
-        };
-        this.allure(n, nage);
-        n.pose = this.poseNage(n);
-        this.projeter(n);
-        n.mainsZ = n.monde.mains.map((m) => m[2]);
-        this.calques(n);
+        const n = this.creer(k, dir, x, this.yCote(k, dir), pick(NAGES));
+        n.sortira = Math.random() < CHANCE_SORTIE;
         this.nageurs.push(n);
       }
     }
+    // un nageur de moins au départ : le premier à arriver plongera dans quelques secondes
+    this.cible = this.nageurs.length;
+    if (this.nageurs.length > 1) this.nageurs.splice(Math.floor(Math.random() * this.nageurs.length), 1);
+    this.attente = rand(1.5, 3.5);
+  }
+
+  private creer(lane: number, dir: 1 | -1, x: number, y: number, nage: Nage): Nageur {
+    const n: Nageur = {
+      lane,
+      dir,
+      x,
+      y,
+      cap: dir === 1 ? 0 : Math.PI,
+      nage,
+      vitesse: 0,
+      cadence: 1,
+      phase: Math.random(),
+      etat: "nage",
+      t: 0,
+      xDepart: x,
+      yDepart: y,
+      yCible: y,
+      roulisCulbute: 0,
+      roulisDebut: Math.PI,
+      roulisFin: 0,
+      sens: 1,
+      capDepart: 0,
+      xMur: 0,
+      dDepart: DECLENCHE_TOUCHE,
+      couleeTotal: 1,
+      couleeReste: 0,
+      coups: 0,
+      longueurs: 1,
+      motif: 2,
+      respBras: -1,
+      respire: true,
+      pose: null as unknown as Pose,
+      depuis: null,
+      fondu: 0,
+      fonduDuree: 0.3,
+      rep: { cr: 1, sr: 0, ct: 1, st: 0, ch: 1, sh: 0, zc: 0 },
+      monde: null as unknown as Monde,
+      mainsZ: [0, 0],
+      piedsDehors: false,
+      alpha: 1,
+      peau: rgb(pick(PEAUX)),
+      maillot: rgb(pick(MAILLOTS)),
+      bonnet: rgb(pick(BONNETS)),
+      unePiece: Math.random() < 0.45,
+      img: null as unknown as HTMLCanvasElement,
+      ix: null as unknown as CanvasRenderingContext2D,
+      sil: null as unknown as HTMLCanvasElement,
+      sx: null as unknown as CanvasRenderingContext2D,
+      cote: dir === 1 ? 1 : -1,
+      chemin: [],
+      apres: "partir",
+      sol: SOL,
+      amp: 0,
+      pret: -1,
+      mouille: 0,
+      sortira: false,
+      partant: false,
+      parti: false,
+    };
+    this.allure(n, nage);
+    n.pose = this.poseNage(n);
+    this.projeter(n);
+    n.mainsZ = n.monde.mains.map((m) => m[2]);
+    this.calques(n);
+    return n;
+  }
+
+  /**
+   * Un nouveau nageur arrive par l'allée, du haut ou du bas de l'écran, et va au plot d'une ligne
+   * où il y a peu de monde. Il plongera quand la ligne sera libre.
+   */
+  private arrivee() {
+    const g = this.g, S = this.S, m = pxm(g);
+    const occupee = new Map<number, number>();
+    const plots = new Set<string>();
+    for (const n of this.nageurs) {
+      if (n.partant) continue;
+      occupee.set(n.lane, (occupee.get(n.lane) ?? 0) + 1);
+      if (n.apres === "plot" || n.etat === "plot") plots.add(`${n.cote}:${n.lane}`);
+    }
+    const lignes: number[] = [];
+    for (let k = 0; k < g.lanes; k++) {
+      const y = yLigne(g, k);
+      if (y > g.laneH * 0.6 && y < g.height - g.laneH * 0.6 && (occupee.get(k) ?? 0) < 2) lignes.push(k);
+    }
+    if (!lignes.length) return;
+    const moins = Math.min(...lignes.map((k) => occupee.get(k) ?? 0));
+    const lane = pick(lignes.filter((k) => (occupee.get(k) ?? 0) === moins));
+    let cote: Cote = Math.random() < 0.5 ? -1 : 1;
+    if (plots.has(`${cote}:${lane}`)) cote = (-cote) as Cote;
+    if (plots.has(`${cote}:${lane}`)) return;
+
+    const yL = yLigne(g, lane);
+    const duHaut = yL < g.height / 2;
+    // dans l'allée, on marche à droite
+    const xA = allee(g, cote) + (duHaut ? -1 : 1) * 0.12 * m;
+    const y0 = duHaut ? -0.7 * S : g.height + 0.7 * S;
+    const n = this.creer(lane, (-cote) as 1 | -1, xA, y0, pick(["crawl", "brasse", "papillon"] as Nage[]));
+    n.cote = cote;
+    n.etat = "marche";
+    n.cap = duHaut ? Math.PI / 2 : -Math.PI / 2;
+    n.cadence = 0;
+    n.phase = 0;
+    n.chemin = [
+      [xA, yL],
+      [xEau(g, cote) - cote * B_PLOT * S, yL],
+    ];
+    n.apres = "plot";
+    n.pose = this.poseDebout(n, 0, 0);
+    this.projeter(n);
+    this.nageurs.push(n);
+  }
+
+  /** Personne près du mur dans cette ligne : on peut plonger. */
+  private ligneLibre(n: Nageur) {
+    const xMur = xEau(this.g, n.cote);
+    for (const m of this.nageurs) {
+      if (m === n || m.lane !== n.lane) continue;
+      if (m.etat === "marche" || m.etat === "plot") continue;
+      if (Math.abs(m.x - xMur) < 5 * this.S) return false;
+    }
+    return true;
   }
 
   /** Allure propre à chaque nage : temps pour une longueur, cadence des bras, rythme de respiration. */
@@ -501,7 +682,7 @@ export class Bassin {
   private sillage(n: Nageur, v: number) {
     const S = this.S;
     for (const m of this.nageurs) {
-      if (m === n || m.lane !== n.lane || m.dir !== n.dir) continue;
+      if (m === n || m.lane !== n.lane || m.dir !== n.dir || !dansLEau(m)) continue;
       const ecart = (m.x - n.x) * n.dir;
       if (ecart > 0 && ecart < 3 * S) v = Math.min(v, Math.max(0, (m.vitesse * (ecart - 1.15 * S)) / (0.65 * S)));
     }
@@ -529,10 +710,21 @@ export class Bassin {
   // ---------- Simulation ----------
 
   update(dt: number) {
-    dt = Math.min(dt, 0.05);
+    dt = Math.max(0, Math.min(dt, 0.05));
     const { width, wall } = this.g;
     const poolW = width - 2 * wall;
     const S = this.S;
+
+    // quand quelqu'un est sorti de l'eau, un autre finit par arriver au plot
+    const presents = this.nageurs.filter((n) => !n.partant).length;
+    if (presents < this.cible) {
+      this.attente -= dt;
+      if (this.attente <= 0) {
+        this.arrivee();
+        this.attente = rand(5, 12);
+      }
+    }
+
     for (const n of this.nageurs) {
       const avant = n.phase;
       n.phase = (n.phase + dt * n.cadence) % 1;
@@ -546,8 +738,22 @@ export class Bassin {
         n.x += n.dir * v * dt;
         const reste = n.dir === 1 ? width - wall - n.x : n.x - wall;
         const virageMains = n.nage === "brasse" || n.nage === "papillon";
-        if (virageMains && reste <= DECLENCHE_TOUCHE * S) this.commencerTouche(n, reste);
+        if (n.sortira && reste <= DECLENCHE_TOUCHE * S) {
+          if (this.peutSortir()) this.commencerSortie(n, reste);
+          n.sortira = false;
+        }
+        if (n.etat !== "nage") {
+          // il sort de l'eau
+        } else if (virageMains && reste <= DECLENCHE_TOUCHE * S) this.commencerTouche(n, reste);
         else if (!virageMains && reste <= DECLENCHE * S) this.commencerCulbute(n);
+      } else if (n.etat === "sortie") {
+        this.avancerSortie(n, dt);
+      } else if (n.etat === "marche") {
+        this.avancerMarche(n, dt);
+      } else if (n.etat === "plot") {
+        this.avancerPlot(n, dt);
+      } else if (n.etat === "plongeon") {
+        this.avancerPlongeon(n, dt, poolW);
       } else if (n.etat === "touche") {
         const t0 = n.t;
         n.t = Math.min(1, n.t + dt / DUREE_TOUCHE);
@@ -585,8 +791,7 @@ export class Bassin {
         if (n.couleeReste <= 0 && n.t > 0.6) this.sortieDeCoulee(n);
       }
 
-      let pose =
-        n.etat === "nage" ? this.poseNage(n) : n.etat === "culbute" ? this.poseCulbute(n) : n.etat === "touche" ? this.poseTouche(n) : this.poseCoulee(n);
+      let pose = this.poseActuelle(n);
       if (n.depuis) {
         n.fondu += dt / n.fonduDuree;
         if (n.fondu >= 1) n.depuis = null;
@@ -607,6 +812,187 @@ export class Bassin {
     }
     this.ecume = this.ecume.filter((p) => p.vie < p.max);
     if (this.ecume.length > 900) this.ecume.splice(0, this.ecume.length - 900);
+    for (const p of this.traces) p.vie += dt;
+    this.traces = this.traces.filter((p) => p.vie < p.max);
+    if (this.nageurs.some((n) => n.parti)) this.nageurs = this.nageurs.filter((n) => !n.parti);
+  }
+
+  private poseActuelle(n: Nageur): Pose {
+    switch (n.etat) {
+      case "nage":
+        return this.poseNage(n);
+      case "culbute":
+        return this.poseCulbute(n);
+      case "touche":
+        return this.poseTouche(n);
+      case "coulee":
+        return this.poseCoulee(n);
+      case "sortie":
+        return this.poseSortie(n);
+      case "marche":
+        return this.poseDebout(n, n.phase, n.amp);
+      case "plot":
+        return this.posePlot(n);
+      case "plongeon":
+        return this.posePlongeon(n);
+    }
+  }
+
+  // ---------- Sortir de l'eau, marcher, plonger ----------
+
+  /** Pas plus de deux personnes à la fois qui s'en vont, et toujours du monde dans l'eau. */
+  private peutSortir() {
+    let partants = 0, dedans = 0;
+    for (const n of this.nageurs) {
+      if (n.partant) partants++;
+      else if (dansLEau(n)) dedans++;
+    }
+    return partants < 2 && dedans > 1;
+  }
+
+  private commencerSortie(n: Nageur, reste: number) {
+    const g = this.g;
+    n.etat = "sortie";
+    n.t = 0;
+    n.dDepart = reste / this.S;
+    n.xMur = n.dir === 1 ? g.width - g.wall : g.wall;
+    n.yDepart = n.y;
+    // on sort à côté du plot, du côté de la ligne où l'on nageait
+    const yc = yLigne(g, n.lane);
+    n.yCible = yc + (Math.sign(n.y - yc) || 1) * 0.68 * pxm(g);
+    n.cote = n.dir === 1 ? 1 : -1;
+    n.partant = true;
+    n.depuis = copier(n.pose);
+    n.fondu = 0;
+    n.fonduDuree = n.nage === "dos" ? 0.6 : 0.35;
+  }
+
+  private avancerSortie(n: Nageur, dt: number) {
+    const S = this.S, t0 = n.t;
+    n.t = Math.min(1, n.t + dt / DUREE_SORTIE);
+    const a = courbe(this.tableSortie(n), n.t)[1];
+    n.x = n.xMur + n.dir * a * S;
+    n.y = lerp(n.yDepart, n.yCible, lisse(0, 0.4, n.t));
+    if (t0 < 0.3 && n.t >= 0.3) this.gerbe(n.xMur - n.dir * 0.25 * S, n.y, 9, 0.9); // le corps sort de l'eau
+    if (t0 < 0.62 && n.t >= 0.62) this.gerbe(n.xMur - n.dir * 0.1 * S, n.y, 6, 0.7); // les jambes suivent
+    if (n.t < 1) return;
+    // debout sur la plage : il s'en va par l'allée, vers le bord de l'écran le plus proche
+    const g = this.g, m = pxm(g);
+    const versLeHaut = n.y < g.height / 2;
+    const xA = allee(g, n.cote) + (versLeHaut ? 1 : -1) * 0.12 * m;
+    n.etat = "marche";
+    n.chemin = [
+      [xA, n.y],
+      [xA, versLeHaut ? -0.8 * S : g.height + 0.8 * S],
+    ];
+    n.apres = "partir";
+    n.sol = SOL;
+    n.cadence = 0;
+    n.phase = 0;
+    n.amp = 0;
+    n.mouille = 14;
+    n.depuis = copier(n.pose);
+    n.fondu = 0;
+    n.fonduDuree = 0.3;
+  }
+
+  private tableSortie(n: Nageur) {
+    return SORTIE.map((r, i) => (i === 0 ? [r[0], -n.dDepart, ...r.slice(2)] : r));
+  }
+
+  private avancerMarche(n: Nageur, dt: number) {
+    const S = this.S;
+    const [tx, ty] = n.chemin[0];
+    const dx = tx - n.x, dy = ty - n.y, d = Math.hypot(dx, dy);
+    if (d < 0.03 * S) {
+      n.chemin.shift();
+      if (n.chemin.length) return;
+      if (n.apres === "partir") {
+        n.parti = true;
+        return;
+      }
+      n.etat = "plot";
+      n.t = 0;
+      n.pret = -1;
+      n.depuis = copier(n.pose);
+      n.fondu = 0;
+      n.fonduDuree = 0.4;
+      return;
+    }
+    // on se tourne vers le prochain point, et l'on marche quand on lui fait à peu près face
+    const ecart = angle(Math.atan2(dy, dx) - n.cap);
+    n.cap += Math.max(-5 * dt, Math.min(5 * dt, ecart));
+    const v = MARCHE * S * clamp01(Math.cos(ecart) * 1.3 - 0.3);
+    const pas = Math.min(d, v * dt);
+    n.x += (dx / d) * pas;
+    n.y += (dy / d) * pas;
+    n.amp += (v / (MARCHE * S) - n.amp) * Math.min(1, dt * 6);
+    const avant = n.phase;
+    n.phase = (n.phase + dt * 0.95 * Math.max(n.amp, 0.25)) % 1;
+    n.sol += (SOL - n.sol) * Math.min(1, dt * 8);
+    // les pieds mouillés laissent des traces sur la plage
+    if (n.mouille > 0 && n.amp > 0.3) {
+      for (const [i, u] of [[0, 0.25], [1, 0.75]]) {
+        const passe = avant <= n.phase ? avant < u && u <= n.phase : u > avant || u <= n.phase;
+        if (passe) {
+          const m = n.monde;
+          this.traces.push({
+            x: n.x + (m.chevilles[i][0] + m.orteils[i][0]) / 2,
+            y: n.y + (m.chevilles[i][1] + m.orteils[i][1]) / 2,
+            ang: n.cap,
+            vie: 0,
+            max: rand(7, 10),
+            force: Math.min(1, n.mouille / 8),
+          });
+          n.mouille--;
+        }
+      }
+    }
+  }
+
+  private avancerPlot(n: Nageur, dt: number) {
+    n.t += dt;
+    n.sol += (HAUT_PLOT - n.sol) * Math.min(1, dt * 7);
+    n.cap += angle((n.cote < 0 ? 0 : Math.PI) - n.cap) * Math.min(1, dt * 6);
+    if (n.pret < 0) {
+      // debout sur le plot, il attend que personne ne soit près du mur dans sa ligne
+      if (n.t > 1.4 && this.ligneLibre(n)) n.pret = 0;
+    } else {
+      n.pret += dt;
+      const k = courbe(MARQUES, lisse(0, DUREE_MARQUES, n.pret));
+      n.x = xEau(this.g, n.cote) - n.cote * k[1] * this.S;
+      if (n.pret >= DUREE_MARQUES + 0.5) {
+        n.etat = "plongeon";
+        n.t = 0;
+        n.yDepart = n.y;
+        n.yCible = this.yCote(n.lane, n.dir);
+        n.cap = n.cote < 0 ? 0 : Math.PI;
+      }
+    }
+  }
+
+  private avancerPlongeon(n: Nageur, dt: number, poolW: number) {
+    const S = this.S, t0 = n.t;
+    n.t = Math.min(1, n.t + dt / DUREE_PLONGEON);
+    const v = courbe(PLONGEON, n.t);
+    n.x = xEau(this.g, n.cote) - n.cote * v[1] * S;
+    n.y = lerp(n.yDepart, n.yCible, lisse(0.15, 1, n.t));
+    if (t0 < 0.74 && n.t >= 0.74) {
+      const mn = n.monde.mains;
+      this.gerbe(n.x + (mn[0][0] + mn[1][0]) / 2, n.y + (mn[0][1] + mn[1][1]) / 2, 10, 1.1);
+    }
+    if (t0 < 0.86 && n.t >= 0.86) this.gerbe(n.x, n.y, 16, 1.45);
+    if (n.t < 1) return;
+    // sous l'eau, en flèche : la coulée, comme après un virage
+    n.etat = "coulee";
+    n.t = 0.4;
+    n.roulisDebut = 0;
+    n.roulisFin = 0;
+    n.couleeTotal = n.couleeReste = poolW * rand(0.05, 0.09);
+    this.allure(n, n.nage);
+    n.depuis = copier(n.pose);
+    n.fondu = 0;
+    n.fonduDuree = 0.25;
   }
 
   private compterRespiration(n: Nageur, avant: number) {
@@ -685,6 +1071,7 @@ export class Bassin {
     n.etat = "nage";
     n.phase = 0;
     n.respBras = -1;
+    n.sortira = Math.random() < CHANCE_SORTIE;
     const p = copier(n.pose);
     const base = n.nage === "dos" ? Math.PI : 0;
     p.roulis -= TAU * Math.round((p.roulis - base) / TAU);
@@ -880,7 +1267,135 @@ export class Bassin {
     };
   }
 
+  /** Debout sur la plage ou sur un plot ; amp : 0 à l'arrêt, 1 en marchant. */
+  private poseDebout(n: Nageur, u: number, amp: number): Pose {
+    const tg = -Math.PI / 2 + 0.05 + 0.04 * amp;
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      // le bras balance à l'opposé de la jambe du même côté
+      const phi = TAU * u + (s === 1 ? 0 : Math.PI);
+      const [c, h] = bras(epaule(s), [-0.15, s * 0.17, 0.02 + 0.15 * amp * Math.sin(phi)], [0, s * 0.25, 1]);
+      coudes.push(c);
+      mains.push(h);
+    }
+    const j = this.jambes((s, i) => {
+      const phi = TAU * u + (i ? Math.PI : 0);
+      const a = 0.42 * amp * Math.sin(phi);
+      const b = 0.06 + amp * (0.05 + 0.6 * Math.max(0, Math.cos(phi)) ** 2);
+      return jambe(s, a, b, 0.015, 0.03, piedAPlat(a, b, tg), 0);
+    });
+    return {
+      roulis: 0,
+      tangage: tg,
+      zc: n.sol + DEBOUT - 0.015 * amp * Math.abs(Math.cos(TAU * u)),
+      tete: [0.37, 0, -0.01],
+      teteRoulis: 0,
+      mains,
+      coudes,
+      ...j,
+      ondulation: [0, 0],
+    };
+  }
+
+  /** Sortie par le mur : mains sur le bord, on se hisse, un genou sur la plage, on se relève. */
+  private poseSortie(n: Nageur): Pose {
+    const t = n.t, S = this.S;
+    const [, , zc, tg, aR, bR, aL, bL] = courbe(this.tableSortie(n), t);
+    // les mains se posent juste après la grille, puis plus loin sur la plage pour finir de sortir
+    const aMain = lerp(0.1, 0.36, lisse(0.55, 0.63, t));
+    const zMain = (SOL + 0.015 + 0.1 * bosse(0.55, 0.63, t)) * S;
+    const surBord = lisse(0.1, 0.2, t) * (1 - lisse(0.76, 0.92, t));
+    const lx = -Math.sin(n.cap), ly = Math.cos(n.cap);
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      const bord = this.versCorps(tg, n.cap, zc, [
+        n.xMur + n.dir * aMain * S + s * lx * 0.2 * S - n.x,
+        n.yCible + s * ly * 0.2 * S - n.y,
+        zMain,
+      ]);
+      const libre: V3 = t < 0.5 ? [0.6, s * 0.1, 0.02] : [-0.15, s * 0.17, 0.02];
+      const [c, h] = bras(epaule(s), lerp3(libre, bord, surBord), [0, s * 0.45, 1]);
+      coudes.push(c);
+      mains.push(h);
+    }
+    const plat = lisse(0.8, 1, t);
+    const j = this.jambes((s, i) => {
+      const a = i ? aL : aR, b = i ? bL : bR;
+      return jambe(s, a, b, 0.03, 0.03, lerp(0, piedAPlat(a, b, tg), plat), 0);
+    });
+    return { roulis: 0, tangage: tg, zc, tete: [0.36, 0, -0.01], teteRoulis: 0, mains, coudes, ...j, ondulation: [0, 0] };
+  }
+
+  /** Où vont les mains au départ : elles tiennent l'avant du plot, rapprochées (repère du corps). */
+  private mainAuPlot(n: Nageur, s: number, tg: number, zc: number): V3 {
+    const g = this.g, S = this.S;
+    const xb = xEau(g, n.cote) - n.cote * PLOT_AVANCE * pxm(g);
+    const lx = -Math.sin(n.cap), ly = Math.cos(n.cap);
+    return this.versCorps(tg, n.cap, zc, [xb + s * lx * 0.08 * S - n.x, yLigne(g, n.lane) + s * ly * 0.08 * S - n.y, HAUT_PLOT * S]);
+  }
+
+  /** Sur le plot : debout, puis « à vos marques », penché vers l'eau, un pied devant, un pied sur la cale. */
+  private posePlot(n: Nageur): Pose {
+    const k = n.pret < 0 ? 0 : lisse(0, DUREE_MARQUES, n.pret);
+    const [, , h, tg, aR, bR, aL, bL] = courbe(MARQUES, k);
+    const zc = n.sol + h;
+    const surPlot = lisse(0.3, 0.85, k);
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      const libre: V3 = [-0.15, s * 0.17, 0.02];
+      const cible = surPlot > 0 ? lerp3(libre, this.mainAuPlot(n, s, tg, zc), surPlot) : libre;
+      const [c, hd] = bras(epaule(s), cible, [0, s * 0.35, 1]);
+      coudes.push(c);
+      mains.push(hd);
+    }
+    const j = this.jambes((s, i) => {
+      const a = i ? aL : aR, b = i ? bL : bR;
+      return jambe(s, a, b, 0.02, 0.03, piedAPlat(a, b, tg), 0);
+    });
+    return {
+      roulis: 0,
+      tangage: tg,
+      zc,
+      tete: lerp3([0.37, 0, -0.01], [0.35, 0, -0.04], k),
+      teteRoulis: 0,
+      mains,
+      coudes,
+      ...j,
+      ondulation: [0, 0],
+    };
+  }
+
+  /** Le plongeon : les jambes poussent, les bras partent devant en flèche, on entre dans l'eau tête la première. */
+  private posePlongeon(n: Nageur): Pose {
+    const [t, , zc, tg, aR, bR, aL, bL, br] = courbe(PLONGEON, n.t);
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      const cible = lerp3(this.mainAuPlot(n, s, tg, zc), [0.64, s * 0.03, 0], clamp01(br));
+      const [c, h] = bras(epaule(s), cible, [0, s * 0.5, 0.6]);
+      coudes.push(c);
+      mains.push(h);
+    }
+    const tendu = lisse(0.08, 0.3, t);
+    const j = this.jambes((s, i) => {
+      const a = i ? aL : aR, b = i ? bL : bR;
+      return jambe(s, a, b, 0.02, 0.02, lerp(piedAPlat(a, b, tg), 0, tendu), 0);
+    });
+    return { roulis: 0, tangage: tg, zc, tete: [0.34, 0, -0.04], teteRoulis: 0, mains, coudes, ...j, ondulation: [0, 0] };
+  }
+
   // ---------- Projection : du repère du corps à la piscine vue du dessus ----------
+
+  /**
+   * L'inverse de « vers » : un point de la piscine (px autour du nageur, z en px au-dessus de l'eau)
+   * ramené dans le repère du corps (en S), pour un corps sans roulis.
+   */
+  private versCorps(tangage: number, cap: number, zc: number, w: V3): V3 {
+    const S = this.S;
+    const ch = Math.cos(cap), sh = Math.sin(cap), ct = Math.cos(tangage), st = Math.sin(tangage);
+    const Z = w[2] - zc * S;
+    const x2 = w[0] * ch + w[1] * sh, y1 = -w[0] * sh + w[1] * ch;
+    return [(x2 * ct - Z * st) / S, y1 / S, (x2 * st + Z * ct) / S];
+  }
 
   private vers(r: Repere, v: V3): V3 {
     const S = this.S;
@@ -977,9 +1492,19 @@ export class Bassin {
       if (Math.random() < 0.3) this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
     } else if (n.etat === "touche") {
       if (n.t > 0.6 && Math.random() < 0.25) this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
-    } else if (Math.random() < 0.25) {
-      if (Math.random() < 0.5) this.bulle(px, py);
-      else this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
+    } else if (n.etat === "coulee") {
+      if (Math.random() < 0.25) {
+        if (Math.random() < 0.5) this.bulle(px, py);
+        else this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
+      }
+    } else if (n.etat === "sortie") {
+      // l'eau ruisselle du corps qui sort, contre le mur
+      if (n.t > 0.25 && n.t < 0.8 && Math.random() < dt * 30) {
+        const x = n.xMur - n.dir * rand(0.02, 0.12) * S, y = n.y + rand(-0.18, 0.18) * S;
+        this.ecume.push({ x, y, vx: -n.dir * rand(2, 10), vy: rand(-8, 8), r: rand(1, 2.2) * (S / 80), vie: 0, max: rand(0.5, 1) });
+      }
+    } else if (n.etat === "plongeon" && n.t > 0.8 && Math.random() < 0.4) {
+      this.bulle(n.x + m.tete[0], n.y + m.tete[1]);
     }
   }
 
@@ -1005,7 +1530,8 @@ export class Bassin {
     ctx.clearRect(0, 0, g.width, g.height);
     this.eau = lerp3(EAU, EAU_NUIT, nuit);
 
-    this.dessinerMurs(nuit);
+    this.plages.dessiner(ctx, nuit);
+    this.dessinerTraces();
     for (const n of this.nageurs) this.peindre(n);
     // ombres des nageurs sur le fond (sous les lignes d'eau) : plus courtes quand le nageur est près du fond
     const c = this.cote, S = this.S;
@@ -1024,14 +1550,18 @@ export class Bassin {
     ctx.globalAlpha = 1;
 
     if (nuit > 0) {
-      // la nuit, tout ce qui flotte s'assombrit, sauf près des murs où sont les projecteurs
+      // la nuit, tout ce qui flotte s'assombrit, sauf près des murs où sont les projecteurs ;
+      // sur les plages, les gens restent dans la pénombre
       const grad = ctx.createLinearGradient(0, 0, g.width, 0);
+      const plage = g.wall / g.width;
       const bord = Math.min(0.3, (this.S * 4) / g.width);
       const voile = (a: number) => `rgba(3, 18, 38, ${a * nuit})`;
-      grad.addColorStop(0, voile(0.2));
-      grad.addColorStop(bord, voile(0.5));
-      grad.addColorStop(1 - bord, voile(0.5));
-      grad.addColorStop(1, voile(0.2));
+      grad.addColorStop(0, voile(0.42));
+      grad.addColorStop(plage, voile(0.2));
+      grad.addColorStop(Math.min(0.5, plage + bord), voile(0.5));
+      grad.addColorStop(Math.max(0.5, 1 - plage - bord), voile(0.5));
+      grad.addColorStop(1 - plage, voile(0.2));
+      grad.addColorStop(1, voile(0.42));
       ctx.globalCompositeOperation = "source-atop";
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, g.width, g.height);
@@ -1039,18 +1569,15 @@ export class Bassin {
     }
   }
 
-  private dessinerMurs(nuit: number) {
-    const { ctx, g } = this;
-    // la plage de la piscine : claire le jour, sombre la nuit avec le bord éclairé par l'eau
-    const dehors = couleur(lerp3(rgb("#f4f8f8"), rgb("#14273a"), nuit));
-    const bord = couleur(lerp3(rgb("#9cc6cf"), rgb("#2a6077"), nuit));
-    for (const x of [0, g.width - g.wall]) {
-      const grad = ctx.createLinearGradient(x, 0, x + g.wall, 0);
-      const versBassin = x === 0;
-      grad.addColorStop(0, versBassin ? dehors : bord);
-      grad.addColorStop(1, versBassin ? bord : dehors);
-      ctx.fillStyle = grad;
-      ctx.fillRect(x, 0, g.wall, g.height);
+  /** Les traces de pas mouillées sur la plage, qui sèchent en quelques secondes. */
+  private dessinerTraces() {
+    const { ctx } = this, S = this.S;
+    for (const p of this.traces) {
+      const a = (1 - p.vie / p.max) * p.force;
+      ctx.fillStyle = `rgba(52, 92, 110, ${(0.3 * a).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, S * 0.065, S * 0.026, p.ang, 0, TAU);
+      ctx.fill();
     }
   }
 
@@ -1259,10 +1786,18 @@ export class Bassin {
     c.fill();
 
     // maillot : short de bain, ou maillot une pièce qui laisse les épaules nues
+    const haut = n.unePiece ? 0.13 : -0.08;
     c.fillStyle = this.teinte(n.maillot, z);
     c.beginPath();
-    this.ruban(c, n, -0.28, n.unePiece ? 0.13 : -0.08, 1.012);
+    this.ruban(c, n, -0.28, haut, 1.012);
     c.fill();
+    if (m.ex[2] > 0.3) {
+      // debout ou presque : vu d'en haut, le haut du corps cache le maillot
+      c.fillStyle = this.teinte(n.peau, z);
+      c.beginPath();
+      this.ruban(c, n, haut, 0.29);
+      c.fill();
+    }
 
     // de dos, on devine la colonne et les omoplates
     const dos = m.ez[2];

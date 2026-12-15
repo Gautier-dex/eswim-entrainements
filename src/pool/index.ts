@@ -34,8 +34,9 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false): Piscine {
   const geometrie = (): Geometrie => {
     const width = hote.clientWidth;
     const height = hote.clientHeight;
-    const wall = Math.round(Math.max(8, Math.min(18, width * 0.012)));
-    const laneH = Math.round(Math.max(68, Math.min(150, (width - 2 * wall) / 10)));
+    // dix lignes d'eau de 2,5 m, et de chaque côté une plage d'environ 2,3 m pour les plots et le matériel
+    const laneH = Math.round(Math.max(68, Math.min(150, width / 11.8)));
+    const wall = Math.round(Math.min(laneH * 0.92, width * 0.13));
     const lanes = Math.ceil(height / laneH) + 1;
     const top = Math.round((height - lanes * laneH) / 2);
     return { width, height, laneH, top, wall, lanes };
@@ -56,7 +57,8 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false): Piscine {
   let raf = 0;
 
   const image = (now: number) => {
-    const dt = (now - precedent) / 1000;
+    // l'heure d'une image peut précéder de peu celle du démarrage : jamais de pas de temps négatif
+    const dt = Math.max(0, (now - precedent) / 1000);
     precedent = now;
     const t = (now - t0) / 1000;
     if (nuit !== nuitCible) nuit = nuitCible > nuit ? Math.min(nuitCible, nuit + dt / DUREE_FONDU) : Math.max(nuitCible, nuit - dt / DUREE_FONDU);
@@ -94,6 +96,11 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false): Piscine {
 
   dimensionner();
   if (reduit.matches) dessinerFixe();
+  // les numéros des plots sont écrits dans la police du site : on repeint les plages quand elle est là
+  document.fonts?.ready.then(() => {
+    bassin.repeindrePlages();
+    if (reduit.matches) bassin.draw(3, ambiance());
+  });
   t0 = performance.now();
   demarrer();
 

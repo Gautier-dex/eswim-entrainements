@@ -4,19 +4,22 @@ Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jo
 
 ## Le fond
 
-- La piscine est fixe derrière toute la page (`src/pool/`). Le fond du bassin carrelé, les lignes noires terminées par un T, les reflets de lumière et l'ondulation sont rendus en WebGL (`water.ts`). Les lignes d'eau, les nageurs et l'écume sont dessinés en canvas 2D (`swimmers.ts`).
+- La piscine est fixe derrière toute la page (`src/pool/`). Le fond du bassin carrelé, les lignes noires terminées par un T, les reflets de lumière et l'ondulation sont rendus en WebGL (`water.ts`). Les plages, les lignes d'eau, les nageurs et l'écume sont dessinés en canvas 2D (`plage.ts`, `swimmers.ts`).
 - Les lignes d'eau sont rouges sur les 5 m près des murs, et bleues et blanches au milieu.
 - Les nageurs font des longueurs dans les quatre nages : crawl, dos, brasse et papillon. Chacun garde sa nage 1 à 4 longueurs (au hasard), puis en change au mur pour une autre, tirée au hasard : pas de cycle. Ils nagent à droite de leur ligne, et un nageur plus rapide se cale derrière celui de devant au lieu de le traverser.
 - En crawl et en dos, ils font une vraie culbute au mur : la tête plonge, le corps s'enroule, les jambes passent par-dessus, les pieds se posent au mur. Ils poussent sur le dos, puis se remettent sur le ventre pendant la coulée (les nageurs de dos restent sur le dos).
 - En brasse et en papillon, comme le veut le règlement, ils touchent le mur des deux mains en même temps, ramènent les genoux en pivotant sur le côté (un bras repasse par-dessus l'eau, l'autre par-dessous), puis poussent sur le côté et se remettent sur le ventre.
 - Chaque nageur est un petit squelette en 3D vu du dessus (tronc, tête, bras, jambes). Ce qui est sous l'eau prend la couleur de l'eau, ce qui en sort grossit un peu et projette une ombre plus loin sur le fond.
+- De chaque côté du bassin, une plage d'environ 2,3 m (`plage.ts`) : grille de débordement blanche le long de l'eau, carrelage gris clair, un plot de départ bleu marine numéroté au bout de chaque ligne. À côté de chaque plot, le matériel laissé par les nageurs, tiré au hasard : gourdes, planches, pull-buoys (souvent posés sur la planche), palmes, plaquettes. Il est un peu grossi pour rester lisible. Il est toujours posé du côté du plot par où l'on ne sort pas de l'eau. Derrière, une allée où les gens marchent à droite.
+- De temps en temps (une chance sur 14 à chaque longueur, jamais plus de deux à la fois), un nageur sort par le mur : mains sur le bord, il se hisse, pose un genou, se relève et s'en va par l'allée en laissant des traces de pas mouillées qui sèchent. Un autre arrive alors par l'allée, monte sur un plot d'une ligne peu chargée, attend que personne ne soit près du mur, se met en position (dos à plat, épaules au-dessus de l'eau, un pied sur la cale) et plonge. Le nombre de nageurs reste le même.
+- Sur un écran large, les plages sont entièrement visibles de chaque côté du catalogue ; sur un écran plus étroit, les cartes en cachent la plus grande partie.
 - Si l'utilisateur a demandé à réduire les animations, le fond reste immobile. L'animation s'arrête aussi quand l'onglet est caché.
 
 ## La nuit
 
 - De 18 h à 7 h (heure de l'appareil), le site passe tout seul en mode nuit ; le visiteur ne choisit pas. La règle est dans `src/ambiance.ts` et, pour éviter un flash de jour, recopiée dans `index.html`. Pour vérifier à toute heure : `?ambiance=nuit` ou `?ambiance=jour`.
 - Si la page est ouverte au moment du passage, l'eau passe du jour à la nuit en fondu de 4 s.
-- La piscine n'est plus éclairée que par des projecteurs encastrés dans les murs, un en face de chaque ligne : faisceau étroit contre le mur qui s'ouvre vers le milieu du bassin, reflets de lumière seulement là où la lumière arrive, eau bleu nuit au centre. La plage devient sombre, les lignes d'eau et les nageurs s'assombrissent, moins près des murs.
+- La piscine n'est plus éclairée que par des projecteurs encastrés dans les murs, un en face de chaque ligne : faisceau étroit contre le mur qui s'ouvre vers le milieu du bassin, reflets de lumière seulement là où la lumière arrive, eau bleu nuit au centre. La plage devient sombre, avec une lueur de l'eau près du bord ; les lignes d'eau et les nageurs s'assombrissent, moins près des murs, et les gens sur la plage restent dans la pénombre.
 - L'interface garde la même organisation. Les surfaces deviennent bleu nuit (`#0f2a3e`, panneau translucide `rgba(8, 28, 46, 0.86)`), le texte clair (`#e4f2f7`), et la couleur des choix actifs et des boutons prend celle des projecteurs, `#7ddcec`, avec un texte bleu nuit dessus. Les couleurs des nages et le bloc « corps de séance » sont éclaircies pour rester lisibles. Tout passe par les variables CSS de `:root[data-ambiance="nuit"]`.
 - Une fiche imprimée la nuit reste noir sur blanc.
 

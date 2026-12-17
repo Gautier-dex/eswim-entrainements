@@ -29,4 +29,17 @@ Le résultat est écrit dans `public/data/seances.json`.
 npm run build
 ```
 
-Le site statique est généré dans `dist/` (prévu pour Azure Static Web Apps, offre gratuite).
+Le site statique est généré dans `dist/`.
+
+## Mise en ligne (Cloudflare Pages, gratuit)
+
+Le site est hébergé sur Cloudflare Pages, relié au dépôt GitHub : chaque push sur `main` republie le site.
+
+Réglages du projet Cloudflare Pages :
+
+- Framework preset : `Vite` (ou aucun)
+- Commande de build : `npm run build`
+- Dossier de sortie : `dist`
+- Version de Node : lue dans `.node-version` (22)
+
+Le site reste déployable plus tard sur Azure Static Web Apps (offre gratuite) avec les mêmes réglages.

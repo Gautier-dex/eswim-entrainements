@@ -651,7 +651,10 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .compte-qui small { color: var(--ink-3); font-size: 0.8rem; }
 .compte-suppr { color: var(--red); }
 .comptes-vide { color: var(--ink-2); font-size: 0.9rem; }
+.comptes-compte { margin: 0.2rem 0 0; color: var(--ink-2); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.comptes-plein { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--line); font-size: 0.9rem; }
 .compte-form { display: flex; flex-direction: column; margin-top: 1.2rem; }
+.compte-form[hidden] { display: none; }
 .compte-form h3 { margin: 0; font-size: 1rem; }
 .mdp-ligne { display: flex; gap: 0.5rem; }
 .mdp-ligne input { flex: 1; min-width: 0; font-family: ui-monospace, monospace; }

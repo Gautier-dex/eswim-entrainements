@@ -39,6 +39,8 @@ let quandConnecte: (c: Compte) => void = () => {};
 
 export const compteActuel = () => compte;
 
+/** Même limite que côté serveur (functions/_lib/comptes.ts). */
+const MAX_COMPTES = 10;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 export function htmlFenetres() {
@@ -74,7 +76,9 @@ export function htmlFenetres() {
       <div class="login-box comptes-box">
         <button type="button" class="fenetre-fermer" data-fermer aria-label="Fermer">${ICONE_CROIX}</button>
         <h2 id="comptes-titre">Comptes des entraîneurs</h2>
+        <p class="comptes-compte" id="comptes-compte"></p>
         <ul class="comptes-liste" id="comptes-liste"></ul>
+        <p class="comptes-plein" id="comptes-plein" hidden>Limite de ${MAX_COMPTES} comptes atteinte : supprime un compte pour en ajouter un autre.</p>
         <form id="compte-form" class="compte-form" novalidate>
           <h3>Ajouter un entraîneur</h3>
           <label class="ed-champ"><span class="ed-etiquette">Nom</span><input name="nom" placeholder="Ex. : Léa Martin" autocomplete="off" required></label>
@@ -121,6 +125,10 @@ async function rendreComptes() {
           )
           .join("")
       : `<li class="comptes-vide">Aucun entraîneur pour l'instant : ajoute le premier ci-dessous.</li>`;
+    const plein = comptes.length >= MAX_COMPTES;
+    $("comptes-compte").textContent = `${comptes.length} / ${MAX_COMPTES} comptes`;
+    $("compte-form").hidden = plein;
+    $("comptes-plein").hidden = !plein;
   } catch (e) {
     liste.innerHTML = `<li class="ed-erreur">${esc((e as Error).message)}</li>`;
   }

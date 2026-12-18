@@ -36,6 +36,8 @@ async function empreinte(motDePasse: string, sel: string) {
 const sha256 = async (t: string) => hex(await crypto.subtle.digest("SHA-256", enc.encode(t)));
 
 export const IDENTIFIANT = /^[a-z0-9._-]{2,40}$/;
+/** Nombre maximal de comptes d'entraîneurs (l'administrateur n'est pas compté). */
+export const MAX_COMPTES = 10;
 export const normaliser = (s: unknown) => String(s ?? "").trim().toLowerCase();
 
 export function verifierMotDePasse(m: unknown): string | null {
@@ -162,6 +164,9 @@ export async function creerCompte(db: D1, env: Env, identifiant: string, nom: st
   if (erreur) return erreur;
   const existe = await db.prepare("SELECT 1 AS x FROM comptes WHERE identifiant = ?1").bind(identifiant).first();
   if (existe) return "Cet identifiant existe déjà.";
+  const total = await db.prepare("SELECT COUNT(*) AS n FROM comptes").first<{ n: number }>();
+  if ((total?.n ?? 0) >= MAX_COMPTES)
+    return `${MAX_COMPTES} comptes au maximum : supprime un compte avant d'en créer un autre.`;
   const sel = aleatoire(16);
   await db
     .prepare("INSERT INTO comptes (identifiant, nom, empreinte, sel, cree) VALUES (?1, ?2, ?3, ?4, ?5)")

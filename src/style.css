@@ -154,6 +154,16 @@ svg { flex: none; }
   -webkit-backdrop-filter: blur(1rem) saturate(1.5);
   backdrop-filter: blur(1rem) saturate(1.5);
 }
+.bar-gauche { display: flex; align-items: center; gap: 0.75rem; justify-self: start; min-width: 0; }
+.anim-btn {
+  flex: none; display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; padding: 0; cursor: pointer;
+  color: #fff; background: rgba(255, 255, 255, 0.14); border: 0; border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.anim-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.anim-btn .ic-lecture, .anim-btn[aria-pressed="true"] .ic-pause { display: none; }
+.anim-btn[aria-pressed="true"] .ic-lecture { display: block; }
 .logo { display: inline-flex; align-items: center; gap: 0.7rem; color: inherit; text-decoration: none; border-radius: var(--r-m); justify-self: start; }
 .logo-mark { display: block; width: 3.625rem; height: 3.625rem; filter: drop-shadow(0 0.1875rem 0.3125rem rgba(0, 0, 0, 0.35)); }
 .logo-text { display: flex; flex-direction: column; line-height: 1; }
@@ -752,6 +762,8 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 @media (max-width: 640px) {
   :root { --bar-h: 3.75rem; --gutter: 0.9rem; }
   .topbar { gap: 0.6rem; }
+  .bar-gauche { gap: 0.35rem; }
+  .anim-btn { width: 2.125rem; height: 2.125rem; }
   .logo-mark { width: 3.125rem; height: 3.125rem; }
   .logo-name { display: none; }
   .search { height: 2.625rem; padding-left: 0.85rem; }

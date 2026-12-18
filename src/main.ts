@@ -23,6 +23,8 @@ const ICONE_SAC = svg(`<path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1
 const ICONE_LIEN = svg(`<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>`, 18);
 const ICONE_CRAYON = svg(`<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>`, 18);
 const ICONE_PLUS = svg(`<path d="M12 5v14M5 12h14"/>`, 20);
+const ICONE_PAUSE = svg(`<path d="M9 6v12M15 6v12"/>`, 18).replace("<svg", '<svg class="ic-pause"');
+const ICONE_LECTURE = svg(`<path d="M8 5.5v13l10.5-6.5z"/>`, 18).replace("<svg", '<svg class="ic-lecture"');
 
 /** La page /admin/ (derrière Cloudflare Access) est le même catalogue, avec de quoi modifier et ajouter des séances. */
 const ENTRAINEUR = document.body.dataset.mode === "entraineur";
@@ -369,13 +371,18 @@ function rendreSquelette() {
     <div class="pool" id="piscine" aria-hidden="true"></div>
 
     <header class="topbar">
-      <a class="logo" href="./" aria-label="ESWIM, retour à l'accueil">
-        ${LOGO}
-        <span class="logo-text">
-          <span class="logo-name">ESWIM</span>
-          <span class="logo-sub">Pôle natation Efrei</span>
-        </span>
-      </a>
+      <div class="bar-gauche">
+        <button type="button" class="anim-btn" id="anim-btn" aria-pressed="false">
+          ${ICONE_PAUSE}${ICONE_LECTURE}<span class="visually-hidden">Arrêter l'animation du fond</span>
+        </button>
+        <a class="logo" href="./" aria-label="ESWIM, retour à l'accueil">
+          ${LOGO}
+          <span class="logo-text">
+            <span class="logo-name">ESWIM</span>
+            <span class="logo-sub">Pôle natation Efrei</span>
+          </span>
+        </a>
+      </div>
       <label class="search">
         <span class="visually-hidden">Rechercher une séance</span>
         ${ICONE_LOUPE}
@@ -994,6 +1001,19 @@ async function demarrer() {
   };
   const piscine = monterPiscine(document.getElementById("piscine")!, ambianceActuelle() === "nuit", bandeClaire);
   suivreAmbiance((a) => piscine.definirNuit(a === "nuit"));
+  // le bouton en haut à gauche fige le fond (pour celles et ceux que le mouvement gêne) ; le choix est retenu
+  const boutonAnim = document.getElementById("anim-btn")!;
+  const majBoutonAnim = () => {
+    boutonAnim.setAttribute("aria-pressed", String(piscine.enPause));
+    const texte = piscine.enPause ? "Relancer l'animation du fond" : "Arrêter l'animation du fond";
+    boutonAnim.querySelector(".visually-hidden")!.textContent = texte;
+    boutonAnim.title = texte;
+  };
+  boutonAnim.addEventListener("click", () => {
+    piscine.definirPause(!piscine.enPause);
+    majBoutonAnim();
+  });
+  majBoutonAnim();
   try {
     // les modifications des entraîneurs (base D1), en parallèle ; sans elles, le site marche quand même
     const chargementModifs = fetch("/api/modifs", { cache: "no-store" })

@@ -18,8 +18,8 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 ## Operating Context
 
 - Consultation sans compte ni connexion : on ouvre le lien et on lit.
-- Un espace admin pour les entraîneurs (ajout, modification, stats) viendra plus tard ; il n'existe pas encore.
-- Hébergement prévu : Azure Static Web Apps, offre gratuite. Pas encore en ligne.
+- Espace entraîneurs à `/admin/`, avec un compte par entraîneur (identifiant et mot de passe créés par l'administrateur) : chaque entraîneur peut modifier une séance ou une de ses versions courtes, et en ajouter. Distances, volumes des blocs et % des nages se recalculent tout seuls. Les modifications sont dans une base Cloudflare D1, par-dessus les fichiers JSON (qui ne changent pas).
+- Hébergement : Cloudflare Pages, offre gratuite.
 
 ## Capabilities and Constraints
 

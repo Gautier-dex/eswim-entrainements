@@ -1,0 +1,262 @@
+/**
+ * Calcul automatique d'une séance à partir de son texte : mètres de chaque ligne, volume de chaque bloc,
+ * distance totale, répartition des nages, nage principale et matériel.
+ * Mêmes règles que scripts/import_docx.py, en un peu plus complet (« 3 × (50 + 25) », « 4 × : » suivi de sous-lignes…).
+ */
+import type { Bloc, Ligne } from "./types";
+
+/** Un mot entier, accents compris : `\b` ne connaît pas « é ». */
+const mot = (s: string) => new RegExp(`(?<![\\p{L}\\d])(?:${s})(?![\\p{L}\\d])`, "iu");
+
+export const NAGES_MOTS: Record<string, RegExp> = {
+  crawl: mot("cr|crawl|nl"),
+  dos: mot("dos"),
+  brasse: mot("br|brasse"),
+  papillon: mot("pap|papillon"),
+  "4 nages": /(?<![\p{L}\d])4n(?![\p{L}\d])|4 nages|quatre nages/iu,
+  "spécialité": mot("spé|spécialité|spe"),
+};
+
+const TITRE_NAGES: Record<string, RegExp> = {
+  Crawl: mot("crawl|cr|nl"),
+  Dos: mot("dos"),
+  Brasse: mot("brasse"),
+  Papillon: mot("pap|papillon"),
+  "4 nages": /(?<![\p{L}\d])4n(?![\p{L}\d])|4 nages|quatre nages/iu,
+};
+
+export const MATERIEL_MOTS: Record<string, RegExp> = {
+  Palmes: /palmes/i,
+  Plaquettes: /plaquettes/i,
+  "Pull-buoy": mot("pull"),
+  Tuba: /tuba/i,
+  Planche: /planche/i,
+  Balle: mot("balle"),
+};
+
+const trouver = (motifs: Record<string, RegExp>, texte: string) =>
+  Object.keys(motifs).filter((k) => motifs[k].test(texte));
+
+const propre = (t: string) => t.replace(/[\u00a0\u202f]/g, " ").trim();
+
+/** Un nombre qui est une distance (pas « 30 s », « 1 min », « 5 sorties »). */
+const DISTANCE = /^(\d+(?:,\d+)?)(?![\d,])(?!\s*(?:min|s\b|sec|'|’|tours?\b|blocs?\b|fois\b|séries?\b|rebonds?\b|sur\b|h\b|%|e\b|er\b|squats?\b|pompes?\b))/iu;
+const FOIS = /^(\d+)\s*(?:[×x*]|blocs?\s+de|séries?\s+de|fois)\s*/iu;
+
+/** Mètres d'une expression qui commence par une quantité : « 4 × 50 », « 2 × (75 nl + 50 dos) », « 37,5 ». */
+function quantite(s: string): number | null {
+  s = s.trim();
+  const f = s.match(FOIS);
+  if (f) {
+    const q = quantite(s.slice(f[0].length));
+    return q === null ? null : Number(f[1]) * q;
+  }
+  if (s.startsWith("(")) {
+    let prof = 0;
+    let fin = -1;
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === "(") prof++;
+      else if (s[i] === ")" && --prof === 0) {
+        fin = i;
+        break;
+      }
+    }
+    const dedans = s.slice(1, fin < 0 ? undefined : fin);
+    const total = morceaux(dedans).reduce((t, m) => t + (quantite(m) ?? 0), 0);
+    return total > 0 ? total : null;
+  }
+  const d = s.match(DISTANCE);
+  if (!d) return null;
+  const n = Number(d[1].replace(",", "."));
+  return n >= 10 && n <= 5000 ? n : null;
+}
+
+/** Découpe aux virgules, « + », « ; » (et « / » si `barre`) qui ne sont pas dans des parenthèses. */
+function morceaux(s: string, barre = true): string[] {
+  const res: string[] = [];
+  let prof = 0;
+  let cur = "";
+  for (const c of s) {
+    if (c === "(") prof++;
+    if (c === ")") prof--;
+    if (prof === 0 && (c === "," || c === "+" || c === ";" || (barre && c === "/"))) {
+      res.push(cur);
+      cur = "";
+    } else cur += c;
+  }
+  res.push(cur);
+  return res;
+}
+
+export type Lecture =
+  /** la ligne compte ces mètres (une fois) */
+  | { type: "distance"; m: number }
+  /** « 3 × : », « 5 tours : » : les sous-lignes sont répétées */
+  | { type: "groupe"; fois: number }
+  /** pas de distance trouvée */
+  | { type: "aucune" };
+
+/** Lit une ligne seule. */
+export function lireLigne(texte: string): Lecture {
+  const t = propre(texte);
+  const g = t.match(/^(?:\D*?[\s,])?(\d+)\s*(?:[×x*]|tours?|fois|séries?|blocs?)(?![^:]*\d)[^:]*:\s*$/iu);
+  if (g) return { type: "groupe", fois: Number(g[1]) };
+  // « 75 : 50 cr, 25 br » : la quantité avant les deux-points suffit
+  const avant = t.split(/\s:\s/)[0];
+  // « alterner 25 souple / 25 rapide » : hors parenthèses, la barre ne sépare pas des distances à additionner
+  const parts = morceaux(avant, false);
+  const premier = quantite(parts[0]);
+  if (premier === null) return { type: "aucune" };
+  // « 100 nl, 4 × 25 sprint » : les morceaux suivants qui commencent par une distance s'ajoutent
+  // (mais pas « 12 m de coulée »)
+  let m = premier;
+  for (const p of parts.slice(1)) {
+    const q = /^\s*\d/.test(p) && !/^\s*\d+\s*m\b/.test(p) ? quantite(p) : null;
+    if (q !== null) m += q;
+  }
+  return { type: "distance", m };
+}
+
+export interface LigneCalculee {
+  /** ce que la ligne compte elle-même, ou null si elle est comptée par sa ligne parent */
+  lecture: Lecture | null;
+  /** mètres retenus pour une répétition du bloc (saisie à la main prioritaire) */
+  m: number;
+  /** combien de fois la ligne est nagée dans un tour du bloc (groupes « 3 × : ») */
+  fois: number;
+  /** comptée dans la ligne au-dessus */
+  incluse: boolean;
+}
+
+export interface BlocCalcule {
+  /** mètres d'une répétition */
+  tour: number;
+  /** mètres du bloc entier (× répétitions) */
+  m: number;
+  lignes: LigneCalculee[];
+  nages: Record<string, number>;
+}
+
+/** Calcule un bloc : chaque ligne, ses sous-lignes, et les nages. */
+export function calculerBloc(b: Bloc): BlocCalcule {
+  const lignes: LigneCalculee[] = b.lignes.map(() => ({ lecture: null, m: 0, fois: 1, incluse: false }));
+  const nages: Record<string, number> = {};
+  const rep = Math.max(1, b.repetitions ?? 1);
+  let tour = 0;
+
+  const enfants = (i: number) => {
+    const res: number[] = [];
+    for (let j = i + 1; j < b.lignes.length && b.lignes[j].niveau > b.lignes[i].niveau; j++) res.push(j);
+    return res;
+  };
+
+  /** Parcourt les lignes [debut, fin) d'un même niveau, multipliées par `fois`. Renvoie les mètres. */
+  const parcourir = (indices: number[], fois: number): number => {
+    let total = 0;
+    const premierNiveau = Math.min(...indices.map((i) => b.lignes[i].niveau));
+    for (let k = 0; k < indices.length; k++) {
+      const i = indices[k];
+      if (b.lignes[i].niveau !== premierNiveau) continue;
+      const l = b.lignes[i];
+      const sous = enfants(i);
+      const lecture = lireLigne(l.texte);
+      const info = lignes[i];
+      info.lecture = lecture;
+      info.fois = fois;
+      if (l.metres !== undefined && l.metres !== null) {
+        // mètres saisis à la main : ils remplacent le calcul, sous-lignes comprises
+        info.m = l.metres;
+        sous.forEach((j) => (lignes[j].incluse = true));
+        repartir(l, sous, l.metres * fois);
+        total += l.metres;
+      } else if (lecture.type === "distance") {
+        info.m = lecture.m;
+        sous.forEach((j) => (lignes[j].incluse = true));
+        repartir(l, sous, lecture.m * fois);
+        total += lecture.m;
+      } else if (lecture.type === "groupe" && sous.length) {
+        const m = parcourir(sous, fois * lecture.fois);
+        info.m = m * lecture.fois;
+        total += info.m;
+      } else if (sous.length) {
+        // « Avec plaquettes : » puis des sous-lignes : elles comptent normalement
+        total += parcourir(sous, fois);
+      }
+    }
+    return total;
+  };
+
+  /** Répartit les mètres d'une ligne entre les nages qu'elle cite (ou, à défaut, que citent ses sous-lignes). */
+  const repartir = (l: Ligne, sous: number[], m: number) => {
+    let n = trouver(NAGES_MOTS, l.texte);
+    if (!n.length) n = trouver(NAGES_MOTS, sous.map((j) => b.lignes[j].texte).join(" "));
+    for (const k of n) nages[k] = (nages[k] ?? 0) + (m * rep) / n.length;
+  };
+
+  if (b.lignes.length) tour = parcourir(b.lignes.map((_, i) => i), 1);
+  return { tour, m: tour * rep, lignes, nages };
+}
+
+/** Le volume écrit en haut d'un bloc, d'après ses lignes. */
+export function texteVolume(tour: number, rep: number) {
+  const n = (x: number) => (Math.round(x * 10) / 10).toLocaleString("fr-FR").replace(/\s/g, "\u202f");
+  return rep > 1 ? `${rep} × ${n(tour)} m` : `${n(tour)} m`;
+}
+
+export interface SeanceCalculee {
+  distance: number;
+  blocs: BlocCalcule[];
+  nages: Record<string, number>;
+  nagePrincipale: string;
+  materiel: string[];
+}
+
+export function calculerSeance(titre: string, blocs: Bloc[], notes: string[] = []): SeanceCalculee {
+  const calc = blocs.map(calculerBloc);
+  const metresNages: Record<string, number> = {};
+  for (const c of calc) for (const [k, v] of Object.entries(c.nages)) metresNages[k] = (metresNages[k] ?? 0) + v;
+  const totalNages = Object.values(metresNages).reduce((a, b) => a + b, 0);
+  const nages: Record<string, number> = {};
+  if (totalNages > 0) {
+    // pourcentages arrondis qui font bien 100 au total (méthode du plus fort reste)
+    const brut = Object.entries(metresNages).map(([k, v]) => ({ k, p: (100 * v) / totalNages }));
+    const bas = brut.map((x) => ({ ...x, e: Math.floor(x.p) }));
+    let reste = 100 - bas.reduce((a, x) => a + x.e, 0);
+    [...bas].sort((a, b) => b.p - b.e - (a.p - a.e)).forEach((x) => {
+      if (reste > 0) {
+        x.e++;
+        reste--;
+      }
+    });
+    for (const x of bas) if (x.e > 0) nages[x.k] = x.e;
+  }
+  const corps = [titre, ...notes, ...blocs.map((b) => `${b.titre} ${b.volume} ${b.lignes.map((l) => l.texte).join(" ")}`)].join(" ");
+  return {
+    distance: Math.round(calc.reduce((t, c) => t + c.m, 0)),
+    blocs: calc,
+    nages,
+    nagePrincipale: nagePrincipale(metresNages, titre),
+    materiel: trouver(MATERIEL_MOTS, corps),
+  };
+}
+
+function nagePrincipale(parts: Record<string, number>, titre: string): string {
+  const dansTitre = trouver(TITRE_NAGES, titre);
+  if (dansTitre.length === 1) return dansTitre[0];
+  const total = Object.values(parts).reduce((a, b) => a + b, 0);
+  if (total === 0) return "Mixte";
+  const part = (k: string) => (parts[k] ?? 0) / total;
+  if (["crawl", "dos", "brasse", "papillon"].every((n) => part(n) >= 0.12)) return "4 nages";
+  const best = Object.keys(parts).reduce((a, b) => (parts[b] > parts[a] ? b : a));
+  if (best === "4 nages" || part(best) < 0.45) return part("4 nages") >= 0.3 ? "4 nages" : "Mixte";
+  return ({ crawl: "Crawl", dos: "Dos", brasse: "Brasse", papillon: "Papillon", "spécialité": "Spécialité" } as Record<string, string>)[best];
+}
+
+/** Volume d'un bloc tel qu'écrit : « 4 × 400 m » → 1600, « 750 m » → 750, « 10 min » → 0. */
+export function volumeBloc(v: string): number {
+  const t = v.replace(/[\u00a0\u202f]/g, " ");
+  if (/min|sec|\bs\b/.test(t) && !/\bm\b/.test(t)) return 0;
+  const m = t.match(/(?:(\d+)\s*[×x]\s*)?(\d+(?:[ ,]\d+)*)\s*m\b/);
+  if (!m) return 0;
+  return (Number(m[1] ?? 1) || 1) * Number(m[2].replace(/ /g, "").replace(",", "."));
+}

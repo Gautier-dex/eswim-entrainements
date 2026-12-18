@@ -1,6 +1,8 @@
 export interface Ligne {
   niveau: number;
   texte: string;
+  /** Mètres saisis à la main par un entraîneur, quand le calcul automatique ne les trouve pas dans le texte. */
+  metres?: number;
 }
 
 export interface Bloc {
@@ -38,6 +40,8 @@ export interface VersionSeance {
   notes: string[];
   blocs: Bloc[];
   materiel: string[];
+  /** Le matériel écrit par un entraîneur, s'il l'a précisé. */
+  materielTexte?: string;
   nages: Record<string, number>;
 }
 

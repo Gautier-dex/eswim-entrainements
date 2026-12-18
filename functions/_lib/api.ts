@@ -1,0 +1,134 @@
+/**
+ * Toute l'API du site, en un seul endroit : Cloudflare Pages l'appelle depuis functions/, et le serveur
+ * de développement (vite.config.ts) l'appelle aussi, avec une base SQLite locale.
+ *
+ *   GET    /api/modifs                    les séances modifiées ou ajoutées (lu par tout le monde)
+ *   POST   /admin/api/connexion           { identifiant, motDePasse } → cookie de session
+ *   POST   /admin/api/deconnexion
+ *   GET    /admin/api/moi                 le compte connecté
+ *   PUT    /admin/api/mot-de-passe        { ancien, nouveau } : un entraîneur change le sien
+ *   PUT    /admin/api/modifs/<cle>        enregistre une séance (s:<id>) ou une version (v:<id>:2000)
+ *   DELETE /admin/api/modifs/<cle>        revient au texte d'origine (ou supprime une séance ajoutée)
+ *   POST   /admin/api/nouvelle            ajoute une séance et renvoie son numéro
+ *   GET    /admin/api/comptes             (administrateur) la liste des comptes
+ *   POST   /admin/api/comptes             (administrateur) { identifiant, nom, motDePasse }
+ *   PUT    /admin/api/comptes/<id>        (administrateur) { motDePasse } : nouveau mot de passe
+ *   DELETE /admin/api/comptes/<id>        (administrateur)
+ */
+import { CLE, ecrire, effacer, json, lireTout, nouvelId, type Env } from "./modifs";
+import {
+  bonMotDePasse,
+  changerMotDePasse,
+  compteConnecte,
+  connecter,
+  cookieEfface,
+  cookieSession,
+  creerCompte,
+  deconnecter,
+  listerComptes,
+  normaliser,
+  supprimerCompte,
+} from "./comptes";
+
+const corps = async (request: Request): Promise<Record<string, unknown>> => {
+  try {
+    const d = await request.json();
+    return d && typeof d === "object" ? (d as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
+};
+
+export async function traiter(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const methode = request.method;
+  const db = env.DB;
+
+  if (url.pathname === "/api/modifs") {
+    if (methode !== "GET") return json({ erreur: "Demande inconnue." }, 405);
+    return json(db ? await lireTout(db) : {});
+  }
+  if (!url.pathname.startsWith("/admin/api/")) return json({ erreur: "Demande inconnue." }, 404);
+  if (!db) return json({ erreur: "L'espace entraîneurs n'est pas encore configuré (base D1 « DB » manquante)." }, 503);
+
+  // une écriture ne peut venir que d'une page du site lui-même
+  const origine = request.headers.get("origin");
+  if (methode !== "GET" && origine && origine !== url.origin) return json({ erreur: "Origine refusée." }, 403);
+
+  const [quoi, cle] = url.pathname.slice("/admin/api/".length).split("/").map(decodeURIComponent);
+  const secure = url.protocol === "https:";
+
+  if (quoi === "connexion" && methode === "POST") {
+    const d = await corps(request);
+    const ip = request.headers.get("cf-connecting-ip") ?? "local";
+    const r = await connecter(db, env, normaliser(d.identifiant), String(d.motDePasse ?? ""), ip);
+    if ("erreur" in r) return json({ erreur: r.erreur }, r.status);
+    const res = json(r.compte);
+    res.headers.append("set-cookie", cookieSession(r.jeton, secure));
+    return res;
+  }
+  if (quoi === "deconnexion" && methode === "POST") {
+    await deconnecter(db, request);
+    const res = json({});
+    res.headers.append("set-cookie", cookieEfface(secure));
+    return res;
+  }
+
+  const compte = await compteConnecte(db, env, request);
+  if (!compte) return json({ erreur: "Connecte-toi pour continuer." }, 401);
+
+  if (quoi === "moi" && methode === "GET") return json(compte);
+
+  if (quoi === "mot-de-passe" && methode === "PUT") {
+    if (compte.admin) return json({ erreur: "Le mot de passe administrateur se change dans les réglages Cloudflare." }, 400);
+    const d = await corps(request);
+    if (!(await bonMotDePasse(db, compte.identifiant, String(d.ancien ?? "")))) return json({ erreur: "Mot de passe actuel incorrect." }, 400);
+    const erreur = await changerMotDePasse(db, compte.identifiant, String(d.nouveau ?? ""));
+    if (erreur) return json({ erreur }, 400);
+    // la session en cours a été fermée avec les autres : on en rouvre une
+    const r = await connecter(db, env, compte.identifiant, String(d.nouveau), request.headers.get("cf-connecting-ip") ?? "local");
+    const res = json({});
+    if (!("erreur" in r)) res.headers.append("set-cookie", cookieSession(r.jeton, secure));
+    return res;
+  }
+
+  if (quoi === "nouvelle" && methode === "POST") {
+    const seance = await corps(request);
+    const id = await nouvelId(db);
+    const complete = { ...seance, id: String(id), numero: id };
+    const meta = await ecrire(db, `s:${id}`, complete, compte.nom);
+    return json({ cle: `s:${id}`, donnees: complete, ...meta });
+  }
+
+  if (quoi === "modifs" && cle && CLE.test(cle)) {
+    if (methode === "PUT") {
+      const donnees = await corps(request);
+      if (!Object.keys(donnees).length) return json({ erreur: "Séance vide." }, 400);
+      const meta = await ecrire(db, cle, donnees, compte.nom);
+      return json({ cle, donnees, ...meta });
+    }
+    if (methode === "DELETE") {
+      await effacer(db, cle, compte.nom);
+      return json({ cle });
+    }
+  }
+
+  if (quoi === "comptes") {
+    if (!compte.admin) return json({ erreur: "Réservé à l'administrateur." }, 403);
+    if (methode === "GET" && !cle) return json(await listerComptes(db));
+    if (methode === "POST" && !cle) {
+      const d = await corps(request);
+      const erreur = await creerCompte(db, env, normaliser(d.identifiant), String(d.nom ?? "").trim(), String(d.motDePasse ?? ""));
+      return erreur ? json({ erreur }, 400) : json(await listerComptes(db));
+    }
+    if (methode === "PUT" && cle) {
+      const erreur = await changerMotDePasse(db, normaliser(cle), String((await corps(request)).motDePasse ?? ""));
+      return erreur ? json({ erreur }, 400) : json(await listerComptes(db));
+    }
+    if (methode === "DELETE" && cle) {
+      await supprimerCompte(db, normaliser(cle));
+      return json(await listerComptes(db));
+    }
+  }
+  return json({ erreur: "Demande inconnue." }, 404);
+}

@@ -4,14 +4,27 @@ import { Bassin, type Geometrie } from "./swimmers";
 export interface Piscine {
   /** Passe la piscine de jour à nuit (ou l'inverse), en fondu de quelques secondes. */
   definirNuit(nuit: boolean): void;
+  /** Fige (ou relance) l'animation ; le choix est retenu pour les visites suivantes. */
+  definirPause(pause: boolean): void;
+  readonly enPause: boolean;
 }
 
 const DUREE_FONDU = 4; // s, passage du jour à la nuit
 
+const CLE_PAUSE = "eswim-animation";
+const pauseRetenue = () => {
+  try {
+    return localStorage.getItem(CLE_PAUSE) === "off";
+  } catch {
+    return false;
+  }
+};
+
 /**
  * Monte la piscine animée en fond de page.
  * Deux canvas fixes : l'eau (WebGL) et, par-dessus, lignes d'eau + nageurs (2D).
- * Animation coupée si l'utilisateur préfère réduire les animations, et en pause quand l'onglet est caché.
+ * L'animation tourne toujours, même si l'appareil demande moins d'animations (beaucoup de gens l'ont activé
+ * sans le savoir) : un bouton du site permet de la figer, et ce choix est retenu. En pause quand l'onglet est caché.
  */
 export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire?: () => number | null): Piscine {
   const eau = document.createElement("canvas");
@@ -25,7 +38,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
   const bassin = new Bassin(vie);
   if (import.meta.env.DEV) (window as unknown as { __bassin: Bassin }).__bassin = bassin;
 
-  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let fige = pauseRetenue();
 
   // Le requin d'ESWIM croque un nageur de temps en temps, là où l'eau se voit entre les cartes.
   // ?requin le fait venir tout de suite, puis souvent.
@@ -41,7 +54,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     }
     return true;
   };
-  const reglerRequin = () => bassin.requinPasse(reduit.matches ? null : { souvent, visible: eauVisible });
+  const reglerRequin = () => bassin.requinPasse(fige ? null : { souvent, visible: eauVisible });
   reglerRequin();
 
   let geo: Geometrie | null = null;
@@ -70,6 +83,16 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     return { width, height, laneH, top, wall, lanes };
   };
 
+  let t0 = performance.now();
+  let precedent = t0;
+  let raf = 0;
+  let tFige = 3; // l'heure de l'image figée
+
+  const dessinerFige = () => {
+    water?.draw(tFige, ambiance());
+    bassin.draw(tFige, ambiance());
+  };
+
   const dimensionner = () => {
     const g = geometrie();
     const garder = !!geo && geo.width === g.width && geo.lanes === g.lanes && geo.laneH === g.laneH && geo.top === g.top;
@@ -77,12 +100,8 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     water?.resize({ width: g.width, height: g.height, laneH: g.laneH, top: g.top, wall: g.wall }, Math.min(dpr, 1.25) * 0.75);
     bassin.resize(g, dpr, garder);
-    if (reduit.matches) dessinerFixe();
+    if (fige) dessinerFige();
   };
-
-  let t0 = performance.now();
-  let precedent = t0;
-  let raf = 0;
 
   const image = (now: number) => {
     // l'heure d'une image peut précéder de peu celle du démarrage : jamais de pas de temps négatif
@@ -96,16 +115,9 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     raf = requestAnimationFrame(image);
   };
 
-  const dessinerFixe = () => {
-    // une image immobile mais vivante : on avance la simulation de quelques secondes
-    for (let i = 0; i < 120; i++) bassin.update(1 / 30);
-    water?.draw(3, ambiance());
-    bassin.draw(3, ambiance());
-  };
-
   const demarrer = () => {
     cancelAnimationFrame(raf);
-    if (reduit.matches || document.hidden) return;
+    if (fige || document.hidden) return;
     precedent = performance.now();
     raf = requestAnimationFrame(image);
   };
@@ -117,31 +129,52 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
   }).observe(hote);
 
   document.addEventListener("visibilitychange", demarrer);
-  reduit.addEventListener("change", () => {
-    reglerRequin();
-    if (reduit.matches) dessinerFixe();
-    demarrer();
-  });
 
   dimensionner();
-  if (reduit.matches) dessinerFixe();
+  if (fige) {
+    // une image immobile mais vivante : on avance la simulation de quelques secondes
+    for (let i = 0; i < 120; i++) bassin.update(1 / 30);
+    dessinerFige();
+  }
   // les numéros des plots sont écrits dans la police du site : on repeint les plages quand elle est là
   document.fonts?.ready.then(() => {
     bassin.repeindrePlages();
-    if (reduit.matches) bassin.draw(3, ambiance());
+    if (fige) bassin.draw(tFige, ambiance());
   });
-  t0 = performance.now();
+  t0 = performance.now() - (fige ? tFige * 1000 : 0);
   demarrer();
 
   const piscine: Piscine = {
     definirNuit(v: boolean) {
       nuitCible = v ? 1 : 0;
-      if (!reduit.matches && !document.hidden) return; // le fondu se fait dans l'animation
+      if (!fige && !document.hidden) return; // le fondu se fait dans l'animation
       nuit = nuitCible;
-      if (reduit.matches) {
-        water?.draw(3, ambiance());
-        bassin.draw(3, ambiance());
+      if (fige) dessinerFige();
+    },
+    definirPause(pause: boolean) {
+      if (pause === fige) return;
+      fige = pause;
+      try {
+        if (pause) localStorage.setItem(CLE_PAUSE, "off");
+        else localStorage.removeItem(CLE_PAUSE);
+      } catch {
+        /* navigation privée : le choix ne vaut que pour cette visite */
       }
+      reglerRequin();
+      if (fige) {
+        // on garde l'image telle qu'elle est, sans saut
+        cancelAnimationFrame(raf);
+        nuit = nuitCible;
+        tFige = (performance.now() - t0) / 1000;
+        dessinerFige();
+      } else {
+        // on repart de l'image figée
+        t0 = performance.now() - tFige * 1000;
+        demarrer();
+      }
+    },
+    get enPause() {
+      return fige;
     },
   };
   if (import.meta.env.DEV) (window as unknown as { __piscine: Piscine }).__piscine = piscine;

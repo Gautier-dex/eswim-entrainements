@@ -66,7 +66,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     const width = hote.clientWidth;
     const height = hote.clientHeight;
     // dix lignes d'eau de 2,5 m, et de chaque côté une plage d'environ 2,3 m pour les plots et le matériel ;
-    // sur ordinateur la page est dessinée à 75 % (taille du texte de base, voir style.css) : la piscine aussi
+    // sur ordinateur la page est dessinée à 90 % (taille du texte de base, voir style.css) : la piscine aussi
     const echelle = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
     const laneH = Math.round(Math.max(68 * echelle, Math.min(150 * echelle, width / 11.8)));
     const wall = Math.round(Math.min(laneH * 0.92, width * 0.13));

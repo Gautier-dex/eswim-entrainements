@@ -99,10 +99,10 @@
 }
 
 * { box-sizing: border-box; }
-/* Sur ordinateur, tout le site est dessiné à 90 %, comme avec le zoom du navigateur à 90 % :
-   les tailles sont en rem, et le texte de base passe de 16 px (jusqu’à 1024 px de large) à 14,4 px (dès 1280 px).
+/* Sur ordinateur, tout le site est dessiné à 67,5 %, comme avec le zoom du navigateur à 67,5 % :
+   les tailles sont en rem, et le texte de base passe de 16 px (jusqu’à 1024 px de large) à 10,8 px (dès 1440 px).
    La piscine suit la même échelle (src/pool/index.ts). Le zoom du navigateur s’ajoute par-dessus. */
-html { -webkit-text-size-adjust: 100%; font-size: clamp(90%, calc(100% - (100vw - 1024px) / 160), 100%); }
+html { -webkit-text-size-adjust: 100%; font-size: clamp(67.5%, calc(100% - (100vw - 1024px) / 80), 100%); }
 body {
   margin: 0;
   font-family: var(--f-text);

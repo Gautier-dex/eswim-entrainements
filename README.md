@@ -42,7 +42,57 @@ Réglages du projet Cloudflare Pages :
 - Dossier de sortie : `dist`
 - Version de Node : lue dans `.node-version` (22)
 
-Le site reste déployable plus tard sur Azure Static Web Apps (offre gratuite) avec les mêmes réglages.
+## Espace entraîneurs
+
+`/admin/` est le catalogue en mode entraîneur : chaque entraîneur peut **modifier** une séance (ou une de ses
+versions vers 2 000 m / 1 000 m) et **ajouter** des séances. En écrivant, le total, le volume de chaque bloc,
+les % des nages, la nage principale et le matériel se recalculent tout seuls (`src/calcul.ts`).
+
+Les fichiers `public/data/*.json` ne changent pas : les modifications sont rangées dans une base Cloudflare D1
+(table `modifs`, une ligne par séance modifiée, plus une table `historique` qui garde chaque enregistrement) et
+le site les applique par-dessus au chargement. « Revenir au texte d'origine » efface la modification.
+
+### Comptes des entraîneurs
+
+Chaque entraîneur a son propre identifiant et son mot de passe, créés par l'administrateur :
+
+- l'**administrateur** se connecte avec les deux réglages `ADMIN_IDENTIFIANT` et `ADMIN_MOT_DE_PASSE` du projet
+  Cloudflare (voir plus bas). Dans le bandeau du haut, « Comptes des entraîneurs » permet d'ajouter un entraîneur
+  (le bouton « Générer » propose un mot de passe facile à dicter), de lui donner un nouveau mot de passe s'il l'a
+  oublié, ou de supprimer son compte ;
+- un **entraîneur** se connecte avec ce qu'on lui a donné, et peut changer son mot de passe (« Mon mot de passe »).
+  Il reste connecté 30 jours sur son appareil ;
+- chaque modification porte le nom de la personne (« Modifiée par Léa Martin le … ») ;
+- les mots de passe ne sont jamais gardés en clair (empreinte PBKDF2 salée), et 5 essais ratés en 15 minutes
+  bloquent la connexion pendant 15 minutes.
+
+Le code :
+
+- `functions/_lib/api.ts` : toute l'API (`GET /api/modifs` pour tout le monde, `/admin/api/…` pour les entraîneurs) ;
+- `functions/_lib/comptes.ts` : comptes, mots de passe, sessions ;
+- `functions/_lib/modifs.ts` : la base (tables créées toutes seules) ;
+- `src/compte.ts` : les fenêtres de connexion et de gestion des comptes ; `src/editeur.ts` : l'éditeur.
+- En local (`npm run dev`), `vite.config.ts` fait tourner la même API sur une base SQLite `.local/eswim.sqlite` ;
+  ouvrir http://localhost:5173/admin/ et se connecter avec `admin` / `admin-local`.
+
+### Mise en place dans Cloudflare (une seule fois, environ 5 minutes, sans carte bancaire)
+
+1. **Base de données** : Storage & databases → D1 SQL Database → *Create database*, nom `eswim`.
+   Les tables se créent toutes seules.
+2. **Relier la base au site** : Workers & Pages → projet `eswim-entrainements` → Settings → Bindings → *Add* →
+   *D1 database* : nom de variable `DB`, base `eswim`.
+3. **Compte administrateur** : même projet → Settings → Variables and secrets → *Add* :
+   - `ADMIN_IDENTIFIANT` (type *Text*) : par exemple `gautier` ;
+   - `ADMIN_MOT_DE_PASSE` (type *Secret*) : un mot de passe long, connu de vous seul.
+4. **Redéployer** (Deployments → *Retry deployment*, ou un nouveau push) pour que la base et les réglages soient pris.
+5. Ouvrir `https://eswim-entrainements.pages.dev/admin/`, se connecter en administrateur, puis
+   « Comptes des entraîneurs » pour créer les comptes.
+
+Sans la base, le site public marche comme avant et l'espace entraîneurs refuse tout (erreur 503).
+Cloudflare Zero Trust n'est pas utilisé.
+
+Le site reste déployable plus tard sur Azure Static Web Apps (offre gratuite) avec les mêmes réglages, sauf
+l'espace entraîneurs, qui dépend de Cloudflare.
 
 ## Dépannage
 

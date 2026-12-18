@@ -1,14 +1,17 @@
 import "./style.css";
-import type { Seance, Versions } from "./types";
+import type { Seance, VersionSeance, Versions } from "./types";
+import { volumeBloc, type SeanceCalculee } from "./calcul";
+import {
+  ICONE_CROIX, NAGE_CLASSE, NIVEAUX, NIVEAUX_COURTS,
+  barreNages, esc, legendeNages, metres, nombre, quand, slugNiveau, svg,
+} from "./commun";
+import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
+import { api, brancherCompte, htmlFenetres } from "./compte";
 import { monterPiscine } from "./pool";
 import { ambianceActuelle, suivreAmbiance } from "./ambiance";
 
 // ---------- Icônes (SVG dessinés, un seul trait) ----------
 
-const svg = (path: string, size = 20) =>
-  `<svg viewBox="0 0 24 24" width="${size / 16}rem" height="${size / 16}rem" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
-
-const ICONE_CROIX = svg(`<path d="M6 6l12 12M18 6L6 18"/>`, 18);
 const ICONE_LOUPE = svg(`<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>`, 18);
 const ICONE_FILTRES = svg(`<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>`, 18);
 const ICONE_COMPTE = svg(`<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/>`, 20);
@@ -17,27 +20,17 @@ const ICONE_PRECEDENT = svg(`<path d="M15 6l-6 6 6 6"/>`, 18);
 const ICONE_SUIVANT = svg(`<path d="M9 6l6 6-6 6"/>`, 18);
 const ICONE_IMPRIMER = svg(`<path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><path d="M7 14h10v6H7z"/>`, 18);
 const ICONE_SAC = svg(`<path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5M9 15h6"/>`, 16);
-const ICONE_LIEN =svg(`<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>`, 18);
+const ICONE_LIEN = svg(`<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>`, 18);
+const ICONE_CRAYON = svg(`<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>`, 18);
+const ICONE_PLUS = svg(`<path d="M12 5v14M5 12h14"/>`, 20);
+
+/** La page /admin/ (derrière Cloudflare Access) est le même catalogue, avec de quoi modifier et ajouter des séances. */
+const ENTRAINEUR = document.body.dataset.mode === "entraineur";
 
 // le requin du club, détouré (fond transparent) ; le lien qui l'entoure porte déjà le nom
 const LOGO = `<img class="logo-mark" src="${import.meta.env.BASE_URL}logo-eswim.webp" alt="" width="58" height="58" decoding="async">`;
 
 // ---------- Référentiels ----------
-
-const NIVEAUX = [
-  "Jeunes débutants et intermédiaires",
-  "Jeunes confirmés",
-  "Seniors, niveau régional",
-  "Niveau national / universitaire",
-  "Masters (adultes)",
-];
-const NIVEAUX_COURTS: Record<string, string> = {
-  "Jeunes débutants et intermédiaires": "Jeunes débutants",
-  "Jeunes confirmés": "Jeunes confirmés",
-  "Seniors, niveau régional": "Seniors régional",
-  "Niveau national / universitaire": "National / universitaire",
-  "Masters (adultes)": "Masters",
-};
 
 /** Barre de catégories : on choisit d'abord ce qu'on veut travailler. */
 const CATEGORIES: { val: string; label: string; icone: string }[] = [
@@ -66,27 +59,8 @@ const TRANCHES = [
 const tranche = (d: number) => TRANCHES.find((t) => d >= t.a && d < t.b)!.val;
 
 const NAGES = ["Crawl", "Dos", "Brasse", "Papillon", "4 nages", "Spécialité", "Mixte"];
-const NAGE_CLASSE: Record<string, string> = {
-  Crawl: "n-crawl",
-  Dos: "n-dos",
-  Brasse: "n-brasse",
-  Papillon: "n-pap",
-  "4 nages": "n-4n",
-  Spécialité: "n-spe",
-  Mixte: "n-mixte",
-};
 const MATERIEL = ["Palmes", "Plaquettes", "Pull-buoy", "Planche"];
 const SANS_MATERIEL = "Sans matériel";
-
-// clé dans le JSON -> libellé + couleur de nage
-const NAGE_INFO: Record<string, { label: string; cls: string }> = {
-  crawl: { label: "Crawl", cls: "n-crawl" },
-  dos: { label: "Dos", cls: "n-dos" },
-  brasse: { label: "Brasse", cls: "n-brasse" },
-  papillon: { label: "Papillon", cls: "n-pap" },
-  "4 nages": { label: "4 nages", cls: "n-4n" },
-  "spécialité": { label: "Spécialité", cls: "n-spe" },
-};
 
 type Groupe = "distances" | "niveaux" | "nages" | "materiel";
 const GROUPES: Groupe[] = ["distances", "niveaux", "nages", "materiel"];
@@ -144,22 +118,7 @@ function ecrireUrl(e: Etat) {
 
 // ---------- Utilitaires ----------
 
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-
-const nombre = (n: number) => n.toLocaleString("fr-FR").replace(/ /g, " ");
-const metres = (n: number) => nombre(n) + " m";
-
-/** Volume d'un bloc en mètres : « 4 × 400 m » → 1600, « 750 m » → 750, « 10 min » → 0. */
-function volumeBloc(v: string): number {
-  const t = v.replace(/ /g, " ");
-  if (/min|sec|\bs\b/.test(t) && !/\bm\b/.test(t)) return 0;
-  const m = t.match(/(?:(\d+)\s*[×x]\s*)?(\d+(?:,\d+)?)\s*m\b/);
-  if (!m) return 0;
-  return (Number(m[1] ?? 1) || 1) * Number(m[2].replace(",", "."));
-}
 
 /** Les blocs d'une séance qui ont une distance, pour le résumé « Déroulé » de la fiche. */
 function blocsMesures(s: Seance) {
@@ -191,6 +150,155 @@ let versions: Versions = {};
 type Version = "originale" | "2000" | "1000";
 const index = new Map<string, string>();
 let etat = lireUrl();
+
+// ---------- Modifications des entraîneurs ----------
+
+/** Les séances et versions telles que publiées (Word, Instagram, Internet), avant les modifications des entraîneurs. */
+let seancesOriginales: Seance[] = [];
+let versionsOriginales: Versions = {};
+/** Clé « s:<id> » (séance) ou « v:<id>:2000 » (version) → la séance modifiée, qui l'a modifiée et quand. */
+let modifs: Record<string, { donnees: unknown; auteur: string; date: string }> = {};
+
+/** Recompose le catalogue : les originales, remplacées ou complétées par les modifications. */
+function appliquerModifs() {
+  const parId = new Map(seancesOriginales.map((s) => [s.id, s]));
+  const v: Versions = structuredClone(versionsOriginales);
+  for (const [cle, m] of Object.entries(modifs)) {
+    const [type, id, version] = cle.split(":");
+    if (type === "s") parId.set(id, m.donnees as Seance);
+    else if (type === "v" && (version === "2000" || version === "1000")) (v[id] ??= {})[version] = m.donnees as VersionSeance;
+  }
+  seances = [...parId.values()];
+  versions = v;
+  index.clear();
+  construireIndex();
+}
+
+/** Les objectifs qu'un entraîneur peut cocher (pas « Toutes », ni l'origine Instagram / Internet). */
+const OBJECTIFS_CHOIX = () => CATEGORIES.filter((c) => c.val && c.val !== "Instagram" && c.val !== "Internet");
+
+function brouillonDepuis(s: Seance, v?: VersionSeance): Brouillon {
+  return {
+    titre: v?.titre ?? s.titre,
+    niveau: s.niveau,
+    objectifs: s.objectifs,
+    notes: v ? v.notes : s.notes,
+    materielTexte: v ? (v.materielTexte ?? v.materiel.join(", ").toLowerCase()) : (s.materielTexte ?? s.materiel.join(", ").toLowerCase()),
+    blocs: v ? v.blocs : s.blocs,
+  };
+}
+
+/** La séance complète à enregistrer, à partir du brouillon et du calcul. */
+function seanceDepuis(b: Brouillon, calc: SeanceCalculee, base?: Seance): Seance {
+  const origine = (base?.objectifs ?? []).filter((o) => o === "Instagram" || o === "Internet");
+  const objectifs = b.objectifs.filter((o) => o !== "Instagram" && o !== "Internet");
+  return {
+    ...base,
+    id: base?.id ?? "",
+    numero: base?.numero ?? 0,
+    titre: b.titre,
+    niveau: b.niveau,
+    niveauIndex: Math.max(0, NIVEAUX.indexOf(b.niveau)),
+    niveauSlug: slugNiveau(b.niveau),
+    tranche: base?.tranche ?? "",
+    distance: calc.distance,
+    notes: b.notes,
+    materielTexte: b.materielTexte || undefined,
+    blocs: b.blocs,
+    objectifs: [...(objectifs.length ? objectifs : ["Endurance"]), ...origine],
+    materiel: calc.materiel,
+    nages: calc.nages,
+    nagePrincipale: calc.nagePrincipale,
+  };
+}
+
+/** Après un enregistrement : catalogue à jour, puis retour sur la fiche. */
+function apresEnregistrement(cle: string, m: { donnees: unknown; auteur: string; date: string } | null, hash: string) {
+  fermerEditeur();
+  if (m) modifs[cle] = m;
+  else delete modifs[cle];
+  appliquerModifs();
+  maj(false, true);
+  history.replaceState(null, "", hash || location.pathname + location.search);
+  route();
+}
+
+const BLOCS_VIDES = () =>
+  ["Échauffement", "Corps de séance", "Retour au calme"].map((titre) => ({ titre, volume: "", lignes: [{ niveau: 1, texte: "" }] }));
+
+/** Ouvre l'éditeur : nouvelle séance (`o` absent), séance originale, ou une de ses versions courtes. */
+function ouvrirEdition(o: Seance | undefined, version: Version) {
+  const dlg = document.getElementById("detail") as HTMLDialogElement;
+  const quitter = () => {
+    history.replaceState(null, "", o ? `#/seance/${o.id}${version === "originale" ? "" : "/" + version}` : location.pathname + location.search);
+    route();
+  };
+  if (!o) {
+    ouvrirEditeur({
+      dlg,
+      entete: "Nouvelle séance",
+      brouillon: { titre: "", niveau: NIVEAUX[0], objectifs: [], notes: [], materielTexte: "", blocs: BLOCS_VIDES() },
+      version: false,
+      objectifsChoix: OBJECTIFS_CHOIX(),
+      quitter,
+      enregistrer: async (b, calc) => {
+        const r = await api<{ cle: string; donnees: Seance; auteur: string; date: string }>("POST", "/admin/api/nouvelle", seanceDepuis(b, calc));
+        apresEnregistrement(r.cle, r, `#/seance/${r.donnees.id}`);
+      },
+    });
+    document.title = "Nouvelle séance · ESWIM";
+    return;
+  }
+  const v = version === "originale" ? undefined : versions[o.id]?.[version];
+  if (version !== "originale" && !v) return quitter();
+  const cle = v ? `v:${o.id}:${version}` : `s:${o.id}`;
+  const hash = `#/seance/${o.id}${v ? "/" + version : ""}`;
+  const ajoutee = !seancesOriginales.some((s) => s.id === o.id);
+  const retablir = modifs[cle]
+    ? ajoutee && !v
+      ? {
+          libelle: "Supprimer la séance",
+          question: `Supprimer définitivement la séance « ${o.titre} » ? Elle disparaîtra du site pour tout le monde.`,
+          action: async () => {
+            await api("DELETE", `/admin/api/modifs/${encodeURIComponent(cle)}`);
+            apresEnregistrement(cle, null, "");
+          },
+        }
+      : {
+          libelle: "Revenir au texte d'origine",
+          question: "Effacer les modifications de toutes les personnes et revenir au texte d'origine ?",
+          action: async () => {
+            await api("DELETE", `/admin/api/modifs/${encodeURIComponent(cle)}`);
+            apresEnregistrement(cle, null, hash);
+          },
+        }
+    : undefined;
+  ouvrirEditeur({
+    dlg,
+    entete: v ? `Modifier la version vers ${version === "2000" ? "2 000" : "1 000"} m` : "Modifier la séance",
+    brouillon: brouillonDepuis(o, v),
+    version: !!v,
+    objectifsChoix: OBJECTIFS_CHOIX(),
+    retablir,
+    quitter,
+    enregistrer: async (b, calc) => {
+      const donnees: Seance | VersionSeance = v
+        ? {
+            ...(b.titre !== o.titre ? { titre: b.titre } : {}),
+            distance: calc.distance,
+            notes: b.notes,
+            blocs: b.blocs,
+            materiel: calc.materiel,
+            ...(b.materielTexte ? { materielTexte: b.materielTexte } : {}),
+            nages: calc.nages,
+          }
+        : seanceDepuis(b, calc, o);
+      const r = await api<{ cle: string; donnees: unknown; auteur: string; date: string }>("PUT", `/admin/api/modifs/${encodeURIComponent(cle)}`, donnees);
+      apresEnregistrement(cle, r, hash);
+    },
+  });
+  document.title = `Modifier · ${o.titre} · ESWIM`;
+}
 
 function construireIndex() {
   for (const s of seances) {
@@ -274,15 +382,23 @@ function rendreSquelette() {
         <input type="search" id="q" placeholder="Rechercher une séance" autocomplete="off" enterkeyhint="search" />
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </label>
-      <button type="button" class="login" id="connexion" aria-haspopup="dialog">
-        ${ICONE_COMPTE}<span class="login-text">Espace entraîneurs</span>
-      </button>
+      ${
+        ENTRAINEUR
+          ? `<a class="login" href="#/nouvelle" id="nouvelle">${ICONE_PLUS}<span class="login-text">Nouvelle séance</span></a>`
+          : `<a class="login" href="/admin/" rel="nofollow">${ICONE_COMPTE}<span class="login-text">Espace entraîneurs</span></a>`
+      }
     </header>
 
     <section class="hero" aria-labelledby="titre-page">
       <div class="hero-card">
         <h1 class="hero-title" id="titre-page">Entraînements</h1>
         <p class="hero-sub" id="hero-sub">Les séances du club, à choisir par objectif, distance, niveau et nage.</p>
+        ${
+          ENTRAINEUR
+            ? `<p class="hero-coach" id="hero-coach">Espace entraîneurs : ouvre une séance puis « Modifier », ou ajoute une séance.
+                <span id="moi"></span> <a href="/">Voir le site public</a></p>`
+            : ""
+        }
       </div>
     </section>
 
@@ -352,16 +468,7 @@ function rendreSquelette() {
     </dialog>
 
     <dialog id="detail" class="sheet-dialog" aria-labelledby="detail-titre"></dialog>
-
-    <dialog id="login" class="login-dialog" aria-labelledby="login-titre">
-      <form method="dialog" class="login-box">
-        <span class="login-icon">${ICONE_COMPTE}</span>
-        <h2 id="login-titre">Espace entraîneurs</h2>
-        <p>La connexion des entraîneurs n'est pas encore ouverte.</p>
-        <p>Elle permettra d'ajouter et de modifier des séances, et de suivre leur utilisation.</p>
-        <button class="btn" value="ok">Compris</button>
-      </form>
-    </dialog>
+    ${ENTRAINEUR ? htmlFenetres() : ""}
   `;
 }
 
@@ -379,15 +486,6 @@ function options(g: Groupe) {
 }
 
 // ---------- Cartes ----------
-
-function barreNages(s: Seance) {
-  const parts = Object.entries(s.nages).filter(([, v]) => v > 0);
-  if (!parts.length) return `<span class="rope rope-empty" title="Nage au choix ou non précisée"></span>`;
-  const titre = parts.map(([k, v]) => `${NAGE_INFO[k]?.label ?? k} ${v} %`).join(", ");
-  return `<span class="rope" role="img" aria-label="Répartition des nages : ${esc(titre)}">${parts
-    .map(([k, v]) => `<span class="${NAGE_INFO[k]?.cls ?? ""}" style="flex-grow:${v}"></span>`)
-    .join("")}</span>`;
-}
 
 /** Une carte : en haut ce que la séance travaille, en bas ce qu'il faut apporter. */
 function carte(s: Seance) {
@@ -550,13 +648,11 @@ function cartesVersions(o: Seance, active: Version) {
 function rendreDetail(o: Seance, version: Version = "originale") {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const v = version === "originale" ? undefined : versions[o.id]?.[version];
-  const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre, materielTexte: undefined } : o;
+  const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre, materielTexte: v.materielTexte } : o;
   const blocs = blocsMesures(s);
-  const legendeNages = Object.entries(s.nages)
-    .filter(([, v]) => v > 0)
-    .sort((a, b) => b[1] - a[1])
-    .map(([k, v]) => `<li><i class="dot ${NAGE_INFO[k]?.cls ?? ""}"></i>${esc(NAGE_INFO[k]?.label ?? k)}<b>${v} %</b></li>`)
-    .join("");
+  const legende = legendeNages(s.nages);
+  const modif = ENTRAINEUR ? modifs[v ? `v:${o.id}:${version}` : `s:${o.id}`] : undefined;
+  const ajoutee = !seancesOriginales.some((x) => x.id === o.id);
   dlg.innerHTML = `
     <article class="sheet">
       <header class="sheet-head">
@@ -574,6 +670,11 @@ function rendreDetail(o: Seance, version: Version = "originale") {
       </header>
 
       <div class="sheet-body">
+        ${
+          modif
+            ? `<p class="sheet-modif">${ajoutee && !v ? "Ajoutée" : "Modifiée"} par ${esc(modif.auteur)} ${quand(modif.date)}.</p>`
+            : ""
+        }
         <div class="sheet-overview">
           <div>
             <h3 class="sheet-h">Déroulé</h3>
@@ -583,8 +684,8 @@ function rendreDetail(o: Seance, version: Version = "originale") {
           </div>
           <div>
             <h3 class="sheet-h">Nages</h3>
-            ${barreNages(s)}
-            ${legendeNages ? `<ul class="legend">${legendeNages}</ul>` : `<p class="legend-empty">Nage au choix ou non précisée.</p>`}
+            ${barreNages(s.nages)}
+            ${legende ? `<ul class="legend">${legende}</ul>` : `<p class="legend-empty">Nage au choix ou non précisée.</p>`}
           </div>
         </div>
 
@@ -621,6 +722,11 @@ function rendreDetail(o: Seance, version: Version = "originale") {
       <footer class="sheet-actions">
         <button type="button" class="btn btn-ghost" data-action="lien">${ICONE_LIEN}<span>Copier le lien</span></button>
         <button type="button" class="btn btn-ghost" data-action="imprimer">${ICONE_IMPRIMER}<span>Imprimer</span></button>
+        ${
+          ENTRAINEUR
+            ? `<a class="btn btn-ghost btn-modifier" href="#/seance/${o.id}${v ? "/" + version : ""}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>`
+            : ""
+        }
         <button type="button" class="btn" data-action="fermer">Fermer</button>
       </footer>
     </article>`;
@@ -628,17 +734,34 @@ function rendreDetail(o: Seance, version: Version = "originale") {
   dlg.scrollTop = 0;
 }
 
+/** L'adresse affichée en dernier : on y revient si l'entraîneur refuse de quitter l'éditeur. */
+let hashCourant = location.hash;
+
 function route() {
-  const m = location.hash.match(/^#\/seance\/(\d+)(?:\/(2000|1000))?$/);
+  // quitter l'éditeur (bouton retour du navigateur…) avec des changements : on demande d'abord
+  if (editeurOuvert() && location.hash !== hashCourant && !peutQuitterEditeur()) {
+    history.pushState(null, "", hashCourant || location.pathname + location.search);
+    return;
+  }
+  hashCourant = location.hash;
+  const m = location.hash.match(/^#\/seance\/(\d+)(?:\/(2000|1000))?(\/modifier)?$/);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const s = m ? seances.find((x) => x.id === m[1]) : undefined;
-  if (s) {
+  if (ENTRAINEUR && location.hash === "#/nouvelle") {
+    fermerPop(false);
+    if (!editeurOuvert()) ouvrirEdition(undefined, "originale");
+  } else if (ENTRAINEUR && s && m![3]) {
+    fermerPop(false);
+    if (!editeurOuvert()) ouvrirEdition(s, (m![2] as Version | undefined) ?? "originale");
+  } else if (s) {
+    fermerEditeur();
     fermerPop(false);
     rendreDetail(s, (m![2] as Version | undefined) ?? "originale");
     document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
   } else {
+    fermerEditeur();
     if (dlg.open) dlg.close();
-    document.title = "ESWIM · Entraînements";
+    document.title = ENTRAINEUR ? "Espace entraîneurs · ESWIM" : "ESWIM · Entraînements";
   }
 }
 
@@ -816,6 +939,8 @@ function brancher() {
 
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   dlg.addEventListener("click", async (e) => {
+    // l'éditeur a ses propres boutons ; un clic à côté de la fenêtre ne doit pas faire perdre une saisie
+    if (editeurOuvert()) return;
     const el = e.target as HTMLElement;
     const lienVersion = el.closest<HTMLAnchorElement>("a[data-version]");
     if (lienVersion) {
@@ -839,16 +964,16 @@ function brancher() {
   });
   dlg.addEventListener("cancel", (e) => {
     e.preventDefault();
+    if (editeurOuvert()) {
+      // Échap dans l'éditeur : comme « Annuler », après confirmation s'il y a des changements
+      dlg.querySelector<HTMLButtonElement>(".ed-actions [data-ed=quitter]")?.click();
+      return;
+    }
     fermerDetail();
   });
   window.addEventListener("hashchange", route);
   window.addEventListener("popstate", route);
 
-  const login = document.getElementById("login") as HTMLDialogElement;
-  document.getElementById("connexion")!.addEventListener("click", () => login.showModal());
-  login.addEventListener("click", (e) => {
-    if (e.target === login) login.close();
-  });
 }
 
 // ---------- Démarrage ----------
@@ -870,20 +995,27 @@ async function demarrer() {
   const piscine = monterPiscine(document.getElementById("piscine")!, ambianceActuelle() === "nuit", bandeClaire);
   suivreAmbiance((a) => piscine.definirNuit(a === "nuit"));
   try {
+    // les modifications des entraîneurs (base D1), en parallèle ; sans elles, le site marche quand même
+    const chargementModifs = fetch("/api/modifs", { cache: "no-store" })
+      .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : {}))
+      .catch(() => ({}));
     const r = await fetch(`${import.meta.env.BASE_URL}data/seances.json`);
     if (!r.ok) throw new Error(String(r.status));
-    seances = await r.json();
+    seancesOriginales = await r.json();
     // Les séances d'Instagram et des autres sites sont dans un fichier à part, que l'import du Word ne réécrit pas.
     for (const f of ["seances-instagram.json", "seances-web.json"]) {
       const ri = await fetch(`${import.meta.env.BASE_URL}data/${f}`).catch(() => null);
-      if (ri?.ok) seances.push(...((await ri.json()) as Seance[]));
+      if (ri?.ok) seancesOriginales.push(...((await ri.json()) as Seance[]));
     }
+    modifs = await chargementModifs;
   } catch {
     document.getElementById("liste")!.innerHTML =
       `<li class="empty"><p class="empty-title">Les séances n'ont pas pu être chargées.</p><p>Recharge la page.</p></li>`;
     return;
   }
-  construireIndex();
+  appliquerModifs();
+  // sans session, la fenêtre de connexion s'ouvre par-dessus le catalogue
+  if (ENTRAINEUR) brancherCompte(() => {});
   const dists = seances.map((s) => s.distance);
   document.getElementById("hero-sub")!.textContent =
     `${seances.length} séances du club, de ${metres(Math.min(...dists))} à ${metres(Math.max(...dists))}.`;
@@ -892,7 +1024,8 @@ async function demarrer() {
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");
   if (active) montrerCategorie(active);
   route();
-  versions = (await chargementVersions) as Versions;
+  versionsOriginales = (await chargementVersions) as Versions;
+  appliquerModifs();
   // une fiche déjà ouverte (lien direct vers une version) se redessine avec ses versions
   if ((document.getElementById("detail") as HTMLDialogElement).open) route();
 }

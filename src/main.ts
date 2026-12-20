@@ -24,7 +24,7 @@ const ICONE_LIEN = svg(`<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1
 const ICONE_CRAYON = svg(`<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>`, 18);
 const ICONE_PLUS = svg(`<path d="M12 5v14M5 12h14"/>`, 20);
 
-/** La page /admin/ (derrière Cloudflare Access) est le même catalogue, avec de quoi modifier et ajouter des séances. */
+/** La page /admin/ (avec connexion) est le même catalogue, avec de quoi modifier et ajouter des séances. */
 const ENTRAINEUR = document.body.dataset.mode === "entraineur";
 
 // le requin du club, détouré (fond transparent) ; le lien qui l'entoure porte déjà le nom
@@ -384,7 +384,10 @@ function rendreSquelette() {
       </label>
       ${
         ENTRAINEUR
-          ? `<a class="login" href="#/nouvelle" id="nouvelle">${ICONE_PLUS}<span class="login-text">Nouvelle séance</span></a>`
+          ? `<div class="topbar-actions">
+               <a class="login" href="#/nouvelle" id="nouvelle">${ICONE_PLUS}<span class="login-text">Nouvelle séance</span></a>
+               <button type="button" class="profil-bouton" id="profil-bouton" data-ouvrir="profil" aria-haspopup="dialog" hidden></button>
+             </div>`
           : `<a class="login" href="/admin/" rel="nofollow">${ICONE_COMPTE}<span class="login-text">Espace entraîneurs</span></a>`
       }
     </header>

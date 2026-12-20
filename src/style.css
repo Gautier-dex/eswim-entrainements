@@ -183,11 +183,31 @@ svg { flex: none; }
   justify-self: end; text-decoration: none;
   display: inline-flex; align-items: center; gap: 0.5rem;
   height: 2.75rem; padding: 0 1rem 0 0.8rem; cursor: pointer;
-  font-weight: 600; font-size: 0.9rem; color: #fff;
+  font-weight: 600; font-size: 0.9rem; color: #fff; white-space: nowrap;
   background: rgba(255, 255, 255, 0.14); border: 0; border-radius: 999px;
   transition: background-color 0.2s;
 }
 .login:hover { background: rgba(255, 255, 255, 0.26); }
+
+/* Espace entraîneurs : « Nouvelle séance » et le bouton du profil, côte à côte */
+.topbar-actions { justify-self: end; display: flex; align-items: center; gap: 0.5rem; }
+.profil-bouton {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  height: 2.75rem; padding: 0 1rem 0 0.3rem; cursor: pointer;
+  font: 600 0.9rem var(--f-text); color: #fff;
+  background: rgba(255, 255, 255, 0.14); border: 0; border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.profil-bouton:hover { background: rgba(255, 255, 255, 0.26); }
+.profil-bouton:focus-visible { outline: 0.1875rem solid var(--cap); outline-offset: 2px; }
+.profil-bouton[hidden] { display: none; }
+.avatar {
+  display: grid; place-items: center; flex: none;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  font: 700 0.85rem var(--f-text); letter-spacing: 0.02em; color: #fff;
+  background: var(--avatar, var(--n-crawl));
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
 
 /* ---------- Le panneau du catalogue ----------
    Titre, catégories et filtres forment un seul panneau clair posé sur l'eau, de la largeur des cartes.
@@ -615,7 +635,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   border-top: 1px solid var(--line);
 }
 
-/* Espace entraîneurs (/admin/, derrière Cloudflare Access) */
+/* Espace entraîneurs (/admin/, avec connexion) */
 .hero-coach { flex-basis: 100%; margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--ink-2); }
 .hero-coach a { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
 .sheet-modif { margin: 0 0 1.1rem; font-size: 0.84rem; color: var(--ink-2); }
@@ -662,6 +682,48 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .compte-ok { margin: 0.8rem 0 0; padding: 0.6rem 0.8rem; font-size: 0.88rem; font-weight: 600; color: #0a6b4f; background: #e2f6ee; border-radius: var(--r-s); user-select: all; }
 .compte-ok:empty { display: none; }
 @media screen { [data-ambiance="nuit"] .compte-ok { color: #9ff0cf; background: rgba(14, 154, 143, 0.2); } }
+
+/* « Mon profil » : la personne en tête, puis une section par réglage, la déconnexion en bas */
+.profil-dialog { width: min(27.5rem, 100vw - 2rem); }
+.profil-box { padding-top: 1.6rem; }
+.profil-tete { display: flex; align-items: center; gap: 1rem; padding-right: 2.6rem; }
+.avatar-l { width: 3.75rem; height: 3.75rem; font-size: 1.35rem; box-shadow: none; }
+.profil-qui { min-width: 0; }
+.profil-qui h2 { margin: 0; overflow-wrap: anywhere; }
+.profil-qui p { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--ink-2); }
+.profil-id { font-weight: 600; color: var(--ink); }
+.profil-date { white-space: nowrap; }
+.profil-section { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.profil-section h3 { margin: 0; font-size: 0.98rem; color: var(--heading); }
+.profil-aide { margin: 0.25rem 0 0; font-size: 0.84rem; color: var(--ink-2); }
+.profil-aide code { font-size: 0.8rem; }
+.profil-ligne { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.profil-ligne input { flex: 1; min-width: 0; }
+.login-box .profil-ligne .btn { margin-top: 0; padding-inline: 1rem; }
+.btn:disabled { opacity: 0.45; pointer-events: none; }
+.profil-section .ed-erreur { margin-top: 0.6rem; text-align: left; }
+
+.profil-details { margin-top: 0.75rem; border-radius: var(--r-m); background: var(--tint); }
+.profil-details summary, .profil-lien {
+  display: flex; align-items: center; gap: 0.7rem; width: 100%;
+  min-height: 3rem; padding: 0 0.9rem; cursor: pointer; list-style: none;
+  font: 600 0.92rem var(--f-text); color: var(--heading); text-align: left;
+  border-radius: var(--r-m);
+}
+.profil-details summary::-webkit-details-marker { display: none; }
+.profil-details summary span, .profil-lien span { flex: 1; }
+.profil-details summary svg:last-child { transition: transform 0.2s var(--ease-out); }
+.profil-details[open] summary svg:last-child { transform: rotate(180deg); }
+.profil-details summary:hover, .profil-lien:hover { background: var(--tint-2); }
+.profil-details summary:focus-visible, .profil-lien:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.profil-details form { display: flex; flex-direction: column; padding: 0 0.9rem 0.9rem; }
+.profil-details form .ed-champ:first-child { margin-top: 0.3rem; }
+.profil-details input { background: var(--surface); }
+.profil-details[hidden], .profil-lien[hidden] { display: none; }
+.profil-lien { margin-top: 1.4rem; background: var(--tint); border: 0; }
+.profil-ok { margin-top: 1rem; user-select: text; }
+.login-box .profil-deco { margin-top: 1.4rem; width: 100%; color: var(--red); }
+.login-box .profil-deco:hover { background: rgba(224, 50, 63, 0.1); }
 
 /* L'éditeur : même fenêtre que la fiche, les champs posés sur la page claire */
 .editeur .sheet-head { padding-bottom: 1.3rem; }
@@ -746,6 +808,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .logo-sub { display: none; }
   .login-text { display: none; }
   .login { width: 2.75rem; padding: 0; justify-content: center; }
+  .profil-bouton { width: 2.75rem; padding: 0; justify-content: center; }
 }
 
 /* ---------- Téléphone ---------- */

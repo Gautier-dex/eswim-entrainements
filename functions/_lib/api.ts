@@ -6,6 +6,7 @@
  *   POST   /admin/api/connexion           { identifiant, motDePasse } → cookie de session
  *   POST   /admin/api/deconnexion
  *   GET    /admin/api/moi                 le compte connecté
+ *   PUT    /admin/api/profil              { nom } : change le nom affiché du compte connecté
  *   PUT    /admin/api/mot-de-passe        { ancien, nouveau } : un entraîneur change le sien
  *   PUT    /admin/api/modifs/<cle>        enregistre une séance (s:<id>) ou une version (v:<id>:2000)
  *   DELETE /admin/api/modifs/<cle>        revient au texte d'origine (ou supprime une séance ajoutée)
@@ -19,6 +20,7 @@ import { CLE, ecrire, effacer, json, lireTout, nouvelId, type Env } from "./modi
 import {
   bonMotDePasse,
   changerMotDePasse,
+  changerNom,
   compteConnecte,
   connecter,
   cookieEfface,
@@ -78,6 +80,11 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
   if (!compte) return json({ erreur: "Connecte-toi pour continuer." }, 401);
 
   if (quoi === "moi" && methode === "GET") return json(compte);
+
+  if (quoi === "profil" && methode === "PUT") {
+    const erreur = await changerNom(db, compte, String((await corps(request)).nom ?? ""));
+    return erreur ? json({ erreur }, 400) : json(await compteConnecte(db, env, request));
+  }
 
   if (quoi === "mot-de-passe" && methode === "PUT") {
     if (compte.admin) return json({ erreur: "Le mot de passe administrateur se change dans les réglages Cloudflare." }, 400);

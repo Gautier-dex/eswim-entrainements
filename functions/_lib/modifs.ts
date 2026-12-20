@@ -48,6 +48,8 @@ export async function tables(db: D1) {
     db.prepare("CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, identifiant TEXT NOT NULL, expire INTEGER NOT NULL)"),
     // essais de connexion ratés, pour bloquer qui essaie tous les mots de passe
     db.prepare("CREATE TABLE IF NOT EXISTS tentatives (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, debut INTEGER NOT NULL)"),
+    // petits réglages du site (ex. le nom affiché de l'administrateur, qui n'a pas de ligne dans « comptes »)
+    db.prepare("CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL)"),
   ]);
   tablesPretes = true;
 }

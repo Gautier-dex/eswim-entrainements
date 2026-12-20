@@ -9,6 +9,36 @@ export interface Compte {
   nom: string;
   admin: boolean;
   cree?: string;
+  /** photo de profil facultative (petite image carrée, en data URL) */
+  photo?: string;
+}
+
+const ICONE_PHOTO = svg(
+  `<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.2"/>`,
+  16,
+);
+
+/** Recadre la photo choisie en carré (centré) et la réduit à 256 × 256 : quelques dizaines de Ko. */
+async function reduirePhoto(fichier: File): Promise<string> {
+  if (!fichier.type.startsWith("image/")) throw new Error("Choisis une image (JPEG, PNG ou WebP).");
+  let img: ImageBitmap;
+  try {
+    img = await createImageBitmap(fichier);
+  } catch {
+    throw new Error("Cette image ne peut pas être lue. Essaie une photo JPEG ou PNG.");
+  }
+  const T = 256;
+  const cote = Math.min(img.width, img.height);
+  const toile = document.createElement("canvas");
+  toile.width = toile.height = T;
+  const ctx = toile.getContext("2d")!;
+  ctx.fillStyle = "#fff"; // une image transparente reste lisible
+  ctx.fillRect(0, 0, T, T);
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, (img.width - cote) / 2, (img.height - cote) / 2, cote, cote, 0, 0, T, T);
+  img.close();
+  const webp = toile.toDataURL("image/webp", 0.85);
+  return webp.startsWith("data:image/webp") ? webp : toile.toDataURL("image/jpeg", 0.85);
 }
 
 const ICONE_CLE = svg(`<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/>`, 18);
@@ -37,8 +67,11 @@ const teinte = (id: string) => {
   return `var(${couleurs[h % couleurs.length]})`;
 };
 
+/** Le contenu d'un avatar : la photo si la personne en a mis une, sinon ses initiales. */
+const dansAvatar = (c: Compte) => (c.photo ? `<img src="${esc(c.photo)}" alt="">` : esc(initiales(c.nom)));
+
 const avatar = (c: Compte, classe = "avatar") =>
-  `<span class="${classe}" style="--avatar:${teinte(c.identifiant)}" aria-hidden="true">${esc(initiales(c.nom))}</span>`;
+  `<span class="${classe}" style="--avatar:${teinte(c.identifiant)}" aria-hidden="true">${dansAvatar(c)}</span>`;
 
 export class ErreurConnexion extends Error {}
 
@@ -93,12 +126,21 @@ export function htmlFenetres() {
       <div class="login-box profil-box">
         <button type="button" class="fenetre-fermer" data-fermer aria-label="Fermer">${ICONE_CROIX}</button>
         <div class="profil-tete">
-          <span class="avatar avatar-l" id="profil-avatar" aria-hidden="true"></span>
+          <button type="button" class="profil-photo" data-photo="choisir" aria-label="Choisir une photo de profil">
+            <span class="avatar avatar-l" id="profil-avatar"></span>
+            <span class="profil-photo-badge" aria-hidden="true">${ICONE_PHOTO}</span>
+          </button>
           <div class="profil-qui">
             <h2 id="profil-titre"></h2>
             <p id="profil-sous"></p>
+            <p class="profil-photo-actions">
+              <button type="button" class="link" data-photo="choisir" id="profil-photo-choisir">Ajouter une photo</button>
+              <button type="button" class="link profil-photo-retirer" data-photo="retirer" id="profil-photo-retirer" hidden>Retirer</button>
+            </p>
           </div>
+          <input type="file" id="profil-photo-fichier" accept="image/*" hidden>
         </div>
+        <p class="ed-erreur profil-photo-erreur" role="alert" id="profil-photo-erreur"></p>
 
         <form class="profil-section" id="profil-nom-form" novalidate>
           <h3>Nom affiché</h3>
@@ -178,11 +220,12 @@ export function ouvrirConnexion() {
 async function rendreComptes() {
   const liste = $("comptes-liste");
   try {
-    const comptes = await api<{ identifiant: string; nom: string; cree: string }[]>("GET", "/admin/api/comptes");
+    const comptes = await api<(Compte & { cree: string })[]>("GET", "/admin/api/comptes");
     liste.innerHTML = comptes.length
       ? comptes
           .map(
             (c) => `<li data-id="${esc(c.identifiant)}">
+              ${avatar(c)}
               <span class="compte-qui"><b>${esc(c.nom)}</b><small>${esc(c.identifiant)} · créé ${quand(c.cree)}</small></span>
               <button type="button" class="link" data-mdp>Nouveau mot de passe</button>
               <button type="button" class="link compte-suppr" data-suppr>Supprimer</button>
@@ -214,8 +257,10 @@ function majBandeau() {
   if (!compte) return;
 
   const grand = $("profil-avatar");
-  grand.textContent = initiales(compte.nom);
+  grand.innerHTML = dansAvatar(compte);
   grand.style.setProperty("--avatar", teinte(compte.identifiant));
+  $("profil-photo-choisir").textContent = compte.photo ? "Changer la photo" : "Ajouter une photo";
+  $("profil-photo-retirer").hidden = !compte.photo;
   $("profil-titre").textContent = compte.nom;
   const depuis = compte.cree
     ? ` · <span class="profil-date">depuis ${esc(new Date(compte.cree).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }))}</span>`
@@ -232,6 +277,7 @@ function ouvrirProfil() {
   f.nom.value = compte?.nom ?? "";
   f.querySelector<HTMLButtonElement>(".btn")!.disabled = true;
   $("profil-nom-erreur").textContent = $("mdp-erreur").textContent = $("profil-ok").textContent = "";
+  $("profil-photo-erreur").textContent = "";
   $<HTMLFormElement>("mdp-form").reset();
   $<HTMLDetailsElement>("profil-mdp").open = false;
   $<HTMLDialogElement>("profil").showModal();
@@ -295,6 +341,40 @@ export async function brancherCompte(connecte: (c: Compte) => void) {
     } catch (err) {
       erreur.textContent = (err as Error).message;
       boutonNom.disabled = false;
+    }
+  });
+
+  // « Mon profil » : la photo (facultative)
+  const fichierPhoto = $<HTMLInputElement>("profil-photo-fichier");
+  const envoyerPhoto = async (image: string | null) => {
+    const erreur = $("profil-photo-erreur");
+    erreur.textContent = $("profil-ok").textContent = "";
+    $("profil").classList.add("photo-en-cours");
+    try {
+      compte = image
+        ? await api<Compte>("PUT", "/admin/api/photo", { image })
+        : await api<Compte>("DELETE", "/admin/api/photo");
+      majBandeau();
+      $("profil-ok").textContent = image ? "Photo enregistrée." : "Photo retirée : tes initiales la remplacent.";
+    } catch (err) {
+      erreur.textContent = (err as Error).message;
+    } finally {
+      $("profil").classList.remove("photo-en-cours");
+    }
+  };
+  $("profil").addEventListener("click", (e) => {
+    const action = (e.target as HTMLElement).closest<HTMLElement>("[data-photo]")?.dataset.photo;
+    if (action === "choisir") fichierPhoto.click();
+    else if (action === "retirer") envoyerPhoto(null);
+  });
+  fichierPhoto.addEventListener("change", async () => {
+    const f = fichierPhoto.files?.[0];
+    fichierPhoto.value = ""; // pour pouvoir rechoisir la même photo
+    if (!f) return;
+    try {
+      await envoyerPhoto(await reduirePhoto(f));
+    } catch (err) {
+      $("profil-photo-erreur").textContent = (err as Error).message;
     }
   });
 

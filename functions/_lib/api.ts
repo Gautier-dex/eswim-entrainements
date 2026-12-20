@@ -7,6 +7,8 @@
  *   POST   /admin/api/deconnexion
  *   GET    /admin/api/moi                 le compte connecté
  *   PUT    /admin/api/profil              { nom } : change le nom affiché du compte connecté
+ *   PUT    /admin/api/photo               { image } : photo de profil (data URL, déjà réduite)
+ *   DELETE /admin/api/photo               retire la photo de profil
  *   PUT    /admin/api/mot-de-passe        { ancien, nouveau } : un entraîneur change le sien
  *   PUT    /admin/api/modifs/<cle>        enregistre une séance (s:<id>) ou une version (v:<id>:2000)
  *   DELETE /admin/api/modifs/<cle>        revient au texte d'origine (ou supprime une séance ajoutée)
@@ -18,7 +20,9 @@
  */
 import { CLE, ecrire, effacer, json, lireTout, nouvelId, type Env } from "./modifs";
 import {
+  avecPhoto,
   bonMotDePasse,
+  changerPhoto,
   changerMotDePasse,
   changerNom,
   compteConnecte,
@@ -65,7 +69,7 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
     const ip = request.headers.get("cf-connecting-ip") ?? "local";
     const r = await connecter(db, env, normaliser(d.identifiant), String(d.motDePasse ?? ""), ip);
     if ("erreur" in r) return json({ erreur: r.erreur }, r.status);
-    const res = json(r.compte);
+    const res = json(await avecPhoto(db, r.compte));
     res.headers.append("set-cookie", cookieSession(r.jeton, secure));
     return res;
   }
@@ -79,11 +83,17 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
   const compte = await compteConnecte(db, env, request);
   if (!compte) return json({ erreur: "Connecte-toi pour continuer." }, 401);
 
-  if (quoi === "moi" && methode === "GET") return json(compte);
+  if (quoi === "moi" && methode === "GET") return json(await avecPhoto(db, compte));
 
   if (quoi === "profil" && methode === "PUT") {
     const erreur = await changerNom(db, compte, String((await corps(request)).nom ?? ""));
-    return erreur ? json({ erreur }, 400) : json(await compteConnecte(db, env, request));
+    return erreur ? json({ erreur }, 400) : json(await avecPhoto(db, (await compteConnecte(db, env, request))!));
+  }
+
+  if (quoi === "photo" && (methode === "PUT" || methode === "DELETE")) {
+    const image = methode === "PUT" ? String((await corps(request)).image ?? "") : null;
+    const erreur = await changerPhoto(db, compte.identifiant, image);
+    return erreur ? json({ erreur }, 400) : json(await avecPhoto(db, compte));
   }
 
   if (quoi === "mot-de-passe" && methode === "PUT") {

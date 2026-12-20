@@ -975,6 +975,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .imp-info dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15em 0.65em; margin: 0; font-size: 0.9em; font-weight: 600; }
 .imp-info .lvl-bars { height: 0.9em; margin-right: 0.35em; color: #1d5fd0; }
 .imp-info .lvl-bars i { width: 0.22em; }
+.imp-info .lvl-m { display: none; }
 .imp-type, .imp-nage { display: inline-flex; align-items: center; gap: 0.35em; }
 .imp-type svg { color: #1d5fd0; }
 .imp-nage .dot { width: 0.65em; height: 0.65em; }
@@ -1009,11 +1010,13 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .imp-total b { text-transform: none; }
 
 /* ---------- Impression : la fiche papier seule, sur une page ---------- */
-@page { size: A4 portrait; margin: 12mm; }
+/* marges de page à zéro : le navigateur n'a plus où imprimer sa date, le titre de l'onglet et l'adresse ;
+   la marge blanche est portée par la fiche elle-même */
+@page { size: A4 portrait; margin: 0; }
 @media print {
   html, body { background: #fff !important; margin: 0; padding: 0; height: auto; min-height: 0; overflow: visible !important; }
   body:has(#impression > *) > :not(#impression) { display: none !important; }
   #impression {
-    display: block; width: auto; max-height: 273mm; overflow: hidden; break-inside: avoid;
+    display: block; width: 210mm; padding: 12mm; max-height: 296mm; overflow: hidden; break-inside: avoid;
   }
 }

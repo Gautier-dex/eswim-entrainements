@@ -135,8 +135,10 @@ svg { flex: none; }
 .n-mixte { background: conic-gradient(var(--n-crawl) 0 25%, var(--n-dos) 0 50%, var(--n-brasse) 0 75%, var(--n-pap) 0); }
 
 /* ---------- La piscine en fond ---------- */
+/* Largeur de toute la fenêtre, barre de défilement comprise : quand une fiche s'ouvre, la page masque sa barre ;
+   avec width: 100 %, la piscine s'élargissait alors et repartait de zéro (nouveaux nageurs). */
 .pool {
-  position: fixed; left: 0; top: 0; width: 100%; height: 100lvh;
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100lvh;
   z-index: -1; overflow: hidden; pointer-events: none;
 }
 .pool canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

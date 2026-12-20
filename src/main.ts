@@ -51,8 +51,6 @@ const CATEGORIES: { val: string; label: string; icone: string }[] = [
   { val: "Seuil / lactique", label: "Seuil", icone: svg(`<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.8 1.2 2.8 2.5 3 0-3-.5-5.5 0-8z"/>`, 24) },
   { val: "Affûtage", label: "Affûtage", icone: svg(`<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 13v4M8.5 20h7M10 17h4"/>`, 24) },
   { val: "Récupération", label: "Récupération", icone: svg(`<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l7-7"/>`, 24) },
-  { val: "Instagram", label: "Instagram", icone: svg(`<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="0.6"/>`, 24) },
-  { val: "Internet", label: "Internet", icone: svg(`<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/>`, 24) },
 ];
 
 /** Tranches de distance : celles du club font surtout 3 000 à 4 500 m, celles d'Internet souvent moins de 3 000 m. */
@@ -326,7 +324,7 @@ function rendreSquelette() {
         <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
         <p class="footnote">
           Séances traduites de la série « Daily Swim Coach Workout » de SwimSwam, plus quelques séances reprises
-          d'Instagram et d'autres sites (catégories Instagram et Internet, avec le lien vers chaque source). La plupart sont écrites pour un
+          d'Instagram et d'autres sites (avec le lien vers chaque source). La plupart sont écrites pour un
           bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance en plus.
           Les objectifs, la nage principale et le matériel sont calculés automatiquement et peuvent se tromper.
         </p>

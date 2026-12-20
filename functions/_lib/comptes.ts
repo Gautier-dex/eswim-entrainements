@@ -15,6 +15,8 @@ export interface Compte {
   admin: boolean;
   /** date de création du compte (absente pour l'administrateur) */
   cree?: string;
+  /** photo de profil facultative (data URL) */
+  photo?: string;
 }
 
 /** Le nom affiché de l'administrateur : celui qu'il a choisi, sinon son identifiant. */
@@ -174,8 +176,40 @@ export async function deconnecter(db: D1, request: Request) {
 
 export async function listerComptes(db: D1) {
   await tables(db);
-  const { results } = await db.prepare("SELECT identifiant, nom, cree FROM comptes ORDER BY nom").all<{ identifiant: string; nom: string; cree: string }>();
-  return results;
+  const { results } = await db
+    .prepare("SELECT c.identifiant, c.nom, c.cree, p.image AS photo FROM comptes c LEFT JOIN photos p ON p.identifiant = c.identifiant ORDER BY c.nom")
+    .all<{ identifiant: string; nom: string; cree: string; photo: string | null }>();
+  return results.map(({ photo, ...c }) => (photo ? { ...c, photo } : c));
+}
+
+/** Une photo acceptée : une petite image (déjà carrée et réduite par le navigateur). */
+const PHOTO = /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/]+=*$/;
+const PHOTO_MAX = 150_000; // caractères, soit ~110 Ko d'image : largement assez pour 256 × 256
+
+export async function changerPhoto(db: D1, identifiant: string, image: string | null) {
+  await tables(db);
+  if (image === null) {
+    await db.prepare("DELETE FROM photos WHERE identifiant = ?1").bind(identifiant).run();
+    return null;
+  }
+  if (!PHOTO.test(image)) return "Image non reconnue : choisis une photo JPEG, PNG ou WebP.";
+  if (image.length > PHOTO_MAX) return "Photo trop lourde.";
+  await db
+    .prepare("INSERT INTO photos (identifiant, image) VALUES (?1, ?2) ON CONFLICT(identifiant) DO UPDATE SET image = ?2")
+    .bind(identifiant, image)
+    .run();
+  return null;
+}
+
+async function photoDe(db: D1, identifiant: string) {
+  const r = await db.prepare("SELECT image FROM photos WHERE identifiant = ?1").bind(identifiant).first<{ image: string }>();
+  return r?.image;
+}
+
+/** Le compte, avec sa photo s'il en a une (pour /moi et la connexion). */
+export async function avecPhoto(db: D1, c: Compte): Promise<Compte> {
+  const photo = await photoDe(db, c.identifiant);
+  return photo ? { ...c, photo } : c;
 }
 
 export async function creerCompte(db: D1, env: Env, identifiant: string, nom: string, motDePasse: string) {
@@ -222,5 +256,6 @@ export async function supprimerCompte(db: D1, identifiant: string) {
   await db.batch([
     db.prepare("DELETE FROM comptes WHERE identifiant = ?1").bind(identifiant),
     db.prepare("DELETE FROM sessions WHERE identifiant = ?1").bind(identifiant),
+    db.prepare("DELETE FROM photos WHERE identifiant = ?1").bind(identifiant),
   ]);
 }

@@ -217,7 +217,9 @@ svg { flex: none; }
   font: 700 0.85rem var(--f-text); letter-spacing: 0.02em; color: #fff;
   background: var(--avatar, var(--n-crawl));
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  overflow: hidden;
 }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ---------- Le panneau du catalogue ----------
    Titre, catégories et filtres forment un seul panneau clair posé sur l'eau, de la largeur des cartes.
@@ -697,7 +699,26 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .profil-dialog { width: min(27.5rem, 100vw - 2rem); }
 .profil-box { padding-top: 1.6rem; }
 .profil-tete { display: flex; align-items: center; gap: 1rem; padding-right: 2.6rem; }
-.avatar-l { width: 3.75rem; height: 3.75rem; font-size: 1.35rem; box-shadow: none; }
+.avatar-l { width: 4.25rem; height: 4.25rem; font-size: 1.5rem; box-shadow: none; }
+/* la grande pastille du profil est un bouton : un clic pour choisir une photo */
+.profil-photo { position: relative; flex: none; padding: 0; cursor: pointer; background: none; border: 0; border-radius: 50%; }
+.profil-photo:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.profil-photo .avatar { transition: filter 0.2s; }
+.profil-photo:hover .avatar { filter: brightness(0.88); }
+.profil-photo-badge {
+  position: absolute; right: -0.15rem; bottom: -0.15rem;
+  display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  color: var(--on-fill); background: var(--fill); box-shadow: 0 0 0 0.1875rem var(--surface);
+}
+.photo-en-cours .profil-photo .avatar { animation: photo-attente 1s ease-in-out infinite alternate; }
+@keyframes photo-attente { to { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .photo-en-cours .profil-photo .avatar { animation: none; opacity: 0.6; } }
+.profil-photo-actions { display: flex; gap: 0.9rem; margin: 0.45rem 0 0; }
+.profil-photo-actions .link { font-size: 0.84rem; }
+.profil-photo-actions [hidden] { display: none; }
+.profil-photo-retirer { color: var(--red); }
+.login-box .profil-photo-erreur { margin-top: 0.7rem; }
+.comptes-liste .avatar { width: 2.5rem; height: 2.5rem; box-shadow: none; }
 .profil-qui { min-width: 0; }
 .profil-qui h2 { margin: 0; overflow-wrap: anywhere; }
 .profil-qui p { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--ink-2); }

@@ -50,6 +50,8 @@ export async function tables(db: D1) {
     db.prepare("CREATE TABLE IF NOT EXISTS tentatives (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, debut INTEGER NOT NULL)"),
     // petits réglages du site (ex. le nom affiché de l'administrateur, qui n'a pas de ligne dans « comptes »)
     db.prepare("CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL)"),
+    // photos de profil (facultatives) : une petite image carrée déjà réduite par le navigateur, en data URL
+    db.prepare("CREATE TABLE IF NOT EXISTS photos (identifiant TEXT PRIMARY KEY, image TEXT NOT NULL)"),
   ]);
   tablesPretes = true;
 }

@@ -13,6 +13,26 @@ export interface Compte {
   identifiant: string;
   nom: string;
   admin: boolean;
+  /** date de création du compte (absente pour l'administrateur) */
+  cree?: string;
+}
+
+/** Le nom affiché de l'administrateur : celui qu'il a choisi, sinon son identifiant. */
+async function nomAdmin(db: D1, env: Env) {
+  const r = await db.prepare("SELECT valeur FROM reglages WHERE cle = 'nom_admin'").first<{ valeur: string }>();
+  return r?.valeur || env.ADMIN_IDENTIFIANT!.trim();
+}
+
+/** Change le nom affiché du compte connecté (pas son identifiant). */
+export async function changerNom(db: D1, compte: Compte, nom: string) {
+  await tables(db);
+  nom = nom.replace(/\s+/g, " ").trim();
+  if (!nom) return "Donne un nom.";
+  if (nom.length > 60) return "60 caractères au maximum.";
+  if (compte.admin)
+    await db.prepare("INSERT INTO reglages (cle, valeur) VALUES ('nom_admin', ?1) ON CONFLICT(cle) DO UPDATE SET valeur = ?1").bind(nom).run();
+  else await db.prepare("UPDATE comptes SET nom = ?2 WHERE identifiant = ?1").bind(compte.identifiant, nom).run();
+  return null;
 }
 
 const enc = new TextEncoder();
@@ -101,15 +121,15 @@ export async function connecter(
   let compte: Compte | null = null;
   const adminId = normaliser(env.ADMIN_IDENTIFIANT);
   if (adminId && env.ADMIN_MOT_DE_PASSE && identifiant === adminId) {
-    if (egaux(motDePasse, env.ADMIN_MOT_DE_PASSE)) compte = { identifiant, nom: env.ADMIN_IDENTIFIANT!.trim(), admin: true };
+    if (egaux(motDePasse, env.ADMIN_MOT_DE_PASSE)) compte = { identifiant, nom: await nomAdmin(db, env), admin: true };
   } else {
     const r = await db
-      .prepare("SELECT identifiant, nom, empreinte, sel FROM comptes WHERE identifiant = ?1")
+      .prepare("SELECT identifiant, nom, empreinte, sel, cree FROM comptes WHERE identifiant = ?1")
       .bind(identifiant)
-      .first<{ identifiant: string; nom: string; empreinte: string; sel: string }>();
+      .first<{ identifiant: string; nom: string; empreinte: string; sel: string; cree: string }>();
     // même calcul quand le compte n'existe pas : le temps de réponse ne dit pas si l'identifiant existe
     const calcul = await empreinte(motDePasse, r?.sel ?? "sel-factice");
-    if (r && egaux(calcul, r.empreinte)) compte = { identifiant: r.identifiant, nom: r.nom, admin: false };
+    if (r && egaux(calcul, r.empreinte)) compte = { identifiant: r.identifiant, nom: r.nom, admin: false, cree: r.cree };
   }
   if (!compte) {
     await rate(db, cles);
@@ -137,8 +157,11 @@ export async function compteConnecte(db: D1, env: Env, request: Request): Promis
     .first<{ identifiant: string; expire: number }>();
   if (!s || s.expire < Date.now()) return null;
   const adminId = normaliser(env.ADMIN_IDENTIFIANT);
-  if (adminId && s.identifiant === adminId) return { identifiant: adminId, nom: env.ADMIN_IDENTIFIANT!.trim(), admin: true };
-  const c = await db.prepare("SELECT identifiant, nom FROM comptes WHERE identifiant = ?1").bind(s.identifiant).first<{ identifiant: string; nom: string }>();
+  if (adminId && s.identifiant === adminId) return { identifiant: adminId, nom: await nomAdmin(db, env), admin: true };
+  const c = await db
+    .prepare("SELECT identifiant, nom, cree FROM comptes WHERE identifiant = ?1")
+    .bind(s.identifiant)
+    .first<{ identifiant: string; nom: string; cree: string }>();
   return c ? { ...c, admin: false } : null;
 }
 

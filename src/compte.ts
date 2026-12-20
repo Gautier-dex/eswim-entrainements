@@ -1,14 +1,44 @@
 /**
- * Espace entraîneurs : connexion, « Mon mot de passe », et la gestion des comptes par l'administrateur.
- * Trois petites fenêtres ajoutées à la page /admin/.
+ * Espace entraîneurs : connexion, « Mon profil » (nom affiché, mot de passe, déconnexion),
+ * et la gestion des comptes par l'administrateur. Trois fenêtres ajoutées à la page /admin/.
  */
-import { ICONE_CROIX, esc, quand } from "./commun";
+import { ICONE_CROIX, esc, quand, svg } from "./commun";
 
 export interface Compte {
   identifiant: string;
   nom: string;
   admin: boolean;
+  cree?: string;
 }
+
+const ICONE_CLE = svg(`<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/>`, 18);
+const ICONE_CHEVRON = svg(`<path d="M6 9l6 6 6-6"/>`, 16);
+const ICONE_SUIVANT = svg(`<path d="M9 6l6 6-6 6"/>`, 16);
+const ICONE_GROUPE = svg(
+  `<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.4.6 2.4 2 3 4.4"/>`,
+  18,
+);
+const ICONE_SORTIE = svg(`<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/>`, 18);
+
+/** Les initiales d'un nom (« Léa Martin » → « LM »). */
+const initiales = (nom: string) =>
+  nom
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((m) => m[0]!.toUpperCase())
+    .join("") || "?";
+
+/** Une couleur stable par personne, prise dans les couleurs des nages. */
+const teinte = (id: string) => {
+  const couleurs = ["--n-crawl", "--n-dos", "--n-brasse", "--n-pap", "--n-4n"];
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return `var(${couleurs[h % couleurs.length]})`;
+};
+
+const avatar = (c: Compte, classe = "avatar") =>
+  `<span class="${classe}" style="--avatar:${teinte(c.identifiant)}" aria-hidden="true">${esc(initiales(c.nom))}</span>`;
 
 export class ErreurConnexion extends Error {}
 
@@ -59,17 +89,52 @@ export function htmlFenetres() {
       </form>
     </dialog>
 
-    <dialog id="mdp" class="login-dialog" aria-labelledby="mdp-titre">
-      <form class="login-box" id="mdp-form" novalidate>
+    <dialog id="profil" class="login-dialog profil-dialog" aria-labelledby="profil-titre">
+      <div class="login-box profil-box">
         <button type="button" class="fenetre-fermer" data-fermer aria-label="Fermer">${ICONE_CROIX}</button>
-        <h2 id="mdp-titre">Mon mot de passe</h2>
-        <label class="ed-champ"><span class="ed-etiquette">Mot de passe actuel</span>
-          <input name="ancien" type="password" autocomplete="current-password" required></label>
-        <label class="ed-champ"><span class="ed-etiquette">Nouveau mot de passe <small>(8 caractères au moins)</small></span>
-          <input name="nouveau" type="password" autocomplete="new-password" minlength="8" required></label>
-        <p class="ed-erreur" role="alert" id="mdp-erreur"></p>
-        <button class="btn">Changer</button>
-      </form>
+        <div class="profil-tete">
+          <span class="avatar avatar-l" id="profil-avatar" aria-hidden="true"></span>
+          <div class="profil-qui">
+            <h2 id="profil-titre"></h2>
+            <p id="profil-sous"></p>
+          </div>
+        </div>
+
+        <form class="profil-section" id="profil-nom-form" novalidate>
+          <h3>Nom affiché</h3>
+          <p class="profil-aide">Il apparaît sous les séances que tu modifies ou ajoutes.</p>
+          <div class="profil-ligne">
+            <input name="nom" maxlength="60" autocomplete="name" aria-label="Nom affiché" required>
+            <button class="btn" disabled>Enregistrer</button>
+          </div>
+          <p class="ed-erreur" role="alert" id="profil-nom-erreur"></p>
+        </form>
+
+        <section class="profil-section" aria-labelledby="profil-mdp-titre">
+          <h3 id="profil-mdp-titre">Mot de passe</h3>
+          <p class="profil-aide" id="profil-mdp-admin" hidden>Le mot de passe administrateur se change dans les réglages Cloudflare
+            (variable <code>ADMIN_MOT_DE_PASSE</code>).</p>
+          <details class="profil-details" id="profil-mdp">
+            <summary>${ICONE_CLE}<span>Changer mon mot de passe</span>${ICONE_CHEVRON}</summary>
+            <form id="mdp-form" novalidate>
+              <label class="ed-champ"><span class="ed-etiquette">Mot de passe actuel</span>
+                <input name="ancien" type="password" autocomplete="current-password" required></label>
+              <label class="ed-champ"><span class="ed-etiquette">Nouveau mot de passe <small>(8 caractères au moins)</small></span>
+                <input name="nouveau" type="password" autocomplete="new-password" minlength="8" required></label>
+              <p class="ed-erreur" role="alert" id="mdp-erreur"></p>
+              <button class="btn">Changer le mot de passe</button>
+            </form>
+          </details>
+        </section>
+
+        <button type="button" class="profil-lien" id="profil-comptes" data-ouvrir="comptes" hidden>
+          ${ICONE_GROUPE}<span>Comptes des entraîneurs</span>${ICONE_SUIVANT}
+        </button>
+
+        <p class="compte-ok profil-ok" role="status" id="profil-ok"></p>
+
+        <button type="button" class="btn btn-ghost profil-deco" data-ouvrir="deconnexion">${ICONE_SORTIE}Se déconnecter</button>
+      </div>
     </dialog>
 
     <dialog id="comptes" class="login-dialog comptes-dialog" aria-labelledby="comptes-titre">
@@ -134,14 +199,42 @@ async function rendreComptes() {
   }
 }
 
+/** Met à jour tout ce qui montre le compte : le bouton de la barre du haut, la fenêtre « Mon profil », le bandeau. */
 function majBandeau() {
+  const bouton = document.getElementById("profil-bouton");
+  if (bouton) {
+    bouton.hidden = !compte;
+    if (compte) {
+      bouton.innerHTML = `${avatar(compte)}<span class="login-text">${esc(compte.nom.split(" ")[0]!)}</span>`;
+      bouton.setAttribute("aria-label", `Mon profil : ${compte.nom}`);
+    }
+  }
   const zone = document.getElementById("moi");
-  if (!zone) return;
-  zone.innerHTML = compte
-    ? `Connecté : <b>${esc(compte.nom)}</b>${compte.admin ? " (administrateur)" : ""}.
-       ${compte.admin ? `<button type="button" class="link" data-ouvrir="comptes">Comptes des entraîneurs</button> ·` : `<button type="button" class="link" data-ouvrir="mdp">Mon mot de passe</button> ·`}
-       <button type="button" class="link" data-ouvrir="deconnexion">Se déconnecter</button> ·`
-    : `<button type="button" class="link" data-ouvrir="connexion">Se connecter</button> ·`;
+  if (zone) zone.innerHTML = compte ? "" : `<button type="button" class="link" data-ouvrir="connexion">Se connecter</button> ·`;
+  if (!compte) return;
+
+  const grand = $("profil-avatar");
+  grand.textContent = initiales(compte.nom);
+  grand.style.setProperty("--avatar", teinte(compte.identifiant));
+  $("profil-titre").textContent = compte.nom;
+  const depuis = compte.cree
+    ? ` · <span class="profil-date">depuis ${esc(new Date(compte.cree).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }))}</span>`
+    : "";
+  $("profil-sous").innerHTML =
+    `<span class="profil-id">@${esc(compte.identifiant)}</span> · ${compte.admin ? "Administrateur" : "Entraîneur"}${depuis}`;
+  $("profil-mdp").hidden = compte.admin;
+  $("profil-mdp-admin").hidden = !compte.admin;
+  $("profil-comptes").hidden = !compte.admin;
+}
+
+function ouvrirProfil() {
+  const f = $<HTMLFormElement>("profil-nom-form");
+  f.nom.value = compte?.nom ?? "";
+  f.querySelector<HTMLButtonElement>(".btn")!.disabled = true;
+  $("profil-nom-erreur").textContent = $("mdp-erreur").textContent = $("profil-ok").textContent = "";
+  $<HTMLFormElement>("mdp-form").reset();
+  $<HTMLDetailsElement>("profil-mdp").open = false;
+  $<HTMLDialogElement>("profil").showModal();
 }
 
 /** Branche les fenêtres et vérifie la session ; `connecte` est appelé à chaque connexion réussie. */
@@ -152,7 +245,7 @@ export async function brancherCompte(connecte: (c: Compte) => void) {
   $("connexion").addEventListener("cancel", (e) => {
     if (!compte) e.preventDefault();
   });
-  for (const id of ["mdp", "comptes"]) {
+  for (const id of ["profil", "comptes"]) {
     const d = $<HTMLDialogElement>(id);
     d.addEventListener("click", (e) => {
       if (e.target === d || (e.target as HTMLElement).closest("[data-fermer]")) d.close();
@@ -182,18 +275,46 @@ export async function brancherCompte(connecte: (c: Compte) => void) {
     }
   });
 
+  // « Mon profil » : le nom affiché
+  const formNom = $<HTMLFormElement>("profil-nom-form");
+  const boutonNom = formNom.querySelector<HTMLButtonElement>(".btn")!;
+  formNom.nom.addEventListener("input", () => {
+    boutonNom.disabled = !formNom.nom.value.trim() || formNom.nom.value.trim() === compte?.nom;
+  });
+  formNom.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (boutonNom.disabled) return;
+    const erreur = $("profil-nom-erreur");
+    erreur.textContent = $("profil-ok").textContent = "";
+    boutonNom.disabled = true;
+    try {
+      compte = await api<Compte>("PUT", "/admin/api/profil", { nom: formNom.nom.value });
+      formNom.nom.value = compte.nom;
+      majBandeau();
+      $("profil-ok").textContent = "Nom enregistré. Les séances que tu modifieras désormais porteront ce nom.";
+    } catch (err) {
+      erreur.textContent = (err as Error).message;
+      boutonNom.disabled = false;
+    }
+  });
+
+  // « Mon profil » : le mot de passe
   $("mdp-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target as HTMLFormElement;
     const erreur = $("mdp-erreur");
-    erreur.textContent = "";
+    const bouton = f.querySelector<HTMLButtonElement>(".btn")!;
+    erreur.textContent = $("profil-ok").textContent = "";
+    bouton.disabled = true;
     try {
       await api("PUT", "/admin/api/mot-de-passe", { ancien: f.ancien.value, nouveau: f.nouveau.value });
       f.reset();
-      $<HTMLDialogElement>("mdp").close();
-      alert("Mot de passe changé.");
+      $<HTMLDetailsElement>("profil-mdp").open = false;
+      $("profil-ok").textContent = "Mot de passe changé. Tes autres appareils devront se reconnecter.";
     } catch (err) {
       erreur.textContent = (err as Error).message;
+    } finally {
+      bouton.disabled = false;
     }
   });
 
@@ -243,12 +364,14 @@ export async function brancherCompte(connecte: (c: Compte) => void) {
   document.addEventListener("click", async (e) => {
     const action = (e.target as HTMLElement).closest<HTMLElement>("[data-ouvrir]")?.dataset.ouvrir;
     if (action === "connexion") ouvrirConnexion();
-    else if (action === "mdp") $<HTMLDialogElement>("mdp").showModal();
+    else if (action === "profil") ouvrirProfil();
     else if (action === "comptes") {
+      $<HTMLDialogElement>("profil").close();
       $<HTMLDialogElement>("comptes").showModal();
       rendreComptes();
     } else if (action === "deconnexion") {
       await api("POST", "/admin/api/deconnexion").catch(() => {});
+      $<HTMLDialogElement>("profil").close();
       compte = null;
       majBandeau();
       ouvrirConnexion();

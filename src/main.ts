@@ -2,7 +2,7 @@ import "./style.css";
 import type { Seance, VersionSeance, Versions } from "./types";
 import { volumeBloc, type SeanceCalculee } from "./calcul";
 import {
-  ICONE_CROIX, NAGE_CLASSE, NIVEAUX, NIVEAUX_COURTS,
+  ICONE_CROIX, NAGE_CLASSE, NAGE_INFO, NIVEAUX, NIVEAUX_COURTS,
   barreNages, esc, legendeNages, metres, nombre, quand, slugNiveau, svg,
 } from "./commun";
 import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
@@ -478,6 +478,12 @@ function rendreSquelette() {
     <dialog id="detail" class="sheet-dialog" aria-labelledby="detail-titre"></dialog>
     ${ENTRAINEUR ? htmlFenetres() : ""}
   `;
+  // la fiche papier, hors de #app : à l'impression, elle est seule sur la page
+  const imp = document.createElement("div");
+  imp.id = "impression";
+  imp.setAttribute("aria-hidden", "true");
+  document.body.append(imp);
+  addEventListener("beforeprint", ajusterImpression);
 }
 
 /** Les options d'un critère, avec le nombre de séances qu'elles donneraient. Mises à jour sur place. */
@@ -740,6 +746,94 @@ function rendreDetail(o: Seance, version: Version = "originale") {
     </article>`;
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
+  rendreImpression(s, o, v ? version : "originale");
+}
+
+// ---------- Fiche imprimée ----------
+
+/** La fiche papier : ce qu'il faut au bord du bassin (type, matériel, nages, séries), toujours sur une page A4. */
+function rendreImpression(s: Seance, o: Seance, version: Version) {
+  const el = document.getElementById("impression")!;
+  const nages = Object.entries(s.nages)
+    .filter(([, p]) => p > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, p]) => `<span class="imp-nage"><i class="dot ${NAGE_INFO[k]?.cls ?? ""}"></i>${esc(NAGE_INFO[k]?.label ?? k)} ${p} %</span>`)
+    .join("");
+  const types = s.objectifs
+    .map((x) => CATEGORIES.find((c) => c.val === x))
+    .filter((c) => c !== undefined)
+    .map((c) => `<span class="imp-type">${c.icone}${esc(c.val)}</span>`)
+    .join("");
+  const materiel = s.materielTexte ?? (s.materiel.length ? listeMateriel(s.materiel) : "");
+  const info = (label: string, contenu: string) => `<div class="imp-info"><dt>${label}</dt><dd>${contenu}</dd></div>`;
+  el.innerHTML = `
+    <header class="imp-head">
+      <div class="imp-head-txt">
+        <p class="imp-kicker"><img src="${import.meta.env.BASE_URL}logo-eswim.webp" alt="" width="28" height="28">ESWIM · Entraînement${
+          version === "originale" ? "" : ` · version vers ${version === "2000" ? "2 000" : "1 000"} m (originale : ${metres(o.distance)})`
+        }</p>
+        <h1>${esc(s.titre)}</h1>
+      </div>
+      <p class="imp-dist">${nombre(s.distance)}<small>m</small></p>
+    </header>
+    <dl class="imp-infos">
+      ${info("Niveau", `${barresNiveau(s.niveauIndex)}${esc(s.niveau)}`)}
+      ${info("Type d'entraînement", types || "Non précisé")}
+      ${info("Matériel", materiel ? esc(materiel[0].toUpperCase() + materiel.slice(1)) : "Aucun")}
+      ${info("Nages", nages || esc(s.nagePrincipale))}
+    </dl>
+    ${s.notes.length ? `<div class="imp-notes">${s.notes.map((n) => `<p>${esc(n)}</p>`).join("")}</div>` : ""}
+    <div class="imp-blocs">
+      ${s.blocs
+        .map(
+          (b) => `
+        <section class="imp-bloc">
+          ${b.titre ? `<h2><span>${esc(b.titre)}</span>${/\d/.test(b.volume) ? `<b>${esc(b.volume)}</b>` : ""}</h2>` : ""}
+          ${b.volume && !/\d/.test(b.volume) ? `<p class="imp-bloc-note">${esc(b.volume)}</p>` : ""}
+          ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${esc(l.texte).replace(/ ([:;!?])/g, "\u00a0$1")}</li>`).join("")}</ul>` : ""}
+        </section>`,
+        )
+        .join("")}
+    </div>
+    <p class="imp-total"><span>Total</span><b>${nombre(s.distance)} m</b></p>`;
+  ajusterImpression();
+  document.fonts?.ready.then(ajusterImpression);
+}
+
+/** Hauteur utile d'une page A4 avec les marges de @page (297 − 2 × 12 mm), moins une petite réserve. */
+const HAUTEUR_PAGE_MM = 268;
+
+/**
+ * Choisit la plus grande taille de texte qui fait tenir la fiche sur une page : d'abord sur une colonne,
+ * ou sur deux si cela permet un texte nettement plus grand ; en dernier recours, la fiche entière est réduite.
+ */
+function ajusterImpression() {
+  const el = document.getElementById("impression")!;
+  if (!el.firstElementChild) return;
+  el.classList.add("imp-mesure");
+  const regle = document.createElement("div");
+  regle.style.cssText = `position:absolute;height:${HAUTEUR_PAGE_MM}mm;width:1px`;
+  el.append(regle);
+  const max = regle.offsetHeight;
+  regle.remove();
+  el.style.removeProperty("zoom");
+  /** La plus grande taille (en pt) qui tient sur `cols` colonnes, ou 0. */
+  const meilleure = (cols: number, de: number, a: number) => {
+    el.dataset.colonnes = String(cols);
+    for (let t = de; t >= a; t -= 0.25) {
+      el.style.fontSize = `${t}pt`;
+      if (el.offsetHeight <= max) return t;
+    }
+    return 0;
+  };
+  const une = meilleure(1, 12, 9.5);
+  // deux colonnes seulement quand une seule obligerait à écrire nettement plus petit
+  const deux = une >= 11 ? 0 : meilleure(2, 12.5, 6.5);
+  const [cols, taille] = une && une >= deux - 1 ? [1, une] : [2, deux || 6.5];
+  el.dataset.colonnes = String(cols);
+  el.style.fontSize = `${taille}pt`;
+  if (el.offsetHeight > max) el.style.setProperty("zoom", String(Math.floor((max / el.offsetHeight) * 1000) / 1000));
+  el.classList.remove("imp-mesure");
 }
 
 /** L'adresse affichée en dernier : on y revient si l'entraîneur refuse de quitter l'éditeur. */
@@ -752,6 +846,7 @@ function route() {
     return;
   }
   hashCourant = location.hash;
+  document.getElementById("impression")!.replaceChildren();
   const m = location.hash.match(/^#\/seance\/(\d+)(?:\/(2000|1000))?(\/modifier)?$/);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const s = m ? seances.find((x) => x.id === m[1]) : undefined;

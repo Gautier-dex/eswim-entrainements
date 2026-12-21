@@ -26,7 +26,7 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 - 1 032 séances, en trois fichiers : 270 importées du Word « Entrainements SwimSwam » par `scripts/import_docx.py` (`public/data/seances.json`), 701 traduites de sites de clubs et de fédérations (`seances-web.json`, chacune avec sa source), 61 reprises de comptes Instagram de coachs (`seances-instagram.json`). Versions courtes (vers 2 000 m, vers 1 000 m) dans `versions.json`.
 - Une partie des séances a été écrite pour un bassin en yards (SwimSwam, USMS) : une note le dit sur la fiche.
 - La durée affichée est une estimation (allure moyenne selon le niveau, plus les récupérations et départs écrits dans la séance), arrondie à 5 min.
-- Les tags (objectif, nage principale, matériel) sont calculés automatiquement et peuvent se tromper.
+- Les tags (objectif, nage principale, matériel) sont calculés automatiquement et peuvent se tromper. « Jambes » et « Technique » ne restent sur une séance que si son titre les annonce, ou s'ils font une vraie part de ses mètres (au moins 25 % en jambes, 20 % en technique) : `npm run objectifs` (script `scripts/objectifs.mts`).
 - Site statique Vite + TypeScript, sans framework.
 
 ## Brand Commitments

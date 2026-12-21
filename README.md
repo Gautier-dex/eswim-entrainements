@@ -23,6 +23,15 @@ py scripts/import_docx.py "chemin/vers/Entrainements SwimSwam - moins de 4500.do
 
 Le résultat est écrit dans `public/data/seances.json`.
 
+Après un import, recalibrer les catégories « Jambes » et « Technique » (elles ne restent que si le titre
+les annonce, ou si elles font au moins 25 % / 20 % des mètres de la séance) :
+
+```
+npm run objectifs
+```
+
+`npm run objectifs -- --essai` montre ce qui changerait sans rien écrire.
+
 ## Construire
 
 ```

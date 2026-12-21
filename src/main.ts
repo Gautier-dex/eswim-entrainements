@@ -34,6 +34,7 @@ const ICONE_LECTURE = svg(`<path d="M8 5.5v13l10.5-6.5z"/>`, 18).replace("<svg",
 const ICONE_CHRONO = svg(`<circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.2 1.6M10 3h4M12 3v3.5"/>`, 15);
 const ICONE_SUIVRE = svg(`<path d="M8 5.5v13l10.5-6.5z"/>`, 18);
 const ICONE_PARTAGER = svg(`<path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12"/>`, 18);
+const ICONE_GARDER = svg(`<path d="M7 3.5h10a1 1 0 0 1 1 1V20l-6-4.2L6 20V4.5a1 1 0 0 1 1-1z"/>`, 18);
 const ICONE_LIVRE = svg(`<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>`, 18);
 
 /** La page /admin/ (avec connexion) est le même catalogue, avec de quoi modifier et ajouter des séances. */
@@ -272,6 +273,7 @@ function appliquerModifs() {
   durees.clear();
   valeursPresentes = null;
   construireIndex();
+  rendreCeSoir();
 }
 
 /** Les objectifs qu'un entraîneur peut cocher (pas « Toutes », ni l'origine Instagram / Internet). */
@@ -534,7 +536,7 @@ function rendreSquelette() {
           ENTRAINEUR
             ? `<p class="hero-coach" id="hero-coach">Espace entraîneurs : ouvre une séance puis « Modifier », ou ajoute une séance.
                 <span id="moi"></span> <a href="/">Voir le site public</a></p>`
-            : ""
+            : `<div class="ce-soir" id="ce-soir" hidden></div>`
         }
       </div>
     </section>
@@ -945,7 +947,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
       <footer class="sheet-actions">
         <button type="button" class="btn btn-ghost" data-action="lien">${peutPartager() ? `${ICONE_PARTAGER}<span>Partager</span>` : `${ICONE_LIEN}<span>Copier le lien</span>`}</button>
         <button type="button" class="btn btn-ghost" data-action="imprimer">${ICONE_IMPRIMER}<span>Imprimer</span></button>
-        ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
+        ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : boutonGarder(o.id, v ? version : "originale")}
         <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
       </footer>
     </article>`;
@@ -1182,6 +1184,94 @@ function annoncer(texte: string) {
   setTimeout(() => t.remove(), 3500);
 }
 
+// ---------- Gardée pour ce soir ----------
+
+/**
+ * Une séance gardée sur l'appareil pour la prochaine séance au bassin : elle s'affiche en haut du catalogue,
+ * à un geste, même sans réseau (le site entier est déjà gardé hors ligne). Une seule à la fois.
+ */
+const CE_SOIR = "eswim-ce-soir";
+type Gardee = { id: string; version: Version };
+
+function gardee(): Gardee | null {
+  try {
+    const g = JSON.parse(localStorage.getItem(CE_SOIR) ?? "null");
+    if (!g || typeof g.id !== "string") return null;
+    return { id: g.id, version: g.version === "2000" || g.version === "1000" ? g.version : "originale" };
+  } catch {
+    return null;
+  }
+}
+
+/** Retient (ou oublie, avec null) la séance gardée ; faux si l'appareil refuse de stocker. */
+function garder(g: Gardee | null): boolean {
+  try {
+    if (g) localStorage.setItem(CE_SOIR, JSON.stringify(g));
+    else localStorage.removeItem(CE_SOIR);
+  } catch {
+    return false;
+  }
+  rendreCeSoir();
+  return true;
+}
+
+function boutonGarder(id: string, version: Version) {
+  const g = gardee();
+  const oui = g?.id === id && g.version === version;
+  return `<button type="button" class="btn btn-ghost btn-garder" data-action="garder" data-id="${esc(id)}" data-garder-version="${version}" aria-pressed="${oui}">${ICONE_GARDER}<span>Garder pour ce soir</span></button>`;
+}
+
+function basculerGarde(b: HTMLButtonElement) {
+  const g: Gardee = { id: b.dataset.id!, version: b.dataset.garderVersion as Version };
+  const avant = gardee();
+  if (avant?.id === g.id && avant.version === g.version) {
+    garder(null);
+    b.setAttribute("aria-pressed", "false");
+    annoncer("Séance retirée de ce soir.");
+    return;
+  }
+  if (!garder(g)) return annoncer("Cet appareil refuse de garder la séance.");
+  b.setAttribute("aria-pressed", "true");
+  // que le navigateur n'efface pas la copie hors ligne s'il manque de place
+  navigator.storage?.persist?.().catch(() => {});
+  const ancienne = avant && seances.find((x) => x.id === avant.id);
+  annoncer(
+    !ancienne
+      ? "Gardée pour ce soir : elle s'ouvre en haut du catalogue, même sans réseau."
+      : ancienne.id === g.id
+        ? "Gardée pour ce soir, dans cette version."
+        : `Gardée pour ce soir, à la place de « ${ancienne.titre} ».`,
+  );
+}
+
+/** Le bandeau « Pour ce soir » du panneau du catalogue (site public seulement). */
+function rendreCeSoir() {
+  const place = document.getElementById("ce-soir");
+  if (!place) return;
+  const g = gardee();
+  const o = g && seances.find((x) => x.id === g.id);
+  if (!g || !o) {
+    // une séance gardée qui n'existe plus (retirée par un entraîneur) : on l'oublie
+    if (g && seances.length) garder(null);
+    place.hidden = true;
+    place.replaceChildren();
+    return;
+  }
+  const v = g.version === "originale" ? undefined : versions[o.id]?.[g.version];
+  const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
+  const chemin = `#/seance/${o.id}${v ? "/" + g.version : ""}`;
+  place.innerHTML = `
+    <span class="ce-soir-icone">${ICONE_GARDER}</span>
+    <a class="ce-soir-lien" href="${chemin}">
+      <span class="ce-soir-label">Pour ce soir</span>
+      <span class="ce-soir-titre">${esc(s.titre)}</span>
+      <span class="ce-soir-infos">${metres(s.distance)} · ≈ ${texteDuree(dureeEstimee(s))}</span>
+    </a>
+    <a class="btn ce-soir-suivre" href="${chemin}/bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
+    <button type="button" class="ce-soir-retirer" aria-label="Ne plus garder cette séance" title="Ne plus garder cette séance">${ICONE_CROIX}</button>`;
+  place.hidden = false;
+}
+
 // ---------- Menus des pastilles (ordinateur) ----------
 
 const telephone = matchMedia("(max-width: 640px)");
@@ -1256,6 +1346,26 @@ function toutEffacer() {
 
 function brancher() {
   suivreCategoriesCollees();
+  // « Pour ce soir » : « Suivre » ouvre le mode bassin, qu'on quitte pour revenir au catalogue
+  document.getElementById("ce-soir")?.addEventListener("click", (e) => {
+    const el = e.target as HTMLElement;
+    if (el.closest(".ce-soir-retirer")) {
+      garder(null);
+      annoncer("Séance retirée de ce soir.");
+      // le bandeau disparaît : le focus va au titre de la page (pas à la recherche, qui ouvrirait le clavier)
+      const titre = document.getElementById("titre-page");
+      titre?.setAttribute("tabindex", "-1");
+      titre?.focus({ preventScroll: true });
+      return;
+    }
+    const suivre = el.closest<HTMLAnchorElement>(".ce-soir-suivre");
+    if (suivre) {
+      e.preventDefault();
+      history.pushState(null, "", suivre.getAttribute("href"));
+      bassinPousse = true;
+      route();
+    }
+  });
   const q = document.getElementById("q") as HTMLInputElement;
   let t: number | undefined;
   q.addEventListener("input", () => {
@@ -1401,6 +1511,7 @@ function brancher() {
       dlg.querySelector<HTMLElement>(`a[data-version][aria-current]`)?.focus();
     } else if (el === dlg || el.closest("[data-action=fermer]")) fermerDetail();
     else if (el.closest("[data-action=imprimer]")) window.print();
+    else if (el.closest("[data-action=garder]")) basculerGarde(el.closest<HTMLButtonElement>("[data-action=garder]")!);
     else if (el.closest("[data-action=lien]")) {
       if (peutPartager()) {
         // téléphone : la feuille de partage du système (messagerie du groupe, mail…)

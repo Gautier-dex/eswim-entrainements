@@ -261,6 +261,27 @@ svg { flex: none; }
   font-size: clamp(2.6rem, 5vw, 3.75rem); line-height: 0.95; letter-spacing: -0.01em;
 }
 .hero-sub { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+.hero-title:focus { outline: none; }
+
+/* « Pour ce soir » : la séance gardée sur l'appareil, à un geste du mode bassin, même sans réseau */
+.ce-soir {
+  flex-basis: 100%; display: flex; align-items: center; gap: 0.75rem;
+  margin: 0.55rem 0 0.35rem; padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+  background: var(--water-pale); border-radius: var(--r-l);
+}
+.ce-soir-icone { display: grid; flex: none; color: var(--blue); }
+.ce-soir-icone svg { fill: currentColor; }
+.ce-soir-lien { flex: 1; min-width: 0; display: grid; color: var(--ink); text-decoration: none; }
+.ce-soir-label { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
+.ce-soir-titre { overflow: hidden; font-weight: 600; color: var(--heading); white-space: nowrap; text-overflow: ellipsis; }
+.ce-soir-lien:hover .ce-soir-titre { text-decoration: underline; text-underline-offset: 2px; }
+.ce-soir-infos { font-size: var(--t-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ce-soir-suivre { flex: none; min-height: 2.5rem; padding: 0 1rem; text-decoration: none; }
+.ce-soir-retirer {
+  flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  color: var(--ink-2); background: none; border: 0; border-radius: 50%; cursor: pointer;
+}
+.ce-soir-retirer:hover { color: var(--heading); background: var(--tint-2); }
 
 /* Catégories (objectifs) : collées sous la barre du haut, en onglet arrondi une fois détachées du panneau */
 .cats { position: sticky; top: var(--bar-h); z-index: 20; padding-inline: var(--gutter); }
@@ -679,6 +700,9 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 }
 @media screen { [data-ambiance="nuit"] .sheet-total { background: #0c3350; } }
 .btn-suivre { text-decoration: none; }
+/* « Garder pour ce soir » : le marque-page se remplit quand la séance est gardée */
+.btn-garder[aria-pressed="true"] { background: var(--tint-2); }
+.btn-garder[aria-pressed="true"] svg { fill: currentColor; }
 .sheet-actions {
   position: sticky; bottom: 0;
   display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem;
@@ -1080,7 +1104,14 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .sheet-actions .btn { flex: 1; padding: 0 0.8rem; }
   .sheet-actions:not(.ed-actions) .btn-ghost span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .sheet-actions .btn-suivre { flex: 1; }
-  .sheet-actions .btn-ghost { flex: none; width: 3rem; padding: 0; }
+  /* 2,75 rem (44 px, assez pour le doigt) : avec « Garder pour ce soir », « Suivre la séance » tient sur une ligne */
+  .sheet-actions .btn-ghost { flex: none; width: 2.75rem; padding: 0; }
+  .sheet-actions .btn-suivre { padding: 0 0.6rem; }
+  /* « Pour ce soir » : le titre en entier, et « Suivre la séance » dessous, en grand pour les doigts mouillés */
+  .ce-soir { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.6rem 0.4rem 0.6rem 0.8rem; }
+  .ce-soir-titre { white-space: normal; }
+  .ce-soir-retirer { order: 2; align-self: flex-start; }
+  .ce-soir-suivre { order: 3; flex: 1 0 100%; margin-right: 0.4rem; min-height: 2.875rem; }
   .ed-actions .btn-ghost span { display: inline; }
   .ed-actions .btn-ghost { flex: 1; width: auto; padding: 0 0.8rem; }
   .ed-resume { grid-template-columns: 1fr; padding: 0.6rem 1rem; }

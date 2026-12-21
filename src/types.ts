@@ -19,6 +19,8 @@ export interface Seance {
   niveau: string;
   niveauIndex: number;
   niveauSlug: string;
+  /** Difficulté choisie par un entraîneur (0 débutant, 1 intermédiaire, 2 confirmé). Absente : calculée, voir `difficulteParDefaut`. */
+  difficulte?: number;
   tranche: string;
   distance: number;
   notes: string[];

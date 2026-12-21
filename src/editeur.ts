@@ -5,11 +5,14 @@
  */
 import type { Bloc } from "./types";
 import { calculerSeance, texteVolume, volumeBloc, type SeanceCalculee } from "./calcul";
-import { ICONE_CROIX, NAGE_CLASSE, NIVEAUX, barreNages, esc, legendeNages, metres, nombre, svg } from "./commun";
+import { DIFFICULTES, ICONE_CROIX, NAGE_CLASSE, barreNages, esc, legendeNages, metres, nombre, svg } from "./commun";
 
 export interface Brouillon {
   titre: string;
+  /** le groupe SwimSwam d'origine, gardé tel quel */
   niveau: string;
+  /** 0 débutant, 1 intermédiaire, 2 confirmé */
+  difficulte: number;
   objectifs: string[];
   notes: string[];
   materielTexte: string;
@@ -89,7 +92,7 @@ export function ouvrirEditeur(o: OptionsEditeur) {
             : `<div class="ed-rangee">
           <label class="ed-champ">
             <span class="ed-etiquette">Niveau</span>
-            <select data-champ="niveau">${NIVEAUX.map((n) => `<option${n === b.niveau ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>
+            <select data-champ="difficulte">${DIFFICULTES.map((n, k) => `<option value="${k}"${k === b.difficulte ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>
           </label>
         </div>
         <fieldset class="ed-objectifs">
@@ -256,7 +259,7 @@ export function ouvrirEditeur(o: OptionsEditeur) {
       if (!champ) return;
       const { i, j } = ou(el);
       if (champ === "titre") b.titre = el.value;
-      else if (champ === "niveau") b.niveau = el.value;
+      else if (champ === "difficulte") b.difficulte = Number(el.value);
       else if (champ === "materiel") b.materielTexte = el.value;
       else if (champ === "notes") b.notes = el.value.split("\n");
       else if (champ === "bloc-titre") b.blocs[i].titre = el.value;
@@ -278,7 +281,7 @@ export function ouvrirEditeur(o: OptionsEditeur) {
     "change",
     (e) => {
       const el = e.target as HTMLSelectElement;
-      if (el.dataset.champ === "niveau") b.niveau = el.value;
+      if (el.dataset.champ === "difficulte") b.difficulte = Number(el.value);
     },
     ecoute,
   );

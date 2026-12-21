@@ -4,8 +4,8 @@ import { dureeEstimee, lireLigne, repetitionsBloc, texteDuree, volumeBloc, type 
 import { TERMES, termesDe, texteAvecTermes } from "./lexique";
 import { bassinOuvert, fermerBassin, ouvrirBassin } from "./bassin";
 import {
-  ICONE_CROIX, NAGE_CLASSE, NAGE_INFO, NIVEAUX, NIVEAUX_COURTS,
-  barreNages, esc, legendeNages, metres, nombre, quand, slugNiveau, svg,
+  DIFFICULTES, DIFFICULTES_SLUG, ICONE_CROIX, NAGE_CLASSE, NAGE_INFO, NIVEAUX,
+  barreNages, barresDifficulte, difficulteParDefaut, esc, legendeNages, metres, nombre, quand, slugNiveau, svg,
 } from "./commun";
 import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
 import { api, brancherCompte, htmlFenetres } from "./compte";
@@ -125,7 +125,7 @@ function lireUrl(): Etat {
   e.objectif = CATEGORIES.some((c) => c.val === obj) ? obj : "";
   e.distances = liste("distance").filter((v) => TRANCHES.some((t) => t.val === v));
   e.durees = liste("duree").filter((v) => CRENEAUX.some((t) => t.val === v));
-  e.niveaux = liste("niveau");
+  e.niveaux = liste("niveau").filter((v) => DIFFICULTES_SLUG.includes(v));
   e.nages = liste("nage");
   e.materiel = liste("materiel");
   const tri = p.get("tri");
@@ -222,10 +222,12 @@ const objectifsHtml = (s: Seance, cls: string) =>
 /** « Palmes, tuba » : le premier en majuscule, les suivants en minuscules. */
 const listeMateriel = (m: string[]) => m.map((x, i) => (i ? x.toLowerCase() : x)).join(", ");
 
-function barresNiveau(i: number) {
-  if (i >= 4) return `<span class="lvl-bars lvl-m" aria-hidden="true">M</span>`;
-  return `<span class="lvl-bars" aria-hidden="true">${[0, 1, 2, 3].map((k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</span>`;
-}
+/** Difficulté de la séance : celle choisie par un entraîneur, sinon celle calculée au chargement. */
+const difficulte = (s: Seance) => s.difficulte ?? difficulteParDefaut(s);
+const slugDifficulte = (s: Seance) => DIFFICULTES_SLUG[difficulte(s)];
+
+/** « Intermédiaire », et pour les séances du Word le groupe SwimSwam pour lequel elles ont été écrites. */
+const libelleNiveau = (s: Seance) => DIFFICULTES[difficulte(s)] + (s.niveauIndex < 4 ? ` · ${s.niveau}` : "");
 
 // ---------- Données et filtres ----------
 
@@ -283,6 +285,7 @@ function brouillonDepuis(s: Seance, v?: VersionSeance): Brouillon {
   return {
     titre: v?.titre ?? s.titre,
     niveau: s.niveau,
+    difficulte: difficulte(s),
     objectifs: s.objectifs,
     notes: v ? v.notes : s.notes,
     materielTexte: v ? (v.materielTexte ?? v.materiel.join(", ").toLowerCase()) : (s.materielTexte ?? s.materiel.join(", ").toLowerCase()),
@@ -302,6 +305,7 @@ function seanceDepuis(b: Brouillon, calc: SeanceCalculee, base?: Seance): Seance
     niveau: b.niveau,
     niveauIndex: Math.max(0, NIVEAUX.indexOf(b.niveau)),
     niveauSlug: slugNiveau(b.niveau),
+    difficulte: b.difficulte,
     tranche: base?.tranche ?? "",
     distance: calc.distance,
     notes: b.notes,
@@ -339,7 +343,7 @@ function ouvrirEdition(o: Seance | undefined, version: Version) {
     ouvrirEditeur({
       dlg,
       entete: "Nouvelle séance",
-      brouillon: { titre: "", niveau: NIVEAUX[0], objectifs: [], notes: [], materielTexte: "", blocs: BLOCS_VIDES() },
+      brouillon: { titre: "", niveau: NIVEAUX[NIVEAUX.length - 1], difficulte: 1, objectifs: [], notes: [], materielTexte: "", blocs: BLOCS_VIDES() },
       version: false,
       objectifsChoix: OBJECTIFS_CHOIX(),
       quitter,
@@ -420,7 +424,7 @@ function correspond(s: Seance, sauf?: Groupe | "objectif"): boolean {
   if (sauf !== "objectif" && etat.objectif && !s.objectifs.includes(etat.objectif)) return false;
   if (sauf !== "distances" && etat.distances.length && !etat.distances.includes(tranche(s.distance))) return false;
   if (sauf !== "durees" && etat.durees.length && !etat.durees.includes(creneau(dureeDe(s)))) return false;
-  if (sauf !== "niveaux" && etat.niveaux.length && !etat.niveaux.includes(s.niveau)) return false;
+  if (sauf !== "niveaux" && etat.niveaux.length && !etat.niveaux.includes(slugDifficulte(s))) return false;
   if (sauf !== "nages" && etat.nages.length && !etat.nages.includes(s.nagePrincipale)) return false;
   if (sauf !== "materiel" && etat.materiel.length) {
     const ok = etat.materiel.some((m) => (m === SANS_MATERIEL ? s.materiel.length === 0 : s.materiel.includes(m)));
@@ -445,7 +449,7 @@ function filtrer(): Seance[] {
   const cmp: Record<Etat["tri"], (a: Seance, b: Seance) => number> = {
     distance: (a, b) => a.distance - b.distance || a.numero - b.numero,
     "distance-desc": (a, b) => b.distance - a.distance || a.numero - b.numero,
-    niveau: (a, b) => a.niveauIndex - b.niveauIndex || a.distance - b.distance,
+    niveau: (a, b) => difficulte(a) - difficulte(b) || a.distance - b.distance,
   };
   if (!etat.q) return res.sort(cmp[etat.tri]);
   const dansTitre = new Map(res.map((s) => [s.id, titreTrouve(s) ? 0 : 1]));
@@ -460,7 +464,7 @@ function compterOptions(g: Groupe | "objectif"): Map<string, number> {
     if (g === "objectif") s.objectifs.forEach(add);
     else if (g === "distances") add(tranche(s.distance));
     else if (g === "durees") add(creneau(dureeDe(s)));
-    else if (g === "niveaux") add(s.niveau);
+    else if (g === "niveaux") add(slugDifficulte(s));
     else if (g === "nages") add(s.nagePrincipale);
     else {
       s.materiel.forEach(add);
@@ -480,7 +484,7 @@ function existe(g: Groupe, v: string) {
     for (const s of seances) {
       vp.distances.add(tranche(s.distance));
       vp.durees.add(creneau(dureeDe(s)));
-      vp.niveaux.add(s.niveau);
+      vp.niveaux.add(slugDifficulte(s));
       vp.nages.add(s.nagePrincipale);
       s.materiel.forEach((m) => vp.materiel.add(m));
       if (!s.materiel.length) vp.materiel.add(SANS_MATERIEL);
@@ -627,7 +631,7 @@ function options(g: Groupe) {
       .map((t) => opt(t.val, `<span class="tile-big">${esc(t.tuile)}</span>`, " tile"))
       .join("")}</div>`;
   if (g === "niveaux")
-    return `<div class="opts-col">${NIVEAUX.map((n, i) => opt(n, `${barresNiveau(i)}<span class="opt-text">${esc(NIVEAUX_COURTS[n])}</span>`, " opt-row")).join("")}</div>`;
+    return `<div class="opts-col">${DIFFICULTES_SLUG.map((v, i) => opt(v, `${barresDifficulte(i)}<span class="opt-text">${DIFFICULTES[i]}</span>`, " opt-row")).join("")}</div>`;
   if (g === "nages")
     return `<div class="opts">${NAGES.map((n) => opt(n, `<i class="dot ${NAGE_CLASSE[n]}"></i>${esc(n)}`)).join("")}</div>`;
   return `<div class="opts">${[SANS_MATERIEL, ...MATERIEL].map((m) => opt(m, esc(m))).join("")}</div>`;
@@ -647,7 +651,7 @@ function carte(s: Seance) {
   const nom = [
     s.titre,
     `${nombre(s.distance)} mètres, environ ${duree}`,
-    NIVEAUX_COURTS[s.niveau] ?? s.niveau,
+    `niveau ${DIFFICULTES[difficulte(s)].toLowerCase()}`,
     s.nagePrincipale,
     objectifs,
     s.materiel.length ? `matériel : ${listeMateriel(s.materiel)}` : SANS_MATERIEL,
@@ -659,7 +663,7 @@ function carte(s: Seance) {
       <a href="#/seance/${s.id}" class="card" aria-label="${esc(nom)}">
         <span class="card-top">${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
-          <span class="card-level">${barresNiveau(s.niveauIndex)}${esc(NIVEAUX_COURTS[s.niveau] ?? s.niveau)}</span>
+          <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
           <span class="card-title">${esc(s.titre)}</span>
           <span class="card-foot">
             <span class="card-dist-wrap"><span class="card-dist">${nombre(s.distance)}<small>m</small></span><span class="card-time">${ICONE_CHRONO}${duree}</span></span>
@@ -750,7 +754,7 @@ function resumePastille(g: Groupe) {
   if (v.length > 1) return `${NOM_GROUPE[g]} · ${v.length}`;
   if (g === "distances") return TRANCHES.find((t) => t.val === v[0])!.label;
   if (g === "durees") return CRENEAUX.find((t) => t.val === v[0])!.label;
-  if (g === "niveaux") return NIVEAUX_COURTS[v[0]] ?? v[0];
+  if (g === "niveaux") return DIFFICULTES[DIFFICULTES_SLUG.indexOf(v[0])] ?? v[0];
   return v[0];
 }
 
@@ -875,7 +879,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
     <article class="sheet">
       <header class="sheet-head">
         <div class="sheet-head-top">
-          <span class="sheet-level">${barresNiveau(s.niveauIndex)}${esc(s.niveau)}</span>
+          <span class="sheet-level">${barresDifficulte(difficulte(s))}${esc(libelleNiveau(s))}</span>
           <button type="button" class="sheet-close" data-action="fermer" aria-label="Fermer la séance">${ICONE_CROIX}</button>
         </div>
         <h2 id="detail-titre" tabindex="-1">${esc(s.titre)}</h2>
@@ -1050,7 +1054,7 @@ function rendreImpression(s: Seance, o: Seance, version: Version) {
       <p class="imp-dist">${nombre(s.distance)}<small>m</small></p>
     </header>
     <dl class="imp-infos">
-      ${info("Niveau", `${barresNiveau(s.niveauIndex)}${esc(s.niveau)}`)}
+      ${info("Niveau", `${barresDifficulte(difficulte(s))}${esc(libelleNiveau(s))}`)}
       ${info("Type d'entraînement", types || "Non précisé")}
       ${info("Matériel", materiel ? esc(materiel[0].toUpperCase() + materiel.slice(1)) : "Aucun")}
       ${info("Nages", nages || esc(s.nagePrincipale))}

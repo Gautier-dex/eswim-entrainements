@@ -63,7 +63,8 @@ Il s'ouvre sur http://localhost:4173. Pour vérifier qu'il marche sans réseau :
 
 ## Mise en ligne (Cloudflare Pages, gratuit)
 
-Le site est hébergé sur Cloudflare Pages, relié au dépôt GitHub : chaque push sur `main` republie le site.
+Le site est hébergé sur Cloudflare Pages, projet `eswim`, à l'adresse https://eswim.pages.dev. Il est relié au dépôt
+GitHub : chaque push sur `main` republie le site.
 
 Réglages du projet Cloudflare Pages :
 
@@ -109,13 +110,13 @@ Le code :
 
 1. **Base de données** : Storage & databases → D1 SQL Database → *Create database*, nom `eswim`.
    Les tables se créent toutes seules.
-2. **Relier la base au site** : Workers & Pages → projet `eswim-entrainements` → Settings → Bindings → *Add* →
+2. **Relier la base au site** : Workers & Pages → projet `eswim` → Settings → Bindings → *Add* →
    *D1 database* : nom de variable `DB`, base `eswim`.
 3. **Compte administrateur** : même projet → Settings → Variables and secrets → *Add* :
    - `ADMIN_IDENTIFIANT` (type *Text*) : par exemple `gautier` ;
    - `ADMIN_MOT_DE_PASSE` (type *Secret*) : un mot de passe long, connu de vous seul.
 4. **Redéployer** (Deployments → *Retry deployment*, ou un nouveau push) pour que la base et les réglages soient pris.
-5. Ouvrir `https://eswim-entrainements.pages.dev/admin/`, se connecter en administrateur, puis
+5. Ouvrir `https://eswim.pages.dev/admin/`, se connecter en administrateur, puis
    « Comptes des entraîneurs » pour créer les comptes.
 
 Sans la base, le site public marche comme avant et l'espace entraîneurs refuse tout (erreur 503).
@@ -140,7 +141,7 @@ mêmes fichiers se téléchargent normalement hors du navigateur, ou depuis un a
 **Solution**, dans Bitdefender :
 
 1. Aller dans **Protection → Protection Web (Online Threat Prevention) → Paramètres**.
-2. Dans **Gérer les exceptions**, ajouter `eswim-entrainements.pages.dev`.
+2. Dans **Gérer les exceptions**, ajouter `eswim.pages.dev`.
 3. Fermer et rouvrir le navigateur, puis recharger le site avec `Ctrl + F5`.
 
 Une exception pour le seul site suffit : inutile de désactiver toute la protection web. Pour

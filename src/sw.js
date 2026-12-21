@@ -3,13 +3,13 @@
  * s'ouvrent aussi sans réseau, au bord de la piscine.
  *
  * Au build, vite.config.ts (plugin « hors-ligne ») publie ce fichier en /sw.js et place devant
- * `const HORS_LIGNE = { version, fichiers, polices }` : la liste des fichiers du site à garder et un numéro de
+ * `const HORS_LIGNE = { version, fichiers }` : la liste des fichiers du site à garder et un numéro de
  * version tiré de leur contenu. Une mise en ligne qui change un seul fichier change donc /sw.js : le navigateur
  * installe la nouvelle version, qui télécharge une copie complète, prend la main tout de suite et efface l'ancienne.
  *
  *   - pages du catalogue : le réseau d'abord (3 s au plus), sinon la copie ;
  *   - séances (data/*.json) : la copie tout de suite, et une mise à jour en arrière-plan ;
- *   - JS, CSS, logo, icônes, manifeste, polices : la copie ;
+ *   - JS, CSS, polices (servies par le site), logo, icônes, manifeste : la copie ;
  *   - jamais de copie : /admin/ (pages et API) ni /api/ (les modifications des entraîneurs), toujours le réseau.
  *
  * Pas de service worker en développement (npm run dev) : main.ts ne l'enregistre qu'après un build.
@@ -32,8 +32,6 @@ self.addEventListener("install", (event) => {
       // Tout ou rien : une copie incomplète ne servirait à rien sans réseau (le navigateur réessaiera à la
       // prochaine visite). « no-cache » : on vérifie auprès du serveur, sans retélécharger ce qui n'a pas changé.
       await cache.addAll(HORS_LIGNE.fichiers.map((f) => new Request(f, { cache: "no-cache" })));
-      // les polices en plus ; sans elles, le site s'affiche quand même, avec celles de l'appareil
-      await garderPolices(cache).catch(() => {});
       await self.skipWaiting();
     })(),
   );
@@ -65,10 +63,6 @@ self.addEventListener("fetch", (event) => {
     if (requete.mode === "navigate") return event.respondWith(pageDuCatalogue(requete));
     if (chemin.startsWith("/data/")) return event.respondWith(seances(event, url));
     if (HORS_LIGNE.fichiers.includes(chemin)) return event.respondWith(copieDabord(requete));
-    return;
-  }
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    event.respondWith(police(event, requete));
   }
 });
 
@@ -112,33 +106,6 @@ async function rafraichir(cache, cle, copie) {
 async function copieDabord(requete) {
   const copie = await (await caches.open(CACHE)).match(requete, { ...UNE_COPIE, ignoreSearch: true });
   return copie ?? fetch(requete);
-}
-
-/** Barlow Condensed et Lexend, chez Google Fonts : la copie, sinon le réseau (et on garde ce qui arrive). */
-async function police(event, requete) {
-  const cache = await caches.open(CACHE);
-  const copie = await cache.match(requete.url, UNE_COPIE);
-  if (copie) return copie;
-  const r = await fetch(requete);
-  if (r.ok) event.waitUntil(cache.put(requete.url, r.clone()));
-  return r;
-}
-
-/** À l'installation : la feuille de Google Fonts lue par index.html, et chaque fichier de police qu'elle cite. */
-async function garderPolices(cache) {
-  for (const url of HORS_LIGNE.polices) {
-    const feuille = await fetch(url, { mode: "cors", credentials: "omit" });
-    if (!feuille.ok) continue;
-    const css = await feuille.clone().text();
-    const fichiers = [...new Set([...css.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)].map((m) => m[1]))];
-    await Promise.all(
-      fichiers.map(async (f) => {
-        const r = await fetch(f, { mode: "cors", credentials: "omit" });
-        if (r.ok) await cache.put(f, r);
-      }),
-    );
-    await cache.put(url, feuille);
-  }
 }
 
 function pageSansReseau() {

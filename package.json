@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "import": "py scripts/import_docx.py",
-    "objectifs": "node scripts/objectifs.mts"
+    "objectifs": "node scripts/objectifs.mts",
+    "verifier": "node scripts/verifier.mts"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

@@ -30,7 +30,8 @@ export const MATERIEL_MOTS: Record<string, RegExp> = {
   Plaquettes: /plaquettes/i,
   "Pull-buoy": mot("pull"),
   Tuba: /tuba/i,
-  Planche: /planche/i,
+  // « 100 jb dos sans planche » : pas de planche
+  Planche: /(?<!sans )planche/i,
   Balle: mot("balle"),
 };
 
@@ -121,6 +122,8 @@ export function lireLigne(texte: string): Lecture {
   // « 5 × (tour 1 : cr, 2 : dos…) : », « 2 × (nage au choix, 10-15 s récup) : » : la parenthèse dit comment, pas combien
   const gp = t.match(/^(\d+)\s*[×x*]\s*(\([^()]*\))\s*:\s*$/u);
   if (gp && quantite(gp[2]) === null) return { type: "groupe", fois: Number(gp[1]) };
+  // « (3 × 100 : vise les 3/5 de ton temps…) » : une ligne entre parenthèses est une remarque sur les autres
+  if (/^\(.*\)$/u.test(t)) return { type: "aucune" };
   // « 75 : 50 cr, 25 br » : la quantité avant les deux-points suffit
   const avant = t.split(/\s:\s/)[0];
   // « alterner 25 souple / 25 rapide » : hors parenthèses, la barre ne sépare pas des distances à additionner
@@ -134,7 +137,8 @@ export function lireLigne(texte: string): Lecture {
     return suite && !/\d/.test(avantPuis!) ? lireLigne(suite[2]) : { type: "aucune" };
   }
   // « 25, 50, 75 allure course, chacun suivi de la même distance souple » : chaque distance compte deux fois
-  const double = /suivi[es]* de la même distance/iu.test(t) ? 2 : 1;
+  // (mais « 300 : 25, 50, 75…, chacun suivi… » : les 300 le comptent déjà)
+  const double = /suivi[es]* de la même distance/iu.test(avant) ? 2 : 1;
   if (DECOUPE.test(parts[0])) return { type: "distance", m: premier * double };
   // « 100 nl, 4 × 25 sprint », « 50, 100, 150 crawl » : les morceaux suivants qui commencent par une distance s'ajoutent.
   // Mais pas : « 12 m de coulée », « 37,5 rapide » (une partie de longueur), « 100 fractionné » (la série redite),
@@ -143,7 +147,8 @@ export function lireLigne(texte: string): Lecture {
   // ni « 8 × 50, 25 vite et 25 souple » (le 50 découpé).
   let m = premier;
   let enListe = false;
-  const unite = Number(parts[0].match(/^\s*\d+\s*[×x*]\s*(\d+)(?![\d,])/u)?.[1] ?? 0);
+  // la distance d'une répétition : les 50 de « 8 × 50 », ou les 150 de « 150 crawl pull-buoy »
+  const unite = Number(parts[0].match(/^\s*\d+\s*[×x*]\s*(\d+)(?![\d,])/u)?.[1] ?? (/^\s*\d+(?![\d,])(?!\s*[×x*])/u.test(parts[0]) ? premier : 0));
   for (const [k, brut] of parts.entries()) {
     if (k === 0) continue;
     const p = brut.replace(/^\s*puis\s+(?=\d)/iu, "");

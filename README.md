@@ -21,7 +21,8 @@ py -m pip install python-docx
 py scripts/import_docx.py "chemin/vers/Entrainements SwimSwam - moins de 4500.docx"
 ```
 
-Le résultat est écrit dans `public/data/seances.json`.
+Le résultat est écrit dans `public/data/seances.json`. Les mètres saisis à la main sur une ligne (champ
+`metres`, absent du Word) sont repris de l'ancien fichier.
 
 Après un import, recalibrer les catégories « Jambes » et « Technique » (elles ne restent que si le titre
 les annonce, ou si elles font au moins 25 % / 20 % des mètres de la séance) :
@@ -31,6 +32,17 @@ npm run objectifs
 ```
 
 `npm run objectifs -- --essai` montre ce qui changerait sans rien écrire.
+
+Puis vérifier que chaque séance tombe juste (les mètres lus dans les lignes de chaque bloc égalent son volume
+écrit, et le total la somme des blocs, versions courtes comprises) :
+
+```
+npm run verifier
+```
+
+À lancer aussi avant chaque mise en ligne qui touche à `public/data/` ou à `src/calcul.ts` : la commande sort en
+erreur avec la liste des écarts. Une ligne que le site ne sait pas lire (« puis redescendre de 175 à 25 ») reçoit
+ses mètres à la main, dans le champ `metres` de la ligne (ou la case des mètres de l'éditeur).
 
 ## Construire
 

@@ -252,6 +252,64 @@ function nagePrincipale(parts: Record<string, number>, titre: string): string {
   return ({ crawl: "Crawl", dos: "Dos", brasse: "Brasse", papillon: "Papillon", "spécialité": "Spécialité" } as Record<string, string>)[best];
 }
 
+// ---------- Durée estimée ----------
+
+/** Secondes pour nager 100 m, récupérations non comprises, selon le niveau (même ordre que NIVEAUX). */
+const ALLURE_100 = [125, 110, 105, 95, 115];
+
+/** Combien de fois on nage le bloc : le champ de l'éditeur, ou « 6 × 50 m » écrit dans le Word. */
+export function repetitionsBloc(b: Bloc): number {
+  if (b.repetitions) return Math.max(1, b.repetitions);
+  const m = propre(b.volume).match(/^(\d+)\s*[×x]\s*\d/);
+  return m ? Math.max(1, Number(m[1])) : 1;
+}
+
+/** « 1:30 », « 1'30 » → 90 s. */
+const secondes = (t: string) => {
+  const m = t.match(/(\d+)\s*[:'’]\s*(\d{2})/);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
+};
+
+/**
+ * La durée d'une séance, en minutes, estimée d'après son texte : les mètres à l'allure moyenne du niveau,
+ * plus les récupérations écrites (« 15 s de récup », « départ toutes les 1:30 », « 2 min de pause »),
+ * plus une minute par bloc pour les transitions. C'est un ordre de grandeur, affiché arrondi.
+ */
+export function dureeEstimee(s: { distance: number; niveauIndex: number; blocs: Bloc[] }): number {
+  const allure = ALLURE_100[s.niveauIndex] ?? 110;
+  let total = (s.distance * allure) / 100;
+  for (const b of s.blocs) {
+    const rep = repetitionsBloc(b);
+    total += 60;
+    for (const l of b.lignes) {
+      const t = propre(l.texte);
+      const n = Number(t.match(FOIS)?.[1] ?? 1);
+      const recup = t.match(/(\d+)\s*s(?:ec)?\.?\s+(?:de\s+)?r[ée]cup/iu);
+      const recupMin = t.match(/(\d+\s*[:'’]\s*\d{2})\s+(?:de\s+)?r[ée]cup/iu);
+      const depart = t.match(/d[ée]part(?:\s+toutes\s+les)?\s+(\d+\s*[:'’]\s*\d{2})/iu);
+      const pause = t.match(/(\d+)\s*min(?:utes?)?\b(?=[^\d]*(?:pause|r[ée]cup|repos))/iu);
+      if (recup) total += rep * n * Number(recup[1]);
+      else if (recupMin) total += rep * n * secondes(recupMin[1]);
+      else if (depart) {
+        // nage + repos tiennent dans le départ : on ajoute la part de repos
+        const lecture = lireLigne(t);
+        const une = lecture.type === "distance" && n > 0 ? lecture.m / n : 0;
+        total += rep * n * Math.max(0, secondes(depart[1]) - (une * allure) / 100);
+      }
+      if (pause) total += rep * Number(pause[1]) * 60;
+    }
+  }
+  return total / 60;
+}
+
+/** « ≈ 1 h 20 », « ≈ 45 min », arrondi aux 5 minutes. */
+export function texteDuree(min: number) {
+  const m = Math.max(5, Math.round(min / 5) * 5);
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  return h ? `${h} h${r ? " " + String(r).padStart(2, "0") : ""}` : `${r} min`;
+}
+
 /** Volume d'un bloc tel qu'écrit : « 4 × 400 m » → 1600, « 750 m » → 750, « 10 min » → 0. */
 export function volumeBloc(v: string): number {
   const t = v.replace(/[\u00a0\u202f]/g, " ");

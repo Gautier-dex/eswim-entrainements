@@ -1427,9 +1427,7 @@
    "Technique",
    "Jambes"
   ],
-  "materiel": [
-   "Planche"
-  ],
+  "materiel": [],
   "nages": {
    "crawl": 52,
    "dos": 42,
@@ -2462,8 +2460,7 @@
   ],
   "materiel": [
    "Palmes",
-   "Pull-buoy",
-   "Planche"
+   "Pull-buoy"
   ],
   "nages": {
    "crawl": 38,
@@ -2607,9 +2604,7 @@
    "Technique",
    "Jambes"
   ],
-  "materiel": [
-   "Planche"
-  ],
+  "materiel": [],
   "nages": {
    "crawl": 37,
    "dos": 51,
@@ -2732,8 +2727,7 @@
    "Technique"
   ],
   "materiel": [
-   "Palmes",
-   "Planche"
+   "Palmes"
   ],
   "nages": {
    "crawl": 33,
@@ -16448,9 +16442,7 @@
   "objectifs": [
    "Endurance"
   ],
-  "materiel": [
-   "Planche"
-  ],
+  "materiel": [],
   "nages": {
    "crawl": 54,
    "dos": 29,

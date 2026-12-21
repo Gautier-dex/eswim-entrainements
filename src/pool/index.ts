@@ -7,6 +7,8 @@ export interface Piscine {
   /** Fige (ou relance) l'animation ; le choix est retenu pour les visites suivantes. */
   definirPause(pause: boolean): void;
   readonly enPause: boolean;
+  /** Arrête l'animation tant que la piscine est entièrement cachée (fiche plein écran), sans retenir de choix. */
+  masquer(cache: boolean): void;
 }
 
 const DUREE_FONDU = 4; // s, passage du jour à la nuit
@@ -115,9 +117,10 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     raf = requestAnimationFrame(image);
   };
 
+  let cache = false;
   const demarrer = () => {
     cancelAnimationFrame(raf);
-    if (fige || document.hidden) return;
+    if (fige || cache || document.hidden) return;
     precedent = performance.now();
     raf = requestAnimationFrame(image);
   };
@@ -175,6 +178,12 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     },
     get enPause() {
       return fige;
+    },
+    masquer(v: boolean) {
+      if (v === cache) return;
+      cache = v;
+      if (v) cancelAnimationFrame(raf);
+      else demarrer();
     },
   };
   if (import.meta.env.DEV) (window as unknown as { __piscine: Piscine }).__piscine = piscine;

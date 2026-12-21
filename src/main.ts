@@ -15,6 +15,7 @@ import {
   ICONE_SEUIL, ICONE_TECHNIQUE, ICONE_TOUTES, ICONE_VITESSE,
 } from "./icones";
 import { ambianceActuelle, suivreAmbiance } from "./ambiance";
+import { ordreRecommande } from "./selection";
 
 // ---------- Icônes (SVG dessinés, un seul trait) ----------
 
@@ -107,14 +108,15 @@ interface Etat {
   niveaux: string[];
   nages: string[];
   materiel: string[];
-  tri: "distance" | "distance-desc" | "niveau";
+  /** « recommandees » par défaut : une sélection variée, qui change chaque jour (selection.ts). */
+  tri: "recommandees" | "distance" | "distance-desc" | "niveau";
   page: number;
 }
 
 /** 24 cartes par page : six rangées de quatre sur ordinateur, et un compte rond à deux ou trois colonnes. */
 const PAR_PAGE = 24;
 
-const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], durees: [], niveaux: [], nages: [], materiel: [], tri: "distance", page: 1 });
+const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], durees: [], niveaux: [], nages: [], materiel: [], tri: "recommandees", page: 1 });
 
 function lireUrl(): Etat {
   const p = new URLSearchParams(location.search);
@@ -129,7 +131,7 @@ function lireUrl(): Etat {
   e.nages = liste("nage");
   e.materiel = liste("materiel");
   const tri = p.get("tri");
-  if (tri === "distance-desc" || tri === "niveau") e.tri = tri;
+  if (tri === "distance" || tri === "distance-desc" || tri === "niveau") e.tri = tri;
   e.page = Math.max(1, Math.floor(Number(p.get("page"))) || 1);
   return e;
 }
@@ -139,7 +141,7 @@ function ecrireUrl(e: Etat) {
   if (e.q) p.set("q", e.q);
   if (e.objectif) p.set("objectif", e.objectif);
   for (const g of GROUPES) if (e[g].length) p.set(PARAM[g], e[g].join("|"));
-  if (e.tri !== "distance") p.set("tri", e.tri);
+  if (e.tri !== "recommandees") p.set("tri", e.tri);
   if (e.page > 1) p.set("page", String(e.page));
   const qs = p.toString();
   history.replaceState(null, "", (qs ? "?" + qs : location.pathname) + location.hash);
@@ -246,6 +248,47 @@ let versionsOriginales: Versions = {};
 /** Clé « s:<id> » (séance) ou « v:<id>:2000 » (version) → la séance modifiée, qui l'a modifiée et quand. */
 let modifs: Record<string, { donnees: unknown; auteur: string; date: string }> = {};
 
+// ---------- Recommandées ----------
+
+/** Les séances ouvertes sur cet appareil (ids, la plus récente d'abord) : elles ne quittent jamais l'appareil. */
+const VUES = "eswim-vues";
+const lireVues = (): string[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(VUES) ?? "[]");
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+};
+/** Lues une fois, à l'ouverture du site : l'ordre ne bouge pas pendant la visite quand on ouvre des fiches. */
+const vuesAuDemarrage = lireVues();
+function noterVue(id: string) {
+  try {
+    localStorage.setItem(VUES, JSON.stringify([id, ...lireVues().filter((x) => x !== id)].slice(0, 30)));
+  } catch {
+    // stockage refusé (navigation privée) : tant pis
+  }
+}
+/** Le rang de chaque séance dans l'ordre « Recommandées » ; la première est la séance du jour. */
+let rangs = new Map<string, number>();
+let seanceDuJour = "";
+const jourLocal = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+function classerRecommandees() {
+  // une séance qu'un entraîneur a ajoutée il y a moins de 60 jours passe devant
+  const originales = new Set(seancesOriginales.map((s) => s.id));
+  const limite = Date.now() - 60 * 24 * 3600 * 1000;
+  const nouveautes = new Set(
+    Object.entries(modifs)
+      .filter(([cle, m]) => cle.startsWith("s:") && !originales.has(cle.slice(2)) && Date.parse(m.date) > limite)
+      .map(([cle]) => cle.slice(2)),
+  );
+  rangs = ordreRecommande(seances, { jour: jourLocal(), vues: vuesAuDemarrage, nouveautes, difficulte });
+  seanceDuJour = [...rangs].find(([, r]) => r === 0)?.[0] ?? "";
+}
+
 /**
  * Les blocs « 6 × 50 m » du Word n'ont pas leur nombre de tours (seulement le volume écrit) : sans lui,
  * l'éditeur ne comptait qu'un tour et affichait un total faux. On le déduit du volume, une fois pour toutes.
@@ -275,6 +318,7 @@ function appliquerModifs() {
   durees.clear();
   valeursPresentes = null;
   construireIndex();
+  classerRecommandees();
   rendreCeSoir();
 }
 
@@ -447,6 +491,7 @@ const titreTrouve = (s: Seance) => {
 function filtrer(): Seance[] {
   const res = seances.filter((s) => correspond(s));
   const cmp: Record<Etat["tri"], (a: Seance, b: Seance) => number> = {
+    recommandees: (a, b) => (rangs.get(a.id) ?? Infinity) - (rangs.get(b.id) ?? Infinity) || a.numero - b.numero,
     distance: (a, b) => a.distance - b.distance || a.numero - b.numero,
     "distance-desc": (a, b) => b.distance - a.distance || a.numero - b.numero,
     niveau: (a, b) => difficulte(a) - difficulte(b) || a.distance - b.distance,
@@ -576,6 +621,7 @@ function rendreSquelette() {
             <label class="sort">
               <span class="visually-hidden">Trier les séances</span>
               <select id="tri">
+                <option value="recommandees">Recommandées</option>
                 <option value="distance">Plus courtes d'abord</option>
                 <option value="distance-desc">Plus longues d'abord</option>
                 <option value="niveau">Par niveau</option>
@@ -591,6 +637,8 @@ function rendreSquelette() {
           en plus. Les autres viennent d'Instagram et de sites de natation, avec le lien vers chaque source.
           Les objectifs, la nage principale, le matériel et la durée sont calculés automatiquement : ce sont des repères,
           qui peuvent se tromper. La durée suppose une allure moyenne pour le niveau, récupérations écrites comprises.
+          « Recommandées » mêle chaque jour des séances variées (objectifs, niveaux, distances, nages) ; celles déjà
+          ouvertes sur cet appareil passent derrière. Rien n'est envoyé : ces séances restent sur l'appareil.
         </p>
       </div>
     </main>
@@ -660,12 +708,13 @@ function carte(s: Seance) {
   ]
     .filter(Boolean)
     .join(". ");
+  const duJour = etat.tri === "recommandees" && s.id === seanceDuJour;
   return `
     <li>
-      <a href="#/seance/${s.id}" class="card" aria-label="${esc(nom)}">
+      <a href="#/seance/${s.id}" class="card" aria-label="${esc((duJour ? "Séance du jour. " : "") + nom)}">
         <span class="card-top">${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
-          <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
+          <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}${duJour ? `<span class="card-jour">Séance du jour</span>` : ""}</span>
           <span class="card-title">${esc(s.titre)}</span>
           <span class="card-foot">
             <span class="card-dist-wrap"><span class="card-dist">${nombre(s.distance)}<small>m</small></span><span class="card-time">${ICONE_CHRONO}${duree}</span></span>
@@ -1151,6 +1200,7 @@ function route() {
     fermerEditeur();
     fermerPop(false);
     rendreDetail(s, (m![2] as Version | undefined) ?? "originale");
+    noterVue(s.id);
     document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
     // fiche ouverte depuis la liste : la fermer reviendra en arrière dans l'historique,
     // pour que « Retour » ne la rouvre pas

@@ -72,11 +72,11 @@ const tranche = (d: number) => TRANCHES.find((t) => d >= t.a && d < t.b)!.val;
 
 /** Durée estimée, en minutes arrondies à 5 (comme affichée) : un entraîneur cherche souvent une séance pour son créneau. */
 const CRENEAUX = [
-  { val: "moins-60", label: "Moins d'1 h", tuile: "Moins d'1 h", a: 0, b: 60 },
-  { val: "60-90", label: "1 h à 1 h 30", tuile: "1 h – 1 h 30", a: 60, b: 90 },
+  { val: "moins-90", label: "Moins d'1 h 30", tuile: "Moins d'1 h 30", a: 0, b: 90 },
   { val: "90-120", label: "1 h 30 à 2 h", tuile: "1 h 30 – 2 h", a: 90, b: 120 },
   { val: "120-150", label: "2 h à 2 h 30", tuile: "2 h – 2 h 30", a: 120, b: 150 },
-  { val: "150-plus", label: "2 h 30 et plus", tuile: "2 h 30 et plus", a: 150, b: Infinity },
+  { val: "150-180", label: "2 h 30 à 3 h", tuile: "2 h 30 – 3 h", a: 150, b: 180 },
+  { val: "180-plus", label: "3 h et plus", tuile: "3 h et plus", a: 180, b: Infinity },
 ];
 const arrondi5 = (min: number) => Math.max(5, Math.round(min / 5) * 5);
 const creneau = (min: number) => CRENEAUX.find((t) => arrondi5(min) >= t.a && arrondi5(min) < t.b)!.val;
@@ -670,9 +670,10 @@ function rendreSquelette() {
           pour un bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance
           en plus. Les autres viennent d'Instagram et de sites de natation, avec le lien vers chaque source.
           Les objectifs, la nage principale, le matériel et la durée sont calculés automatiquement : ce sont des repères,
-          qui peuvent se tromper. La durée est celle d'un nageur amateur de club, quel que soit le niveau de la séance : environ 2'20 aux 100 m en crawl,
-          plus lent en dos, en brasse, en jambes et en éducatifs, avec les récupérations écrites (ou 20 à 30 s entre deux
-          répétitions) et 2 min 30 entre deux blocs, sans la préparation hors de l'eau.
+          qui peuvent se tromper. La durée est celle d'un nageur amateur de club qui prend son temps, quel que soit le niveau de la séance : environ
+          2'50 aux 100 m en crawl, plus lent en dos, en brasse, en jambes et en éducatifs, avec les récupérations écrites
+          (ou 30 à 50 s entre deux répétitions) et 4 min entre deux blocs, sans la préparation hors de l'eau. Une séance
+          de 2 400 m dure ainsi environ 1 h 40.
           « Recommandées » mêle chaque jour des séances variées (objectifs, niveaux, distances, nages), un peu plus souvent
           les plus vues ; celles déjà ouvertes sur cet appareil passent derrière (cette liste reste sur l'appareil). Pour
           « Les plus vues », le site compte combien de fois chaque séance est ouverte : un simple compteur par séance, sans

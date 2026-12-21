@@ -1655,24 +1655,15 @@ async function demarrer() {
   const chargementCatalogue = Promise.all(["seances.json", "seances-instagram.json", "seances-web.json"].map(charger));
   // les modifications des entraîneurs (base D1), en parallèle ; sans elles, le site marche quand même.
   // Le service worker n'en garde jamais de copie : la page garde la dernière reçue, pour le bord du bassin sans réseau.
-  const chargementModifs = fetch("/api/modifs", { cache: "no-store" })
-    .then(async (r) => {
-      if (!r.ok || !r.headers.get("content-type")?.includes("json")) throw new Error(String(r.status));
-      const texte = await r.text();
-      try {
-        localStorage.setItem(MODIFS_GARDEES, texte);
-      } catch {
-        // stockage plein ou refusé : tant pis pour la copie
-      }
-      return JSON.parse(texte);
-    })
-    .catch(() => {
-      try {
-        return JSON.parse(localStorage.getItem(MODIFS_GARDEES) ?? "{}");
-      } catch {
-        return {};
-      }
-    });
+  // Elles sont redemandées quand la page redevient visible (rafraichirModifs).
+  modifsDemandees = Date.now();
+  const chargementModifs = lireModifs().catch(() => {
+    try {
+      return JSON.parse(localStorage.getItem(MODIFS_GARDEES) ?? "{}");
+    } catch {
+      return {};
+    }
+  });
   // la popularité des séances (compteur anonyme), en parallèle elle aussi ; sans réseau, « Recommandées » s'en passe
   const chargementVues = fetch("/api/vues")
     .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : {}))
@@ -1734,9 +1725,7 @@ async function demarrer() {
   appliquerModifs();
   // sans session, la fenêtre de connexion s'ouvre par-dessus le catalogue
   if (ENTRAINEUR) brancherCompte(() => {});
-  const dists = seances.map((s) => s.distance);
-  document.getElementById("hero-sub")!.textContent =
-    `${nombre(seances.length)} séances, de ${metres(Math.min(...dists))} à ${metres(Math.max(...dists))}, à choisir par objectif, durée et niveau.`;
+  majSousTitre();
   if (incomplet) {
     const alerte = document.createElement("p");
     alerte.className = "hero-alerte";
@@ -1748,6 +1737,9 @@ async function demarrer() {
   }
   proposerLesPlusVues();
   brancher();
+  document.addEventListener("visibilitychange", rafraichirModifs);
+  // retour en arrière vers une page gardée en mémoire par le navigateur
+  addEventListener("pageshow", (e) => e.persisted && rafraichirModifs());
   maj(false, true);
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");
   if (active) montrerCategorie(active);
@@ -1761,6 +1753,63 @@ async function demarrer() {
 
 /** La dernière copie des modifications des entraîneurs, pour afficher les mêmes séances sans réseau. */
 const MODIFS_GARDEES = "eswim-modifs";
+/** Quand on a demandé les modifications pour la dernière fois (ms) : pas plus d'une fois toutes les 30 s. */
+let modifsDemandees = 0;
+
+/** Les modifications des entraîneurs, toujours depuis le réseau (jamais de cache) ; la copie sur l'appareil est mise à jour. */
+async function lireModifs(): Promise<typeof modifs> {
+  const r = await fetch("/api/modifs", { cache: "no-store" });
+  if (!r.ok || !r.headers.get("content-type")?.includes("json")) throw new Error(String(r.status));
+  const texte = await r.text();
+  const donnees = JSON.parse(texte);
+  if (!donnees || typeof donnees !== "object") throw new Error("réponse illisible");
+  try {
+    localStorage.setItem(MODIFS_GARDEES, texte);
+  } catch {
+    // stockage plein ou refusé : tant pis pour la copie
+  }
+  return donnees;
+}
+
+/**
+ * Quand la page redevient visible (téléphone rallumé, retour sur l'onglet ou dans le navigateur), on redemande les
+ * modifications : une séance corrigée ou ajoutée entre-temps par un entraîneur s'affiche sans recharger la page,
+ * en gardant les filtres, le tri, la page et la position dans la liste. Rien ne bouge si rien n'a changé.
+ * Pas pendant une saisie dans l'éditeur ; le mode bassin reste tel quel jusqu'à ce qu'on le quitte.
+ */
+async function rafraichirModifs() {
+  if (document.visibilityState !== "visible" || !seancesOriginales.length || Date.now() - modifsDemandees < 30_000) return;
+  modifsDemandees = Date.now();
+  let recues: typeof modifs;
+  try {
+    recues = await lireModifs();
+  } catch {
+    return; // sans réseau : on garde ce qu'on a
+  }
+  // chaque enregistrement change la date de la séance : une date différente, une clé en plus ou en moins = un changement
+  const cles = new Set([...Object.keys(modifs), ...Object.keys(recues)]);
+  const changees = [...cles].filter((cle) => modifs[cle]?.date !== recues[cle]?.date);
+  if (!changees.length || editeurOuvert()) return;
+  modifs = recues;
+  appliquerModifs();
+  majSousTitre();
+  maj(false, true);
+  const dlg = document.getElementById("detail") as HTMLDialogElement;
+  const fiche = location.hash.match(/^#\/seance\/(\d+)(?:\/(?:2000|1000))?$/);
+  if (!dlg.open) annoncer("Les séances viennent d'être mises à jour.");
+  else if (fiche && !bassinOuvert() && changees.some((cle) => cle.split(":")[1] === fiche[1])) {
+    // la fiche ouverte a changé : on la redessine (si la séance a été supprimée, route() revient au catalogue)
+    route();
+    if (seances.some((s) => s.id === fiche[1])) annoncer("Cette séance vient d'être mise à jour par un entraîneur.");
+  }
+}
+
+/** « 1 032 séances, de 1 000 m à 8 800 m… » : refait quand une séance est ajoutée ou supprimée. */
+function majSousTitre() {
+  const dists = seances.map((s) => s.distance);
+  document.getElementById("hero-sub")!.textContent =
+    `${nombre(seances.length)} séances, de ${metres(Math.min(...dists))} à ${metres(Math.max(...dists))}, à choisir par objectif, durée et niveau.`;
+}
 
 /**
  * Le service worker (src/sw.js, publié en /sw.js au build) garde le site sur l'appareil pour le bord du bassin.

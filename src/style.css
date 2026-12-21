@@ -500,6 +500,11 @@ svg { flex: none; }
 
 .card-body { display: flex; flex-direction: column; padding: 0.85rem 1rem 1rem; }
 .card-level { display: flex; align-items: center; gap: 0.45rem; font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
+/* la première des « Recommandées » : un bonnet jaune, la couleur d'accent du site */
+.card-jour {
+  margin-left: auto; padding: 0.2rem 0.6rem; border-radius: 999px;
+  font-size: var(--t-xs); font-weight: 700; line-height: 1.2; color: var(--navy); background: var(--cap);
+}
 .card-title {
   margin: 0.35rem 0 0.9rem;
   font-size: 1.02rem; font-weight: 600; line-height: 1.3; text-wrap: balance;

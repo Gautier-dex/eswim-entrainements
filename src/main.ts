@@ -269,7 +269,7 @@ function noterVue(id: string) {
     // stockage refusé (navigation privée) : tant pis
   }
 }
-/** Le rang de chaque séance dans l'ordre « Recommandées » ; la première est la séance du jour. */
+/** Le rang de chaque séance dans l'ordre « Recommandées ». */
 let rangs = new Map<string, number>();
 /** Le compteur anonyme du serveur (GET /api/vues) : à peu près le nombre de vues de chaque séance ces dernières semaines. */
 let popularite: Record<string, number> = {};
@@ -303,7 +303,6 @@ function proposerLesPlusVues() {
       document.querySelector('#tri option[value="recommandees"]')!.insertAdjacentHTML("afterend", `<option value="populaires">Les plus vues</option>`);
   } else if (etat.tri === "populaires") etat.tri = "recommandees";
 }
-let seanceDuJour = "";
 const jourLocal = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -318,7 +317,6 @@ function classerRecommandees() {
       .map(([cle]) => cle.slice(2)),
   );
   rangs = ordreRecommande(seances, { jour: jourLocal(), vues: vuesAuDemarrage, nouveautes, popularite, difficulte });
-  seanceDuJour = [...rangs].find(([, r]) => r === 0)?.[0] ?? "";
 }
 
 /**
@@ -747,13 +745,12 @@ function carte(s: Seance) {
   ]
     .filter(Boolean)
     .join(". ");
-  const duJour = etat.tri === "recommandees" && s.id === seanceDuJour;
   return `
     <li>
-      <a href="#/seance/${s.id}" class="card" aria-label="${esc((duJour ? "Séance du jour. " : "") + nom)}">
+      <a href="#/seance/${s.id}" class="card" aria-label="${esc(nom)}">
         <span class="card-top">${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
-          <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}${duJour ? `<span class="card-jour">Séance du jour</span>` : ""}</span>
+          <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
           <span class="card-title">${esc(s.titre)}</span>
           <span class="card-foot">
             <span class="card-dist-wrap"><span class="card-dist">${nombre(s.distance)}<small>m</small></span><span class="card-time">${ICONE_CHRONO}${duree}</span></span>

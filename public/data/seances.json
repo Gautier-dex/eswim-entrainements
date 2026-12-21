@@ -286,7 +286,7 @@
   "nages": {
    "crawl": 8,
    "dos": 52,
-   "brasse": 12,
+   "brasse": 13,
    "4 nages": 28
   },
   "nagePrincipale": "Dos",
@@ -1212,12 +1212,12 @@
   ],
   "nages": {
    "crawl": 47,
-   "dos": 22,
-   "brasse": 16,
-   "papillon": 11,
+   "dos": 21,
+   "brasse": 17,
+   "papillon": 12,
    "4 nages": 3
   },
-  "nagePrincipale": "Crawl",
+  "nagePrincipale": "4 nages",
   "id": "18",
   "niveauSlug": "jeunes-dbutants-et-intermdiaires"
  },
@@ -2158,8 +2158,8 @@
   ],
   "nages": {
    "crawl": 51,
-   "brasse": 39,
-   "papillon": 10
+   "brasse": 45,
+   "papillon": 3
   },
   "nagePrincipale": "Crawl",
   "id": "32",
@@ -2851,12 +2851,11 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 42,
+   "crawl": 49,
    "dos": 31,
    "brasse": 4,
    "papillon": 4,
-   "4 nages": 12,
-   "spécialité": 8
+   "4 nages": 12
   },
   "nagePrincipale": "4 nages",
   "id": "38",
@@ -3819,11 +3818,11 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 28,
+   "crawl": 31,
    "dos": 25,
-   "brasse": 19,
-   "papillon": 12,
-   "4 nages": 17
+   "brasse": 17,
+   "papillon": 11,
+   "4 nages": 16
   },
   "nagePrincipale": "4 nages",
   "id": "51",
@@ -6147,12 +6146,11 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 38,
-   "brasse": 14,
-   "4 nages": 25,
-   "spécialité": 23
+   "crawl": 49,
+   "brasse": 19,
+   "4 nages": 33
   },
-  "nagePrincipale": "Mixte",
+  "nagePrincipale": "Crawl",
   "id": "86",
   "niveauSlug": "jeunes-confirms"
  },
@@ -6678,11 +6676,10 @@
   "materiel": [],
   "nages": {
    "crawl": 20,
-   "dos": 14,
-   "brasse": 7,
-   "papillon": 7,
-   "4 nages": 39,
-   "spécialité": 12
+   "dos": 15,
+   "brasse": 8,
+   "papillon": 8,
+   "4 nages": 47
   },
   "nagePrincipale": "4 nages",
   "id": "92",
@@ -8360,11 +8357,10 @@
    "Palmes"
   ],
   "nages": {
-   "dos": 27,
+   "dos": 31,
    "brasse": 31,
-   "papillon": 14,
-   "4 nages": 14,
-   "spécialité": 14
+   "papillon": 19,
+   "4 nages": 19
   },
   "nagePrincipale": "Mixte",
   "id": "113",
@@ -9313,11 +9309,10 @@
   ],
   "nages": {
    "crawl": 36,
-   "dos": 8,
-   "brasse": 5,
+   "dos": 9,
+   "brasse": 6,
    "papillon": 12,
-   "4 nages": 37,
-   "spécialité": 2
+   "4 nages": 37
   },
   "nagePrincipale": "4 nages",
   "id": "127",
@@ -9855,14 +9850,13 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 28,
-   "dos": 8,
+   "crawl": 54,
+   "dos": 9,
    "brasse": 5,
    "papillon": 16,
-   "4 nages": 16,
-   "spécialité": 28
+   "4 nages": 16
   },
-  "nagePrincipale": "Mixte",
+  "nagePrincipale": "Crawl",
   "id": "133",
   "niveauSlug": "jeunes-confirms"
  },
@@ -10510,9 +10504,10 @@
   "materiel": [],
   "nages": {
    "crawl": 48,
-   "dos": 27,
-   "brasse": 13,
-   "4 nages": 12
+   "dos": 26,
+   "brasse": 12,
+   "papillon": 4,
+   "4 nages": 10
   },
   "nagePrincipale": "Crawl",
   "id": "140",
@@ -11123,11 +11118,10 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 47,
-   "dos": 3,
+   "crawl": 54,
+   "dos": 6,
    "papillon": 11,
-   "4 nages": 25,
-   "spécialité": 14
+   "4 nages": 29
   },
   "nagePrincipale": "Crawl",
   "id": "146",
@@ -11478,11 +11472,10 @@
   "materiel": [],
   "nages": {
    "crawl": 12,
-   "dos": 9,
+   "dos": 10,
    "brasse": 4,
    "papillon": 4,
-   "4 nages": 68,
-   "spécialité": 4
+   "4 nages": 69
   },
   "nagePrincipale": "4 nages",
   "id": "150",
@@ -12685,11 +12678,11 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 19,
-   "dos": 23,
-   "brasse": 15,
-   "papillon": 15,
-   "4 nages": 27
+   "crawl": 40,
+   "dos": 21,
+   "brasse": 18,
+   "papillon": 12,
+   "4 nages": 10
   },
   "nagePrincipale": "4 nages",
   "id": "164",
@@ -12914,10 +12907,9 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 24,
-   "brasse": 40,
-   "papillon": 33,
-   "spécialité": 2
+   "crawl": 25,
+   "brasse": 41,
+   "papillon": 34
   },
   "nagePrincipale": "Mixte",
   "id": "166",
@@ -13235,10 +13227,10 @@
   "materiel": [],
   "nages": {
    "crawl": 26,
-   "dos": 28,
-   "brasse": 23,
-   "papillon": 4,
-   "4 nages": 19
+   "dos": 27,
+   "brasse": 24,
+   "papillon": 10,
+   "4 nages": 13
   },
   "nagePrincipale": "4 nages",
   "id": "169",
@@ -13981,9 +13973,9 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 9,
-   "dos": 9,
-   "brasse": 82
+   "crawl": 7,
+   "dos": 7,
+   "brasse": 85
   },
   "nagePrincipale": "Brasse",
   "id": "181",
@@ -16333,9 +16325,9 @@
    "Pull-buoy"
   ],
   "nages": {
-   "dos": 15,
-   "brasse": 65,
-   "papillon": 20
+   "dos": 5,
+   "brasse": 89,
+   "papillon": 6
   },
   "nagePrincipale": "Brasse",
   "id": "217",
@@ -16460,14 +16452,13 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 36,
-   "dos": 28,
+   "crawl": 54,
+   "dos": 29,
    "brasse": 1,
    "papillon": 1,
-   "4 nages": 13,
-   "spécialité": 20
+   "4 nages": 14
   },
-  "nagePrincipale": "Mixte",
+  "nagePrincipale": "Crawl",
   "id": "218",
   "niveauSlug": "seniors-niveau-rgional"
  },
@@ -17625,9 +17616,9 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 39,
-   "dos": 42,
-   "brasse": 19
+   "crawl": 67,
+   "dos": 23,
+   "brasse": 10
   },
   "nagePrincipale": "Crawl",
   "id": "235",
@@ -19050,9 +19041,9 @@
    "Plaquettes"
   ],
   "nages": {
-   "crawl": 40,
-   "dos": 40,
-   "brasse": 20
+   "crawl": 43,
+   "dos": 43,
+   "brasse": 14
   },
   "nagePrincipale": "Mixte",
   "id": "253",
@@ -19257,8 +19248,7 @@
   ],
   "materiel": [],
   "nages": {
-   "4 nages": 80,
-   "spécialité": 20
+   "4 nages": 100
   },
   "nagePrincipale": "4 nages",
   "id": "257",
@@ -20454,11 +20444,11 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 31,
-   "dos": 11,
-   "brasse": 8,
-   "papillon": 31,
-   "4 nages": 18
+   "crawl": 26,
+   "dos": 10,
+   "brasse": 7,
+   "papillon": 26,
+   "4 nages": 31
   },
   "nagePrincipale": "Papillon",
   "id": "273",
@@ -21252,12 +21242,11 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 38,
+   "crawl": 60,
    "dos": 22,
-   "brasse": 18,
-   "spécialité": 22
+   "brasse": 18
   },
-  "nagePrincipale": "Mixte",
+  "nagePrincipale": "Crawl",
   "id": "286",
   "niveauSlug": "niveau-national-universitaire"
  },
@@ -24406,8 +24395,11 @@
    "Plaquettes",
    "Pull-buoy"
   ],
-  "nages": {},
-  "nagePrincipale": "Mixte",
+  "nages": {
+   "crawl": 56,
+   "4 nages": 44
+  },
+  "nagePrincipale": "Crawl",
   "id": "323",
   "niveauSlug": "masters-adultes"
  },
@@ -26126,11 +26118,12 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 75,
-   "4 nages": 24,
-   "spécialité": 1
+   "crawl": 64,
+   "dos": 12,
+   "brasse": 12,
+   "papillon": 12
   },
-  "nagePrincipale": "Crawl",
+  "nagePrincipale": "4 nages",
   "id": "344",
   "niveauSlug": "masters-adultes"
  },
@@ -26206,11 +26199,12 @@
   ],
   "nages": {
    "crawl": 11,
-   "brasse": 11,
-   "papillon": 44,
-   "4 nages": 33
+   "dos": 8,
+   "brasse": 19,
+   "papillon": 53,
+   "4 nages": 8
   },
-  "nagePrincipale": "4 nages",
+  "nagePrincipale": "Papillon",
   "id": "345",
   "niveauSlug": "masters-adultes"
  },
@@ -26648,11 +26642,11 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 44,
-   "dos": 38,
-   "brasse": 18
+   "crawl": 70,
+   "dos": 20,
+   "brasse": 9
   },
-  "nagePrincipale": "Mixte",
+  "nagePrincipale": "Crawl",
   "id": "350",
   "niveauSlug": "masters-adultes"
  },
@@ -27976,11 +27970,11 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 52,
+   "crawl": 46,
    "dos": 24,
-   "brasse": 9,
-   "papillon": 5,
-   "4 nages": 10
+   "brasse": 14,
+   "papillon": 7,
+   "4 nages": 9
   },
   "nagePrincipale": "Crawl",
   "id": "366",

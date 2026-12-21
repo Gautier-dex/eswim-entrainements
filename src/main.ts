@@ -1449,10 +1449,26 @@ async function demarrer() {
   // Les trois fichiers se chargent en même temps ; seul celui du Word est indispensable.
   const charger = (f: string) => fetch(`${import.meta.env.BASE_URL}data/${f}`).catch(() => null);
   const chargementCatalogue = Promise.all(["seances.json", "seances-instagram.json", "seances-web.json"].map(charger));
-  // les modifications des entraîneurs (base D1), en parallèle ; sans elles, le site marche quand même
+  // les modifications des entraîneurs (base D1), en parallèle ; sans elles, le site marche quand même.
+  // Le service worker n'en garde jamais de copie : la page garde la dernière reçue, pour le bord du bassin sans réseau.
   const chargementModifs = fetch("/api/modifs", { cache: "no-store" })
-    .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : {}))
-    .catch(() => ({}));
+    .then(async (r) => {
+      if (!r.ok || !r.headers.get("content-type")?.includes("json")) throw new Error(String(r.status));
+      const texte = await r.text();
+      try {
+        localStorage.setItem(MODIFS_GARDEES, texte);
+      } catch {
+        // stockage plein ou refusé : tant pis pour la copie
+      }
+      return JSON.parse(texte);
+    })
+    .catch(() => {
+      try {
+        return JSON.parse(localStorage.getItem(MODIFS_GARDEES) ?? "{}");
+      } catch {
+        return {};
+      }
+    });
   // Les versions courtes ne servent qu'à la fiche : on les charge en parallèle, sans retarder la liste.
   const chargementVersions = fetch(`${import.meta.env.BASE_URL}data/versions.json`)
     .then((r) => (r.ok ? r.json() : {}))
@@ -1510,6 +1526,20 @@ async function demarrer() {
   appliquerModifs();
   // une fiche déjà ouverte (lien direct vers une version) se redessine avec ses versions
   if ((document.getElementById("detail") as HTMLDialogElement).open) route();
+  garderHorsLigne();
+}
+
+/** La dernière copie des modifications des entraîneurs, pour afficher les mêmes séances sans réseau. */
+const MODIFS_GARDEES = "eswim-modifs";
+
+/**
+ * Le service worker (src/sw.js, publié en /sw.js au build) garde le site sur l'appareil pour le bord du bassin.
+ * Enregistré une fois les séances chargées : il retrouve alors leurs fichiers dans le cache du navigateur au lieu
+ * de les retélécharger. Pas en développement, où Vite sert les fichiers un par un.
+ */
+function garderHorsLigne() {
+  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
 }
 
 demarrer();

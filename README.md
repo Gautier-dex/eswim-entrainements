@@ -31,6 +31,15 @@ npm run build
 
 Le site statique est généré dans `dist/`.
 
+Pour essayer le site construit, avec le service worker qui le garde hors ligne et l'espace entraîneurs local :
+
+```
+npm run preview
+```
+
+Il s'ouvre sur http://localhost:4173. Pour vérifier qu'il marche sans réseau : l'ouvrir une fois, arrêter
+`npm run preview`, puis recharger la page. `Ctrl + F5` recharge sans passer par la copie hors ligne.
+
 ## Mise en ligne (Cloudflare Pages, gratuit)
 
 Le site est hébergé sur Cloudflare Pages, relié au dépôt GitHub : chaque push sur `main` republie le site.

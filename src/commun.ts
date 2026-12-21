@@ -20,6 +20,36 @@ export const NIVEAUX_COURTS: Record<string, string> = {
   "Masters (adultes)": "Masters",
 };
 
+/**
+ * La difficulté d'une séance, le vrai « niveau » du filtre. Les NIVEAUX ci-dessus sont les groupes
+ * de SwimSwam (jeunes, seniors, national, Masters), et toutes les séances d'Internet y étaient « Masters ».
+ */
+export const DIFFICULTES = ["Débutant", "Intermédiaire", "Confirmé"];
+export const DIFFICULTES_SLUG = ["debutant", "intermediaire", "confirme"];
+
+/**
+ * Difficulté d'une séance quand aucun entraîneur ne l'a choisie :
+ * 1. le niveau écrit dans ses notes (« Niveau intermédiaire, thème… », « tous niveaux » compte comme débutant) ;
+ * 2. sinon, son groupe SwimSwam : les séances « Jeunes » du Word font déjà 3 700 m en médiane, donc intermédiaires ;
+ *    seniors et national, confirmées ;
+ * 3. sinon (Masters sans niveau écrit), sa distance : moins de 2 000 m débutant, plus de 3 500 m confirmé.
+ */
+export function difficulteParDefaut(s: { notes: string[]; niveauIndex: number; distance: number }): number {
+  const m = s.notes.join(" ").match(/niveau\s+(d[ée]butant|facile|interm[ée]diaire|expert|avanc[ée]|confirm[ée])|tous niveaux/i);
+  if (m) {
+    const n = (m[1] ?? "").toLowerCase();
+    if (!n || n.startsWith("d") || n === "facile") return 0;
+    return n.startsWith("i") ? 1 : 2;
+  }
+  if (s.niveauIndex <= 1) return 1;
+  if (s.niveauIndex <= 3) return 2;
+  return s.distance < 2000 ? 0 : s.distance > 3500 ? 2 : 1;
+}
+
+/** Trois barres qui montent : la difficulté d'un coup d'œil. */
+export const barresDifficulte = (d: number) =>
+  `<span class="lvl-bars" aria-hidden="true">${[0, 1, 2].map((k) => `<i class="${k <= d ? "on" : ""}"></i>`).join("")}</span>`;
+
 export const NAGE_CLASSE: Record<string, string> = {
   Crawl: "n-crawl",
   Dos: "n-dos",

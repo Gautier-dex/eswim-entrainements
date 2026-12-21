@@ -313,8 +313,29 @@ function nagePrincipale(parts: Record<string, number>, titre: string): string {
 
 // ---------- Durée estimée ----------
 
-/** Secondes pour nager 100 m, récupérations non comprises, selon le niveau (même ordre que NIVEAUX). */
-const ALLURE_100 = [125, 110, 105, 95, 115];
+/**
+ * Secondes pour nager 100 m, pour un nageur amateur de club (pas un compétiteur), récupérations non comprises.
+ * Repères : un nageur de club loisir nage le crawl vers 1'50–2'10 aux 100 m, un débutant vers 2'15–2'45 ;
+ * les séances d'une heure des masters américains (USMS), plus sportifs, font 2 100 à 2 500 m.
+ */
+const ALLURE: Record<string, number> = {
+  crawl: 140,
+  dos: 155,
+  brasse: 165,
+  papillon: 165,
+  "4 nages": 160,
+  "spécialité": 150,
+  jambes: 195,
+  educatifs: 175,
+};
+/** Hors de l'eau : la préparation physique ne compte pas dans le temps de nage. */
+const A_SEC = /hors de l['’]eau|à sec\b|pr[ée]paration physique|\bppg\b/i;
+/** Une ligne de jambes, d'éducatifs (mêmes mots que scripts/objectifs.mts, qui les importe d'ici). */
+export const JAMBES = /\bjambes?\b|\bjb\b|battements/i;
+export const TECHNIQUE_LIGNE =
+  /techni|[ée]duc|rattrap|un bras|1 bras|bras (?:gauche|droit)|poings? ferm|godille|catch[- ]?up|sculling|drill|fermeture|zipper|superman|amplitude|swolf|coups de bras|compter|position|glisse|allong|sur le c[ôo]t[ée]|polo|chien|rotation|coude|bras tendu|doigts|t[êe]te (?:haute|hors)/i;
+const VITE = mot("sprint|sprints|vite|rapide|rapides|à fond|max|maximum|fort|forts|explosif|allure course");
+const SOUPLE = mot("souple|souples|lent|lente|facile|relâché|tranquille|cool");
 
 /** Combien de fois on nage le bloc : le champ de l'éditeur, ou « 6 × 50 m » écrit dans le Word. */
 export function repetitionsBloc(b: Bloc): number {
@@ -329,35 +350,96 @@ const secondes = (t: string) => {
   return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
 };
 
+/** Secondes pour 100 m sur cette ligne : la nage citée, les jambes, les éducatifs, les palmes, l'allure demandée. */
+function allureLigne(texte: string, dessous: string): number {
+  const part = (motif: RegExp) => (motif.test(texte) ? 1 : motif.test(dessous) ? 0.5 : 0);
+  let nages = trouver(NAGES_MOTS, texte);
+  if (!nages.length) nages = trouver(NAGES_MOTS, dessous);
+  const nage = nages.length ? nages.reduce((a, k) => a + ALLURE[k], 0) / nages.length : ALLURE.crawl;
+  const jambes = part(JAMBES);
+  const educ = jambes ? 0 : part(TECHNIQUE_LIGNE);
+  let a = jambes * ALLURE.jambes + educ * ALLURE.educatifs + (1 - jambes - educ) * nage;
+  if (/palmes/i.test(texte)) a *= 0.85;
+  if (VITE.test(texte)) a *= 0.92;
+  else if (SOUPLE.test(texte)) a *= 1.08;
+  return a;
+}
+
+/** Le repos écrit après chaque répétition, en secondes (« 15 s de récup », « récup 1'00 »), ou null. */
+function reposEcrit(t: string): number | null {
+  const s = t.match(/(\d+)\s*(?:s\b|sec\b|secondes?\b|["”]|'')\s*(?:de\s+)?(?:r[ée]cup|repos|pause)/iu) ?? t.match(/(?:r[ée]cup|repos|pause)\s*:?\s*(\d+)\s*(?:s\b|sec\b|secondes?\b|["”]|'')/iu);
+  if (s) return Number(s[1]);
+  const m = t.match(/(\d+\s*[:'’]\s*\d{2})\s*(?:de\s+)?(?:r[ée]cup|repos|pause)/iu) ?? t.match(/(?:r[ée]cup|repos|pause)\s*:?\s*(\d+\s*[:'’]\s*\d{2})/iu);
+  return m ? secondes(m[1]) : null;
+}
+
+/** Le départ écrit (« départ 1'45 », « départ toutes les 2:00 », « sur 1'30 », « départ 50 s »), en secondes, ou null. */
+function departEcrit(t: string): number | null {
+  const m = t.match(/(?:d[ée]part(?:\s+toutes\s+les)?|\bsur)\s+(\d+\s*[:'’]\s*\d{2})/iu);
+  if (m) return secondes(m[1]);
+  const s = t.match(/d[ée]part(?:\s+toutes\s+les)?\s+(\d+)\s*(?:s\b|sec\b|["”]|'')/iu);
+  return s ? Number(s[1]) : null;
+}
+
 /**
- * La durée d'une séance, en minutes, estimée d'après son texte : les mètres à l'allure moyenne du niveau,
- * plus les récupérations écrites (« 15 s de récup », « départ toutes les 1:30 », « 2 min de pause »),
- * plus une minute par bloc pour les transitions. C'est un ordre de grandeur, affiché arrondi.
+ * La durée d'une séance, en minutes, pour un nageur amateur de club, quel que soit le niveau affiché de la séance :
+ * - chaque ligne à son allure (nage citée, jambes, éducatifs, palmes, sprint ou souple) ;
+ * - après chaque répétition, le repos écrit ; sinon, s'il y a un départ, le départ, mais au moins le temps de nage
+ *   plus 10 s (un départ écrit pour des compétiteurs, l'amateur ne le tient pas) ; sinon un repos de 15 s plus
+ *   1 s par 10 m (20 s après un 50, 25 s après un 100, 55 s après un 400), une fois et demie plus pour un sprint ;
+ * - les pauses écrites (« 2 min de pause ») et les lignes en minutes (« 10 min de nage continue »), mais pas
+ *   la préparation physique hors de l'eau : c'est le temps passé dans l'eau ;
+ * - 2 min 30 par bloc, pour les consignes et le matériel.
+ * C'est un ordre de grandeur, affiché arrondi aux 5 minutes.
  */
-export function dureeEstimee(s: { distance: number; niveauIndex: number; blocs: Bloc[] }): number {
-  const allure = ALLURE_100[s.niveauIndex] ?? 110;
-  let total = (s.distance * allure) / 100;
+export function dureeEstimee(s: { distance: number; blocs: Bloc[] }): number {
+  let total = 0;
+  let comptes = 0;
   for (const b of s.blocs) {
     const rep = repetitionsBloc(b);
-    total += 60;
-    for (const l of b.lignes) {
+    const c = calculerBloc({ ...b, repetitions: 1 });
+    // les consignes et le matériel entre deux blocs (pas pour un bloc sans nage, comme la préparation à sec)
+    if (c.tour > 0) total += 150;
+    b.lignes.forEach((l, i) => {
       const t = propre(l.texte);
-      const n = Number(t.match(FOIS)?.[1] ?? 1);
-      const recup = t.match(/(\d+)\s*s(?:ec)?\.?\s+(?:de\s+)?r[ée]cup/iu);
-      const recupMin = t.match(/(\d+\s*[:'’]\s*\d{2})\s+(?:de\s+)?r[ée]cup/iu);
-      const depart = t.match(/d[ée]part(?:\s+toutes\s+les)?\s+(\d+\s*[:'’]\s*\d{2})/iu);
+      const info = c.lignes[i];
+      if (info.incluse || A_SEC.test(t)) return;
       const pause = t.match(/(\d+)\s*min(?:utes?)?\b(?=[^\d]*(?:pause|r[ée]cup|repos))/iu);
-      if (recup) total += rep * n * Number(recup[1]);
-      else if (recupMin) total += rep * n * secondes(recupMin[1]);
-      else if (depart) {
-        // nage + repos tiennent dans le départ : on ajoute la part de repos
-        const lecture = lireLigne(t);
-        const une = lecture.type === "distance" && n > 0 ? lecture.m / n : 0;
-        total += rep * n * Math.max(0, secondes(depart[1]) - (une * allure) / 100);
+      const minutes = t.match(/^(\d+)\s*(?:min\b|minutes?\b|['’](?!\s*\d))/iu);
+      if (info.m <= 0 || (info.lecture?.type === "groupe" && (l.metres === undefined || l.metres === null))) {
+        // une ligne sans mètres : « 10 min de nage continue », « 2 min de pause », « 1'30 de récup », ou un titre de groupe
+        const repos = reposEcrit(t);
+        if (minutes) total += Number(minutes[1]) * 60 * info.fois * rep;
+        else if (pause) total += Number(pause[1]) * 60 * info.fois * rep;
+        else if (repos !== null) total += repos * info.fois * rep;
+        return;
       }
-      if (pause) total += rep * Number(pause[1]) * 60;
-    }
+      // la ligne, les lignes qui l'englobent (« En jambes : ») et le titre du bloc ; ses sous-lignes à part
+      const contexte = [b.titre, t];
+      for (let j = i - 1, niv = l.niveau; j >= 0 && niv > 1; j--)
+        if (b.lignes[j].niveau < niv) {
+          contexte.push(b.lignes[j].texte);
+          niv = b.lignes[j].niveau;
+        }
+      const sous: string[] = [];
+      for (let j = i + 1; j < b.lignes.length && b.lignes[j].niveau > l.niveau; j++) sous.push(b.lignes[j].texte);
+      const allure = allureLigne(contexte.join(" "), sous.join(" "));
+      const fois = Math.max(1, Number(t.match(FOIS)?.[1] ?? 1));
+      const une = info.m / fois;
+      const nage = (une * allure) / 100;
+      const repos = reposEcrit(t);
+      const depart = departEcrit(t);
+      let parRep: number;
+      if (repos !== null) parRep = nage + repos;
+      else if (depart !== null && depart > 0) parRep = Math.max(depart, nage + 10);
+      else parRep = nage + Math.min(60, 15 + une / 10) * (VITE.test(t) ? 1.5 : 1);
+      total += parRep * fois * info.fois * rep;
+      if (pause) total += Number(pause[1]) * 60 * info.fois * rep;
+      comptes += info.m * info.fois * rep;
+    });
   }
+  // des mètres que les lignes ne disent pas (volume écrit seulement) : en crawl, avec un peu de repos
+  if (s.distance > comptes) total += ((s.distance - comptes) * ALLURE.crawl * 1.15) / 100;
   return total / 60;
 }
 

@@ -72,11 +72,11 @@ const tranche = (d: number) => TRANCHES.find((t) => d >= t.a && d < t.b)!.val;
 
 /** Durée estimée, en minutes arrondies à 5 (comme affichée) : un entraîneur cherche souvent une séance pour son créneau. */
 const CRENEAUX = [
-  { val: "moins-45", label: "Moins de 45 min", tuile: "Moins de 45 min", a: 0, b: 45 },
-  { val: "45-60", label: "45 min à 1 h", tuile: "45 min – 1 h", a: 45, b: 60 },
-  { val: "60-75", label: "1 h à 1 h 15", tuile: "1 h – 1 h 15", a: 60, b: 75 },
-  { val: "75-90", label: "1 h 15 à 1 h 30", tuile: "1 h 15 – 1 h 30", a: 75, b: 90 },
-  { val: "90-plus", label: "1 h 30 et plus", tuile: "1 h 30 et plus", a: 90, b: Infinity },
+  { val: "moins-60", label: "Moins d'1 h", tuile: "Moins d'1 h", a: 0, b: 60 },
+  { val: "60-90", label: "1 h à 1 h 30", tuile: "1 h – 1 h 30", a: 60, b: 90 },
+  { val: "90-120", label: "1 h 30 à 2 h", tuile: "1 h 30 – 2 h", a: 90, b: 120 },
+  { val: "120-150", label: "2 h à 2 h 30", tuile: "2 h – 2 h 30", a: 120, b: 150 },
+  { val: "150-plus", label: "2 h 30 et plus", tuile: "2 h 30 et plus", a: 150, b: Infinity },
 ];
 const arrondi5 = (min: number) => Math.max(5, Math.round(min / 5) * 5);
 const creneau = (min: number) => CRENEAUX.find((t) => arrondi5(min) >= t.a && arrondi5(min) < t.b)!.val;
@@ -670,7 +670,9 @@ function rendreSquelette() {
           pour un bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance
           en plus. Les autres viennent d'Instagram et de sites de natation, avec le lien vers chaque source.
           Les objectifs, la nage principale, le matériel et la durée sont calculés automatiquement : ce sont des repères,
-          qui peuvent se tromper. La durée suppose une allure moyenne pour le niveau, récupérations écrites comprises.
+          qui peuvent se tromper. La durée est celle d'un nageur amateur de club, quel que soit le niveau de la séance : environ 2'20 aux 100 m en crawl,
+          plus lent en dos, en brasse, en jambes et en éducatifs, avec les récupérations écrites (ou 20 à 30 s entre deux
+          répétitions) et 2 min 30 entre deux blocs, sans la préparation hors de l'eau.
           « Recommandées » mêle chaque jour des séances variées (objectifs, niveaux, distances, nages), un peu plus souvent
           les plus vues ; celles déjà ouvertes sur cet appareil passent derrière (cette liste reste sur l'appareil). Pour
           « Les plus vues », le site compte combien de fois chaque séance est ouverte : un simple compteur par séance, sans
@@ -918,7 +920,7 @@ function cartesVersions(o: Seance, active: Version) {
       return `<li><span class="version version-off"><span class="version-nom">${nom}</span><span class="version-dist version-absente">${absente}</span></span></li>`;
     const href = cle === "originale" ? `#/seance/${o.id}` : `#/seance/${o.id}/${cle}`;
     const blocsV = cle === "originale" ? o.blocs : v[cle]!.blocs;
-    const duree = texteDuree(dureeEstimee({ distance: dist, niveauIndex: o.niveauIndex, blocs: blocsV }));
+    const duree = texteDuree(dureeEstimee({ distance: dist, blocs: blocsV }));
     return `<li><a class="version" href="${href}" data-version${cle === active ? ` aria-current="page"` : ""}>
       <span class="version-nom">${nom}</span><span class="version-dist">${nombre(dist)}<small>m</small></span><span class="version-time">≈ ${duree}</span></a></li>`;
   };

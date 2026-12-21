@@ -39,8 +39,12 @@ const trouver = (motifs: Record<string, RegExp>, texte: string) =>
 
 const propre = (t: string) => t.replace(/[\u00a0\u202f]/g, " ").trim();
 
-/** Un nombre qui est une distance (pas « 30 s », « 1 min », « 5 sorties »). */
-const DISTANCE = /^(\d+(?:,\d+)?)(?![\d,])(?!\s*(?:min|s\b|sec|'|’|tours?\b|blocs?\b|fois\b|séries?\b|rebonds?\b|sur\b|h\b|%|e\b|er\b|squats?\b|pompes?\b))/iu;
+/**
+ * Un nombre qui est une distance : pas « 30 s », « 1 min », « 5 sorties », « 10 sauts »,
+ * ni « 10 à 20 s », « 10-15 s », « 85-95 % » ; mais « 50 à 95 % » et « 8 × 50 mini 4 nages », oui.
+ */
+const DISTANCE =
+  /^(\d+(?:,\d+)?)(?![\d,])(?!\s*(?:min(?:utes?)?(?![a-zà-ÿ])|s\b|sec|'|’|tours?\b|blocs?\b|fois\b|séries?\b|rebonds?\b|sauts?\b|sur\b|h\b|%|e\b|er\b|squats?\b|pompes?\b))(?!\s*-\s*\d+(?:,\d+)?\s*(?:min|s\b|sec|secondes?\b|'|’|%))(?!\s*à\s*\d+(?:,\d+)?\s*(?:min|s\b|sec|secondes?\b|'|’))/iu;
 const FOIS = /^(\d+)\s*(?:[×x*]|blocs?\s+de|séries?\s+de|fois)\s*/iu;
 
 /** Mètres d'une expression qui commence par une quantité : « 4 × 50 », « 2 × (75 nl + 50 dos) », « 37,5 ». */
@@ -62,7 +66,8 @@ function quantite(s: string): number | null {
       }
     }
     const dedans = s.slice(1, fin < 0 ? undefined : fin);
-    const total = morceaux(dedans).reduce((t, m) => t + (quantite(m) ?? 0), 0);
+    // « (6 × 25 crawl, 12,5 m à fond…) » : après le premier morceau, « 12,5 » ou « 12 m » précisent, ils ne s'ajoutent pas
+    const total = morceaux(dedans).reduce((t, m, k) => t + (k > 0 && /^\s*\d+(?:,\d|\s*m\b)/u.test(m) ? 0 : (quantite(m) ?? 0)), 0);
     return total > 0 ? total : null;
   }
   const d = s.match(DISTANCE);
@@ -71,15 +76,17 @@ function quantite(s: string): number | null {
   return n >= 10 && n <= 5000 ? n : null;
 }
 
-/** Découpe aux virgules, « + », « ; » (et « / » si `barre`) qui ne sont pas dans des parenthèses. */
+/** Découpe aux virgules, « + », « ; » (et « / » si `barre`) qui ne sont pas dans des parenthèses (ni la virgule de « 37,5 »). */
 function morceaux(s: string, barre = true): string[] {
   const res: string[] = [];
   let prof = 0;
   let cur = "";
-  for (const c of s) {
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
     if (c === "(") prof++;
     if (c === ")") prof--;
-    if (prof === 0 && (c === "," || c === "+" || c === ";" || (barre && c === "/"))) {
+    const decimale = c === "," && /\d/.test(s[i - 1] ?? "") && /\d/.test(s[i + 1] ?? "");
+    if (prof === 0 && !decimale && (c === "," || c === "+" || c === ";" || (barre && c === "/"))) {
       res.push(cur);
       cur = "";
     } else cur += c;
@@ -96,25 +103,72 @@ export type Lecture =
   /** pas de distance trouvée */
   | { type: "aucune" };
 
+/**
+ * « 400 en 100 crawl, 100 dos… », « 600 en répétant 50… », « 2 × 500 en échelle 25, 50… », « 800 en 2 tours de 100… » :
+ * la suite découpe, elle ne s'ajoute pas.
+ */
+const DECOUPE = /\ben\s+(?:échelle\s+|pyramide\s+|alternant\s+|répétant\s+|\d\s+(?:fois|tours?)\s+(?:de\s+)?)?\d{2,}/iu;
+/** « 5 s de récup », « 10 puis 5 s », « 1'30 » : un temps. */
+const TEMPS = /^\s*\d+(?:\s*(?:puis|et|à)\s*\d+)?\s*(?:s\b|sec|min|['’])/iu;
+
 /** Lit une ligne seule. */
 export function lireLigne(texte: string): Lecture {
-  const t = propre(texte);
+  let t = propre(texte);
+  // « départ croisière + 20 s puis +15, +10, +5 » : des secondes ajoutées au départ, pas des distances
+  if (/croisi[èe]re/iu.test(t)) t = t.replace(/croisi[èe]re\s*\+\s*\d+/giu, "croisière").replace(/\+\d+/g, "");
   const g = t.match(/^(?:\D*?[\s,])?(\d+)\s*(?:[×x*]|tours?|fois|séries?|blocs?)(?![^:]*\d)[^:]*:\s*$/iu);
   if (g) return { type: "groupe", fois: Number(g[1]) };
+  // « 5 × (tour 1 : cr, 2 : dos…) : », « 2 × (nage au choix, 10-15 s récup) : » : la parenthèse dit comment, pas combien
+  const gp = t.match(/^(\d+)\s*[×x*]\s*(\([^()]*\))\s*:\s*$/u);
+  if (gp && quantite(gp[2]) === null) return { type: "groupe", fois: Number(gp[1]) };
   // « 75 : 50 cr, 25 br » : la quantité avant les deux-points suffit
   const avant = t.split(/\s:\s/)[0];
   // « alterner 25 souple / 25 rapide » : hors parenthèses, la barre ne sépare pas des distances à additionner
   const parts = morceaux(avant, false);
   const premier = quantite(parts[0]);
-  if (premier === null) return { type: "aucune" };
-  // « 100 nl, 4 × 25 sprint » : les morceaux suivants qui commencent par une distance s'ajoutent
-  // (mais pas « 12 m de coulée »)
-  let m = premier;
-  for (const p of parts.slice(1)) {
-    const q = /^\s*\d/.test(p) && !/^\s*\d+\s*m\b/.test(p) ? quantite(p) : null;
-    if (q !== null) m += q;
+  if (premier === null) {
+    // « 1 min de pause puis 100 pap sprint », « culbute au mur puis 25 pap » : la distance vient après « puis »
+    // (seulement si rien avant « puis » ne ressemble à une distance : pas « 0, 50, 100 puis 200 selon le tour »)
+    const suite = t.match(/^(.*?)\bpuis\s+(\d.*)$/iu);
+    const avantPuis = suite?.[1].replace(/\d+(?:\s*(?:min|s\b|sec)|\s*['’]\s*\d*)/giu, "");
+    return suite && !/\d/.test(avantPuis!) ? lireLigne(suite[2]) : { type: "aucune" };
   }
-  return { type: "distance", m };
+  // « 25, 50, 75 allure course, chacun suivi de la même distance souple » : chaque distance compte deux fois
+  const double = /suivi[es]* de la même distance/iu.test(t) ? 2 : 1;
+  if (DECOUPE.test(parts[0])) return { type: "distance", m: premier * double };
+  // « 100 nl, 4 × 25 sprint », « 50, 100, 150 crawl » : les morceaux suivants qui commencent par une distance s'ajoutent.
+  // Mais pas : « 12 m de coulée », « 37,5 rapide » (une partie de longueur), « 100 fractionné » (la série redite),
+  // « 15 ondulations » (des mouvements), « 25 derniers mètres », « 100 du milieu », « 75 de chaque » (une partie de la série),
+  // « descendant à 60, 70, 80 puis 90 % » (des pourcentages), « 20, 15, 10 puis 5 s de récup » (des temps),
+  // ni « 8 × 50, 25 vite et 25 souple » (le 50 découpé).
+  let m = premier;
+  let enListe = false;
+  const unite = Number(parts[0].match(/^\s*\d+\s*[×x*]\s*(\d+)(?![\d,])/u)?.[1] ?? 0);
+  for (const [k, brut] of parts.entries()) {
+    if (k === 0) continue;
+    const p = brut.replace(/^\s*puis\s+(?=\d)/iu, "");
+    const moities = p.match(/^\s*(\d+)\b[^,]*?\bet\s+(\d+)\b/u);
+    const redecoupe =
+      unite > 0 &&
+      ((moities !== null && Number(moities[1]) + Number(moities[2]) === unite) ||
+        // « 6 × 150, départ 3'00, 50 rapide tournant » : un morceau de chaque 150
+        (/^\s*\d+\s+(?:rapide|vite|sprint|souple|fort|lent|à fond)\b/iu.test(p) && Number(p.match(/\d+/)![0]) < unite));
+    const nombreSeul = /^\s*\d+\s*(?:(?:puis|et)\s+\d+\s*)?%?\s*(?:et plus)?\s*$/iu.test(p);
+    enListe = nombreSeul && (enListe || /(?:^|\s)à\s+\d+\s*%?\s*$/iu.test(parts[k - 1]));
+    let j = k;
+    while (j < parts.length && /^\s*\d+\s*$/.test(parts[j])) j++;
+    const listeDeTemps = /^\s*\d+\s*$/.test(p) && j < parts.length && TEMPS.test(parts[j]);
+    const compte = p.match(/^\s*(\d+)\s*(?:ondulations?|coups?|battements?|respirations?|mouvements?|temps|culbutes?|cycles?)/iu);
+    const partie = /^\s*\d+(?:,\d+)?\s*(?:m(?:ètres)?\s+)?(?:derni|premi|du milieu|de chaque|par nage)/iu.test(p);
+    const ajout =
+      /^\s*\d/.test(p) && !/^\s*\d+\s*m\b/.test(p) && !/^\s*\d+,\d/.test(p) && !/^\s*\d+\s+fractionn/iu.test(p) &&
+      !(compte && Number(compte[1]) < 25) && !partie && !enListe && !listeDeTemps && !TEMPS.test(p) && !redecoupe;
+    const q = ajout ? quantite(p) : null;
+    if (q !== null) m += q;
+    // « chaque 150 en 50 jambes, 50 sprint… » : ce qui suit découpe, ça ne s'ajoute plus
+    if (DECOUPE.test(p)) break;
+  }
+  return { type: "distance", m: m * double };
 }
 
 export interface LigneCalculee {

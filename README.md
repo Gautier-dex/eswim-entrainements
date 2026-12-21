@@ -99,9 +99,11 @@ Chaque entraîneur a son propre identifiant et son mot de passe, créés par l'a
 
 Le code :
 
-- `functions/_lib/api.ts` : toute l'API (`GET /api/modifs` pour tout le monde, `/admin/api/…` pour les entraîneurs) ;
+- `functions/_lib/api.ts` : toute l'API (`GET /api/modifs` et `/api/vues` pour tout le monde, `/admin/api/…` pour les entraîneurs) ;
 - `functions/_lib/comptes.ts` : comptes, mots de passe, sessions ;
 - `functions/_lib/modifs.ts` : la base (tables créées toutes seules) ;
+- `functions/_lib/vues.ts` : le compteur anonyme des séances ouvertes, pour « Les plus vues » (une ligne par séance,
+  ni cookie ni adresse IP ; le navigateur ne compte une séance qu'une fois par jour, et jamais depuis l'espace entraîneurs) ;
 - `src/compte.ts` : les fenêtres de connexion et de gestion des comptes ; `src/editeur.ts` : l'éditeur.
 - En local (`npm run dev`), `vite.config.ts` fait tourner la même API sur une base SQLite `.local/eswim.sqlite` ;
   ouvrir http://localhost:5173/admin/ et se connecter avec `admin` / `admin-local`.

@@ -15,17 +15,14 @@
  * À relancer après un import de séances.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { calculerBloc, repetitionsBloc } from "../src/calcul.ts";
+import { calculerBloc, JAMBES, repetitionsBloc, TECHNIQUE_LIGNE } from "../src/calcul.ts";
 import type { Bloc, Seance } from "../src/types.ts";
 
 const FICHIERS = ["seances.json", "seances-web.json", "seances-instagram.json"];
 const DOSSIER = new URL("../public/data/", import.meta.url);
 const ESSAI = process.argv.includes("--essai");
 
-const JAMBES = /\bjambes?\b|\bjb\b|battements/i;
-// une ligne d'éducatif : le mot lui-même, ou les exercices qu'on trouve dans les séances
-const TECHNIQUE_LIGNE =
-  /techni|[ée]duc|rattrap|un bras|1 bras|bras (?:gauche|droit)|poings? ferm|godille|catch[- ]?up|sculling|drill|fermeture|zipper|superman|amplitude|swolf|coups de bras|compter|position|glisse|allong|sur le c[ôo]t[ée]|polo|chien|rotation|coude|bras tendu|doigts|t[êe]te (?:haute|hors)/i;
+// les lignes de jambes et d'éducatifs : JAMBES et TECHNIQUE_LIGNE, dans src/calcul.ts (la durée s'en sert aussi)
 // dans le titre, la respiration compte aussi (comme dans l'import du Word)
 const TECHNIQUE_TITRE = /techni|[ée]duc|amplitude|godille|swolf|\bbases\b|respir/i;
 const SEUIL = { Jambes: 0.25, Technique: 0.2 } as const;

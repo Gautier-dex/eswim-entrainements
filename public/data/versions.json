@@ -19813,7 +19813,8 @@
       },
       {
        "niveau": 2,
-       "texte": "dos souple : 0, 50 puis 100 selon le tour"
+       "texte": "dos souple : 0, 50 puis 100 selon le tour",
+       "metres": 50
       }
      ]
     },
@@ -70925,7 +70926,7 @@
  },
  "2294": {
   "1000": {
-   "distance": 1000,
+   "distance": 950,
    "notes": [
     "Niveau intermédiaire, thème « vitesse »."
    ],
@@ -70950,7 +70951,7 @@
     },
     {
      "titre": "Série principale",
-     "volume": "700 m",
+     "volume": "650 m",
      "lignes": [
       {
        "niveau": 1,
@@ -81632,14 +81633,14 @@
  },
  "2391": {
   "1000": {
-   "distance": 1000,
+   "distance": 1050,
    "notes": [
     "Niveau intermédiaire, thème « technique »."
    ],
    "blocs": [
     {
      "titre": "Échauffement",
-     "volume": "250 m",
+     "volume": "300 m",
      "lignes": [
       {
        "niveau": 1,
@@ -92914,7 +92915,7 @@
  },
  "2500": {
   "1000": {
-   "distance": 1000,
+   "distance": 1050,
    "notes": [
     "Niveau expert, thème « vitesse ».",
     "Écrite pour un bassin en yards : en bassin de 25 m, nage le même nombre de longueurs."
@@ -92946,7 +92947,7 @@
     },
     {
      "titre": "Série principale",
-     "volume": "600 m",
+     "volume": "650 m",
      "lignes": [
       {
        "niveau": 1,
@@ -128292,7 +128293,7 @@
  },
  "2869": {
   "1000": {
-   "distance": 1000,
+   "distance": 1050,
    "notes": [
     "Niveau expert, thème « endurance »."
    ],
@@ -128313,7 +128314,7 @@
     },
     {
      "titre": "Série principale",
-     "volume": "700 m",
+     "volume": "750 m",
      "lignes": [
       {
        "niveau": 1,
@@ -131481,7 +131482,8 @@
      "lignes": [
       {
        "niveau": 1,
-       "texte": "100 (50 crawl, 50 dos), 25 poings fermés, 25 normal"
+       "texte": "100 (50 crawl, 50 dos), 25 poings fermés, 25 normal",
+       "metres": 100
       }
      ]
     }
@@ -131555,7 +131557,8 @@
      "lignes": [
       {
        "niveau": 1,
-       "texte": "200 (50 crawl, 50 dos, 50 brasse, 50 crawl), 25 poings fermés, 25 normal"
+       "texte": "200 (50 crawl, 50 dos, 50 brasse, 50 crawl), 25 poings fermés, 25 normal",
+       "metres": 200
       }
      ]
     }

@@ -44,7 +44,8 @@ MATERIEL = {
     "Plaquettes": r"plaquettes",
     "Pull-buoy": r"\bpull\b",
     "Tuba": r"tuba",
-    "Planche": r"planche",
+    # « 100 jb dos sans planche » : pas de planche (même règle que src/calcul.ts)
+    "Planche": r"(?<!sans )planche",
     "Balle": r"\bballe\b",
 }
 
@@ -210,10 +211,37 @@ def parse(path: str) -> list[dict]:
     return seances
 
 
+def garder_metres(seances: list[dict]) -> None:
+    """Remet les mètres saisis à la main (champ « metres ») sur les lignes que le site ne sait pas lire.
+
+    Le Word ne les contient pas (« puis redescendre de 175 à 25 ») : sans cela, un nouvel import les
+    effacerait et npm run verifier signalerait la séance. Même séance, même bloc, même texte de ligne.
+    """
+    if not OUT.exists():
+        return
+    avant = {s["id"]: s for s in json.loads(OUT.read_text(encoding="utf-8"))}
+    for s in seances:
+        ancienne = avant.get(s["id"])
+        if not ancienne:
+            continue
+        metres = {
+            (b["titre"], l["texte"]): l["metres"]
+            for b in ancienne["blocs"]
+            for l in b["lignes"]
+            if l.get("metres") is not None
+        }
+        for b in s["blocs"]:
+            for l in b["lignes"]:
+                m = metres.get((b["titre"], l["texte"]))
+                if m is not None:
+                    l["metres"] = m
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     seances = parse(sys.argv[1])
+    garder_metres(seances)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(seances, ensure_ascii=False, indent=1), encoding="utf-8")
     sans_total = [s["numero"] for s in seances if s["distance"] is None]

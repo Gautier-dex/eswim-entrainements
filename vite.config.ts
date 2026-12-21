@@ -70,7 +70,7 @@ function apiLocale(): Plugin {
 
 /**
  * Hors ligne, au bord du bassin : au build, src/sw.js devient /sw.js, précédé de la liste des fichiers à garder
- * sur l'appareil (page du catalogue, JS et CSS hachés, tout public/ : logo, icônes, manifeste, séances) et d'un
+ * sur l'appareil (page du catalogue, JS, CSS et polices hachés, tout public/ : logo, icônes, manifeste, séances) et d'un
  * numéro de version tiré de leur contenu. Jamais la page /admin/.
  */
 function horsLigne(): Plugin {
@@ -102,18 +102,13 @@ function horsLigne(): Plugin {
         if (statSync(chemin).isDirectory() || /(^|\/)[._]/.test(url) || url === "sw.js") continue;
         garder(url, readFileSync(chemin));
       }
-      // les polices de Google Fonts que charge index.html
-      const page = readFileSync(resolve(__dirname, "index.html"), "utf8");
-      const polices = [...page.matchAll(/href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)"/g)].map((m) =>
-        m[1].replaceAll("&amp;", "&"),
-      );
       const modele = readFileSync(resolve(__dirname, "src/sw.js"), "utf8");
-      empreinte.update(modele).update(polices.join());
+      empreinte.update(modele);
       const version = empreinte.digest("hex").slice(0, 12);
       this.emitFile({
         type: "asset",
         fileName: "sw.js",
-        source: `const HORS_LIGNE = ${JSON.stringify({ version, fichiers, polices }, null, 2)};\n\n${modele}`,
+        source: `const HORS_LIGNE = ${JSON.stringify({ version, fichiers }, null, 2)};\n\n${modele}`,
       });
     },
   };

@@ -1,5 +1,6 @@
 import { Water } from "./water";
 import { Bassin, type Geometrie } from "./swimmers";
+import { Cadence } from "./cadence";
 
 export interface Piscine {
   /** Passe la piscine de jour à nuit (ou l'inverse), en fondu de quelques secondes. */
@@ -12,6 +13,19 @@ export interface Piscine {
 }
 
 const DUREE_FONDU = 4; // s, passage du jour à la nuit
+
+/**
+ * Les qualités de dessin, de la plus fine à la plus légère, que choisit la cadence (cadence.ts) : sur un téléphone
+ * qui n'arrive pas à suivre, on dessine moins finement, puis, s'il le faut encore, 30 fois par seconde au lieu de 60.
+ *   - dessin : finesse maximale des nageurs et des lignes d'eau (pixels de l'écran par pixel CSS) ;
+ *   - eau : finesse de l'eau, calculée bien plus grossièrement (elle est floue de toute façon) ;
+ *   - pas : écart minimal entre deux images, en ms (0 : au rythme de l'écran).
+ */
+const QUALITES = [
+  { dessin: 2, eau: 1.25 * 0.75, pas: 0 },
+  { dessin: 1.25, eau: 0.6, pas: 0 },
+  { dessin: 1, eau: 0.5, pas: 30 },
+];
 
 const CLE_PAUSE = "eswim-animation";
 const pauseRetenue = () => {
@@ -90,6 +104,8 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
   let raf = 0;
   let tFige = 3; // l'heure de l'image figée
 
+  const cadence = new Cadence(QUALITES.length - 1);
+
   const dessinerFige = () => {
     water?.draw(tFige, ambiance());
     bassin.draw(tFige, ambiance());
@@ -99,13 +115,22 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     const g = geometrie();
     const garder = !!geo && geo.width === g.width && geo.lanes === g.lanes && geo.laneH === g.laneH && geo.top === g.top;
     geo = g;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    water?.resize({ width: g.width, height: g.height, laneH: g.laneH, top: g.top, wall: g.wall }, Math.min(dpr, 1.25) * 0.75);
+    const q = QUALITES[cadence.niveau];
+    const dpr = Math.min(window.devicePixelRatio || 1, q.dessin);
+    water?.resize({ width: g.width, height: g.height, laneH: g.laneH, top: g.top, wall: g.wall }, Math.min(dpr, q.eau));
     bassin.resize(g, dpr, garder);
+    cadence.reprendre(performance.now());
     if (fige) dessinerFige();
   };
 
   const image = (now: number) => {
+    raf = requestAnimationFrame(image);
+    const pas = QUALITES[cadence.niveau].pas;
+    if (pas && now - precedent < pas - 4) return; // une image sur deux sur un écran à 60 Hz
+    if (cadence.noter(now, now - precedent)) {
+      hote.dataset.qualite = String(cadence.niveau);
+      dimensionner();
+    }
     // l'heure d'une image peut précéder de peu celle du démarrage : jamais de pas de temps négatif
     const dt = Math.max(0, (now - precedent) / 1000);
     precedent = now;
@@ -114,7 +139,6 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     bassin.update(dt);
     water?.draw(t, ambiance());
     bassin.draw(t, ambiance());
-    raf = requestAnimationFrame(image);
   };
 
   let cache = false;
@@ -122,6 +146,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     cancelAnimationFrame(raf);
     if (fige || cache || document.hidden) return;
     precedent = performance.now();
+    cadence.reprendre(precedent);
     raf = requestAnimationFrame(image);
   };
 

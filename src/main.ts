@@ -516,12 +516,14 @@ function rendreSquelette() {
           </span>
         </a>
       </div>
-      <label class="search">
-        <span class="visually-hidden">Rechercher une séance</span>
-        ${ICONE_LOUPE}
-        <input type="search" id="q" placeholder="Rechercher une séance" autocomplete="off" enterkeyhint="search" />
-        <kbd class="search-key" aria-hidden="true">/</kbd>
-      </label>
+      <div class="recherche" role="search">
+        <label class="search">
+          <span class="visually-hidden">Rechercher une séance</span>
+          ${ICONE_LOUPE}
+          <input type="search" id="q" placeholder="Rechercher une séance" autocomplete="off" enterkeyhint="search" />
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+        </label>
+      </div>
       ${
         ENTRAINEUR
           ? `<div class="topbar-actions">
@@ -1612,11 +1614,19 @@ async function demarrer() {
     majBoutonAnim();
   });
   majBoutonAnim();
+  let incomplet = false;
   try {
     const [club, ...autres] = await chargementCatalogue;
     if (!club?.ok) throw new Error(String(club?.status));
     seancesOriginales = await club.json();
-    for (const ri of autres) if (ri?.ok) seancesOriginales.push(...((await ri.json()) as Seance[]));
+    for (const ri of autres) {
+      try {
+        if (!ri?.ok) throw new Error(String(ri?.status));
+        seancesOriginales.push(...((await ri.json()) as Seance[]));
+      } catch {
+        incomplet = true;
+      }
+    }
     modifs = await chargementModifs;
   } catch {
     document.getElementById("liste")!.innerHTML = `<li class="empty">
@@ -1632,6 +1642,15 @@ async function demarrer() {
   const dists = seances.map((s) => s.distance);
   document.getElementById("hero-sub")!.textContent =
     `${nombre(seances.length)} séances, de ${metres(Math.min(...dists))} à ${metres(Math.max(...dists))}, à choisir par objectif, durée et niveau.`;
+  if (incomplet) {
+    const alerte = document.createElement("p");
+    alerte.className = "hero-alerte";
+    alerte.setAttribute("role", "status");
+    alerte.innerHTML = `Une partie des séances n'a pas pu être chargée.
+      <button type="button" class="hero-alerte-btn">Réessayer</button>`;
+    alerte.querySelector("button")!.addEventListener("click", () => location.reload());
+    document.getElementById("hero-sub")!.after(alerte);
+  }
   brancher();
   maj(false, true);
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");

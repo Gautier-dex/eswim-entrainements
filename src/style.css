@@ -4,6 +4,42 @@
    La nuit, <html data-ambiance="nuit"> : les mêmes surfaces deviennent sombres, l'accent prend la couleur
    des projecteurs. Tout passe par les variables ci-dessous. */
 
+/* Les polices sont servies par le site lui-même (src/polices/, alphabet latin) : aucune visite ne passe
+   par Google, elles s'affichent plus tôt et restent disponibles hors ligne. Lexend est une police variable :
+   un seul fichier pour toutes les graisses. */
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./polices/lexend.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./polices/barlow-condensed-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./polices/barlow-condensed-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./polices/barlow-condensed-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --navy: #063049;
   --navy-2: #0b4366;
@@ -195,6 +231,7 @@ svg { flex: none; }
 .logo-name { font-family: var(--f-display); font-weight: 700; font-size: 1.55rem; letter-spacing: 0.02em; }
 .logo-sub { font-size: var(--t-xs); color: #bfe2ec; margin-top: 0.2rem; }
 
+.recherche { min-width: 0; }
 .search {
   display: flex; align-items: center; gap: 0.6rem;
   height: 2.875rem; padding: 0 0.5rem 0 1rem;
@@ -261,6 +298,13 @@ svg { flex: none; }
   font-size: clamp(2.6rem, 5vw, 3.75rem); line-height: 0.95; letter-spacing: -0.01em;
 }
 .hero-sub { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+/* une partie des séances n'a pas pu se charger : on le dit, avec de quoi réessayer */
+.hero-alerte { flex-basis: 100%; margin: 0.15rem 0 0; font-size: 0.85rem; color: var(--ink); }
+.hero-alerte-btn {
+  margin-left: 0.3rem; padding: 0.35rem 0.2rem; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--blue); background: none; border: 0;
+  text-decoration: underline; text-underline-offset: 2px;
+}
 .hero-title:focus { outline: none; }
 
 /* « Pour ce soir » : la séance gardée sur l'appareil, à un geste du mode bassin, même sans réseau */
@@ -1070,8 +1114,11 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem; width: calc(100% + 2rem); }
   .pills::-webkit-scrollbar { display: none; }
   .pill { flex: none; }
-  .toolbar-end { margin-left: 0; width: 100%; justify-content: space-between; }
-  .count { font-size: 1.5rem; }
+  /* le nombre de séances et le tri tiennent sur une ligne, sans que le menu dépasse du panneau */
+  .toolbar-end { margin-left: 0; width: 100%; justify-content: space-between; gap: 0.5rem; }
+  .count { font-size: 1.4rem; }
+  .sort { min-width: 0; }
+  .sort select { max-width: 100%; padding: 0 1.9rem 0 0.75rem; background-position: right 0.6rem center; text-overflow: ellipsis; }
   .cards { gap: 0.8rem; }
   .pager { width: 100%; justify-content: space-between; margin-top: 1.5rem; }
   .pager-nums { display: none; }
@@ -1132,6 +1179,15 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 }
 
 @media (hover: none) { .search-key { display: none; } }
+
+/* Au doigt, des cibles d'au moins 44 px (2,75rem) : filtres rapides, tri, options des filtres, pages,
+   boutons de fermeture. À la souris, les tailles de base suffisent. */
+@media (pointer: coarse) {
+  .pill, .sort select, .pager-n, .pager-step { height: 2.75rem; }
+  .pager-n { min-width: 2.75rem; }
+  .opt, .ce-soir-suivre { min-height: 2.75rem; }
+  .ce-soir-retirer, .fd-close, .sheet-close { width: 2.75rem; height: 2.75rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

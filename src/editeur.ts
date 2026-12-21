@@ -107,7 +107,8 @@ export function ouvrirEditeur(o: OptionsEditeur) {
         }
       </header>
 
-      <div class="ed-resume" aria-live="polite">
+      <div class="ed-resume">
+        <span class="visually-hidden" id="ed-annonce" aria-live="polite"></span>
         <div class="ed-resume-total">
           <span class="ed-etiquette">Total</span>
           <span class="sheet-dist" id="ed-dist"></span>
@@ -190,9 +191,26 @@ export function ouvrirEditeur(o: OptionsEditeur) {
     majCalcul();
   }
 
+  /**
+   * Pour les lecteurs d'écran : le nouveau total, une seule fois, quand on s'arrête d'écrire (pas à chaque touche,
+   * et pas tout le résumé, nages comprises, à chaque changement).
+   */
+  let totalAnnonce: number | null = null;
+  let attenteAnnonce: number | undefined;
+  const annoncerTotal = (m: number) => {
+    clearTimeout(attenteAnnonce);
+    if (totalAnnonce === null) totalAnnonce = m; // à l'ouverture : rien à annoncer
+    if (m === totalAnnonce) return;
+    attenteAnnonce = window.setTimeout(() => {
+      totalAnnonce = m;
+      dlg.querySelector("#ed-annonce")!.textContent = `Total de la séance : ${nombre(m)} mètres`;
+    }, 900);
+  };
+
   /** Recalcule tout et met à jour les nombres sur place, sans toucher aux champs (le curseur reste où il est). */
   function majCalcul() {
     const calc = calculerSeance(b.titre, b.blocs, b.notes);
+    annoncerTotal(calc.distance);
     dlg.querySelector("#ed-dist")!.innerHTML = `${nombre(calc.distance)}<small>m</small>`;
     dlg.querySelector("#ed-principale")!.innerHTML = `<i class="dot ${NAGE_CLASSE[calc.nagePrincipale]}"></i>${esc(calc.nagePrincipale)}`;
     dlg.querySelector("#ed-corde")!.innerHTML = barreNages(calc.nages);

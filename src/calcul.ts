@@ -314,19 +314,21 @@ function nagePrincipale(parts: Record<string, number>, titre: string): string {
 // ---------- Durée estimée ----------
 
 /**
- * Secondes pour nager 100 m, pour un nageur amateur de club (pas un compétiteur), récupérations non comprises.
- * Repères : un nageur de club loisir nage le crawl vers 1'50–2'10 aux 100 m, un débutant vers 2'15–2'45 ;
- * les séances d'une heure des masters américains (USMS), plus sportifs, font 2 100 à 2 500 m.
+ * Secondes pour nager 100 m, pour un nageur amateur de club qui prend son temps (pas un compétiteur), récupérations
+ * non comprises. Réglé sur le repère du club : une séance de 2 400 m dure environ 1 h 40, soit 1 400 à 1 450 m
+ * de l'heure. Pour comparer : un nageur de club loisir nage le crawl vers 1'50–2'10 aux 100 m, un débutant vers
+ * 2'15–2'45 ; l'allure retenue est un peu plus lente, car elle compte aussi la fatigue et les arrêts au mur que les
+ * repos écrits ne disent pas.
  */
 const ALLURE: Record<string, number> = {
-  crawl: 140,
-  dos: 155,
-  brasse: 165,
-  papillon: 165,
-  "4 nages": 160,
-  "spécialité": 150,
-  jambes: 195,
-  educatifs: 175,
+  crawl: 170,
+  dos: 185,
+  brasse: 200,
+  papillon: 200,
+  "4 nages": 190,
+  "spécialité": 180,
+  jambes: 230,
+  educatifs: 210,
 };
 /** Hors de l'eau : la préparation physique ne compte pas dans le temps de nage. */
 const A_SEC = /hors de l['’]eau|à sec\b|pr[ée]paration physique|\bppg\b/i;
@@ -385,11 +387,12 @@ function departEcrit(t: string): number | null {
  * La durée d'une séance, en minutes, pour un nageur amateur de club, quel que soit le niveau affiché de la séance :
  * - chaque ligne à son allure (nage citée, jambes, éducatifs, palmes, sprint ou souple) ;
  * - après chaque répétition, le repos écrit ; sinon, s'il y a un départ, le départ, mais au moins le temps de nage
- *   plus 10 s (un départ écrit pour des compétiteurs, l'amateur ne le tient pas) ; sinon un repos de 15 s plus
- *   1 s par 10 m (20 s après un 50, 25 s après un 100, 55 s après un 400), une fois et demie plus pour un sprint ;
+ *   plus 15 s (un départ écrit pour des compétiteurs, l'amateur ne le tient pas) ; sinon un repos de 25 s plus
+ *   1 s par 8 m (30 s après un 50, 40 s après un 100, 50 s après un 200, 80 s au plus), une fois et demie plus
+ *   pour un sprint ;
  * - les pauses écrites (« 2 min de pause ») et les lignes en minutes (« 10 min de nage continue »), mais pas
  *   la préparation physique hors de l'eau : c'est le temps passé dans l'eau ;
- * - 2 min 30 par bloc, pour les consignes et le matériel.
+ * - 4 min par bloc, pour les consignes, le matériel et boire.
  * C'est un ordre de grandeur, affiché arrondi aux 5 minutes.
  */
 export function dureeEstimee(s: { distance: number; blocs: Bloc[] }): number {
@@ -399,7 +402,7 @@ export function dureeEstimee(s: { distance: number; blocs: Bloc[] }): number {
     const rep = repetitionsBloc(b);
     const c = calculerBloc({ ...b, repetitions: 1 });
     // les consignes et le matériel entre deux blocs (pas pour un bloc sans nage, comme la préparation à sec)
-    if (c.tour > 0) total += 150;
+    if (c.tour > 0) total += 240;
     b.lignes.forEach((l, i) => {
       const t = propre(l.texte);
       const info = c.lignes[i];
@@ -431,15 +434,15 @@ export function dureeEstimee(s: { distance: number; blocs: Bloc[] }): number {
       const depart = departEcrit(t);
       let parRep: number;
       if (repos !== null) parRep = nage + repos;
-      else if (depart !== null && depart > 0) parRep = Math.max(depart, nage + 10);
-      else parRep = nage + Math.min(60, 15 + une / 10) * (VITE.test(t) ? 1.5 : 1);
+      else if (depart !== null && depart > 0) parRep = Math.max(depart, nage + 15);
+      else parRep = nage + Math.min(80, 25 + une / 8) * (VITE.test(t) ? 1.5 : 1);
       total += parRep * fois * info.fois * rep;
       if (pause) total += Number(pause[1]) * 60 * info.fois * rep;
       comptes += info.m * info.fois * rep;
     });
   }
-  // des mètres que les lignes ne disent pas (volume écrit seulement) : en crawl, avec un peu de repos
-  if (s.distance > comptes) total += ((s.distance - comptes) * ALLURE.crawl * 1.15) / 100;
+  // des mètres que les lignes ne disent pas (volume écrit seulement) : en crawl, avec 20 % de repos
+  if (s.distance > comptes) total += ((s.distance - comptes) * ALLURE.crawl * 1.2) / 100;
   return total / 60;
 }
 

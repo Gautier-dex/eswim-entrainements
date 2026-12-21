@@ -177,11 +177,11 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 75,
-      "dos": 19,
-      "brasse": 6
+      "crawl": 43,
+      "dos": 43,
+      "brasse": 14
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Dos",
     "source": {
       "compte": "laauura_dem",
       "url": "https://www.instagram.com/p/DYrsPkYswo2/"
@@ -1138,11 +1138,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 63,
-      "4 nages": 29,
-      "papillon": 8
+      "crawl": 50,
+      "dos": 8,
+      "4 nages": 42
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "swim.wod",
       "url": "https://www.instagram.com/p/Dgt3gvGDTL7/"
@@ -1239,11 +1239,11 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 53,
-      "dos": 30,
-      "brasse": 17
+      "crawl": 39,
+      "dos": 39,
+      "brasse": 22
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "cyrilleswimcoach",
       "url": "https://www.instagram.com/p/DFOJhwBu_6c/"
@@ -1378,10 +1378,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 62,
-      "brasse": 30,
-      "dos": 6,
-      "papillon": 2
+      "crawl": 11,
+      "dos": 7,
+      "brasse": 78,
+      "4 nages": 4
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -1522,10 +1522,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 60,
-      "brasse": 30,
-      "dos": 8,
-      "papillon": 2
+      "crawl": 9,
+      "dos": 9,
+      "brasse": 79,
+      "4 nages": 3
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -1727,11 +1727,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 59,
-      "4 nages": 23,
-      "dos": 17,
+      "crawl": 48,
+      "dos": 19,
+      "brasse": 1,
       "papillon": 1,
-      "brasse": 1
+      "4 nages": 31
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -1831,9 +1831,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 67,
-      "brasse": 27,
-      "dos": 7
+      "crawl": 61,
+      "dos": 3,
+      "brasse": 36
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -2637,9 +2637,9 @@
       "Planche"
     ],
     "nages": {
-      "brasse": 71,
       "crawl": 26,
-      "dos": 3
+      "dos": 3,
+      "brasse": 71
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -3649,11 +3649,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 60,
-      "dos": 20,
-      "brasse": 20
+      "crawl": 19,
+      "dos": 40,
+      "brasse": 40
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "entrainement.natation",
       "url": "https://www.instagram.com/p/C0mU_S1I-15/"
@@ -3733,11 +3733,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 58,
-      "dos": 21,
-      "brasse": 21
+      "crawl": 39,
+      "dos": 30,
+      "brasse": 30
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "entrainement.natation",
       "url": "https://www.instagram.com/p/C0mVF7robiH/"
@@ -5468,7 +5468,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (100 nage complète, 100 avec planche)"
+            "texte": "100 crawl souple"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 dos souple"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 jambes avec planche (50 crawl, 50 brasse)"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 brasse souple"
           }
         ]
       },
@@ -5478,7 +5490,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × (75 crawl, 25 dos), 20 s de récup"
+            "texte": "5 × 100 pull-buoy (50 crawl, 50 dos), 20 s de récup"
           }
         ]
       },
@@ -5488,7 +5500,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "100 battements crawl, 100 battements dos, 100 ciseaux de brasse"
+            "texte": "100 battements crawl"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 battements dos"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 ciseaux de brasse"
           }
         ]
       },
@@ -5498,7 +5518,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "300 : aller crawl, retour dos"
+            "texte": "6 × 50 souple : 25 crawl, 25 dos, 15 s de récup"
           }
         ]
       },
@@ -5508,7 +5528,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "100 nage libre"
+            "texte": "100 brasse souple, longue glisse"
           }
         ]
       }
@@ -5523,11 +5543,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 62,
-      "dos": 31,
-      "brasse": 6
+      "crawl": 41,
+      "dos": 38,
+      "brasse": 22
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "entrainement.natation",
       "url": "https://www.instagram.com/p/C1e3C4pNTQ_/"
@@ -5611,11 +5631,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 38,
-      "dos": 31,
-      "brasse": 31
+      "crawl": 45,
+      "dos": 32,
+      "brasse": 23
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "entrainement.natation",
       "url": "https://www.instagram.com/p/C1e3F2JN3Z9/"
@@ -6187,9 +6207,11 @@
       "Plaquettes"
     ],
     "nages": {
-      "4 nages": 50,
       "crawl": 25,
-      "dos": 25
+      "dos": 25,
+      "brasse": 8,
+      "papillon": 8,
+      "4 nages": 33
     },
     "nagePrincipale": "4 nages",
     "source": {

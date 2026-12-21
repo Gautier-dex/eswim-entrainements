@@ -98,9 +98,9 @@
       "Planche"
     ],
     "nages": {
-      "dos": 54,
-      "brasse": 21,
-      "crawl": 21,
+      "crawl": 31,
+      "dos": 48,
+      "brasse": 17,
       "papillon": 3
     },
     "nagePrincipale": "Dos",
@@ -270,9 +270,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 61,
-      "dos": 20,
-      "brasse": 20
+      "crawl": 49,
+      "dos": 25,
+      "brasse": 25
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -4411,8 +4411,8 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 53,
-      "dos": 29,
+      "crawl": 47,
+      "dos": 35,
       "brasse": 18
     },
     "nagePrincipale": "Crawl",
@@ -4738,9 +4738,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 44,
-      "brasse": 31,
-      "dos": 25
+      "crawl": 36,
+      "dos": 29,
+      "brasse": 36
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -4903,9 +4903,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "dos": 50,
-      "crawl": 40,
-      "brasse": 10
+      "crawl": 29,
+      "dos": 59,
+      "brasse": 12
     },
     "nagePrincipale": "Dos",
     "source": {
@@ -4985,13 +4985,13 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 39,
-      "brasse": 39,
-      "dos": 8,
-      "4 nages": 8,
-      "papillon": 6
+      "crawl": 17,
+      "dos": 10,
+      "brasse": 47,
+      "papillon": 7,
+      "4 nages": 20
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Brasse",
     "source": {
       "compte": "Société de sauvetage (Québec)",
       "url": "https://sauvetage.qc.ca/sites/default/files/img_site/Entra%C3%AEnements%20de%20natation.pdf",
@@ -7507,12 +7507,12 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 64,
-      "dos": 16,
-      "4 nages": 16,
-      "brasse": 4
+      "crawl": 59,
+      "dos": 18,
+      "brasse": 5,
+      "4 nages": 18
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "US Masters Swimming",
       "url": "https://www.usms.org/fitness-and-training/articles-and-videos/articles/the-5-best-basic-one-hour-swim-workouts",
@@ -7875,9 +7875,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 64,
-      "dos": 23,
-      "brasse": 14
+      "crawl": 53,
+      "dos": 29,
+      "brasse": 18
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -8380,13 +8380,13 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 63,
-      "papillon": 10,
-      "dos": 10,
-      "brasse": 10,
-      "4 nages": 7
+      "crawl": 21,
+      "dos": 21,
+      "brasse": 21,
+      "papillon": 21,
+      "4 nages": 14
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "US Masters Swimming",
       "url": "https://www.usms.org/fitness-and-training/articles-and-videos/articles/best-3000-yard-swimming-workouts",
@@ -8645,8 +8645,8 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 57,
-      "4 nages": 43
+      "crawl": 43,
+      "4 nages": 57
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -8772,13 +8772,13 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 71,
-      "4 nages": 8,
-      "brasse": 8,
-      "papillon": 8,
-      "dos": 6
+      "crawl": 10,
+      "dos": 30,
+      "brasse": 20,
+      "papillon": 20,
+      "4 nages": 20
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "US Masters Swimming",
       "url": "https://www.usms.org/fitness-and-training/articles-and-videos/articles/best-workouts-for-masters-swimmers",
@@ -9317,8 +9317,7 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 52,
-      "4 nages": 48
+      "4 nages": 100
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -9630,11 +9629,10 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 68,
-      "4 nages": 17,
-      "dos": 15
+      "dos": 77,
+      "4 nages": 23
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Dos",
     "source": {
       "compte": "US Masters Swimming",
       "url": "https://www.usms.org/fitness-and-training/articles-and-videos/articles/best-swimming-workouts-for-cardio",
@@ -10403,23 +10401,23 @@
           },
           {
             "niveau": 1,
-            "texte": "200 pull-buoy, 5 s de récup"
+            "texte": "200 dos, 5 s de récup"
           },
           {
             "niveau": 1,
-            "texte": "200 jambes, 5 s de récup"
+            "texte": "200 jambes 4 nages avec planche (50 de chaque), 5 s de récup"
           },
           {
             "niveau": 1,
-            "texte": "100 crawl, 5 s de récup"
+            "texte": "100 brasse, 5 s de récup"
           },
           {
             "niveau": 1,
-            "texte": "100 pull-buoy, 5 s de récup"
+            "texte": "100 pull-buoy crawl, 5 s de récup"
           },
           {
             "niveau": 1,
-            "texte": "100 jambes, 5 s de récup"
+            "texte": "100 4 nages, 5 s de récup"
           }
         ]
       },
@@ -10429,7 +10427,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (2 × 200 crawl allure régulière 10 s de récup, 3 × 100 crawl plus vite départ 1'45)"
+            "texte": "3 × (200 crawl allure régulière, 200 dos allure régulière, 3 × 100 crawl plus vite départ 1'45), 10 s de récup après les 200"
           },
           {
             "niveau": 1,
@@ -10437,7 +10435,7 @@
           },
           {
             "niveau": 1,
-            "texte": "300 pull-buoy, une longueur sur trois en dos ou brasse"
+            "texte": "300 pull-buoy crawl, une longueur sur trois en dos"
           }
         ]
       },
@@ -10447,7 +10445,11 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 au choix"
+            "texte": "100 dos souple"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 brasse souple"
           }
         ]
       }
@@ -10463,10 +10465,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 84,
-      "4 nages": 8,
-      "dos": 4,
-      "brasse": 4
+      "crawl": 51,
+      "dos": 28,
+      "brasse": 5,
+      "4 nages": 16
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -12269,12 +12271,12 @@
     ],
     "materiel": [],
     "nages": {
-      "papillon": 34,
       "crawl": 32,
+      "dos": 12,
       "brasse": 23,
-      "dos": 12
+      "papillon": 34
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Active.com",
       "url": "https://www.active.com/swimming/articles/11-one-hour-medley-swim-workouts",
@@ -12651,10 +12653,10 @@
     ],
     "materiel": [],
     "nages": {
-      "4 nages": 71,
-      "crawl": 21,
+      "crawl": 12,
       "dos": 4,
-      "brasse": 4
+      "brasse": 4,
+      "4 nages": 80
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -12832,12 +12834,12 @@
       "Palmes"
     ],
     "nages": {
-      "papillon": 42,
-      "crawl": 32,
-      "brasse": 22,
-      "dos": 2
+      "crawl": 21,
+      "dos": 3,
+      "brasse": 21,
+      "papillon": 55
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Papillon",
     "source": {
       "compte": "Active.com",
       "url": "https://www.active.com/swimming/articles/11-one-hour-medley-swim-workouts?page=4",
@@ -15357,9 +15359,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 70,
-      "dos": 15,
-      "brasse": 15
+      "crawl": 65,
+      "dos": 18,
+      "brasse": 18
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -16212,10 +16214,10 @@
     ],
     "materiel": [],
     "nages": {
-      "4 nages": 50,
-      "crawl": 30,
-      "dos": 10,
-      "brasse": 10
+      "crawl": 22,
+      "dos": 11,
+      "brasse": 11,
+      "4 nages": 56
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -16472,8 +16474,8 @@
     ],
     "materiel": [],
     "nages": {
-      "4 nages": 63,
-      "crawl": 37
+      "crawl": 29,
+      "4 nages": 71
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -17218,11 +17220,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 48,
-      "4 nages": 33,
-      "brasse": 8,
-      "papillon": 8,
-      "dos": 2
+      "crawl": 36,
+      "dos": 3,
+      "brasse": 10,
+      "papillon": 10,
+      "4 nages": 41
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -18043,13 +18045,13 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 62,
-      "4 nages": 32,
-      "papillon": 2,
+      "crawl": 58,
       "dos": 2,
-      "brasse": 2
+      "brasse": 2,
+      "papillon": 2,
+      "4 nages": 36
     },
-    "nagePrincipale": "4 nages",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "TuS Neuenhaus (Masters)",
       "url": "https://www.tus-neuenhaus.de/images/03_Angebot/Schwimmen/Masters/Saison_2017_2018.pdf",
@@ -18532,11 +18534,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 66,
-      "4 nages": 27,
-      "papillon": 2,
-      "dos": 2,
-      "brasse": 2
+      "crawl": 45,
+      "dos": 4,
+      "brasse": 4,
+      "papillon": 4,
+      "4 nages": 45
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -18853,8 +18855,8 @@
     ],
     "materiel": [],
     "nages": {
-      "4 nages": 54,
-      "crawl": 46
+      "crawl": 40,
+      "4 nages": 60
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -19042,13 +19044,13 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 42,
-      "dos": 18,
-      "brasse": 30,
-      "papillon": 7,
+      "crawl": 46,
+      "dos": 19,
+      "brasse": 26,
+      "papillon": 6,
       "4 nages": 3
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "TuS Neuenhaus (Masters)",
       "url": "https://www.tus-neuenhaus.de/images/03_Angebot/Schwimmen/Masters/Saison_2017_2018.pdf",
@@ -19317,11 +19319,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 53,
-      "4 nages": 31,
-      "dos": 7,
-      "brasse": 7,
-      "papillon": 3
+      "crawl": 18,
+      "dos": 12,
+      "brasse": 12,
+      "papillon": 5,
+      "4 nages": 53
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -19504,12 +19506,12 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 71,
-      "dos": 12,
-      "brasse": 12,
-      "papillon": 6
+      "crawl": 44,
+      "dos": 22,
+      "brasse": 22,
+      "papillon": 11
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "TuS Neuenhaus (Masters)",
       "url": "https://www.tus-neuenhaus.de/images/03_Angebot/Schwimmen/Masters/Saison_2017_2018.pdf",
@@ -20152,13 +20154,13 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 41,
-      "4 nages": 20,
-      "papillon": 13,
-      "dos": 13,
-      "brasse": 13
+      "crawl": 18,
+      "dos": 18,
+      "brasse": 18,
+      "papillon": 18,
+      "4 nages": 28
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "TuS Neuenhaus (Masters)",
       "url": "https://www.tus-neuenhaus.de/images/03_Angebot/Schwimmen/Masters/Saison_2017_2018.pdf",
@@ -20340,10 +20342,10 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 32,
-      "dos": 29,
-      "papillon": 25,
-      "4 nages": 14
+      "crawl": 14,
+      "dos": 36,
+      "papillon": 32,
+      "4 nages": 18
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -20601,12 +20603,12 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 69,
-      "papillon": 10,
-      "dos": 10,
-      "brasse": 10
+      "crawl": 25,
+      "dos": 25,
+      "brasse": 25,
+      "papillon": 25
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "TuS Neuenhaus (Masters)",
       "url": "https://www.tus-neuenhaus.de/images/03_Angebot/Schwimmen/Masters/Saison_2017_2018.pdf",
@@ -21108,11 +21110,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 51,
-      "4 nages": 35,
-      "papillon": 5,
-      "dos": 5,
-      "brasse": 5
+      "crawl": 9,
+      "dos": 9,
+      "brasse": 9,
+      "papillon": 9,
+      "4 nages": 66
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -21407,11 +21409,11 @@
       "Plaquettes"
     ],
     "nages": {
-      "crawl": 50,
-      "4 nages": 38,
-      "papillon": 4,
-      "dos": 4,
-      "brasse": 4
+      "crawl": 35,
+      "dos": 5,
+      "brasse": 5,
+      "papillon": 5,
+      "4 nages": 50
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -21779,11 +21781,11 @@
     ],
     "materiel": [],
     "nages": {
-      "4 nages": 52,
-      "crawl": 37,
-      "papillon": 4,
-      "dos": 4,
-      "brasse": 4
+      "crawl": 3,
+      "dos": 6,
+      "brasse": 6,
+      "papillon": 6,
+      "4 nages": 79
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -21857,11 +21859,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 45,
-      "4 nages": 30,
-      "papillon": 8,
-      "dos": 8,
-      "brasse": 8
+      "crawl": 13,
+      "dos": 13,
+      "brasse": 13,
+      "papillon": 13,
+      "4 nages": 47
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -21945,9 +21947,9 @@
       "Plaquettes"
     ],
     "nages": {
-      "crawl": 46,
-      "dos": 31,
-      "brasse": 21,
+      "crawl": 58,
+      "dos": 24,
+      "brasse": 16,
       "papillon": 2
     },
     "nagePrincipale": "Crawl",
@@ -22418,10 +22420,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 54,
-      "dos": 23,
-      "brasse": 8,
-      "4 nages": 15
+      "crawl": 63,
+      "dos": 19,
+      "brasse": 6,
+      "4 nages": 13
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -22496,9 +22498,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 60,
-      "dos": 20,
-      "brasse": 20
+      "crawl": 56,
+      "dos": 31,
+      "brasse": 13
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -22648,10 +22650,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 65,
-      "dos": 18,
-      "brasse": 11,
-      "4 nages": 7
+      "crawl": 63,
+      "dos": 22,
+      "brasse": 9,
+      "4 nages": 6
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -22787,11 +22789,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 41,
-      "dos": 22,
-      "brasse": 7,
-      "papillon": 6,
-      "4 nages": 24
+      "crawl": 63,
+      "dos": 14,
+      "brasse": 4,
+      "papillon": 4,
+      "4 nages": 15
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -22959,9 +22961,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 67,
+      "crawl": 70,
       "dos": 20,
-      "brasse": 11,
+      "brasse": 8,
       "papillon": 2
     },
     "nagePrincipale": "Crawl",
@@ -23272,9 +23274,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 68,
-      "dos": 16,
-      "brasse": 16
+      "crawl": 64,
+      "dos": 18,
+      "brasse": 17,
+      "papillon": 1
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -24199,12 +24202,12 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 35,
-      "dos": 42,
-      "brasse": 15,
-      "papillon": 8
+      "crawl": 66,
+      "dos": 21,
+      "brasse": 8,
+      "papillon": 4
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "Breaking Muscle",
       "url": "https://breakingmuscle.com/sites/default/files/attachments/swimworkoutssession21.pdf",
@@ -25083,7 +25086,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "400 en 200 crawl, 100 jambes, 100 crawl"
+            "texte": "400 en 200 crawl, 100 jambes dos, 100 brasse"
           },
           {
             "niveau": 1,
@@ -25091,7 +25094,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × 75 en crawl, dos, crawl, 10 s de récup"
+            "texte": "4 × 75 en crawl, dos, brasse par 25, 10 s de récup"
           },
           {
             "niveau": 1,
@@ -25105,7 +25108,27 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (200 crawl, 6 × 50 éducatif puis souple puis vite), 10 s de récup"
+            "texte": "200 crawl régulier, 10 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "6 × 50 crawl : 2 éducatif rattrapé, 2 souple, 2 vite, 10 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 dos régulier, 10 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "6 × 50 dos : 2 éducatif un bras, 2 souple, 2 vite, 10 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 crawl régulier, 10 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "6 × 50 brasse : 2 éducatif 2 battements 1 mouvement, 2 souple, 2 vite, 10 s de récup"
           }
         ]
       },
@@ -25115,7 +25138,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "300 souple en 2 fois 50 jambes, 50 nage, 50 éducatif"
+            "texte": "300 souple : 2 fois (50 jambes dos, 50 brasse, 50 éducatif crawl)"
           }
         ]
       }
@@ -25127,11 +25150,12 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 76,
-      "dos": 15,
+      "crawl": 33,
+      "dos": 37,
+      "brasse": 20,
       "4 nages": 10
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Breaking Muscle",
       "url": "https://breakingmuscle.com/sites/default/files/attachments/swimworkoutssession21.pdf",
@@ -26020,11 +26044,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 43,
-      "dos": 21,
-      "brasse": 21,
-      "papillon": 7,
-      "4 nages": 7
+      "crawl": 38,
+      "dos": 23,
+      "brasse": 23,
+      "papillon": 8,
+      "4 nages": 8
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -26128,10 +26152,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 58,
-      "brasse": 20,
-      "papillon": 17,
-      "dos": 6
+      "crawl": 52,
+      "dos": 5,
+      "brasse": 24,
+      "papillon": 19
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -26207,10 +26231,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 53,
-      "brasse": 22,
-      "dos": 14,
-      "4 nages": 11
+      "crawl": 47,
+      "dos": 16,
+      "brasse": 25,
+      "4 nages": 13
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -26559,9 +26583,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 59,
-      "4 nages": 36,
-      "dos": 5
+      "crawl": 36,
+      "dos": 8,
+      "4 nages": 56
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -26945,10 +26969,10 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 69,
-      "4 nages": 31
+      "crawl": 56,
+      "4 nages": 44
     },
-    "nagePrincipale": "4 nages",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "Masters Swimming Queensland",
       "url": "https://mastersswimmingqld.org.au/wp-content/uploads/sites/15/2018/12/Training-Programs-51-60.pdf",
@@ -27582,11 +27606,11 @@
       "Planche"
     ],
     "nages": {
-      "dos": 40,
-      "brasse": 36,
-      "crawl": 24
+      "crawl": 8,
+      "dos": 46,
+      "brasse": 46
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Dos",
     "source": {
       "compte": "Masters Swimming Queensland",
       "url": "https://mastersswimmingqld.org.au/wp-content/uploads/sites/15/2018/12/Training_Programs_71-80.pdf",
@@ -27682,12 +27706,12 @@
       "Palmes"
     ],
     "nages": {
-      "papillon": 32,
-      "crawl": 23,
-      "brasse": 23,
-      "dos": 22
+      "crawl": 16,
+      "dos": 23,
+      "brasse": 27,
+      "papillon": 34
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Masters Swimming Queensland",
       "url": "https://mastersswimmingqld.org.au/wp-content/uploads/sites/15/2018/12/Training_Programs_71-80.pdf",
@@ -27767,11 +27791,11 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 36,
-      "4 nages": 31,
-      "dos": 15,
-      "papillon": 12,
-      "brasse": 6
+      "crawl": 24,
+      "dos": 19,
+      "brasse": 7,
+      "papillon": 15,
+      "4 nages": 35
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -28451,9 +28475,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 70,
-      "4 nages": 16,
-      "dos": 14
+      "crawl": 55,
+      "dos": 21,
+      "4 nages": 24
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -28532,10 +28556,10 @@
     ],
     "nages": {
       "crawl": 52,
-      "4 nages": 16,
-      "papillon": 11,
       "dos": 11,
-      "brasse": 11
+      "brasse": 11,
+      "papillon": 11,
+      "4 nages": 16
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -28729,11 +28753,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 64,
-      "dos": 24,
-      "papillon": 4,
-      "brasse": 4,
-      "4 nages": 4
+      "crawl": 55,
+      "dos": 30,
+      "brasse": 5,
+      "papillon": 5,
+      "4 nages": 5
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -29021,13 +29045,14 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 71,
-      "4 nages": 19,
-      "papillon": 3,
-      "dos": 3,
-      "brasse": 3
+      "crawl": 60,
+      "dos": 4,
+      "brasse": 4,
+      "papillon": 4,
+      "4 nages": 16,
+      "spécialité": 11
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Masters Swimming Australia",
       "url": "https://mastersswimming.org.au/wp-content/uploads/2025/02/50x50x50-Session-9.pdf",
@@ -30752,13 +30777,13 @@
       "Planche"
     ],
     "nages": {
-      "dos": 28,
-      "4 nages": 21,
-      "crawl": 21,
-      "brasse": 15,
-      "papillon": 15
+      "crawl": 15,
+      "dos": 30,
+      "brasse": 16,
+      "papillon": 16,
+      "4 nages": 23
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Swimming World",
       "url": "https://www.swimmingworldmagazine.com/news/special-sets-the-training-of-rising-11-year-old-standout-millie-conner/",
@@ -32493,9 +32518,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 67,
-      "papillon": 17,
-      "4 nages": 17
+      "crawl": 59,
+      "papillon": 21,
+      "4 nages": 21
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -33105,13 +33130,13 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 38,
-      "dos": 20,
-      "4 nages": 16,
-      "brasse": 14,
-      "papillon": 12
+      "crawl": 32,
+      "dos": 24,
+      "brasse": 16,
+      "papillon": 12,
+      "4 nages": 16
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Swim.com",
       "url": "https://blog.swim.com/workout-of-the-week-march-madness-im/",
@@ -33740,10 +33765,10 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 21,
-      "dos": 30,
-      "brasse": 30,
-      "4 nages": 18
+      "crawl": 12,
+      "dos": 18,
+      "brasse": 18,
+      "4 nages": 53
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -34309,13 +34334,12 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 69,
-      "4 nages": 22,
-      "papillon": 3,
-      "dos": 3,
-      "brasse": 3
+      "dos": 10,
+      "brasse": 10,
+      "papillon": 10,
+      "4 nages": 70
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Swim.com",
       "url": "https://blog.swim.com/workout-of-the-week-rebooted/",
@@ -34763,11 +34787,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 56,
-      "4 nages": 31,
-      "papillon": 8,
+      "crawl": 45,
       "dos": 3,
-      "brasse": 3
+      "brasse": 3,
+      "papillon": 10,
+      "4 nages": 38
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -34958,10 +34982,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 66,
-      "4 nages": 34
+      "crawl": 54,
+      "4 nages": 46
     },
-    "nagePrincipale": "4 nages",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "Swim.com",
       "url": "https://blog.swim.com/workout-of-the-week-2-10-20/",
@@ -36203,9 +36227,9 @@
     ],
     "materiel": [],
     "nages": {
-      "brasse": 55,
-      "crawl": 35,
+      "crawl": 32,
       "dos": 5,
+      "brasse": 58,
       "4 nages": 5
     },
     "nagePrincipale": "Brasse",
@@ -36391,13 +36415,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "4 nages": 27,
-      "crawl": 22,
-      "papillon": 17,
-      "dos": 17,
-      "brasse": 17
+      "crawl": 21,
+      "papillon": 21,
+      "4 nages": 57
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "MySwimPro",
       "url": "https://blog.myswimpro.com/2022/09/26/how-to-drop-10-seconds-in-the-200-im/",
@@ -36465,11 +36487,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 60,
-      "papillon": 36,
-      "dos": 4
+      "crawl": 37,
+      "dos": 11,
+      "papillon": 51
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Papillon",
     "source": {
       "compte": "MySwimPro",
       "url": "https://blog.myswimpro.com/2022/07/25/how-to-drop-10-seconds-in-the-100-butterfly/",
@@ -36812,8 +36834,8 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 60,
-      "4 nages": 40
+      "crawl": 28,
+      "4 nages": 72
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -36933,7 +36955,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × 50 jambes, départ 1'00"
+            "texte": "6 × 50 jambes (25 dos, 25 brasse), départ 1'00"
           },
           {
             "niveau": 1,
@@ -36947,11 +36969,11 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 100 pull-buoy, départ 1'50"
+            "texte": "4 × 100 pull-buoy crawl, départ 1'50"
           },
           {
             "niveau": 1,
-            "texte": "3 × 100 jambes, départ 2'10"
+            "texte": "3 × 100 jambes 4 nages, départ 2'10"
           },
           {
             "niveau": 1,
@@ -36965,7 +36987,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (3 × 50 crawl descendant, 100 crawl à fond)"
+            "texte": "3 × 50 crawl descendant, départ 1'00"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 crawl à fond"
+          },
+          {
+            "niveau": 1,
+            "texte": "3 × 50 dos descendant, départ 1'05"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 dos à fond"
           }
         ]
       },
@@ -36975,7 +37009,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × 50 crawl ou dos souple"
+            "texte": "6 × 50 dos ou brasse souple"
           }
         ]
       }
@@ -36988,11 +37022,12 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 77,
-      "4 nages": 17,
-      "dos": 6
+      "crawl": 35,
+      "dos": 23,
+      "brasse": 13,
+      "4 nages": 29
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "MySwimPro",
       "url": "https://blog.myswimpro.com/2025/08/12/how-to-structure-the-perfect-swim-workout-and-stop-swimming-mindlessly/",
@@ -46334,9 +46369,8 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 66,
-      "4 nages": 32,
-      "dos": 2
+      "dos": 13,
+      "4 nages": 87
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -46364,23 +46398,31 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "400 crawl"
+            "texte": "200 crawl souple"
           },
           {
             "niveau": 1,
-            "texte": "2 × 50 (25 retour bras tendu, 25 nage), 10 s de récup"
+            "texte": "100 dos souple"
           },
           {
             "niveau": 1,
-            "texte": "2 × 50 (25 éducatif flèche brisée, 25 nage), 10 s de récup"
+            "texte": "100 brasse souple"
           },
           {
             "niveau": 1,
-            "texte": "2 × 50 (25 main touche la tête, 25 nage), 10 s de récup"
+            "texte": "2 × 50 crawl (25 retour bras tendu, 25 nage), 10 s de récup"
           },
           {
             "niveau": 1,
-            "texte": "100 crawl"
+            "texte": "2 × 50 crawl (25 éducatif flèche brisée, 25 nage), 10 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 50 crawl (25 main touche la tête, 25 nage), 10 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 4 nages"
           },
           {
             "niveau": 1,
@@ -46394,7 +46436,11 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "10 × (100 crawl régulier 20 s de récup, 50 (25 flèche brisée, 25 nage) 15 s de récup, 50 crawl progressif 15 s de récup)"
+            "texte": "8 × (100 crawl régulier 20 s de récup, 50 crawl éducatif flèche brisée 15 s de récup, 50 crawl progressif 15 s de récup)"
+          },
+          {
+            "niveau": 1,
+            "texte": "4 × 100 4 nages régulier, 15 s de récup"
           }
         ]
       },
@@ -46430,7 +46476,11 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 au choix"
+            "texte": "100 dos souple"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 brasse souple"
           }
         ]
       }
@@ -46442,9 +46492,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 86,
-      "dos": 11,
-      "papillon": 3
+      "crawl": 61,
+      "dos": 17,
+      "brasse": 6,
+      "papillon": 3,
+      "4 nages": 14
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -46528,8 +46580,8 @@
       "Planche"
     ],
     "nages": {
-      "4 nages": 52,
-      "crawl": 48
+      "crawl": 12,
+      "4 nages": 88
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -47075,7 +47127,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (100 crawl, 25 jambes, 25 éducatif)"
+            "texte": "200 crawl souple"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 dos souple"
+          },
+          {
+            "niveau": 1,
+            "texte": "4 × 50 (25 jambes brasse, 25 éducatif crawl), 10 s de récup"
           }
         ]
       },
@@ -47089,7 +47149,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (2 × 50 jambes 15 s de récup, 2 × 100 crawl soutenu 15 s de récup, 2 × 150 pull-buoy 20 s de récup)"
+            "texte": "3 × (2 × 50 jambes dos ou brasse 15 s de récup, 2 × 100 crawl soutenu 15 s de récup, 2 × 150 pull-buoy crawl 20 s de récup)"
           }
         ]
       },
@@ -47099,11 +47159,11 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "400 4 nages (jambes/éducatif/nage/crawl par 25)"
+            "texte": "400 4 nages par 100 : 25 jambes, 25 éducatif, 50 nage"
           },
           {
             "niveau": 1,
-            "texte": "200 souple"
+            "texte": "200 dos souple"
           }
         ]
       }
@@ -47117,8 +47177,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 82,
-      "4 nages": 18
+      "crawl": 55,
+      "dos": 14,
+      "brasse": 6,
+      "4 nages": 25
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -47462,10 +47524,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 61,
-      "dos": 15,
-      "brasse": 15,
-      "4 nages": 9
+      "crawl": 63,
+      "dos": 19,
+      "brasse": 12,
+      "4 nages": 7
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -47559,10 +47621,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 49,
-      "dos": 35,
-      "brasse": 11,
-      "4 nages": 5
+      "crawl": 67,
+      "dos": 22,
+      "brasse": 7,
+      "4 nages": 3
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -47972,10 +48034,10 @@
     ],
     "nages": {
       "crawl": 64,
-      "dos": 10,
-      "brasse": 10,
-      "papillon": 3,
-      "4 nages": 13
+      "dos": 8,
+      "brasse": 8,
+      "papillon": 2,
+      "4 nages": 18
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -48735,7 +48797,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (150 crawl, 50 jambes)"
+            "texte": "200 crawl souple"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 dos et brasse par 50"
+          },
+          {
+            "niveau": 1,
+            "texte": "4 × 50 jambes 4 nages, 10 s de récup"
           }
         ]
       },
@@ -48745,15 +48815,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × 50, départ 1'00 (25 vite, 25 souple, jambes au mur jusqu'au départ)"
+            "texte": "8 × 50 crawl, départ 1'00 (25 vite, 25 souple)"
           },
           {
             "niveau": 1,
-            "texte": "100 crawl souple"
+            "texte": "100 dos souple"
           },
           {
             "niveau": 1,
-            "texte": "4 × (100 crawl vite départ 1'10, 50 crawl souple départ 1'10)"
+            "texte": "4 × (100 crawl vite départ 1'40, 50 dos souple départ 1'10)"
           },
           {
             "niveau": 1,
@@ -48765,15 +48835,15 @@
           },
           {
             "niveau": 1,
-            "texte": "100 crawl souple"
+            "texte": "100 brasse souple"
           },
           {
             "niveau": 1,
-            "texte": "4 × 150, départ 2'15 (100 4 nages, 50 crawl)"
+            "texte": "4 × 150, départ 2'30 (100 4 nages, 50 crawl)"
           },
           {
             "niveau": 1,
-            "texte": "8 × 75, départ 1'15 (25 jambes vite, 50 nage souple)"
+            "texte": "8 × 75 dos ou crawl, départ 1'20 (25 jambes vite, 50 nage souple)"
           }
         ]
       },
@@ -48783,11 +48853,11 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 pull-buoy"
+            "texte": "200 pull-buoy crawl"
           },
           {
             "niveau": 1,
-            "texte": "200 crawl souple"
+            "texte": "200 dos souple"
           }
         ]
       }
@@ -48801,11 +48871,12 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 79,
-      "4 nages": 14,
-      "dos": 7
+      "crawl": 49,
+      "dos": 28,
+      "brasse": 5,
+      "4 nages": 19
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Sara McLarty",
       "url": "https://mastersswimworkoutsbysaramclarty.blogspot.com/2012/10/blog-post_17.html",
@@ -49140,12 +49211,12 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 40,
-      "dos": 20,
-      "brasse": 35,
-      "4 nages": 5
+      "crawl": 45,
+      "dos": 36,
+      "brasse": 16,
+      "4 nages": 2
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "Sara McLarty",
       "url": "https://mastersswimworkoutsbysaramclarty.blogspot.com/2012/09/blog-post_10.html",
@@ -49257,10 +49328,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 52,
-      "dos": 19,
-      "brasse": 10,
-      "4 nages": 19
+      "crawl": 64,
+      "dos": 9,
+      "brasse": 4,
+      "4 nages": 22
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -52436,7 +52507,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "600 au choix"
+            "texte": "200 crawl souple"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 dos et brasse par 50"
+          },
+          {
+            "niveau": 1,
+            "texte": "4 × 50 4 nages (25 éducatif, 25 nage), 10 s de récup"
           }
         ]
       },
@@ -52446,7 +52525,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 300 (crawl ; 4 × (25 autre nage, 50 crawl) ; 4 × (50 autre nage, 25 crawl) ; 300 4 nages)"
+            "texte": "300 crawl régulier, 15 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "300 : 4 × (25 dos, 50 crawl), 15 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "300 : 4 × (50 brasse, 25 crawl), 15 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "300 4 nages, 15 s de récup"
           }
         ]
       },
@@ -52456,7 +52547,27 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (200 (25 jambes, 25 nage), 200 (25 éducatif, 25 nage), 200 nage amplitude), crawl puis autre nage"
+            "texte": "200 crawl (25 jambes, 25 nage), 15 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 crawl (25 éducatif, 25 nage), 15 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 crawl amplitude, 15 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 dos (25 jambes, 25 nage), 15 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 dos (25 éducatif, 25 nage), 15 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "200 dos amplitude, 15 s de récup"
           }
         ]
       },
@@ -52466,7 +52577,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (100 jambes, 100 autre nage, 100 crawl), 15 s de récup"
+            "texte": "4 × (100 jambes 4 nages, 100 dos ou brasse, 100 crawl), 15 s de récup"
           }
         ]
       },
@@ -52476,7 +52587,11 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple"
+            "texte": "100 dos souple"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 brasse souple"
           }
         ]
       }
@@ -52488,10 +52603,12 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 86,
-      "4 nages": 14
+      "crawl": 41,
+      "dos": 26,
+      "brasse": 13,
+      "4 nages": 20
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Mountain View Masters",
       "url": "https://mountainviewmasters.wordpress.com/2018/08/19/workout-for-saturday-august-18-2018/",
@@ -52726,11 +52843,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 50,
-      "4 nages": 47,
-      "papillon": 1,
-      "dos": 1,
-      "brasse": 1
+      "crawl": 10,
+      "dos": 2,
+      "brasse": 2,
+      "papillon": 2,
+      "4 nages": 84
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -53055,13 +53172,13 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 57,
-      "4 nages": 17,
-      "papillon": 9,
-      "dos": 9,
-      "brasse": 9
+      "crawl": 29,
+      "dos": 14,
+      "brasse": 14,
+      "papillon": 14,
+      "4 nages": 29
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Mountain View Masters",
       "url": "https://mountainviewmasters.wordpress.com/2018/08/10/tuesday-8-7-workout/",
@@ -54927,10 +55044,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 67,
-      "4 nages": 33
+      "crawl": 52,
+      "4 nages": 48
     },
-    "nagePrincipale": "4 nages",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "Sara McLarty",
       "url": "https://mastersswimworkoutsbysaramclarty.blogspot.com/2012/06/lcm-600-warm-up-100-swim50-kick-repeat.html",
@@ -55695,13 +55812,13 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 72,
-      "4 nages": 10,
-      "papillon": 6,
-      "dos": 6,
-      "brasse": 6
+      "crawl": 59,
+      "dos": 9,
+      "brasse": 9,
+      "papillon": 9,
+      "4 nages": 14
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Sara McLarty",
       "url": "https://mastersswimworkoutsbysaramclarty.blogspot.com/2012/05/long-course-meters-600-warm-up-200_21.html",
@@ -58668,8 +58785,8 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 62,
-      "4 nages": 38
+      "crawl": 48,
+      "4 nages": 52
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -59817,13 +59934,14 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 66,
-      "4 nages": 10,
-      "papillon": 8,
-      "dos": 8,
-      "brasse": 8
+      "crawl": 43,
+      "dos": 9,
+      "brasse": 9,
+      "papillon": 9,
+      "4 nages": 11,
+      "spécialité": 19
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "PSV Masters (Eindhoven)",
       "url": "https://psvmasters.nl/Docs/Training%20PSV%20Masters.pdf",
@@ -59913,10 +60031,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 69,
-      "brasse": 17,
-      "papillon": 10,
-      "dos": 4
+      "crawl": 48,
+      "dos": 5,
+      "brasse": 15,
+      "papillon": 13,
+      "spécialité": 20
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -60455,11 +60574,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 48,
-      "brasse": 39,
-      "dos": 12
+      "crawl": 43,
+      "dos": 13,
+      "brasse": 43
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "bv SPORT (Leeuwarden)",
       "url": "https://www.bvsport.nl/wp-content/uploads/2025/06/ZWB_ZwemtrainingenV2.pdf",
@@ -60814,10 +60933,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 71,
+      "crawl": 70,
       "dos": 15,
-      "4 nages": 10,
-      "papillon": 5
+      "papillon": 5,
+      "4 nages": 10
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -62343,8 +62462,8 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 38,
-      "dos": 38,
+      "crawl": 32,
+      "dos": 44,
       "brasse": 24
     },
     "nagePrincipale": "Mixte",
@@ -62437,11 +62556,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 58,
-      "dos": 26,
-      "brasse": 16
+      "crawl": 40,
+      "dos": 40,
+      "brasse": 20
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-102.php",
@@ -62505,11 +62624,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 39,
-      "brasse": 32,
-      "dos": 29
+      "crawl": 56,
+      "dos": 20,
+      "brasse": 24
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-103.php",
@@ -62617,11 +62736,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 46,
-      "brasse": 28,
-      "dos": 26
+      "crawl": 35,
+      "dos": 31,
+      "brasse": 34
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-104.php",
@@ -62694,12 +62813,12 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 41,
-      "papillon": 22,
-      "dos": 18,
-      "brasse": 18
+      "crawl": 55,
+      "dos": 12,
+      "brasse": 9,
+      "papillon": 24
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-105.php",
@@ -62795,12 +62914,12 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 44,
-      "dos": 29,
-      "papillon": 18,
-      "brasse": 9
+      "crawl": 33,
+      "dos": 33,
+      "brasse": 10,
+      "papillon": 24
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Papillon",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-106.php",
@@ -62880,11 +62999,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 51,
-      "dos": 24,
-      "brasse": 24
+      "crawl": 40,
+      "dos": 30,
+      "brasse": 30
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-107.php",
@@ -62952,11 +63071,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 57,
-      "dos": 28,
-      "brasse": 15
+      "crawl": 39,
+      "dos": 39,
+      "brasse": 22
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-108.php",
@@ -63030,11 +63149,11 @@
       "Planche"
     ],
     "nages": {
-      "brasse": 53,
-      "crawl": 17,
-      "dos": 17,
-      "papillon": 9,
-      "4 nages": 4
+      "crawl": 6,
+      "dos": 19,
+      "brasse": 60,
+      "papillon": 10,
+      "4 nages": 5
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -63108,12 +63227,12 @@
       "Plaquettes"
     ],
     "nages": {
-      "crawl": 45,
-      "brasse": 33,
-      "4 nages": 14,
-      "dos": 7
+      "crawl": 43,
+      "dos": 8,
+      "brasse": 35,
+      "4 nages": 15
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Brasse",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://www.natationpourtous.com/technique/seances-efficaces/brasse-2.pdf",
@@ -63194,12 +63313,12 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 37,
-      "papillon": 33,
-      "dos": 20,
-      "brasse": 10
+      "crawl": 32,
+      "dos": 21,
+      "brasse": 11,
+      "papillon": 36
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Papillon",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://www.natationpourtous.com/technique/seances-efficaces/papillon-1.pdf",
@@ -63274,10 +63393,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 55,
-      "dos": 24,
-      "papillon": 11,
-      "brasse": 11
+      "crawl": 48,
+      "dos": 30,
+      "brasse": 12,
+      "papillon": 9
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -63363,11 +63482,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 45,
-      "dos": 40,
-      "brasse": 15
+      "crawl": 42,
+      "dos": 42,
+      "brasse": 16
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-110.php",
@@ -63447,11 +63566,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 61,
-      "dos": 18,
-      "brasse": 11,
-      "papillon": 5,
-      "4 nages": 5
+      "crawl": 47,
+      "dos": 28,
+      "brasse": 13,
+      "papillon": 6,
+      "4 nages": 6
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -63563,9 +63682,9 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 47,
+      "crawl": 46,
       "dos": 36,
-      "brasse": 17
+      "brasse": 18
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -63671,9 +63790,9 @@
       "Pull-buoy"
     ],
     "nages": {
+      "crawl": 28,
       "dos": 39,
-      "brasse": 33,
-      "crawl": 28
+      "brasse": 33
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -63827,11 +63946,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 30,
-      "4 nages": 27,
-      "dos": 18,
-      "brasse": 18,
-      "papillon": 7
+      "crawl": 32,
+      "dos": 19,
+      "brasse": 19,
+      "papillon": 7,
+      "4 nages": 23
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -63902,9 +64021,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 39,
-      "dos": 33,
-      "brasse": 28
+      "crawl": 38,
+      "dos": 32,
+      "brasse": 29
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -63978,11 +64097,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 47,
-      "brasse": 32,
-      "dos": 21
+      "crawl": 41,
+      "dos": 26,
+      "brasse": 32
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/vitesse-101.php",
@@ -64082,13 +64201,13 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 34,
-      "dos": 30,
-      "papillon": 16,
-      "brasse": 14,
+      "crawl": 32,
+      "dos": 32,
+      "brasse": 15,
+      "papillon": 15,
       "4 nages": 6
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-202.php",
@@ -64168,9 +64287,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 53,
-      "dos": 30,
-      "brasse": 17
+      "crawl": 37,
+      "dos": 41,
+      "brasse": 22
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -64245,11 +64364,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 38,
-      "dos": 23,
-      "brasse": 23,
-      "4 nages": 11,
-      "papillon": 4
+      "crawl": 40,
+      "dos": 19,
+      "brasse": 25,
+      "papillon": 5,
+      "4 nages": 11
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -64331,9 +64450,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 29,
-      "dos": 42,
-      "brasse": 29
+      "crawl": 31,
+      "dos": 41,
+      "brasse": 28
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -64517,13 +64636,13 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 45,
-      "dos": 20,
-      "brasse": 17,
-      "4 nages": 9,
-      "papillon": 8
+      "crawl": 35,
+      "dos": 22,
+      "brasse": 21,
+      "papillon": 10,
+      "4 nages": 12
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-207.php",
@@ -64608,10 +64727,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 68,
-      "dos": 13,
-      "brasse": 13,
-      "4 nages": 6
+      "crawl": 62,
+      "dos": 15,
+      "brasse": 15,
+      "4 nages": 8
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -64780,12 +64899,12 @@
       "Pull-buoy"
     ],
     "nages": {
+      "crawl": 27,
       "dos": 30,
       "brasse": 30,
-      "crawl": 27,
-      "papillon": 12
+      "papillon": 13
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-212.php",
@@ -64862,12 +64981,12 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 47,
-      "dos": 24,
-      "papillon": 16,
-      "brasse": 14
+      "crawl": 38,
+      "dos": 28,
+      "brasse": 16,
+      "papillon": 18
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Papillon",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/endurance-213.php",
@@ -64944,11 +65063,12 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 61,
-      "4 nages": 29,
-      "papillon": 3,
-      "dos": 3,
-      "brasse": 3
+      "crawl": 47,
+      "dos": 4,
+      "brasse": 4,
+      "papillon": 4,
+      "4 nages": 33,
+      "spécialité": 7
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -65026,10 +65146,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 56,
-      "4 nages": 31,
-      "papillon": 7,
-      "dos": 7
+      "crawl": 34,
+      "dos": 6,
+      "papillon": 3,
+      "4 nages": 38,
+      "spécialité": 19
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -65105,10 +65226,11 @@
     ],
     "materiel": [],
     "nages": {
-      "4 nages": 51,
-      "crawl": 39,
+      "crawl": 28,
       "dos": 5,
-      "brasse": 5
+      "brasse": 5,
+      "4 nages": 42,
+      "spécialité": 19
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -65210,11 +65332,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 55,
-      "dos": 15,
-      "brasse": 13,
-      "4 nages": 10,
-      "papillon": 6
+      "crawl": 48,
+      "dos": 18,
+      "brasse": 15,
+      "papillon": 7,
+      "4 nages": 12
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -65568,10 +65690,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 55,
-      "4 nages": 26,
-      "dos": 14,
-      "brasse": 5
+      "crawl": 26,
+      "dos": 13,
+      "brasse": 5,
+      "4 nages": 28,
+      "spécialité": 28
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -65654,11 +65777,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 44,
-      "4 nages": 22,
-      "papillon": 16,
-      "dos": 12,
-      "brasse": 5
+      "crawl": 34,
+      "dos": 15,
+      "brasse": 6,
+      "papillon": 19,
+      "4 nages": 26
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -65735,12 +65858,12 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 58,
-      "dos": 18,
-      "brasse": 13,
-      "papillon": 11
+      "crawl": 33,
+      "dos": 33,
+      "brasse": 21,
+      "papillon": 13
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "4 nages",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/mixte-102.php",
@@ -65811,10 +65934,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 38,
-      "dos": 38,
-      "brasse": 15,
-      "papillon": 8
+      "crawl": 34,
+      "dos": 39,
+      "brasse": 21,
+      "papillon": 5
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -65888,9 +66011,9 @@
       "Plaquettes"
     ],
     "nages": {
-      "crawl": 80,
-      "brasse": 10,
-      "dos": 10
+      "crawl": 68,
+      "dos": 16,
+      "brasse": 16
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -65968,11 +66091,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 63,
-      "brasse": 18,
+      "crawl": 57,
       "dos": 13,
-      "papillon": 4,
-      "4 nages": 2
+      "brasse": 19,
+      "papillon": 9,
+      "4 nages": 3
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -66049,9 +66172,9 @@
       "Plaquettes"
     ],
     "nages": {
-      "crawl": 59,
+      "crawl": 54,
       "dos": 26,
-      "brasse": 16
+      "brasse": 20
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -66215,11 +66338,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 47,
-      "dos": 26,
-      "brasse": 26
+      "crawl": 33,
+      "dos": 33,
+      "brasse": 33
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/mixte-107.php",
@@ -66296,11 +66419,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 48,
-      "brasse": 34,
-      "dos": 18
+      "crawl": 39,
+      "dos": 23,
+      "brasse": 39
     },
-    "nagePrincipale": "Crawl",
+    "nagePrincipale": "Mixte",
     "source": {
       "compte": "Natation pour tous",
       "url": "https://natationpourtous.com/seances/mixte-108.php",
@@ -66392,8 +66515,8 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 57,
-      "dos": 26,
+      "crawl": 52,
+      "dos": 31,
       "brasse": 17
     },
     "nagePrincipale": "Crawl",

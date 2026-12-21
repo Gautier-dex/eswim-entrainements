@@ -1,63 +1,126 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, runnerImport, type Connect, type Plugin } from "vite";
 import { resolve } from "node:path";
-import { mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
 import type { D1, Requete } from "./functions/_lib/modifs";
 
+type Traiter = (requete: Request, env: unknown) => Promise<Response>;
+
 /**
- * En local (npm run dev), il n'y a pas de Cloudflare : ce petit serveur fait tourner la même API
+ * En local, il n'y a pas de Cloudflare : ce petit serveur fait tourner la même API
  * (functions/_lib/api.ts) sur une base SQLite locale, .local/eswim.sqlite.
  * Compte administrateur local : « admin », mot de passe « admin-local ».
+ * Il sert avec `npm run dev` et avec `npm run preview` (le site construit, service worker compris).
  */
 function apiLocale(): Plugin {
+  async function brancher(middlewares: Connect.Server, traiter: Traiter) {
+    // importé ici seulement : le build sur Cloudflare n'en a pas besoin
+    const { DatabaseSync } = await import("node:sqlite");
+    mkdirSync(resolve(__dirname, ".local"), { recursive: true });
+    const base = new DatabaseSync(resolve(__dirname, ".local/eswim.sqlite"));
+
+    // le strict nécessaire de l'API D1 de Cloudflare, par-dessus node:sqlite
+    const requete = (sql: string, valeurs: unknown[] = []): Requete & { bind(...v: unknown[]): Requete } => ({
+      bind: (...v: unknown[]) => requete(sql, v),
+      run: async () => base.prepare(sql).run(...(valeurs as never[])),
+      all: async <T,>() => ({ results: base.prepare(sql).all(...(valeurs as never[])) as T[] }),
+      first: async <T,>() => (base.prepare(sql).get(...(valeurs as never[])) as T | undefined) ?? null,
+    });
+    const DB: D1 = {
+      prepare: (sql) => requete(sql),
+      batch: async (s) => {
+        for (const r of s) await r.run();
+        return [];
+      },
+    };
+    const env = { DB, ADMIN_IDENTIFIANT: "admin", ADMIN_MOT_DE_PASSE: "admin-local" };
+
+    middlewares.use(async (req, res, next) => {
+      const chemin = (req.url ?? "").split("?")[0];
+      if (chemin !== "/api/modifs" && !chemin.startsWith("/admin/api/")) return next();
+      let texte = "";
+      for await (const c of req) texte += c;
+      const headers = new Headers();
+      for (const [k, v] of Object.entries(req.headers)) if (typeof v === "string") headers.set(k, v);
+      const requete = new Request(`http://${req.headers.host}${req.url}`, {
+        method: req.method,
+        headers,
+        body: req.method === "GET" || req.method === "HEAD" ? undefined : texte,
+      });
+      const r: Response = await traiter(requete, env);
+      res.statusCode = r.status;
+      r.headers.forEach((v, k) => res.setHeader(k, k === "set-cookie" ? r.headers.getSetCookie() : v));
+      res.end(await r.text());
+    });
+  }
+
   return {
     name: "api-locale",
     apply: "serve",
     async configureServer(server) {
-      // importés ici seulement : le build sur Cloudflare n'en a pas besoin
-      const { DatabaseSync } = await import("node:sqlite");
       const { traiter } = await server.ssrLoadModule("/functions/_lib/api.ts");
-      mkdirSync(resolve(__dirname, ".local"), { recursive: true });
-      const base = new DatabaseSync(resolve(__dirname, ".local/eswim.sqlite"));
+      await brancher(server.middlewares, traiter);
+    },
+    async configurePreviewServer(server) {
+      const { module } = await runnerImport<{ traiter: Traiter }>(resolve(__dirname, "functions/_lib/api.ts"));
+      await brancher(server.middlewares, module.traiter);
+    },
+  };
+}
 
-      // le strict nécessaire de l'API D1 de Cloudflare, par-dessus node:sqlite
-      const requete = (sql: string, valeurs: unknown[] = []): Requete & { bind(...v: unknown[]): Requete } => ({
-        bind: (...v: unknown[]) => requete(sql, v),
-        run: async () => base.prepare(sql).run(...(valeurs as never[])),
-        all: async <T,>() => ({ results: base.prepare(sql).all(...(valeurs as never[])) as T[] }),
-        first: async <T,>() => (base.prepare(sql).get(...(valeurs as never[])) as T | undefined) ?? null,
-      });
-      const DB: D1 = {
-        prepare: (sql) => requete(sql),
-        batch: async (s) => {
-          for (const r of s) await r.run();
-          return [];
-        },
+/**
+ * Hors ligne, au bord du bassin : au build, src/sw.js devient /sw.js, précédé de la liste des fichiers à garder
+ * sur l'appareil (page du catalogue, JS et CSS hachés, tout public/ : logo, icônes, manifeste, séances) et d'un
+ * numéro de version tiré de leur contenu. Jamais la page /admin/.
+ */
+function horsLigne(): Plugin {
+  let base = "/";
+  let dossierPublic = "";
+  return {
+    name: "hors-ligne",
+    apply: "build",
+    enforce: "post",
+    configResolved(config) {
+      base = config.base;
+      dossierPublic = config.publicDir;
+    },
+    generateBundle(_, bundle) {
+      const empreinte = createHash("sha256");
+      const fichiers: string[] = [];
+      const garder = (nom: string, contenu: string | Uint8Array) => {
+        fichiers.push(nom === "index.html" ? base : base + nom);
+        empreinte.update(nom).update(contenu);
       };
-      const env = { DB, ADMIN_IDENTIFIANT: "admin", ADMIN_MOT_DE_PASSE: "admin-local" };
-
-      server.middlewares.use(async (req, res, next) => {
-        const chemin = (req.url ?? "").split("?")[0];
-        if (chemin !== "/api/modifs" && !chemin.startsWith("/admin/api/")) return next();
-        let texte = "";
-        for await (const c of req) texte += c;
-        const headers = new Headers();
-        for (const [k, v] of Object.entries(req.headers)) if (typeof v === "string") headers.set(k, v);
-        const requete = new Request(`http://${req.headers.host}${req.url}`, {
-          method: req.method,
-          headers,
-          body: req.method === "GET" || req.method === "HEAD" ? undefined : texte,
-        });
-        const r: Response = await traiter(requete, env);
-        res.statusCode = r.status;
-        r.headers.forEach((v, k) => res.setHeader(k, k === "set-cookie" ? r.headers.getSetCookie() : v));
-        res.end(await r.text());
+      for (const [nom, f] of Object.entries(bundle)) {
+        if (nom.startsWith("admin/") || nom.endsWith(".map")) continue;
+        garder(nom, f.type === "chunk" ? f.code : f.source);
+      }
+      // public/ est recopié tel quel dans dist/ ; _headers, _redirects… sont pour Cloudflare
+      for (const nom of readdirSync(dossierPublic, { recursive: true, encoding: "utf8" }).sort()) {
+        const chemin = resolve(dossierPublic, nom);
+        const url = nom.replaceAll("\\", "/");
+        if (statSync(chemin).isDirectory() || /(^|\/)[._]/.test(url) || url === "sw.js") continue;
+        garder(url, readFileSync(chemin));
+      }
+      // les polices de Google Fonts que charge index.html
+      const page = readFileSync(resolve(__dirname, "index.html"), "utf8");
+      const polices = [...page.matchAll(/href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)"/g)].map((m) =>
+        m[1].replaceAll("&amp;", "&"),
+      );
+      const modele = readFileSync(resolve(__dirname, "src/sw.js"), "utf8");
+      empreinte.update(modele).update(polices.join());
+      const version = empreinte.digest("hex").slice(0, 12);
+      this.emitFile({
+        type: "asset",
+        fileName: "sw.js",
+        source: `const HORS_LIGNE = ${JSON.stringify({ version, fichiers, polices }, null, 2)};\n\n${modele}`,
       });
     },
   };
 }
 
 export default defineConfig({
-  plugins: [apiLocale()],
+  plugins: [apiLocale(), horsLigne()],
   build: {
     rollupOptions: {
       // deux pages : le catalogue public, et le même catalogue en mode entraîneur

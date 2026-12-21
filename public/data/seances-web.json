@@ -8002,7 +8002,8 @@
     "distance": 2900,
     "notes": [
       "Niveau expert, environ 57 min, thème « technique ».",
-      "Spécialité = ta meilleure nage hors crawl : dos, brasse ou papillon."
+      "Spécialité = ta meilleure nage hors crawl : dos, brasse ou papillon.",
+      "Écrite pour un bassin en yards : en bassin de 25 m, nage le même nombre de longueurs."
     ],
     "blocs": [
       {
@@ -8105,7 +8106,8 @@
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau expert, environ 53 min, thème « endurance »."
+      "Niveau expert, environ 53 min, thème « endurance ».",
+      "Écrite pour un bassin en yards : en bassin de 25 m, nage le même nombre de longueurs."
     ],
     "blocs": [
       {
@@ -8184,7 +8186,8 @@
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau expert, environ 54 min, thème « mixte »."
+      "Niveau expert, environ 54 min, thème « mixte ».",
+      "Écrite pour un bassin en yards : en bassin de 25 m, nage le même nombre de longueurs."
     ],
     "blocs": [
       {
@@ -10589,7 +10592,8 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte ».",
+      "Écrite pour un bassin en yards : en bassin de 25 m, nage le même nombre de longueurs."
     ],
     "blocs": [
       {
@@ -10691,7 +10695,8 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance ».",
+      "Écrite pour un bassin en yards : en bassin de 25 m, nage le même nombre de longueurs."
     ],
     "blocs": [
       {
@@ -10791,7 +10796,8 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse ».",
+      "Écrite pour un bassin en yards : en bassin de 25 m, nage le même nombre de longueurs."
     ],
     "blocs": [
       {
@@ -10904,7 +10910,8 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance ».",
+      "Écrite pour un bassin en yards : en bassin de 25 m, nage le même nombre de longueurs."
     ],
     "blocs": [
       {
@@ -11019,7 +11026,8 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau expert, thème « vitesse »."
+      "Niveau expert, thème « vitesse ».",
+      "Écrite pour un bassin en yards : en bassin de 25 m, nage le même nombre de longueurs."
     ],
     "blocs": [
       {
@@ -54419,14 +54427,14 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
-    "distance": 3000,
+    "distance": 3100,
     "notes": [
       "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
         "titre": "Échauffement",
-        "volume": "400 m",
+        "volume": "500 m",
         "lignes": [
           {
             "niveau": 1,

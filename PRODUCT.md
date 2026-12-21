@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adaptée grâce à des filtres combinables (fourchette de distance, niveau, objectif, nage principale, matériel) et une recherche libre, puis lire la séance complète bloc par bloc.
+Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adaptée grâce à des filtres combinables (fourchette de distance, durée estimée, niveau, objectif, nage principale, matériel) et une recherche libre, puis lire la séance complète bloc par bloc, et la suivre au bord du bassin ligne par ligne (mode bassin).
 
 ## Operating Context
 
@@ -23,8 +23,9 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 
 ## Capabilities and Constraints
 
-- 381 séances importées depuis « Entrainements SwimSwam - moins de 4500.docx » par `scripts/import_docx.py`, écrites dans `public/data/seances.json`.
-- Les séances sont des traductions de la série « Daily Swim Coach Workout » de SwimSwam, souvent écrites pour un bassin de 25 yards.
+- 1 032 séances, en trois fichiers : 270 importées du Word « Entrainements SwimSwam » par `scripts/import_docx.py` (`public/data/seances.json`), 701 traduites de sites de clubs et de fédérations (`seances-web.json`, chacune avec sa source), 61 reprises de comptes Instagram de coachs (`seances-instagram.json`). Versions courtes (vers 2 000 m, vers 1 000 m) dans `versions.json`.
+- Une partie des séances a été écrite pour un bassin en yards (SwimSwam, USMS) : une note le dit sur la fiche.
+- La durée affichée est une estimation (allure moyenne selon le niveau, plus les récupérations et départs écrits dans la séance), arrondie à 5 min.
 - Les tags (objectif, nage principale, matériel) sont calculés automatiquement et peuvent se tromper.
 - Site statique Vite + TypeScript, sans framework.
 
@@ -36,7 +37,7 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 
 ## Evidence on Hand
 
-- Contenu réel : les 381 séances du Word. Le logo du club (le requin ESWIM) a été fourni par le club. Aucune photo ni témoignage fourni ; ne pas en inventer.
+- Contenu réel : les 1 032 séances des trois fichiers ci-dessus. Le logo du club (le requin ESWIM) a été fourni par le club. Aucune photo ni témoignage fourni ; ne pas en inventer.
 
 ## Product Principles
 
@@ -46,4 +47,4 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 
 ## Accessibility & Inclusion
 
-- Contraste suffisant en plein jour, navigation au clavier, animations coupées si l'utilisateur réduit les animations.
+- Contraste suffisant en plein jour, navigation au clavier (lien d'évitement « Aller aux séances », menus des pastilles au clavier). Le fond animé tourne pour tous, avec un bouton pause en haut à gauche dont le choix est retenu (décision du club).

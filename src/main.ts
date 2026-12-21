@@ -1,13 +1,15 @@
 import "./style.css";
-import type { Seance, VersionSeance, Versions } from "./types";
-import { volumeBloc, type SeanceCalculee } from "./calcul";
+import type { Bloc, Seance, VersionSeance, Versions } from "./types";
+import { dureeEstimee, lireLigne, repetitionsBloc, texteDuree, volumeBloc, type SeanceCalculee } from "./calcul";
+import { TERMES, termesDe, texteAvecTermes } from "./lexique";
+import { bassinOuvert, fermerBassin, ouvrirBassin } from "./bassin";
 import {
   ICONE_CROIX, NAGE_CLASSE, NAGE_INFO, NIVEAUX, NIVEAUX_COURTS,
   barreNages, esc, legendeNages, metres, nombre, quand, slugNiveau, svg,
 } from "./commun";
 import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
 import { api, brancherCompte, htmlFenetres } from "./compte";
-import { monterPiscine } from "./pool";
+import { monterPiscine, type Piscine } from "./pool";
 import {
   ICONE_AFFUTAGE, ICONE_ALLURE, ICONE_DEPARTS, ICONE_ENDURANCE, ICONE_JAMBES, ICONE_RECUPERATION,
   ICONE_SEUIL, ICONE_TECHNIQUE, ICONE_TOUTES, ICONE_VITESSE,
@@ -29,6 +31,10 @@ const ICONE_CRAYON = svg(`<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path 
 const ICONE_PLUS = svg(`<path d="M12 5v14M5 12h14"/>`, 20);
 const ICONE_PAUSE = svg(`<path d="M9 6v12M15 6v12"/>`, 18).replace("<svg", '<svg class="ic-pause"');
 const ICONE_LECTURE = svg(`<path d="M8 5.5v13l10.5-6.5z"/>`, 18).replace("<svg", '<svg class="ic-lecture"');
+const ICONE_CHRONO = svg(`<circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.2 1.6M10 3h4M12 3v3.5"/>`, 15);
+const ICONE_SUIVRE = svg(`<path d="M8 5.5v13l10.5-6.5z"/>`, 18);
+const ICONE_PARTAGER = svg(`<path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12"/>`, 18);
+const ICONE_LIVRE = svg(`<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>`, 18);
 
 /** La page /admin/ (avec connexion) est le même catalogue, avec de quoi modifier et ajouter des séances. */
 const ENTRAINEUR = document.body.dataset.mode === "entraineur";
@@ -62,14 +68,33 @@ const TRANCHES = [
 ];
 const tranche = (d: number) => TRANCHES.find((t) => d >= t.a && d < t.b)!.val;
 
+/** Durée estimée, en minutes arrondies à 5 (comme affichée) : un entraîneur cherche souvent une séance pour son créneau. */
+const CRENEAUX = [
+  { val: "moins-45", label: "Moins de 45 min", tuile: "Moins de 45 min", a: 0, b: 45 },
+  { val: "45-60", label: "45 min à 1 h", tuile: "45 min – 1 h", a: 45, b: 60 },
+  { val: "60-75", label: "1 h à 1 h 15", tuile: "1 h – 1 h 15", a: 60, b: 75 },
+  { val: "75-90", label: "1 h 15 à 1 h 30", tuile: "1 h 15 – 1 h 30", a: 75, b: 90 },
+  { val: "90-plus", label: "1 h 30 et plus", tuile: "1 h 30 et plus", a: 90, b: Infinity },
+];
+const arrondi5 = (min: number) => Math.max(5, Math.round(min / 5) * 5);
+const creneau = (min: number) => CRENEAUX.find((t) => arrondi5(min) >= t.a && arrondi5(min) < t.b)!.val;
+
 const NAGES = ["Crawl", "Dos", "Brasse", "Papillon", "4 nages", "Spécialité", "Mixte"];
 const MATERIEL = ["Palmes", "Plaquettes", "Pull-buoy", "Planche"];
 const SANS_MATERIEL = "Sans matériel";
 
-type Groupe = "distances" | "niveaux" | "nages" | "materiel";
-const GROUPES: Groupe[] = ["distances", "niveaux", "nages", "materiel"];
-const NOM_GROUPE: Record<Groupe, string> = { distances: "Distance", niveaux: "Niveau", nages: "Nage", materiel: "Matériel" };
-const TITRE_GROUPE: Record<Groupe, string> = { distances: "Distance", niveaux: "Niveau", nages: "Nage principale", materiel: "Matériel" };
+type Groupe = "distances" | "durees" | "niveaux" | "nages" | "materiel";
+const GROUPES: Groupe[] = ["distances", "durees", "niveaux", "nages", "materiel"];
+const NOM_GROUPE: Record<Groupe, string> = { distances: "Distance", durees: "Durée", niveaux: "Niveau", nages: "Nage", materiel: "Matériel" };
+const TITRE_GROUPE: Record<Groupe, string> = {
+  distances: "Distance",
+  durees: "Durée estimée",
+  niveaux: "Niveau",
+  nages: "Nage principale",
+  materiel: "Matériel",
+};
+/** Le paramètre d'adresse de chaque critère. */
+const PARAM: Record<Groupe, string> = { distances: "distance", durees: "duree", niveaux: "niveau", nages: "nage", materiel: "materiel" };
 
 // ---------- État (reflété dans l'URL) ----------
 
@@ -77,6 +102,7 @@ interface Etat {
   q: string;
   objectif: string;
   distances: string[];
+  durees: string[];
   niveaux: string[];
   nages: string[];
   materiel: string[];
@@ -87,7 +113,7 @@ interface Etat {
 /** 24 cartes par page : six rangées de quatre sur ordinateur, et un compte rond à deux ou trois colonnes. */
 const PAR_PAGE = 24;
 
-const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], niveaux: [], nages: [], materiel: [], tri: "distance", page: 1 });
+const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], durees: [], niveaux: [], nages: [], materiel: [], tri: "distance", page: 1 });
 
 function lireUrl(): Etat {
   const p = new URLSearchParams(location.search);
@@ -97,6 +123,7 @@ function lireUrl(): Etat {
   const obj = p.get("objectif") ?? "";
   e.objectif = CATEGORIES.some((c) => c.val === obj) ? obj : "";
   e.distances = liste("distance").filter((v) => TRANCHES.some((t) => t.val === v));
+  e.durees = liste("duree").filter((v) => CRENEAUX.some((t) => t.val === v));
   e.niveaux = liste("niveau");
   e.nages = liste("nage");
   e.materiel = liste("materiel");
@@ -110,10 +137,7 @@ function ecrireUrl(e: Etat) {
   const p = new URLSearchParams();
   if (e.q) p.set("q", e.q);
   if (e.objectif) p.set("objectif", e.objectif);
-  if (e.distances.length) p.set("distance", e.distances.join("|"));
-  if (e.niveaux.length) p.set("niveau", e.niveaux.join("|"));
-  if (e.nages.length) p.set("nage", e.nages.join("|"));
-  if (e.materiel.length) p.set("materiel", e.materiel.join("|"));
+  for (const g of GROUPES) if (e[g].length) p.set(PARAM[g], e[g].join("|"));
   if (e.tri !== "distance") p.set("tri", e.tri);
   if (e.page > 1) p.set("page", String(e.page));
   const qs = p.toString();
@@ -122,12 +146,68 @@ function ecrireUrl(e: Etat) {
 
 // ---------- Utilitaires ----------
 
-const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+/** Texte cherchable : sans accents, en minuscules, et « 4 × 100 », « 4x100 », « 4*100 » écrits pareil (« 4x100 »). */
+const norm = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/(\d)\s*[×x*]\s*(?=\d)/g, "$1x");
+
+/** Les mots qu'on écrit en entier dans la recherche, et leurs abréviations dans les séances (« jambes » trouve « jb »). */
+const ABREVIATIONS: Record<string, string[]> = {
+  crawl: ["cr", "nl"],
+  "nage libre": ["nl", "crawl"],
+  brasse: ["br"],
+  papillon: ["pap"],
+  jambes: ["jb"],
+  "4 nages": ["4n"],
+  "quatre nages": ["4n", "4 nages"],
+  educatif: ["educ"],
+  educatifs: ["educ"],
+  recuperation: ["recup"],
+  specialite: ["spe"],
+};
+
+const echapper = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Une recherche : des mots, chacun avec ses façons de l'écrire. Le mot tapé se cherche n'importe où
+ * (on peut taper le début d'un mot), un nombre se cherche entier (« 100 » ne trouve pas « 1000 »),
+ * une abréviation se cherche en mot entier (« cr » ne trouve pas « cran »).
+ */
+function motsRecherche(q: string): RegExp[][] {
+  let t = norm(q);
+  const groupes: RegExp[][] = [];
+  const abrev = (a: string) => new RegExp(`(?<![a-z0-9])${echapper(a)}(?![a-z])`);
+  // les expressions de plusieurs mots d'abord (« 4 nages »)
+  for (const [k, v] of Object.entries(ABREVIATIONS))
+    if (k.includes(" ") && t.includes(k)) {
+      groupes.push([new RegExp(echapper(k)), ...v.map(abrev)]);
+      t = t.replace(k, " ");
+    }
+  for (const w of t.split(/[\s,;/]+/).filter(Boolean)) {
+    // « 100 » ou « 4x100 » : le nombre entier, pas « 1000 » ni « 14x100 »
+    const tape = /^\d+(?:x\d+)?$/.test(w) ? new RegExp(`(?<!\\d)${w}(?!\\d)`) : new RegExp(echapper(w));
+    groupes.push([tape, ...(ABREVIATIONS[w] ?? []).map(abrev)]);
+  }
+  return groupes;
+}
+let recherche: { q: string; mots: RegExp[][] } = { q: "", mots: [] };
+const motsDe = (q: string) => (recherche.q === q ? recherche.mots : (recherche = { q, mots: motsRecherche(q) }).mots);
+
+/** Durée estimée de chaque séance (minutes), calculée une fois. */
+const durees = new Map<string, number>();
+const dureeDe = (s: Seance) => {
+  let d = durees.get(s.id);
+  if (d === undefined) durees.set(s.id, (d = dureeEstimee(s)));
+  return d;
+};
 
 /** Les blocs d'une séance qui ont une distance, pour le résumé « Déroulé » de la fiche. */
 function blocsMesures(s: Seance) {
-  const blocs = s.blocs.map((b) => ({ titre: b.titre, m: volumeBloc(b.volume) })).filter((b) => b.titre && b.m > 0);
-  return blocs.length ? blocs : [{ titre: "Séance", m: s.distance }];
+  const blocs = s.blocs.map((b, i) => ({ i, titre: b.titre, m: volumeBloc(b.volume) })).filter((b) => b.titre && b.m > 0);
+  return blocs.length ? blocs : [{ i: 0, titre: "Séance", m: s.distance }];
 }
 
 /** Ce que la séance travaille, avec l'icône de sa catégorie. */
@@ -163,6 +243,18 @@ let versionsOriginales: Versions = {};
 /** Clé « s:<id> » (séance) ou « v:<id>:2000 » (version) → la séance modifiée, qui l'a modifiée et quand. */
 let modifs: Record<string, { donnees: unknown; auteur: string; date: string }> = {};
 
+/**
+ * Les blocs « 6 × 50 m » du Word n'ont pas leur nombre de tours (seulement le volume écrit) : sans lui,
+ * l'éditeur ne comptait qu'un tour et affichait un total faux. On le déduit du volume, une fois pour toutes.
+ */
+function completerRepetitions(blocs: Bloc[]) {
+  for (const b of blocs)
+    if (!b.repetitions) {
+      const n = repetitionsBloc(b);
+      if (n > 1) b.repetitions = n;
+    }
+}
+
 /** Recompose le catalogue : les originales, remplacées ou complétées par les modifications. */
 function appliquerModifs() {
   const parId = new Map(seancesOriginales.map((s) => [s.id, s]));
@@ -174,7 +266,11 @@ function appliquerModifs() {
   }
   seances = [...parId.values()];
   versions = v;
+  for (const s of seances) completerRepetitions(s.blocs);
+  for (const x of Object.values(versions)) for (const ver of Object.values(x)) if (ver) completerRepetitions(ver.blocs);
   index.clear();
+  durees.clear();
+  valeursPresentes = null;
   construireIndex();
 }
 
@@ -321,19 +417,26 @@ function construireIndex() {
 function correspond(s: Seance, sauf?: Groupe | "objectif"): boolean {
   if (sauf !== "objectif" && etat.objectif && !s.objectifs.includes(etat.objectif)) return false;
   if (sauf !== "distances" && etat.distances.length && !etat.distances.includes(tranche(s.distance))) return false;
+  if (sauf !== "durees" && etat.durees.length && !etat.durees.includes(creneau(dureeDe(s)))) return false;
   if (sauf !== "niveaux" && etat.niveaux.length && !etat.niveaux.includes(s.niveau)) return false;
   if (sauf !== "nages" && etat.nages.length && !etat.nages.includes(s.nagePrincipale)) return false;
   if (sauf !== "materiel" && etat.materiel.length) {
     const ok = etat.materiel.some((m) => (m === SANS_MATERIEL ? s.materiel.length === 0 : s.materiel.includes(m)));
     if (!ok) return false;
   }
-  const mots = norm(etat.q).split(/\s+/).filter(Boolean);
+  const mots = motsDe(etat.q);
   if (mots.length) {
     const t = index.get(s.id)!;
-    if (!mots.every((m) => t.includes(m))) return false;
+    if (!mots.every((alternatives) => alternatives.some((re) => re.test(t)))) return false;
   }
   return true;
 }
+
+/** Avec une recherche, les séances dont le titre contient tous les mots passent devant. */
+const titreTrouve = (s: Seance) => {
+  const t = norm(s.titre);
+  return motsDe(etat.q).every((alternatives) => alternatives.some((re) => re.test(t)));
+};
 
 function filtrer(): Seance[] {
   const res = seances.filter((s) => correspond(s));
@@ -342,7 +445,9 @@ function filtrer(): Seance[] {
     "distance-desc": (a, b) => b.distance - a.distance || a.numero - b.numero,
     niveau: (a, b) => a.niveauIndex - b.niveauIndex || a.distance - b.distance,
   };
-  return res.sort(cmp[etat.tri]);
+  if (!etat.q) return res.sort(cmp[etat.tri]);
+  const dansTitre = new Map(res.map((s) => [s.id, titreTrouve(s) ? 0 : 1]));
+  return res.sort((a, b) => dansTitre.get(a.id)! - dansTitre.get(b.id)! || cmp[etat.tri](a, b));
 }
 
 function compterOptions(g: Groupe | "objectif"): Map<string, number> {
@@ -352,6 +457,7 @@ function compterOptions(g: Groupe | "objectif"): Map<string, number> {
     if (!correspond(s, g)) continue;
     if (g === "objectif") s.objectifs.forEach(add);
     else if (g === "distances") add(tranche(s.distance));
+    else if (g === "durees") add(creneau(dureeDe(s)));
     else if (g === "niveaux") add(s.niveau);
     else if (g === "nages") add(s.nagePrincipale);
     else {
@@ -364,12 +470,31 @@ function compterOptions(g: Groupe | "objectif"): Map<string, number> {
 
 const nbFiltres = () => GROUPES.reduce((n, g) => n + etat[g].length, 0);
 
+/** Les valeurs que prend au moins une séance du catalogue, pour chaque critère (recalculées après une modification). */
+let valeursPresentes: Record<Groupe, Set<string>> | null = null;
+function existe(g: Groupe, v: string) {
+  if (!valeursPresentes) {
+    const vp = Object.fromEntries(GROUPES.map((x) => [x, new Set<string>()])) as Record<Groupe, Set<string>>;
+    for (const s of seances) {
+      vp.distances.add(tranche(s.distance));
+      vp.durees.add(creneau(dureeDe(s)));
+      vp.niveaux.add(s.niveau);
+      vp.nages.add(s.nagePrincipale);
+      s.materiel.forEach((m) => vp.materiel.add(m));
+      if (!s.materiel.length) vp.materiel.add(SANS_MATERIEL);
+    }
+    valeursPresentes = vp;
+  }
+  return valeursPresentes[g].has(v);
+}
+
 // ---------- Squelette ----------
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
 function rendreSquelette() {
   app.innerHTML = `
+    <a class="evitement" href="#resultats">Aller aux séances</a>
     <div class="pool" id="piscine" aria-hidden="true"></div>
 
     <header class="topbar">
@@ -434,9 +559,9 @@ function rendreSquelette() {
           <div class="pills" role="group" aria-label="Filtres rapides">
             ${GROUPES.map(
               (g) =>
-                `<button type="button" class="pill" data-groupe="${g}" aria-expanded="false"><span class="pill-label">${NOM_GROUPE[g]}</span>${ICONE_CHEVRON}</button>`,
+                `<button type="button" class="pill" data-groupe="${g}" aria-expanded="false" aria-controls="pop"><span class="pill-label">${NOM_GROUPE[g]}</span>${ICONE_CHEVRON}</button>`,
             ).join("")}
-            <button type="button" class="link" id="effacer" hidden>Effacer les filtres</button>
+            <button type="button" class="link" id="effacer" hidden>Tout effacer</button>
           </div>
           <div class="toolbar-end">
             <h2 class="count" id="compte" aria-live="polite"></h2>
@@ -452,11 +577,12 @@ function rendreSquelette() {
         </div>
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
-        <p class="footnote">
-          Séances traduites de la série « Daily Swim Coach Workout » de SwimSwam, plus quelques séances reprises
-          d'Instagram et d'autres sites (avec le lien vers chaque source). La plupart sont écrites pour un
-          bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance en plus.
-          Les objectifs, la nage principale et le matériel sont calculés automatiquement et peuvent se tromper.
+        <p class="footnote" id="footnote">
+          Les séances du Word du club sont traduites de la série « Daily Swim Coach Workout » de SwimSwam, souvent écrite
+          pour un bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance
+          en plus. Les autres viennent d'Instagram et de sites de natation, avec le lien vers chaque source.
+          Les objectifs, la nage principale, le matériel et la durée sont calculés automatiquement : ce sont des repères,
+          qui peuvent se tromper. La durée suppose une allure moyenne pour le niveau, récupérations écrites comprises.
         </p>
       </div>
     </main>
@@ -494,8 +620,10 @@ function rendreSquelette() {
 function options(g: Groupe) {
   const opt = (val: string, contenu: string, cls = "") =>
     `<button type="button" class="opt${cls}" data-cle="${g}" data-val="${esc(val)}" aria-pressed="false">${contenu}<span class="opt-n"></span></button>`;
-  if (g === "distances")
-    return `<div class="tiles">${TRANCHES.map((t) => opt(t.val, `<span class="tile-big">${esc(t.tuile)}</span>`, " tile")).join("")}</div>`;
+  if (g === "distances" || g === "durees")
+    return `<div class="tiles">${(g === "distances" ? TRANCHES : CRENEAUX)
+      .map((t) => opt(t.val, `<span class="tile-big">${esc(t.tuile)}</span>`, " tile"))
+      .join("")}</div>`;
   if (g === "niveaux")
     return `<div class="opts-col">${NIVEAUX.map((n, i) => opt(n, `${barresNiveau(i)}<span class="opt-text">${esc(NIVEAUX_COURTS[n])}</span>`, " opt-row")).join("")}</div>`;
   if (g === "nages")
@@ -508,15 +636,31 @@ function options(g: Groupe) {
 /** Une carte : en haut ce que la séance travaille, en bas ce qu'il faut apporter. */
 function carte(s: Seance) {
   const materiel = s.materiel.length ? esc(listeMateriel(s.materiel)) : SANS_MATERIEL;
+  const duree = texteDuree(dureeDe(s));
+  const objectifs = s.objectifs
+    .map((o) => CATEGORIES.find((c) => c.val === o)?.label)
+    .filter(Boolean)
+    .join(", ");
+  // le lecteur d'écran entend d'abord le titre, puis l'essentiel (la carte reste un seul lien)
+  const nom = [
+    s.titre,
+    `${nombre(s.distance)} mètres, environ ${duree}`,
+    NIVEAUX_COURTS[s.niveau] ?? s.niveau,
+    s.nagePrincipale,
+    objectifs,
+    s.materiel.length ? `matériel : ${listeMateriel(s.materiel)}` : SANS_MATERIEL,
+  ]
+    .filter(Boolean)
+    .join(". ");
   return `
     <li>
-      <a href="#/seance/${s.id}" class="card">
+      <a href="#/seance/${s.id}" class="card" aria-label="${esc(nom)}">
         <span class="card-top">${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
           <span class="card-level">${barresNiveau(s.niveauIndex)}${esc(NIVEAUX_COURTS[s.niveau] ?? s.niveau)}</span>
           <span class="card-title">${esc(s.titre)}</span>
           <span class="card-foot">
-            <span class="card-dist">${nombre(s.distance)}<small>m</small></span>
+            <span class="card-dist-wrap"><span class="card-dist">${nombre(s.distance)}<small>m</small></span><span class="card-time">${ICONE_CHRONO}${duree}</span></span>
             <span class="card-stroke"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(s.nagePrincipale)}</span>
           </span>
           <span class="card-kit">${ICONE_SAC}<span class="visually-hidden">Matériel : </span>${materiel}</span>
@@ -561,18 +705,35 @@ function rendreListe() {
   const debut = (etat.page - 1) * PAR_PAGE;
   const page = res.slice(debut, debut + PAR_PAGE);
   document.getElementById("compte")!.innerHTML = res.length
-    ? `<span class="count-n">${res.length}</span> séance${res.length > 1 ? "s" : ""}`
+    ? `<span class="count-n">${nombre(res.length)}</span> séance${res.length > 1 ? "s" : ""}`
     : "Aucune séance";
   document.getElementById("voir-n")!.textContent =
-    res.length === 0 ? "Aucune séance" : res.length === 1 ? "Afficher la séance" : `Afficher les ${res.length} séances`;
+    res.length === 0 ? "Aucune séance" : res.length === 1 ? "Afficher la séance" : `Afficher les ${nombre(res.length)} séances`;
   barrePages(nbPages, etat.page);
-  document.getElementById("liste")!.innerHTML = res.length
-    ? page.map(carte).join("")
-    : `<li class="empty">
-         <p class="empty-title">Aucune séance ne correspond.</p>
-         <p>Retire un filtre ou choisis une autre catégorie.</p>
-         <button type="button" class="btn" data-action="tout-effacer">Tout effacer</button>
-       </li>`;
+  document.getElementById("liste")!.innerHTML = res.length ? page.map(carte).join("") : etatVideHtml();
+}
+
+/** Rien ne correspond : on dit pourquoi (la recherche, les filtres, la catégorie) et on propose d'en retirer. */
+function etatVideHtml() {
+  const filtres = nbFiltres();
+  const categorie = CATEGORIES.find((c) => c.val === etat.objectif && c.val);
+  const raisons: string[] = [];
+  if (etat.q) raisons.push(`la recherche « ${esc(etat.q)} »`);
+  if (filtres) raisons.push(filtres > 1 ? `${filtres} filtres` : "un filtre");
+  if (categorie) raisons.push(`la catégorie « ${esc(categorie.label)} »`);
+  const actions = [
+    etat.q ? `<button type="button" class="btn btn-ghost" data-action="effacer-recherche">Effacer la recherche</button>` : "",
+    filtres ? `<button type="button" class="btn btn-ghost" data-action="effacer-filtres">Retirer les filtres</button>` : "",
+    raisons.length > 1 || categorie ? `<button type="button" class="btn" data-action="tout-effacer">Tout effacer</button>` : "",
+  ].join("");
+  const conseil = etat.q
+    ? "Essaie un autre mot : « jambes », « pyramide », « 10x100 », « palmes »…"
+    : "Retire un critère pour voir plus de séances.";
+  return `<li class="empty">
+      <p class="empty-title">Aucune séance avec ${raisons.join(", ").replace(/, ([^,]*)$/, " et $1") || "ces critères"}.</p>
+      <p>${conseil}</p>
+      <div class="empty-actions">${actions}</div>
+    </li>`;
 }
 
 function resumePastille(g: Groupe) {
@@ -580,6 +741,7 @@ function resumePastille(g: Groupe) {
   if (!v.length) return NOM_GROUPE[g];
   if (v.length > 1) return `${NOM_GROUPE[g]} · ${v.length}`;
   if (g === "distances") return TRANCHES.find((t) => t.val === v[0])!.label;
+  if (g === "durees") return CRENEAUX.find((t) => t.val === v[0])!.label;
   if (g === "niveaux") return NIVEAUX_COURTS[v[0]] ?? v[0];
   return v[0];
 }
@@ -602,9 +764,11 @@ function synchroniserControles() {
     document.querySelectorAll<HTMLButtonElement>(`.opt[data-cle="${g}"]`).forEach((b) => {
       const n = c.get(b.dataset.val!) ?? 0;
       const actif = etat[g].includes(b.dataset.val!);
-      b.querySelector(".opt-n")!.textContent = String(n);
+      b.querySelector(".opt-n")!.textContent = b.classList.contains("tile") ? `${nombre(n)} séance${n > 1 ? "s" : ""}` : nombre(n);
       b.setAttribute("aria-pressed", String(actif));
       b.disabled = n === 0 && !actif;
+      // une option qu'aucune séance du catalogue n'a (« Spécialité ») n'est pas proposée
+      b.hidden = !actif && !existe(g, b.dataset.val!);
     });
     const pill = document.querySelector<HTMLButtonElement>(`.pill[data-groupe="${g}"]`)!;
     pill.querySelector(".pill-label")!.textContent = resumePastille(g);
@@ -613,7 +777,7 @@ function synchroniserControles() {
 
   const n = nbFiltres();
   document.getElementById("nb-filtres")!.textContent = n ? String(n) : "";
-  document.getElementById("effacer")!.hidden = n === 0 && !etat.q;
+  document.getElementById("effacer")!.hidden = n === 0 && !etat.q && !etat.objectif;
 }
 
 /** Après un changement de filtre, de recherche ou de tri : on repart de la première page. */
@@ -651,8 +815,10 @@ function cartesVersions(o: Seance, active: Version) {
     if (dist === undefined)
       return `<li><span class="version version-off"><span class="version-nom">${nom}</span><span class="version-dist version-absente">${absente}</span></span></li>`;
     const href = cle === "originale" ? `#/seance/${o.id}` : `#/seance/${o.id}/${cle}`;
+    const blocsV = cle === "originale" ? o.blocs : v[cle]!.blocs;
+    const duree = texteDuree(dureeEstimee({ distance: dist, niveauIndex: o.niveauIndex, blocs: blocsV }));
     return `<li><a class="version" href="${href}" data-version${cle === active ? ` aria-current="page"` : ""}>
-      <span class="version-nom">${nom}</span><span class="version-dist">${nombre(dist)}<small>m</small></span></a></li>`;
+      <span class="version-nom">${nom}</span><span class="version-dist">${nombre(dist)}<small>m</small></span><span class="version-time">≈ ${duree}</span></a></li>`;
   };
   // pas de version 2 000 m quand l'originale en est déjà proche, ni de version 1 000 m pour une séance déjà courte
   const absente = (seuil: number) => (o.distance < seuil ? "Déjà proche de l'originale" : "Pas encore écrite");
@@ -663,14 +829,37 @@ function cartesVersions(o: Seance, active: Version) {
   </ul>`;
 }
 
+/** Une ligne de série : les mots expliqués, et la quantité du début (« 4 × 150 », « 400 ») en gras. */
+function ligneHtml(texte: string) {
+  const html = texteAvecTermes(texte);
+  return lireLigne(texte).type === "distance" ? html.replace(/^(\d+(?:\s*[×x]\s*\d+)?)/, `<b class="serie">$1</b>`) : html;
+}
+
+/** Les mots du lexique présents dans la séance, rappelés sous le total. */
+function lexiqueHtml(s: Seance) {
+  const termes = termesDe([...s.notes, ...s.blocs.flatMap((b) => [b.volume, ...b.lignes.map((l) => l.texte)])]);
+  if (!termes.length) return "";
+  return `
+    <details class="lexique">
+      <summary>${ICONE_LIVRE}<span>Les mots de cette séance (${termes.length})</span>${ICONE_CHEVRON}</summary>
+      <dl>${termes.map((t) => `<dt>${esc(t.mot)}</dt><dd>${esc(t.definition)}</dd>`).join("")}</dl>
+    </details>`;
+}
+
+/** Partager (téléphone) ou copier le lien (ordinateur). */
+const peutPartager = () => typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches;
+
 function rendreDetail(o: Seance, version: Version = "originale") {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
+  fermerBassin();
+  dlg.classList.remove("bassin-dialog");
   const v = version === "originale" ? undefined : versions[o.id]?.[version];
   const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre, materielTexte: v.materielTexte } : o;
   const blocs = blocsMesures(s);
   const legende = legendeNages(s.nages);
   const modif = ENTRAINEUR ? modifs[v ? `v:${o.id}:${version}` : `s:${o.id}`] : undefined;
   const ajoutee = !seancesOriginales.some((x) => x.id === o.id);
+  const chemin = `#/seance/${o.id}${v ? "/" + version : ""}`;
   dlg.innerHTML = `
     <article class="sheet">
       <header class="sheet-head">
@@ -681,6 +870,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
         <h2 id="detail-titre">${esc(s.titre)}</h2>
         <div class="sheet-facts">
           <span class="sheet-dist">${nombre(s.distance)}<small>m</small></span>
+          <span class="sheet-fact" title="Durée estimée">${ICONE_CHRONO}<span class="visually-hidden">Durée estimée : </span>≈ ${texteDuree(dureeEstimee(s))}</span>
           <span class="sheet-fact"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(s.nagePrincipale)}</span>
           ${objectifsHtml(s, "sheet-fact")}
         </div>
@@ -697,7 +887,12 @@ function rendreDetail(o: Seance, version: Version = "originale") {
           <div>
             <h3 class="sheet-h">Déroulé</h3>
             <ol class="legend legend-plan">
-              ${blocs.map((b) => `<li><span>${esc(b.titre)}</span><b>${metres(Math.round(b.m))}</b></li>`).join("")}
+              ${blocs
+                .map(
+                  (b) =>
+                    `<li><button type="button" class="plan-lien" data-bloc="${b.i}"><span>${esc(b.titre)}</span><b>${metres(Math.round(b.m))}</b></button></li>`,
+                )
+                .join("")}
             </ol>
           </div>
           <div>
@@ -712,7 +907,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
             ? `<p class="sheet-note"><b>Matériel :</b> ${esc(s.materielTexte ?? s.materiel.join(", ").toLowerCase())}</p>`
             : ""
         }
-        ${s.notes.map((n) => `<p class="sheet-note">${esc(n)}</p>`).join("")}
+        ${s.notes.map((n) => `<p class="sheet-note">${texteAvecTermes(n)}</p>`).join("")}
         ${
           s.source
             ? `<p class="sheet-note"><b>Source :</b> publiée par <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${
@@ -724,33 +919,93 @@ function rendreDetail(o: Seance, version: Version = "originale") {
         <div class="blocs">
           ${s.blocs
             .map(
-              (b) => `
-            <section class="bloc">
+              (b, i) => `
+            <section class="bloc" id="bloc-${i}">
               ${b.titre ? `<h3><span class="bloc-name">${esc(b.titre)}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(b.volume)}</span>` : ""}</h3>` : ""}
-              ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${esc(b.volume)}</p>` : ""}
-              ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${esc(l.texte)}</li>`).join("")}</ul>` : ""}
+              ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${texteAvecTermes(b.volume)}</p>` : ""}
+              ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${ligneHtml(l.texte)}</li>`).join("")}</ul>` : ""}
             </section>`,
             )
             .join("")}
         </div>
 
         <div class="sheet-total"><span>Total</span><span>${metres(s.distance)}</span></div>
+        ${lexiqueHtml(s)}
       </div>
 
       <footer class="sheet-actions">
-        <button type="button" class="btn btn-ghost" data-action="lien">${ICONE_LIEN}<span>Copier le lien</span></button>
+        <button type="button" class="btn btn-ghost" data-action="lien">${peutPartager() ? `${ICONE_PARTAGER}<span>Partager</span>` : `${ICONE_LIEN}<span>Copier le lien</span>`}</button>
         <button type="button" class="btn btn-ghost" data-action="imprimer">${ICONE_IMPRIMER}<span>Imprimer</span></button>
-        ${
-          ENTRAINEUR
-            ? `<a class="btn btn-ghost btn-modifier" href="#/seance/${o.id}${v ? "/" + version : ""}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>`
-            : ""
-        }
-        <button type="button" class="btn" data-action="fermer">Fermer</button>
+        ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
+        <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
       </footer>
     </article>`;
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
   rendreImpression(s, o, v ? version : "originale");
+}
+
+// ---------- Mode bassin ----------
+
+/** Vrai quand on est entré dans le mode bassin depuis la fiche : « Quitter » revient alors en arrière dans l'historique. */
+let bassinPousse = false;
+
+function ouvrirSuivi(o: Seance, version: Version) {
+  const dlg = document.getElementById("detail") as HTMLDialogElement;
+  const v = version === "originale" ? undefined : versions[o.id]?.[version];
+  const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
+  const fiche = `#/seance/${o.id}${v ? "/" + version : ""}`;
+  document.getElementById("impression")!.replaceChildren();
+  ouvrirBassin({
+    dlg,
+    cle: `eswim-bassin:${o.id}:${v ? version : "originale"}`,
+    titre: s.titre,
+    distance: s.distance,
+    duree: texteDuree(dureeEstimee(s)),
+    blocs: s.blocs,
+    quitter: () => {
+      if (bassinPousse) {
+        bassinPousse = false;
+        history.back();
+      } else {
+        history.replaceState(null, "", fiche);
+        route();
+      }
+    },
+  });
+  document.title = `${s.titre} · au bassin · ESWIM`;
+}
+
+/** La piscine du fond ne tourne pas pour rien quand une fenêtre plein écran la cache (téléphone, mode bassin). */
+function majFond() {
+  const plein = bassinOuvert() || (telephone.matches && !!document.querySelector("dialog[open]"));
+  piscine?.masquer(plein);
+}
+
+// ---------- Mots expliqués ----------
+
+function fermerBulle() {
+  document.getElementById("bulle")?.remove();
+}
+
+function montrerBulle(terme: HTMLElement) {
+  const dlg = document.getElementById("detail") as HTMLDialogElement;
+  const deja = document.getElementById("bulle");
+  fermerBulle();
+  if (deja?.dataset.pour === terme.dataset.terme + ":" + terme.textContent) return;
+  const t = TERMES[Number(terme.dataset.terme)];
+  if (!t) return;
+  const b = document.createElement("div");
+  b.className = "bulle";
+  b.id = "bulle";
+  b.dataset.pour = terme.dataset.terme + ":" + terme.textContent;
+  b.setAttribute("role", "status");
+  b.innerHTML = `<b>${esc(terme.textContent ?? t.mot)}</b>${esc(t.definition)}`;
+  dlg.append(b);
+  const rd = dlg.getBoundingClientRect();
+  const rt = terme.getBoundingClientRect();
+  b.style.left = `${Math.max(8, Math.min(rt.left - rd.left, rd.width - b.offsetWidth - 8))}px`;
+  b.style.top = `${rt.bottom - rd.top + dlg.scrollTop + 6}px`;
 }
 
 // ---------- Fiche imprimée ----------
@@ -840,6 +1095,9 @@ function ajusterImpression() {
   el.classList.remove("imp-mesure");
 }
 
+/** La piscine du fond (montée au démarrage). */
+let piscine: Piscine | null = null;
+
 /** L'adresse affichée en dernier : on y revient si l'entraîneur refuse de quitter l'éditeur. */
 let hashCourant = location.hash;
 
@@ -851,15 +1109,23 @@ function route() {
   }
   hashCourant = location.hash;
   document.getElementById("impression")!.replaceChildren();
-  const m = location.hash.match(/^#\/seance\/(\d+)(?:\/(2000|1000))?(\/modifier)?$/);
+  fermerBulle();
+  const m = location.hash.match(/^#\/seance\/(\d+)(?:\/(2000|1000))?(?:\/(modifier|bassin))?$/);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const s = m ? seances.find((x) => x.id === m[1]) : undefined;
+  if (m?.[3] !== "bassin") bassinPousse = false;
   if (ENTRAINEUR && location.hash === "#/nouvelle") {
+    fermerBassin();
     fermerPop(false);
     if (!editeurOuvert()) ouvrirEdition(undefined, "originale");
-  } else if (ENTRAINEUR && s && m![3]) {
+  } else if (ENTRAINEUR && s && m![3] === "modifier") {
+    fermerBassin();
     fermerPop(false);
     if (!editeurOuvert()) ouvrirEdition(s, (m![2] as Version | undefined) ?? "originale");
+  } else if (s && m![3] === "bassin") {
+    fermerEditeur();
+    fermerPop(false);
+    ouvrirSuivi(s, (m![2] as Version | undefined) ?? "originale");
   } else if (s) {
     fermerEditeur();
     fermerPop(false);
@@ -867,9 +1133,12 @@ function route() {
     document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
   } else {
     fermerEditeur();
+    fermerBassin();
+    dlg.classList.remove("bassin-dialog");
     if (dlg.open) dlg.close();
     document.title = ENTRAINEUR ? "Espace entraîneurs · ESWIM" : "ESWIM · Entraînements";
   }
+  majFond();
 }
 
 function fermerDetail() {
@@ -895,6 +1164,7 @@ function ouvrirPop(pill: HTMLButtonElement) {
   pill.setAttribute("aria-expanded", "true");
   synchroniserControles();
   placerPop();
+  pop.querySelector<HTMLButtonElement>(".opt:not(:disabled):not([hidden])")?.focus({ preventScroll: true });
 }
 
 function placerPop() {
@@ -939,6 +1209,15 @@ function suivreCategoriesCollees() {
   verifier();
 }
 
+/** Tout sauf le tri : catégorie, filtres et recherche. */
+function toutEffacer() {
+  const tri = etat.tri;
+  etat = etatVide();
+  etat.tri = tri;
+  (document.getElementById("q") as HTMLInputElement).value = "";
+  maj();
+}
+
 function brancher() {
   suivreCategoriesCollees();
   const q = document.getElementById("q") as HTMLInputElement;
@@ -981,11 +1260,21 @@ function brancher() {
   const ouvrirFiltres = (section?: Groupe) => {
     fermerPop(false);
     filtresDlg.showModal();
+    majFond();
     const corps = filtresDlg.querySelector<HTMLElement>(".fd-body")!;
     corps.scrollTop = section ? document.getElementById(`fs-${section}`)!.offsetTop - corps.offsetTop : 0;
   };
   document.getElementById("ouvrir-filtres")!.addEventListener("click", () => ouvrirFiltres());
-  filtresDlg.addEventListener("close", () => remonterAuxResultats());
+  filtresDlg.addEventListener("close", () => {
+    remonterAuxResultats();
+    majFond();
+  });
+  telephone.addEventListener("change", majFond);
+  // le menu d'une pastille se ferme quand le focus du clavier le quitte
+  document.getElementById("pop")!.addEventListener("focusout", (e) => {
+    const vers = e.relatedTarget as HTMLElement | null;
+    if (vers && !vers.closest("#pop") && !vers.closest(".pill")) fermerPop(false);
+  });
   filtresDlg.addEventListener("click", (e) => {
     if (e.target === filtresDlg) filtresDlg.close();
   });
@@ -997,9 +1286,7 @@ function brancher() {
       if (telephone.matches) ouvrirFiltres(pill.dataset.groupe as Groupe);
       else ouvrirPop(pill);
     } else if (el.closest("#effacer")) {
-      for (const g of GROUPES) etat[g] = [];
-      etat.q = "";
-      maj();
+      toutEffacer();
     }
   });
 
@@ -1026,9 +1313,10 @@ function brancher() {
     } else if (action === "fermer-filtres") {
       filtresDlg.close();
     } else if (action === "tout-effacer") {
-      const tri = etat.tri;
-      etat = etatVide();
-      etat.tri = tri;
+      toutEffacer();
+    } else if (action === "effacer-recherche") {
+      etat.q = "";
+      (document.getElementById("q") as HTMLInputElement).value = "";
       maj();
     }
   });
@@ -1046,9 +1334,28 @@ function brancher() {
 
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   dlg.addEventListener("click", async (e) => {
-    // l'éditeur a ses propres boutons ; un clic à côté de la fenêtre ne doit pas faire perdre une saisie
-    if (editeurOuvert()) return;
+    // l'éditeur et le mode bassin ont leurs propres boutons ; un clic à côté ne doit pas faire perdre une saisie
+    if (editeurOuvert() || bassinOuvert()) return;
     const el = e.target as HTMLElement;
+    const terme = el.closest<HTMLElement>(".terme");
+    if (terme) return montrerBulle(terme);
+    if (!el.closest("#bulle")) fermerBulle();
+    const plan = el.closest<HTMLElement>("[data-bloc]");
+    if (plan) {
+      const bloc = document.getElementById(`bloc-${plan.dataset.bloc}`);
+      bloc?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      bloc?.querySelector("h3")?.setAttribute("tabindex", "-1");
+      bloc?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+      return;
+    }
+    const suivre = el.closest<HTMLAnchorElement>("a[data-action=bassin]");
+    if (suivre) {
+      e.preventDefault();
+      history.pushState(null, "", suivre.getAttribute("href"));
+      bassinPousse = true;
+      route();
+      return;
+    }
     const lienVersion = el.closest<HTMLAnchorElement>("a[data-version]");
     if (lienVersion) {
       // changer de version ne s'empile pas dans l'historique : « retour » ferme la fiche
@@ -1060,17 +1367,29 @@ function brancher() {
     else if (el.closest("[data-action=imprimer]")) window.print();
     else if (el.closest("[data-action=lien]")) {
       const texte = el.closest("[data-action=lien]")!.querySelector("span")!;
+      const avant = texte.textContent;
+      if (peutPartager()) {
+        // téléphone : la feuille de partage du système (messagerie du groupe, mail…)
+        navigator.share({ title: document.getElementById("detail-titre")?.textContent ?? "Séance ESWIM", url: location.href }).catch(() => {});
+        return;
+      }
       try {
         await navigator.clipboard.writeText(location.href);
         texte.textContent = "Lien copié";
       } catch {
-        texte.textContent = "Copie impossible";
+        // pas d'accès au presse-papiers : on sélectionne l'adresse pour qu'on la copie soi-même
+        texte.textContent = "Copiez l'adresse dans la barre du navigateur";
       }
-      setTimeout(() => (texte.textContent = "Copier le lien"), 2000);
+      setTimeout(() => (texte.textContent = avant), 2500);
     }
   });
   dlg.addEventListener("cancel", (e) => {
     e.preventDefault();
+    if (document.getElementById("bulle")) return fermerBulle();
+    if (bassinOuvert()) {
+      dlg.querySelector<HTMLButtonElement>("[data-bs=fermer]")?.click();
+      return;
+    }
     if (editeurOuvert()) {
       // Échap dans l'éditeur : comme « Annuler », après confirmation s'il y a des changements
       dlg.querySelector<HTMLButtonElement>(".ed-actions [data-ed=quitter]")?.click();
@@ -1099,18 +1418,19 @@ async function demarrer() {
     const haut = panneau.getBoundingClientRect().top + window.scrollY;
     return haut - bas > 8 ? (bas + haut) / 2 : null;
   };
-  const piscine = monterPiscine(document.getElementById("piscine")!, ambianceActuelle() === "nuit", bandeClaire);
-  suivreAmbiance((a) => piscine.definirNuit(a === "nuit"));
+  const p = monterPiscine(document.getElementById("piscine")!, ambianceActuelle() === "nuit", bandeClaire);
+  piscine = p;
+  suivreAmbiance((a) => p.definirNuit(a === "nuit"));
   // le bouton en haut à gauche fige le fond (pour celles et ceux que le mouvement gêne) ; le choix est retenu
   const boutonAnim = document.getElementById("anim-btn")!;
   const majBoutonAnim = () => {
-    boutonAnim.setAttribute("aria-pressed", String(piscine.enPause));
-    const texte = piscine.enPause ? "Relancer l'animation du fond" : "Arrêter l'animation du fond";
+    boutonAnim.setAttribute("aria-pressed", String(p.enPause));
+    const texte = p.enPause ? "Relancer l'animation du fond" : "Arrêter l'animation du fond";
     boutonAnim.querySelector(".visually-hidden")!.textContent = texte;
     boutonAnim.title = texte;
   };
   boutonAnim.addEventListener("click", () => {
-    piscine.definirPause(!piscine.enPause);
+    p.definirPause(!p.enPause);
     majBoutonAnim();
   });
   majBoutonAnim();
@@ -1119,18 +1439,23 @@ async function demarrer() {
     const chargementModifs = fetch("/api/modifs", { cache: "no-store" })
       .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : {}))
       .catch(() => ({}));
-    const r = await fetch(`${import.meta.env.BASE_URL}data/seances.json`);
-    if (!r.ok) throw new Error(String(r.status));
-    seancesOriginales = await r.json();
-    // Les séances d'Instagram et des autres sites sont dans un fichier à part, que l'import du Word ne réécrit pas.
-    for (const f of ["seances-instagram.json", "seances-web.json"]) {
-      const ri = await fetch(`${import.meta.env.BASE_URL}data/${f}`).catch(() => null);
-      if (ri?.ok) seancesOriginales.push(...((await ri.json()) as Seance[]));
-    }
+    // Les séances d'Instagram et des autres sites sont dans des fichiers à part, que l'import du Word ne réécrit pas.
+    // Les trois fichiers se chargent en même temps ; seul celui du Word est indispensable.
+    const charger = (f: string) => fetch(`${import.meta.env.BASE_URL}data/${f}`);
+    const [club, ...autres] = await Promise.all([
+      charger("seances.json"),
+      ...["seances-instagram.json", "seances-web.json"].map((f) => charger(f).catch(() => null)),
+    ]);
+    if (!club.ok) throw new Error(String(club.status));
+    seancesOriginales = await club.json();
+    for (const ri of autres) if (ri?.ok) seancesOriginales.push(...((await ri.json()) as Seance[]));
     modifs = await chargementModifs;
   } catch {
-    document.getElementById("liste")!.innerHTML =
-      `<li class="empty"><p class="empty-title">Les séances n'ont pas pu être chargées.</p><p>Recharge la page.</p></li>`;
+    document.getElementById("liste")!.innerHTML = `<li class="empty">
+        <p class="empty-title">Les séances n'ont pas pu être chargées.</p>
+        <p>La connexion a peut-être coupé. Si ça recommence sur un seul ordinateur, voir « Page blanche » dans le guide du site.</p>
+        <div class="empty-actions"><button type="button" class="btn" onclick="location.reload()">Réessayer</button></div>
+      </li>`;
     return;
   }
   appliquerModifs();
@@ -1138,7 +1463,7 @@ async function demarrer() {
   if (ENTRAINEUR) brancherCompte(() => {});
   const dists = seances.map((s) => s.distance);
   document.getElementById("hero-sub")!.textContent =
-    `${seances.length} séances du club, de ${metres(Math.min(...dists))} à ${metres(Math.max(...dists))}.`;
+    `${nombre(seances.length)} séances, de ${metres(Math.min(...dists))} à ${metres(Math.max(...dists))}, à choisir par objectif, durée et niveau.`;
   brancher();
   maj(false, true);
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");

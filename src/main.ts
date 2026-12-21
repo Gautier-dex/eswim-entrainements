@@ -704,9 +704,15 @@ function rendreListe() {
   etat.page = Math.min(Math.max(1, etat.page), nbPages);
   const debut = (etat.page - 1) * PAR_PAGE;
   const page = res.slice(debut, debut + PAR_PAGE);
-  document.getElementById("compte")!.innerHTML = res.length
+  // réécrit seulement s'il change : sinon le lecteur d'écran réannonce le même nombre à chaque frappe
+  const compte = document.getElementById("compte")!;
+  const texteCompte = res.length
     ? `<span class="count-n">${nombre(res.length)}</span> séance${res.length > 1 ? "s" : ""}`
     : "Aucune séance";
+  if (compte.dataset.texte !== texteCompte) {
+    compte.innerHTML = texteCompte;
+    compte.dataset.texte = texteCompte;
+  }
   document.getElementById("voir-n")!.textContent =
     res.length === 0 ? "Aucune séance" : res.length === 1 ? "Afficher la séance" : `Afficher les ${nombre(res.length)} séances`;
   barrePages(nbPages, etat.page);
@@ -756,7 +762,10 @@ function synchroniserControles() {
   document.querySelectorAll<HTMLButtonElement>(".cat").forEach((b) => {
     const v = b.dataset.obj!;
     b.setAttribute("aria-pressed", String(v === etat.objectif));
-    b.toggleAttribute("data-vide", v !== "" && !parObjectif.get(v));
+    const vide = v !== "" && !parObjectif.get(v);
+    b.toggleAttribute("data-vide", vide);
+    if (vide) b.setAttribute("aria-description", "aucune séance avec ces filtres");
+    else b.removeAttribute("aria-description");
   });
 
   for (const g of GROUPES) {
@@ -867,7 +876,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
           <span class="sheet-level">${barresNiveau(s.niveauIndex)}${esc(s.niveau)}</span>
           <button type="button" class="sheet-close" data-action="fermer" aria-label="Fermer la séance">${ICONE_CROIX}</button>
         </div>
-        <h2 id="detail-titre">${esc(s.titre)}</h2>
+        <h2 id="detail-titre" tabindex="-1">${esc(s.titre)}</h2>
         <div class="sheet-facts">
           <span class="sheet-dist">${nombre(s.distance)}<small>m</small></span>
           <span class="sheet-fact" title="Durée estimée">${ICONE_CHRONO}<span class="visually-hidden">Durée estimée : </span>≈ ${texteDuree(dureeEstimee(s))}</span>
@@ -940,7 +949,10 @@ function rendreDetail(o: Seance, version: Version = "originale") {
         <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
       </footer>
     </article>`;
-  if (!dlg.open) dlg.showModal();
+  if (!dlg.open) {
+    dlg.showModal();
+    document.getElementById("detail-titre")?.focus({ preventScroll: true });
+  }
   dlg.scrollTop = 0;
   rendreImpression(s, o, v ? version : "originale");
 }
@@ -968,7 +980,7 @@ function ouvrirSuivi(o: Seance, version: Version) {
         bassinPousse = false;
         history.back();
       } else {
-        history.replaceState(null, "", fiche);
+        history.replaceState(history.state, "", fiche);
         route();
       }
     },
@@ -1107,6 +1119,7 @@ function route() {
     history.pushState(null, "", hashCourant || location.pathname + location.search);
     return;
   }
+  const hashAvant = hashCourant;
   hashCourant = location.hash;
   document.getElementById("impression")!.replaceChildren();
   fermerBulle();
@@ -1131,19 +1144,42 @@ function route() {
     fermerPop(false);
     rendreDetail(s, (m![2] as Version | undefined) ?? "originale");
     document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
+    // fiche ouverte depuis la liste : la fermer reviendra en arrière dans l'historique,
+    // pour que « Retour » ne la rouvre pas
+    if (!/^#\/(seance|nouvelle)/.test(hashAvant) && !history.state) history.replaceState({ depuisListe: true }, "");
   } else {
     fermerEditeur();
     fermerBassin();
     dlg.classList.remove("bassin-dialog");
     if (dlg.open) dlg.close();
+    if (m && !s && seances.length) {
+      history.replaceState(null, "", location.pathname + location.search);
+      hashCourant = location.hash;
+      annoncer("Cette séance n'existe pas, ou plus. Voici le catalogue.");
+    }
     document.title = ENTRAINEUR ? "Espace entraîneurs · ESWIM" : "ESWIM · Entraînements";
   }
   majFond();
 }
 
 function fermerDetail() {
+  if (history.state?.depuisListe) return history.back();
   history.pushState(null, "", location.pathname + location.search);
   route();
+}
+
+/** Un message court en bas de l'écran (lien copié, séance introuvable…), lu aussi par les lecteurs d'écran. */
+function annoncer(texte: string) {
+  document.getElementById("toast")?.remove();
+  const t = document.createElement("div");
+  t.id = "toast";
+  t.className = "toast";
+  t.setAttribute("role", "status");
+  t.textContent = texte;
+  // une fenêtre ouverte passe au-dessus de tout : le message va dedans pour rester visible
+  const ouverte = document.querySelector<HTMLDialogElement>("dialog[open]");
+  (ouverte ?? document.body).append(t);
+  setTimeout(() => t.remove(), 3500);
 }
 
 // ---------- Menus des pastilles (ordinateur) ----------
@@ -1360,14 +1396,12 @@ function brancher() {
     if (lienVersion) {
       // changer de version ne s'empile pas dans l'historique : « retour » ferme la fiche
       e.preventDefault();
-      history.replaceState(null, "", lienVersion.getAttribute("href"));
+      history.replaceState(history.state, "", lienVersion.getAttribute("href"));
       route();
       dlg.querySelector<HTMLElement>(`a[data-version][aria-current]`)?.focus();
     } else if (el === dlg || el.closest("[data-action=fermer]")) fermerDetail();
     else if (el.closest("[data-action=imprimer]")) window.print();
     else if (el.closest("[data-action=lien]")) {
-      const texte = el.closest("[data-action=lien]")!.querySelector("span")!;
-      const avant = texte.textContent;
       if (peutPartager()) {
         // téléphone : la feuille de partage du système (messagerie du groupe, mail…)
         navigator.share({ title: document.getElementById("detail-titre")?.textContent ?? "Séance ESWIM", url: location.href }).catch(() => {});
@@ -1375,12 +1409,11 @@ function brancher() {
       }
       try {
         await navigator.clipboard.writeText(location.href);
-        texte.textContent = "Lien copié";
+        annoncer("Lien copié");
       } catch {
-        // pas d'accès au presse-papiers : on sélectionne l'adresse pour qu'on la copie soi-même
-        texte.textContent = "Copiez l'adresse dans la barre du navigateur";
+        // pas d'accès au presse-papiers : on dit où le prendre
+        annoncer("Copie impossible : copiez l'adresse dans la barre du navigateur.");
       }
-      setTimeout(() => (texte.textContent = avant), 2500);
     }
   });
   dlg.addEventListener("cancel", (e) => {
@@ -1397,8 +1430,13 @@ function brancher() {
     }
     fermerDetail();
   });
-  window.addEventListener("hashchange", route);
-  window.addEventListener("popstate", route);
+  // un clic sur un lien de fiche déclenche popstate puis hashchange : une seule mise à jour,
+  // sinon la fiche est redessinée deux fois et perd le focus de son titre
+  const surNavigation = () => {
+    if (location.hash !== hashCourant) route();
+  };
+  window.addEventListener("hashchange", surNavigation);
+  window.addEventListener("popstate", surNavigation);
 
 }
 
@@ -1406,6 +1444,15 @@ function brancher() {
 
 async function demarrer() {
   rendreSquelette();
+  // Les séances partent en premier (avant les versions courtes et la piscine) : c'est ce qu'on attend.
+  // Les séances d'Instagram et des autres sites sont dans des fichiers à part, que l'import du Word ne réécrit pas.
+  // Les trois fichiers se chargent en même temps ; seul celui du Word est indispensable.
+  const charger = (f: string) => fetch(`${import.meta.env.BASE_URL}data/${f}`).catch(() => null);
+  const chargementCatalogue = Promise.all(["seances.json", "seances-instagram.json", "seances-web.json"].map(charger));
+  // les modifications des entraîneurs (base D1), en parallèle ; sans elles, le site marche quand même
+  const chargementModifs = fetch("/api/modifs", { cache: "no-store" })
+    .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : {}))
+    .catch(() => ({}));
   // Les versions courtes ne servent qu'à la fiche : on les charge en parallèle, sans retarder la liste.
   const chargementVersions = fetch(`${import.meta.env.BASE_URL}data/versions.json`)
     .then((r) => (r.ok ? r.json() : {}))
@@ -1435,18 +1482,8 @@ async function demarrer() {
   });
   majBoutonAnim();
   try {
-    // les modifications des entraîneurs (base D1), en parallèle ; sans elles, le site marche quand même
-    const chargementModifs = fetch("/api/modifs", { cache: "no-store" })
-      .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : {}))
-      .catch(() => ({}));
-    // Les séances d'Instagram et des autres sites sont dans des fichiers à part, que l'import du Word ne réécrit pas.
-    // Les trois fichiers se chargent en même temps ; seul celui du Word est indispensable.
-    const charger = (f: string) => fetch(`${import.meta.env.BASE_URL}data/${f}`);
-    const [club, ...autres] = await Promise.all([
-      charger("seances.json"),
-      ...["seances-instagram.json", "seances-web.json"].map((f) => charger(f).catch(() => null)),
-    ]);
-    if (!club.ok) throw new Error(String(club.status));
+    const [club, ...autres] = await chargementCatalogue;
+    if (!club?.ok) throw new Error(String(club?.status));
     seancesOriginales = await club.json();
     for (const ri of autres) if (ri?.ok) seancesOriginales.push(...((await ri.json()) as Seance[]));
     modifs = await chargementModifs;

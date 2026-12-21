@@ -52,6 +52,8 @@ export async function tables(db: D1) {
     db.prepare("CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL)"),
     // photos de profil (facultatives) : une petite image carrée déjà réduite par le navigateur, en data URL
     db.prepare("CREATE TABLE IF NOT EXISTS photos (identifiant TEXT PRIMARY KEY, image TEXT NOT NULL)"),
+    // combien de fois chaque séance est ouverte (functions/_lib/vues.ts) : un compteur par séance, rien sur qui l'ouvre
+    db.prepare("CREATE TABLE IF NOT EXISTS vues (id TEXT PRIMARY KEY, poids REAL NOT NULL, total INTEGER NOT NULL)"),
   ]);
   tablesPretes = true;
 }

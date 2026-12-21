@@ -109,7 +109,7 @@ interface Etat {
   nages: string[];
   materiel: string[];
   /** « recommandees » par défaut : une sélection variée, qui change chaque jour (selection.ts). */
-  tri: "recommandees" | "distance" | "distance-desc" | "niveau";
+  tri: "recommandees" | "populaires" | "distance" | "distance-desc" | "niveau";
   page: number;
 }
 
@@ -131,7 +131,7 @@ function lireUrl(): Etat {
   e.nages = liste("nage");
   e.materiel = liste("materiel");
   const tri = p.get("tri");
-  if (tri === "distance" || tri === "distance-desc" || tri === "niveau") e.tri = tri;
+  if (tri === "populaires" || tri === "distance" || tri === "distance-desc" || tri === "niveau") e.tri = tri;
   e.page = Math.max(1, Math.floor(Number(p.get("page"))) || 1);
   return e;
 }
@@ -271,6 +271,38 @@ function noterVue(id: string) {
 }
 /** Le rang de chaque séance dans l'ordre « Recommandées » ; la première est la séance du jour. */
 let rangs = new Map<string, number>();
+/** Le compteur anonyme du serveur (GET /api/vues) : à peu près le nombre de vues de chaque séance ces dernières semaines. */
+let popularite: Record<string, number> = {};
+/** « Les plus vues » n'apparaît dans le menu qu'à partir de ce nombre de séances vues : avant, ce serait un classement au hasard. */
+const POPULAIRES_MIN = 10;
+/** Les séances déjà comptées aujourd'hui sur cet appareil, pour ne compter chaque séance qu'une fois par jour. */
+const COMPTEES = "eswim-vues-comptees";
+const compteesIci = new Set<string>();
+
+/** Compte la séance ouverte pour « Les plus vues » : anonyme, une fois par jour et par appareil, jamais depuis l'espace entraîneurs. */
+function compterVue(id: string) {
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+  if (ENTRAINEUR || nav.globalPrivacyControl || nav.doNotTrack === "1" || compteesIci.has(id)) return;
+  compteesIci.add(id);
+  const jour = jourLocal();
+  try {
+    const d = JSON.parse(localStorage.getItem(COMPTEES) ?? "null");
+    const ids: string[] = d?.jour === jour && Array.isArray(d.ids) ? d.ids : [];
+    if (ids.includes(id)) return;
+    localStorage.setItem(COMPTEES, JSON.stringify({ jour, ids: [...ids, id] }));
+  } catch {
+    // stockage refusé : la séance n'est comptée qu'une fois pendant cette visite
+  }
+  fetch(`/api/vues/${encodeURIComponent(id)}`, { method: "POST", keepalive: true }).catch(() => {});
+}
+
+/** Ajoute « Les plus vues » au menu de tri quand il y a assez de vues pour que ce classement veuille dire quelque chose. */
+function proposerLesPlusVues() {
+  if (Object.keys(popularite).length >= POPULAIRES_MIN) {
+    if (!document.querySelector('#tri option[value="populaires"]'))
+      document.querySelector('#tri option[value="recommandees"]')!.insertAdjacentHTML("afterend", `<option value="populaires">Les plus vues</option>`);
+  } else if (etat.tri === "populaires") etat.tri = "recommandees";
+}
 let seanceDuJour = "";
 const jourLocal = () => {
   const d = new Date();
@@ -285,7 +317,7 @@ function classerRecommandees() {
       .filter(([cle, m]) => cle.startsWith("s:") && !originales.has(cle.slice(2)) && Date.parse(m.date) > limite)
       .map(([cle]) => cle.slice(2)),
   );
-  rangs = ordreRecommande(seances, { jour: jourLocal(), vues: vuesAuDemarrage, nouveautes, difficulte });
+  rangs = ordreRecommande(seances, { jour: jourLocal(), vues: vuesAuDemarrage, nouveautes, popularite, difficulte });
   seanceDuJour = [...rangs].find(([, r]) => r === 0)?.[0] ?? "";
 }
 
@@ -492,6 +524,8 @@ function filtrer(): Seance[] {
   const res = seances.filter((s) => correspond(s));
   const cmp: Record<Etat["tri"], (a: Seance, b: Seance) => number> = {
     recommandees: (a, b) => (rangs.get(a.id) ?? Infinity) - (rangs.get(b.id) ?? Infinity) || a.numero - b.numero,
+    // à égalité de vues (et pour les séances jamais vues), l'ordre « Recommandées »
+    populaires: (a, b) => (popularite[b.id] ?? 0) - (popularite[a.id] ?? 0) || cmp.recommandees(a, b),
     distance: (a, b) => a.distance - b.distance || a.numero - b.numero,
     "distance-desc": (a, b) => b.distance - a.distance || a.numero - b.numero,
     niveau: (a, b) => difficulte(a) - difficulte(b) || a.distance - b.distance,
@@ -637,8 +671,10 @@ function rendreSquelette() {
           en plus. Les autres viennent d'Instagram et de sites de natation, avec le lien vers chaque source.
           Les objectifs, la nage principale, le matériel et la durée sont calculés automatiquement : ce sont des repères,
           qui peuvent se tromper. La durée suppose une allure moyenne pour le niveau, récupérations écrites comprises.
-          « Recommandées » mêle chaque jour des séances variées (objectifs, niveaux, distances, nages) ; celles déjà
-          ouvertes sur cet appareil passent derrière. Rien n'est envoyé : ces séances restent sur l'appareil.
+          « Recommandées » mêle chaque jour des séances variées (objectifs, niveaux, distances, nages), un peu plus souvent
+          les plus vues ; celles déjà ouvertes sur cet appareil passent derrière (cette liste reste sur l'appareil). Pour
+          « Les plus vues », le site compte combien de fois chaque séance est ouverte : un simple compteur par séance, sans
+          cookie ni adresse IP, rien qui dise qui l'a ouverte.
         </p>
       </div>
     </main>
@@ -1201,6 +1237,7 @@ function route() {
     fermerPop(false);
     rendreDetail(s, (m![2] as Version | undefined) ?? "originale");
     noterVue(s.id);
+    compterVue(s.id);
     document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
     // fiche ouverte depuis la liste : la fermer reviendra en arrière dans l'historique,
     // pour que « Retour » ne la rouvre pas
@@ -1636,6 +1673,13 @@ async function demarrer() {
         return {};
       }
     });
+  // la popularité des séances (compteur anonyme), en parallèle elle aussi ; sans réseau, « Recommandées » s'en passe
+  const chargementVues = fetch("/api/vues")
+    .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : {}))
+    .then((d: unknown) =>
+      Object.fromEntries(Object.entries(d && typeof d === "object" ? d : {}).filter(([, v]) => typeof v === "number" && v > 0)),
+    )
+    .catch(() => ({}));
   // Les versions courtes ne servent qu'à la fiche : on les charge en parallèle, sans retarder la liste.
   const chargementVersions = fetch(`${import.meta.env.BASE_URL}data/versions.json`)
     .then((r) => (r.ok ? r.json() : {}))
@@ -1678,6 +1722,7 @@ async function demarrer() {
       }
     }
     modifs = await chargementModifs;
+    popularite = await chargementVues;
   } catch {
     document.getElementById("liste")!.innerHTML = `<li class="empty">
         <p class="empty-title">Les séances n'ont pas pu être chargées.</p>
@@ -1701,6 +1746,7 @@ async function demarrer() {
     alerte.querySelector("button")!.addEventListener("click", () => location.reload());
     document.getElementById("hero-sub")!.after(alerte);
   }
+  proposerLesPlusVues();
   brancher();
   maj(false, true);
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");

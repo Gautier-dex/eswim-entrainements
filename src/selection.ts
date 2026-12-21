@@ -11,7 +11,8 @@ import type { Seance } from "./types";
  *      jour, et reste la même toute la journée (d'une page à l'autre, et pour tout le monde). S'y ajoutent :
  *      une séance complète (échauffement, corps, retour au calme) passe un peu devant, une « version courte »
  *      d'une autre séance et les distances extrêmes passent derrière, une séance qu'un entraîneur du club vient
- *      d'ajouter passe devant.
+ *      d'ajouter passe devant, et les plus vues de tout le monde (le compteur anonyme, functions/_lib/vues.ts)
+ *      passent un peu devant : un ingrédient, pas le classement, pour ne pas montrer toujours les mêmes.
  *   2. Sur cet appareil seulement (rien n'est envoyé) : les séances déjà ouvertes passent derrière, pour en
  *      découvrir d'autres ; après quelques séances ouvertes, celles du niveau et de la distance habituels
  *      passent un peu devant.
@@ -25,6 +26,8 @@ export interface Contexte {
   vues: string[];
   /** Les séances ajoutées récemment par un entraîneur. */
   nouveautes: Set<string>;
+  /** À peu près le nombre de vues de chaque séance ces dernières semaines, tous appareils confondus (vide sans réseau). */
+  popularite: Record<string, number>;
   /** Le niveau de la séance : 0 débutant, 1 intermédiaire, 2 confirmé. */
   difficulte: (s: Seance) => number;
 }
@@ -74,8 +77,12 @@ export function ordreRecommande(seances: Seance[], c: Contexte): Map<string, num
     profil = { difficulte: n.indexOf(Math.max(...n)), distance: distances[distances.length >> 1] };
   }
 
+  // La popularité compte en logarithme (100 vues ne pèsent pas dix fois plus que 10), et comme s'il y avait au moins
+  // 20 vues sur la plus vue : tant que le site a peu de visites, quelques vues ne suffisent pas à faire monter une séance.
+  const echelle = Math.log1p(Math.max(20, ...Object.values(c.popularite)));
   const note = (s: Seance) => {
     let n = 0.8 * hasard(`${c.jour}:${s.id}`);
+    n += (0.2 * Math.log1p(c.popularite[s.id] ?? 0)) / echelle;
     if (/version courte/i.test(s.titre)) n -= 0.6;
     if (s.blocs.length >= 3) n += 0.15;
     if (s.distance < 1500) n -= 0.1;

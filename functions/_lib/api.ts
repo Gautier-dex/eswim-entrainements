@@ -3,6 +3,8 @@
  * de développement (vite.config.ts) l'appelle aussi, avec une base SQLite locale.
  *
  *   GET    /api/modifs                    les séances modifiées ou ajoutées (lu par tout le monde)
+ *   GET    /api/vues                      la popularité de chaque séance (lu par tout le monde)
+ *   POST   /api/vues/<numéro>             compte une vue de la séance (anonyme, voir vues.ts)
  *   POST   /admin/api/connexion           { identifiant, motDePasse } → cookie de session
  *   POST   /admin/api/deconnexion
  *   GET    /admin/api/moi                 le compte connecté
@@ -19,6 +21,7 @@
  *   DELETE /admin/api/comptes/<id>        (administrateur)
  */
 import { CLE, ecrire, effacer, json, lireTout, nouvelId, type Env } from "./modifs";
+import { compterVue, ID_VUE, lirePopularite } from "./vues";
 import {
   avecPhoto,
   bonMotDePasse,
@@ -53,6 +56,21 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
   if (url.pathname === "/api/modifs") {
     if (methode !== "GET") return json({ erreur: "Demande inconnue." }, 405);
     return json(db ? await lireTout(db) : {});
+  }
+  if (url.pathname === "/api/vues") {
+    if (methode !== "GET") return json({ erreur: "Demande inconnue." }, 405);
+    const r = json(db ? await lirePopularite(db) : {});
+    // la popularité bouge lentement : 5 minutes de cache suffisent
+    r.headers.set("cache-control", "public, max-age=300");
+    return r;
+  }
+  const vue = /^\/api\/vues\/([^/]+)$/.exec(url.pathname);
+  if (vue) {
+    if (methode !== "POST") return json({ erreur: "Demande inconnue." }, 405);
+    const origine = request.headers.get("origin");
+    if (origine && origine !== url.origin) return json({ erreur: "Origine refusée." }, 403);
+    if (!ID_VUE.test(vue[1]) || (db && !(await compterVue(db, vue[1])))) return json({ erreur: "Séance inconnue." }, 404);
+    return new Response(null, { status: 204 });
   }
   if (!url.pathname.startsWith("/admin/api/")) return json({ erreur: "Demande inconnue." }, 404);
   if (!db) return json({ erreur: "L'espace entraîneurs n'est pas encore configuré (base D1 « DB » manquante)." }, 503);

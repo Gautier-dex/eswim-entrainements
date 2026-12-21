@@ -18,7 +18,7 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 ## Operating Context
 
 - Consultation sans compte ni connexion : on ouvre le lien et on lit.
-- Espace entraîneurs à `/admin/`, avec un compte par entraîneur (identifiant et mot de passe créés par l'administrateur) : chaque entraîneur peut modifier une séance ou une de ses versions courtes, et en ajouter. Distances, volumes des blocs et % des nages se recalculent tout seuls. Les modifications sont dans une base Cloudflare D1, par-dessus les fichiers JSON (qui ne changent pas).
+- Espace entraîneurs à `/admin/`, avec un compte par entraîneur (identifiant et mot de passe créés par l'administrateur) : chaque entraîneur peut modifier une séance ou une de ses versions courtes, et en ajouter. Distances, volumes des blocs et % des nages se recalculent tout seuls. Les modifications sont dans une base Cloudflare D1, par-dessus les fichiers JSON (qui ne changent pas). Elles se voient tout de suite chez quiconque ouvre ou recharge le site ; une page déjà ouverte les redemande quand elle redevient visible (téléphone rallumé, retour sur l'onglet), au plus une fois toutes les 30 s, et se met à jour sans se recharger, en gardant filtres, tri et position (pas pendant une saisie dans l'éditeur ; le mode bassin reste tel quel jusqu'à ce qu'on le quitte). Ce n'est pas du temps réel : une page qu'on regarde ne change pas sous les yeux.
 - Hébergement : Cloudflare Pages, offre gratuite.
 
 ## Capabilities and Constraints

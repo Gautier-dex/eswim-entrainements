@@ -12292,7 +12292,8 @@
      },
      {
       "niveau": 2,
-      "texte": "dos souple : 0, 50, 100, 150 puis 200 selon le tour"
+      "texte": "dos souple : 0, 50, 100, 150 puis 200 selon le tour",
+      "metres": 100
      }
     ]
    },
@@ -12408,7 +12409,8 @@
      },
      {
       "niveau": 1,
-      "texte": "puis redescendre de 175 à 25"
+      "texte": "puis redescendre de 175 à 25",
+      "metres": 700
      }
     ]
    },

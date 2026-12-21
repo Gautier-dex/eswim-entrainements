@@ -122,6 +122,10 @@ button { -webkit-tap-highlight-color: transparent; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 svg { flex: none; }
+/* icônes des catégories (src/icones.ts) : la forme pleine sous le trait, à peine teintée */
+.ic-fond { opacity: 0.16; }
+.cat[aria-pressed="true"] .ic-fond { opacity: 0.24; }
+.cat svg { width: 1.75rem; height: 1.75rem; }
 [hidden] { display: none !important; }
 
 /* Pastilles de couleur : nages et familles de blocs */

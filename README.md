@@ -115,3 +115,7 @@ mêmes fichiers se téléchargent normalement hors du navigateur, ou depuis un a
 
 Une exception pour le seul site suffit : inutile de désactiver toute la protection web. Pour
 confirmer la cause, on peut ouvrir le site sur un téléphone en 4G : il y fonctionne normalement.
+
+## Crédits
+
+Icônes des catégories : [Hugeicons](https://hugeicons.com) (licence MIT), sauf « Départs, virages » et « Seuil », dessinées pour le club (`src/icones.ts`).

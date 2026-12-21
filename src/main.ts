@@ -8,6 +8,10 @@ import {
 import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
 import { api, brancherCompte, htmlFenetres } from "./compte";
 import { monterPiscine } from "./pool";
+import {
+  ICONE_AFFUTAGE, ICONE_ALLURE, ICONE_DEPARTS, ICONE_ENDURANCE, ICONE_JAMBES, ICONE_RECUPERATION,
+  ICONE_SEUIL, ICONE_TECHNIQUE, ICONE_TOUTES, ICONE_VITESSE,
+} from "./icones";
 import { ambianceActuelle, suivreAmbiance } from "./ambiance";
 
 // ---------- Icônes (SVG dessinés, un seul trait) ----------
@@ -36,16 +40,16 @@ const LOGO = `<img class="logo-mark" src="${import.meta.env.BASE_URL}logo-eswim.
 
 /** Barre de catégories : on choisit d'abord ce qu'on veut travailler. */
 const CATEGORIES: { val: string; label: string; icone: string }[] = [
-  { val: "", label: "Toutes", icone: svg(`<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>`, 24) },
-  { val: "Endurance", label: "Endurance", icone: svg(`<path d="M3 8.5c3-3 6 3 9 0s6-3 9 0M3 15.5c3-3 6 3 9 0s6-3 9 0"/>`, 24) },
-  { val: "Vitesse / sprint", label: "Vitesse", icone: svg(`<path d="M13 3L5.5 13.5H11L10 21l7.5-10.5H12z"/>`, 24) },
-  { val: "Technique", label: "Technique", icone: svg(`<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/>`, 24) },
-  { val: "Jambes", label: "Jambes", icone: svg(`<path d="M10 3h4v7l4.5 8.5a1.5 1.5 0 0 1-1.6 2.1L12 19.5l-4.9 1.1a1.5 1.5 0 0 1-1.6-2.1L10 10z"/>`, 24) },
-  { val: "Départs, virages, coulées", label: "Départs, virages", icone: svg(`<path d="M4 6.5h10a5.5 5.5 0 0 1 0 11H8"/><path d="M11 14.5l-3 3 3 3"/>`, 24) },
-  { val: "Allure course", label: "Allure course", icone: svg(`<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10M10 3h4M18 7l1.5-1.5"/>`, 24) },
-  { val: "Seuil / lactique", label: "Seuil", icone: svg(`<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.8 1.2 2.8 2.5 3 0-3-.5-5.5 0-8z"/>`, 24) },
-  { val: "Affûtage", label: "Affûtage", icone: svg(`<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 13v4M8.5 20h7M10 17h4"/>`, 24) },
-  { val: "Récupération", label: "Récupération", icone: svg(`<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l7-7"/>`, 24) },
+  { val: "", label: "Toutes", icone: ICONE_TOUTES },
+  { val: "Endurance", label: "Endurance", icone: ICONE_ENDURANCE },
+  { val: "Vitesse / sprint", label: "Vitesse", icone: ICONE_VITESSE },
+  { val: "Technique", label: "Technique", icone: ICONE_TECHNIQUE },
+  { val: "Jambes", label: "Jambes", icone: ICONE_JAMBES },
+  { val: "Départs, virages, coulées", label: "Départs, virages", icone: ICONE_DEPARTS },
+  { val: "Allure course", label: "Allure course", icone: ICONE_ALLURE },
+  { val: "Seuil / lactique", label: "Seuil", icone: ICONE_SEUIL },
+  { val: "Affûtage", label: "Affûtage", icone: ICONE_AFFUTAGE },
+  { val: "Récupération", label: "Récupération", icone: ICONE_RECUPERATION },
 ];
 
 /** Tranches de distance : celles du club font surtout 3 000 à 4 500 m, celles d'Internet souvent moins de 3 000 m. */

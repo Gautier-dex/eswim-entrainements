@@ -2,6 +2,8 @@
 // Le visiteur ne choisit pas. Pour vérifier l'un ou l'autre à toute heure : ?ambiance=nuit ou ?ambiance=jour.
 // La même règle est posée dans index.html, avant l'affichage, pour éviter un flash de jour la nuit.
 
+import { ADRESSE } from "./adresse";
+
 export const DEBUT_NUIT = 18;
 export const FIN_NUIT = 7;
 
@@ -9,7 +11,7 @@ export type Ambiance = "jour" | "nuit";
 
 // lu une seule fois : les filtres réécrivent ensuite l'adresse de la page
 const FORCEE: Ambiance | null = (() => {
-  const v = new URLSearchParams(location.search).get("ambiance");
+  const v = ADRESSE.get("ambiance");
   return v === "nuit" || v === "jour" ? v : null;
 })();
 

@@ -2,8 +2,10 @@
 // un plot de départ numéroté au bout de chaque ligne, et le matériel laissé au bord par les nageurs
 // (gourdes, planches, pull-buoys, palmes, plaquettes).
 // Tout est peint une fois dans un calque de jour et un calque de nuit, refaits seulement quand la fenêtre change de taille.
+// Le décor de la saison (decor.ts) s'y ajoute : au sol, par-dessus le matériel, et ses lumières la nuit.
 
 import type { Geometrie } from "./swimmers";
+import type { Decor } from "./decor";
 
 // Mesures réelles, en mètres : une ligne d'eau fait 2,5 m. Le petit matériel est un peu grossi pour rester lisible.
 const LIGNE = 2.5;
@@ -86,6 +88,8 @@ const TAILLES: Record<Sorte, [number, number]> = {
 };
 
 export class Plages {
+  /** Le décor de la saison, posé par le bassin avant « preparer ». */
+  decor: Decor | null = null;
   private jour = document.createElement("canvas");
   private nuit = document.createElement("canvas");
   private kits = new Map<string, Objet[]>();
@@ -120,7 +124,10 @@ export class Plages {
         c.rect(cote < 0 ? 0 : g.width - w, 0, w, g.height);
         c.clip();
         this.peindreCote(c, cote);
-        if (nuit) this.assombrir(c, cote);
+        if (nuit) {
+          this.assombrir(c, cote);
+          this.decor?.peindreLueurs(c, cote);
+        }
         c.restore();
       }
     }
@@ -191,13 +198,16 @@ export class Plages {
     c.fillStyle = "rgba(6, 48, 73, 0.28)";
     c.fillRect(cote < 0 ? e - 1 : e - 0.5, 0, 1.5, g.height);
 
-    // un plot au bout de chaque ligne, et le matériel à côté
+    this.decor?.peindreSol(c, cote);
+
+    // un plot au bout de chaque ligne, et le matériel à côté (sauf là où un objet du décor a pris sa place)
     for (let k = 0; k < g.lanes; k++) {
       const yc = yLigne(g, k);
       if (yc < -g.laneH || yc > g.height + g.laneH) continue;
-      for (const o of this.kit(cote, k)) this.objet(c, cote, yc, o);
+      if (!this.decor?.occupe(cote, k)) for (const o of this.kit(cote, k)) this.objet(c, cote, yc, o);
       this.plot(c, cote, yc, k);
     }
+    this.decor?.peindreObjets(c, cote);
   }
 
   /** La nuit : la plage n'est plus éclairée que par la lueur de l'eau, près du bord. */

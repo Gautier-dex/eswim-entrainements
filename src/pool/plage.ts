@@ -11,7 +11,7 @@ import type { Decor } from "./decor";
 const LIGNE = 2.5;
 export const GRILLE = 0.24; // grille de débordement, le long de l'eau
 export const PLOT_L = 0.52; // largeur du plot, le long du mur
-const PLOT_P = 0.74; // profondeur du plot
+export const PLOT_P = 0.74; // profondeur du plot
 export const PLOT_AVANCE = 0.04; // le plot dépasse un peu au-dessus de l'eau
 export const ZONE = 1.15; // le matériel est posé entre la grille et cette distance de l'eau ; derrière, l'allée
 const GROSSI = 1.3; // le matériel est dessiné un peu plus grand que nature

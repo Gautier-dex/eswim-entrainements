@@ -2,6 +2,9 @@
 //
 //   - Les vedettes, toutes les 3 à 5 minutes : un champion olympique qui fait quelques longueurs (parfois avec son
 //     entraîneur au bord), une finale entre trois champions, ou un entraîneur seul qui s'en prend aux nageurs du club.
+//   - Les créneaux (creneaux.ts) : une ligne d'eau réservée à un groupe et à son coach. Le plus souvent l'entraînement
+//     d'ESWIM ; parfois l'école de natation, l'aquagym, un club invité, ou un relais. Une fois sur deux, il y en a un
+//     déjà lancé quand on ouvre la page.
 //   - Les surprises, entre deux : le visiteur de la saison (passages.ts), une tortue ou une raie au fond (poissons.ts).
 //
 // Une première vedette passe peu après l'ouverture de la page, pour que même une visite courte voie quelque chose.
@@ -9,13 +12,14 @@
 // et on fait parler les entraîneurs. Rien ne tourne avec l'horloge : tout s'arrête quand le fond est figé.
 
 import { CHAMPIONS, Etiquette, etincelle, type Champion } from "./champions";
+import { CRENEAUX, placerCreneau, type Creneau, type HoteCreneau, type SorteCreneau } from "./creneaux";
 import { Entraineur, type IdEntraineur } from "./entraineurs";
 import { PASSAGES, Passage, type SortePassage } from "./passages";
 import { PHRASES, type Moment, type Phrase } from "./phrases";
 import { xEau, yLigne, type Cote } from "./plage";
 import type { Poissons } from "./poissons";
 import type { Saison } from "./saison";
-import { TAU, clamp, clamp01, lisse, pick, rand, type Corps, type Scene } from "./scene";
+import { TAU, clamp, clamp01, lisse, pick, rand, type Corps } from "./scene";
 import type { Course, Nageur } from "./swimmers";
 
 export interface OptionsEvenements {
@@ -28,13 +32,10 @@ export interface OptionsEvenements {
 }
 
 /** Ce que le bassin prête au chef d'orchestre. */
-export interface Hote {
-  scene(): Scene;
-  nageurs(): readonly Nageur[];
+export interface Hote extends HoteCreneau {
   inviter(c: Champion, lane: number, cote: Cote, course: Course | null): Nageur;
   placesLibres(cote: Cote): { lane: number; monde: number }[];
   gerbe(x: number, y: number, n: number, force: number): void;
-  couvert(cote: Cote, y: number): boolean; // un parasol, un palmier… cacherait quelqu'un debout ici
   poissons: Poissons;
 }
 
@@ -73,6 +74,8 @@ interface Paillette {
   r: number;
 }
 
+const estCreneau = (nom: string | null): nom is SorteCreneau => (CRENEAUX as readonly (string | null)[]).includes(nom);
+
 const BULLE_MIN = 105, BULLE_MAX = 250; // px, largeur de la bulle d'un entraîneur
 const RANGS = ["#ffd23f", "#dfe7ec", "#e09a5b"]; // or, argent, bronze
 
@@ -88,6 +91,11 @@ export class Evenements {
   private recents: string[] = []; // ceux qu'on vient de voir, pour varier
   private premier: string | null = null;
   private dernier: string | null = null; // la vedette en cours
+  private creneau: Creneau | null = null;
+  private attenteCreneau = 50; // s avant la prochaine ligne réservée
+  private voulu: SorteCreneau | null = null; // celui qu'on attend
+  private essais = 0; // combien de fois on l'a demandé en vain
+  private ouverture = false; // la page vient de s'ouvrir : l'entraînement est peut-être déjà lancé
 
   constructor(private saison: Saison, private h: Hote) {}
 
@@ -95,6 +103,12 @@ export class Evenements {
     this.options = options;
     if (!options) return;
     this.premier = options.premier ?? null;
+    if (estCreneau(this.premier)) {
+      this.voulu = this.premier;
+      this.premier = null;
+    }
+    this.ouverture = !this.premier && !this.voulu && !options.souvent && Math.random() < 0.5;
+    this.attenteCreneau = this.voulu ? 1 : options.souvent ? 5 : rand(35, 65);
     this.vedette = this.premier ? 1 : options.souvent ? 2 : rand(12, 25);
     this.surprise = options.souvent ? 14 : rand(55, 90);
   }
@@ -108,6 +122,11 @@ export class Evenements {
         this.premier = this.dernier;
         this.vedette = 2;
       }
+      if (this.creneau) {
+        this.voulu = this.creneau.sorte;
+        this.attenteCreneau = 1.5;
+      }
+      this.creneau = null;
       this.visites = [];
       this.coachs = [];
       this.passage = null;
@@ -117,6 +136,7 @@ export class Evenements {
     for (const v of this.visites) v.etiquette.adapter(s);
     for (const c of this.coachs) c.e.adapter(s);
     this.passage?.adapter(s);
+    this.creneau?.adapter(s);
   }
 
   // ---------- Qui vient ----------
@@ -129,6 +149,7 @@ export class Evenements {
   }
 
   private essayer(nom: string): boolean {
+    if (estCreneau(nom)) return this.ouvrirCreneau(nom, false);
     if (nom === "champion") return this.inviterChampion(this.tirerChampion());
     if (nom === "finale") return this.finale();
     if (nom === "lucas" || nom === "bowman" || nom === "eswim") return this.inviterEntraineur(nom, null, null, 5);
@@ -145,6 +166,28 @@ export class Evenements {
 
   private occupe() {
     return this.visites.length > 0 || this.coachs.length > 0;
+  }
+
+  /** Une ligne est réservée, du côté du bassin où il ne se passe rien d'autre. */
+  private ouvrirCreneau(sorte: SorteCreneau, vite: boolean): boolean {
+    if (this.creneau) return false;
+    const cotes = ([-1, 1] as Cote[]).filter((c) => !this.coachs.some((x) => x.e.cote === c) && !this.visites.some((v) => v.n.cote === c));
+    const c = placerCreneau(sorte, this.h, { voit: (x, y) => this.voit(x, y), lisible: (cote, y) => this.lisible(cote, y) }, cotes, vite, this.recents);
+    if (!c) return false;
+    this.creneau = c;
+    for (const e of c.equipes) if (e.club.id !== "eswim") this.recents.push(e.club.id);
+    return true;
+  }
+
+  private tirerCreneau(): SorteCreneau {
+    const r = Math.random();
+    return r < 0.5 ? "club" : r < 0.64 ? "ecole" : r < 0.78 ? "aquagym" : r < 0.88 ? "invites" : "relais";
+  }
+
+  /** Les vedettes vont de l'autre côté du bassin quand une ligne est réservée. */
+  private tirerCote(): Cote {
+    if (this.creneau) return -this.creneau.cote as Cote;
+    return Math.random() < 0.5 ? -1 : 1;
   }
 
   private lancerVedette() {
@@ -214,7 +257,7 @@ export class Evenements {
   }
 
   private inviterChampion(c: Champion): boolean {
-    const cote: Cote = Math.random() < 0.5 ? -1 : 1;
+    const cote = this.tirerCote();
     const lignes = this.lignesVisibles(cote);
     if (!lignes.length) return false;
     // parmi les meilleures ; sur un téléphone, où l'on ne voit l'eau que par endroits, les deux premières
@@ -227,7 +270,7 @@ export class Evenements {
 
   /** Trois champions de la même nage dans trois lignes voisines : ils partent ensemble, et l'on classe à l'arrivée. */
   private finale(): boolean {
-    const cote: Cote = Math.random() < 0.5 ? -1 : 1;
+    const cote = this.tirerCote();
     const libres = new Set(this.lignesVisibles(cote));
     const departs = [...libres].filter((k) => libres.has(k + 1) && libres.has(k + 2));
     if (!departs.length) return false;
@@ -251,9 +294,9 @@ export class Evenements {
   }
 
   private inviterEntraineur(id: IdEntraineur, suit: Visite | null, cote: Cote | null, phrases: number): boolean {
-    if (this.coachs.some((c) => c.e.id === id)) return false;
+    if (this.coachs.some((c) => c.e.id === id) || (id === "eswim" && this.creneau?.coach?.id === "eswim")) return false;
     const s = this.h.scene(), g = s.g;
-    const c: Cote = cote ?? (Math.random() < 0.5 ? -1 : 1);
+    const c = cote ?? this.tirerCote();
     const y = this.placeAuBord(c, suit ? yLigne(g, suit.n.lane) : rand(0.3, 0.7) * g.height);
     if (!this.lisible(c, y)) return false;
     const e = new Entraineur(id, s, c, y);
@@ -304,10 +347,33 @@ export class Evenements {
           this.vedette = !ok ? 3 : vite ? rand(8, 14) : rand(180, 300);
         }
       }
+      if (this.ouverture) {
+        this.ouverture = false;
+        this.ouvrirCreneau(Math.random() < 0.85 ? "club" : "invites", true);
+      }
+      if (!this.creneau) {
+        this.attenteCreneau -= dt;
+        if (this.attenteCreneau <= 0) {
+          // l'aquagym, l'école et le relais demandent de la place : sinon, ce sera l'entraînement
+          const sorte = this.voulu ?? this.tirerCreneau();
+          const insister = this.voulu && this.essais++ < 5; // il attend que la place se libère, mais pas toute la journée
+          const ok = this.ouvrirCreneau(sorte, false) || (!insister && this.ouvrirCreneau("club", false));
+          if (ok) {
+            this.voulu = null;
+            this.essais = 0;
+          }
+          this.attenteCreneau = !ok ? 4 : vite ? rand(8, 14) : rand(100, 190); // compté une fois la ligne rendue
+        }
+      }
       if (!this.passage) {
         this.surprise -= dt;
         if (this.surprise <= 0) this.surprise = !this.lancerSurprise() ? 5 : vite ? rand(16, 24) : rand(110, 200);
       }
+    }
+
+    if (this.creneau) {
+      this.creneau.update(dt);
+      if (this.creneau.fini) this.creneau = null;
     }
 
     for (const v of this.visites) this.majVisite(v, dt);
@@ -492,6 +558,7 @@ export class Evenements {
   /** Sur la plage, avant le voile de nuit. */
   dessinerPlage(ctx: CanvasRenderingContext2D, t: number) {
     this.passage?.dessinerPlage(ctx, t);
+    this.creneau?.dessinerPlage(ctx);
     for (const c of this.coachs) c.e.dessiner(ctx);
   }
 
@@ -511,6 +578,7 @@ export class Evenements {
       ctx.globalAlpha = 1;
     }
     this.passage?.dessinerAir(ctx, t, nuit);
+    this.creneau?.dessinerAir(ctx, nuit);
     for (const v of this.visites) {
       if (v.alpha <= 0) continue;
       v.etiquette.dessiner(ctx, v.x, v.y, v.alpha, nuit, t);

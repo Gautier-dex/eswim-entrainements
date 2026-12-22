@@ -78,7 +78,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     return true;
   };
   // Des champions, des entraîneurs et des surprises passent de temps en temps (evenements.ts).
-  // ?evenement=marchand (ou champion, finale, lucas, bowman, traineau, tortue…) en lance un tout de suite ;
+  // ?evenement=marchand (ou champion, finale, lucas, bowman, club, ecole, aquagym, relais, tortue…) en lance un tout de suite ;
   // ?evenements les fait se succéder sans attendre.
   let premier = adresse.get("evenement");
   const reglerVisites = () => {

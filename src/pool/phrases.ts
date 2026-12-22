@@ -65,4 +65,111 @@ export const PHRASES: Record<IdEntraineur, Phrase[]> = {
     { texte: "Qui a encore pris mes plaquettes ?", ton: "parle", pour: "club" },
     { texte: "On ne court pas au bord du bassin !", ton: "crie", pour: "club" },
   ],
+  // la prof d'aquagym ne vient que pour son cours (REPLIQUES, plus bas)
+  gym: [],
+};
+
+/** Ce qu'on entend autour d'une ligne réservée (creneaux.ts). En tête : ! pour crier. */
+export interface Repliques {
+  libere: string[]; // la ligne se vide
+  entree: string[]; // le groupe se met à l'eau
+  nage: string[]; // pendant une série
+  repos: string[]; // au mur, quand la série n'a pas d'annonce à elle
+  appel: string; // à la fin, le coach demande…
+  cri: string; // … et tout le groupe répond
+  fin: string[];
+}
+
+export const REPLIQUES: Record<"eswim" | "requins" | "aquagym" | "canards" | "flamants" | "manchots" | "grenouilles", Repliques> = {
+  eswim: {
+    libere: ["Cette ligne est réservée ESWIM, merci !", "On libère la ligne, s'il vous plaît !", "Pardon, c'est notre créneau !"],
+    entree: ["!Allez, tout le monde à l'eau !", "Un par un, et on laisse trois secondes.", "!Le dernier à l'eau range les planches !"],
+    nage: [
+      "!Allez ESWIM !",
+      "!On reste groupés !",
+      "!On pousse fort au mur !",
+      "!Allonge, allonge !",
+      "!Les coudes hauts !",
+      "!On ne double pas, on s'encourage !",
+      "Joli train. On garde l'écart.",
+      "On respire tous les trois temps.",
+      "Là, c'est propre. Là, ça me plaît.",
+      "!Les pieds ! J'entends pas les pieds !",
+      "Qui a dit « c'est la dernière » ?",
+    ],
+    repos: ["On souffle. Dix secondes, pas plus."],
+    appel: "!C'est qui, les requins ?",
+    cri: "C'EST NOUS !",
+    fin: ["Belle séance. On range le matériel !", "Merci tout le monde, à la prochaine !", "Bien travaillé. Et on s'étire !"],
+  },
+  requins: {
+    libere: ["Attention, les petits requins arrivent !", "La ligne est pour l'école de natation, merci !"],
+    entree: ["!Qui fait la plus grosse bombe ?", "On marche au bord, on ne court pas !", "!Et plouf ! Au suivant !"],
+    nage: [
+      "!On bat des pieds, comme un petit moteur !",
+      "!On fait mousser l'eau !",
+      "!Les bras bien tendus sur la planche !",
+      "Super, tu vas jusqu'au bout !",
+      "!On souffle dans l'eau, ça fait des bulles !",
+      "Et on ne mange pas la planche…",
+    ],
+    repos: ["On met la tête sous l'eau. Trois, deux, un…"],
+    appel: "!On crie comme un requin !",
+    cri: "GRRRAOU !",
+    fin: ["Bravo les petits requins ! Au goûter !", "Vous avez tous été champions. Tous !"],
+  },
+  aquagym: {
+    libere: ["Le cours d'aquagym va commencer !", "!Poussez-vous un peu, on va danser !"],
+    entree: ["!Allez, on se jette à l'eau !", "Elle est bonne, promis !", "On se place, face à moi !"],
+    nage: ["Encore huit ! J'ai dit huit ? Seize !", "!Je veux voir des sourires !", "On respire, on respire !", "!Magnifique, les bonnets à fleurs !"],
+    repos: ["On relâche les épaules."],
+    appel: "!Et on s'applaudit !",
+    cri: "BRAVO !",
+    fin: ["Bravo tout le monde ! À la semaine prochaine !", "Demain, vous sentirez des muscles inconnus."],
+  },
+  canards: {
+    libere: ["Ligne réservée aux Canards, merci !"],
+    entree: ["!Tout le monde à la mare !"],
+    nage: ["!On cancane moins, on nage plus !", "!En file, comme derrière maman !", "Ça glisse tout seul, sur ces plumes.", "!On garde l'écart !"],
+    repos: ["On se secoue les plumes."],
+    appel: "!Et les Canards font…",
+    cri: "COIN COIN !",
+    fin: ["Merci de l'accueil, ESWIM !"],
+  },
+  flamants: {
+    libere: ["Ligne réservée aux Flamants, merci !"],
+    entree: ["!On y va, avec élégance !"],
+    nage: ["!Les deux jambes, on n'est pas à l'arrêt !", "!Le cou long, le dos plat !", "Quelle allure. Quelle couleur.", "!On garde l'écart !"],
+    repos: ["On se repose. Sur deux pattes, cette fois."],
+    appel: "!Qui a la classe ?",
+    cri: "LES FLAMANTS !",
+    fin: ["Merci de l'accueil, ESWIM !"],
+  },
+  manchots: {
+    libere: ["Ligne réservée aux Manchots, merci !"],
+    entree: ["!Allez, on quitte la banquise !"],
+    nage: ["Un peu chaude, cette eau, non ?", "!Serrez-vous, comme à la maison !", "!On glisse, on glisse !", "!On garde l'écart !"],
+    repos: ["On se réchauffe. Enfin, on se refroidit."],
+    appel: "!Il fait froid ?",
+    cri: "MÊME PAS !",
+    fin: ["Merci de l'accueil, ESWIM !"],
+  },
+  grenouilles: {
+    libere: ["Ligne réservée aux Grenouilles, merci !"],
+    entree: ["!Tout le monde saute du nénuphar !"],
+    nage: ["!Poussez avec les cuisses !", "!Plus loin à chaque coup de jambes !", "La brasse, c'est de famille.", "!On garde l'écart !"],
+    repos: ["On coasse à voix basse, on est invités."],
+    appel: "!Et les Grenouilles font…",
+    cri: "CÔA CÔA !",
+    fin: ["Merci de l'accueil, ESWIM !"],
+  },
+};
+
+/** Le relais entre ESWIM et un club invité. */
+export const RELAIS = {
+  avant: ["Quatre fois 50. Et on s'encourage !", "Relais ! On ne vole pas le départ !"],
+  marques: "À vos marques…",
+  pendant: ["!Allez ESWIM ! Allez !", "!Il revient, il revient !", "!Fort jusqu'au mur !", "!Prépare-toi, le suivant !", "!On ne lâche rien !"],
+  gagne: ["!Victoire ! Quel relais !", "!On a gagné ! Tous au chocolat chaud !"],
+  perdu: ["Bien joué à eux. La revanche jeudi !", "D'accord. Bravo. Mais on veut la revanche."],
 };

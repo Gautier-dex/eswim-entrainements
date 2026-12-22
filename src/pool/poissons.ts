@@ -1,8 +1,8 @@
 // Les poissons qui vivent au fond de la piscine, vus du dessus et un peu de biais (on devine un flanc, un œil).
 //
-// Deux petits bancs au plus (poissons-clowns, chirurgiens, demoiselles ou barbiers) longent les murs, là où l'eau se
-// voit de chaque côté du catalogue, et changent parfois de côté. Deux solitaires se promènent : un poisson rouge égaré
-// ou un poisson-papillon, et un poisson-globe qui se gonfle quand on lui passe trop près.
+// Très peu nombreux : un petit banc de trois (poissons-clowns, chirurgiens, demoiselles ou barbiers) longe un mur, là où
+// l'eau se voit à côté du catalogue, et change parfois de côté. Un solitaire se promène : un poisson rouge égaré, un
+// poisson-papillon, ou un poisson-globe qui se gonfle quand on lui passe trop près.
 // Quand un nageur passe au-dessus, le banc s'ouvre en éventail puis se reforme ; devant le requin, c'est la débandade.
 // De loin en loin (sur appel), une tortue de mer ou une raie léopard traverse le bassin au ras du fond.
 //
@@ -737,21 +737,11 @@ export class Poissons {
     this.bancs = [];
     this.globe = null;
     this.gonfle = this.vGonfle = this.boule = 0;
-    // Peu de poissons : c'est une piscine, pas un aquarium. Un petit banc et un solitaire de chaque côté
-    // (sur téléphone, un seul banc et un solitaire), jamais les mêmes d'une visite à l'autre.
-    const petit = g.width < 700;
-    const premier = pick(["clown", "chirurgien", "demoiselle", "barbier"] as const);
-    const second = pick((["clown", "chirurgien", "demoiselle", "barbier"] as const).filter((x) => x !== premier));
-    const seul = pick(["rouge", "papillon"] as const);
-    let cote: -1 | 1 = pick([-1, 1] as const);
-    for (const sorte of petit ? [premier] : [premier, second]) {
-      this.ajouterBanc(sorte, petit ? 3 : 4 + Math.floor(rand(0, 2)), cote);
-      cote = cote === 1 ? -1 : 1;
-    }
-    for (const sorte of petit ? [pick(["globe", seul] as const)] : (["globe", seul] as const)) {
-      this.ajouterBanc(sorte, 1, cote);
-      cote = cote === 1 ? -1 : 1;
-    }
+    // Très peu de poissons : c'est une piscine, pas un aquarium. Un banc de trois d'un côté et un solitaire de l'autre ;
+    // sur téléphone, un solitaire seulement. Jamais les mêmes d'une visite à l'autre.
+    const cote = pick([-1, 1] as const);
+    this.ajouterBanc(pick(["globe", "rouge", "papillon"] as const), 1, cote);
+    if (g.width >= 700) this.ajouterBanc(pick(["clown", "chirurgien", "demoiselle", "barbier"] as const), 3, cote === 1 ? -1 : 1);
   }
 
   private ajouterBanc(sorte: Sorte, n: number, cote: -1 | 1) {

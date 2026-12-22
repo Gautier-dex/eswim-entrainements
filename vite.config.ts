@@ -1,4 +1,4 @@
-import { defineConfig, runnerImport, type Connect, type Plugin } from "vite";
+import { defineConfig, minify, runnerImport, type Connect, type Plugin } from "vite";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -99,7 +99,7 @@ function horsLigne(): Plugin {
       for (const nom of readdirSync(dossierPublic, { recursive: true, encoding: "utf8" }).sort()) {
         const chemin = resolve(dossierPublic, nom);
         const url = nom.replaceAll("\\", "/");
-        if (statSync(chemin).isDirectory() || /(^|\/)[._]/.test(url) || url === "sw.js") continue;
+        if (statSync(chemin).isDirectory() || /(^|\/)[._]/.test(url) || url === "sw.js" || url === "404.html") continue;
         garder(url, readFileSync(chemin));
       }
       const modele = readFileSync(resolve(__dirname, "src/sw.js"), "utf8");
@@ -114,8 +114,22 @@ function horsLigne(): Plugin {
   };
 }
 
+/** Au build, src/secours.js passe en tête des deux pages, sans ses commentaires : il recharge une page restée vide. */
+function secours(): Plugin {
+  return {
+    name: "secours",
+    apply: "build",
+    async transformIndexHtml(html) {
+      const { code } = await minify("secours.js", readFileSync(resolve(__dirname, "src/secours.js"), "utf8"));
+      const encodage = '<meta charset="UTF-8" />'; // il doit rester tout au début de la page
+      if (!html.includes(encodage)) throw new Error(`secours : ${encodage} est introuvable`);
+      return html.replace(encodage, () => `${encodage}\n    <script>${code.trim()}</script>`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [apiLocale(), horsLigne()],
+  plugins: [apiLocale(), horsLigne(), secours()],
   build: {
     rollupOptions: {
       // deux pages : le catalogue public, et le même catalogue en mode entraîneur

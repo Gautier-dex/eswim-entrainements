@@ -67,7 +67,7 @@
       "font:1.05rem/1.5 Lexend,system-ui,sans-serif;" + (nuit ? "background:#063049;color:#e4f2f7" : "background:#e4f2f7;color:#063049");
     boite.textContent = patience
       ? "Le site vient d'être mis à jour. Un instant, la page se recharge…"
-      : "La page n'a pas pu se charger. Vérifiez la connexion, puis réessayez.";
+      : "La page n'a pas pu se charger. Vérifie ta connexion, puis réessaie.";
     if (!patience) {
       var b = document.createElement("button");
       b.type = "button";

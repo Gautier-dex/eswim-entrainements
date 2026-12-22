@@ -1,6 +1,8 @@
 import { Water } from "./water";
 import { Bassin, type Geometrie } from "./swimmers";
 import { Cadence } from "./cadence";
+import { saisonActuelle } from "./saison";
+import { ADRESSE } from "../adresse";
 
 export interface Piscine {
   /** Passe la piscine de jour à nuit (ou l'inverse), en fondu de quelques secondes. */
@@ -51,14 +53,19 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
 
   const water = Water.create(eau);
   if (!water) hote.classList.add("pool-fallback");
-  const bassin = new Bassin(vie);
+  // le décor, la météo et les surprises changent avec la saison (?saison=ete pour voir une autre saison)
+  const saison = saisonActuelle();
+  hote.dataset.saison = saison;
+  water?.teinte(saison);
+  const bassin = new Bassin(vie, saison);
   if (import.meta.env.DEV) (window as unknown as { __bassin: Bassin }).__bassin = bassin;
 
   let fige = pauseRetenue();
 
   // Le requin d'ESWIM croque un nageur de temps en temps, là où l'eau se voit entre les cartes.
   // ?requin le fait venir tout de suite, puis souvent.
-  const souvent = new URLSearchParams(location.search).has("requin");
+  const adresse = ADRESSE;
+  const souvent = adresse.has("requin");
   const eauVisible = (x: number, y: number) => {
     if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) return false;
     for (const el of document.elementsFromPoint(x, y)) {
@@ -70,8 +77,16 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     }
     return true;
   };
-  const reglerRequin = () => bassin.requinPasse(fige ? null : { souvent, visible: eauVisible });
-  reglerRequin();
+  // Des champions, des entraîneurs et des surprises passent de temps en temps (evenements.ts).
+  // ?evenement=marchand (ou champion, finale, lucas, bowman, traineau, tortue…) en lance un tout de suite ;
+  // ?evenements les fait se succéder sans attendre.
+  let premier = adresse.get("evenement");
+  const reglerVisites = () => {
+    bassin.requinPasse(fige ? null : { souvent, visible: eauVisible });
+    bassin.evenementsPassent(fige ? null : { souvent: adresse.has("evenements"), visible: eauVisible, premier });
+    premier = null;
+  };
+  reglerVisites();
 
   let geo: Geometrie | null = null;
   let nuit = nuitDepart ? 1 : 0;
@@ -188,7 +203,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
       } catch {
         /* navigation privée : le choix ne vaut que pour cette visite */
       }
-      reglerRequin();
+      reglerVisites();
       if (fige) {
         // on garde l'image telle qu'elle est, sans saut
         cancelAnimationFrame(raf);

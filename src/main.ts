@@ -9,7 +9,7 @@ import {
 } from "./commun";
 import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
 import { api, brancherCompte, htmlFenetres } from "./compte";
-import { monterPiscine, type Piscine } from "./pool";
+import type { Piscine } from "./pool";
 import {
   ICONE_AFFUTAGE, ICONE_ALLURE, ICONE_DEPARTS, ICONE_ENDURANCE, ICONE_JAMBES, ICONE_RECUPERATION,
   ICONE_SEUIL, ICONE_TECHNIQUE, ICONE_TOUTES, ICONE_VITESSE,
@@ -1683,22 +1683,30 @@ async function demarrer() {
     const haut = panneau.getBoundingClientRect().top + window.scrollY;
     return haut - bas > 8 ? (bas + haut) / 2 : null;
   };
-  const p = monterPiscine(document.getElementById("piscine")!, ambianceActuelle() === "nuit", bandeClaire);
-  piscine = p;
-  suivreAmbiance((a) => p.definirNuit(a === "nuit"));
-  // le bouton en haut à gauche fige le fond (pour celles et ceux que le mouvement gêne) ; le choix est retenu
-  const boutonAnim = document.getElementById("anim-btn")!;
-  const majBoutonAnim = () => {
-    boutonAnim.setAttribute("aria-pressed", String(p.enPause));
-    const texte = p.enPause ? "Relancer l'animation du fond" : "Arrêter l'animation du fond";
-    boutonAnim.querySelector(".visually-hidden")!.textContent = texte;
-    boutonAnim.title = texte;
-  };
-  boutonAnim.addEventListener("click", () => {
-    p.definirPause(!p.enPause);
+  // Le fond animé est un fichier à part, presque aussi lourd que tout le reste du site : il arrive quand il arrive,
+  // sans retarder la liste. S'il manque (réseau coupé au mauvais moment), la page garde son fond uni.
+  import("./pool").then(({ monterPiscine }) => {
+    const p = monterPiscine(document.getElementById("piscine")!, ambianceActuelle() === "nuit", bandeClaire);
+    piscine = p;
+    majFond(); // une fiche plein écran a pu s'ouvrir entre-temps
+    suivreAmbiance((a) => p.definirNuit(a === "nuit"));
+    // le bouton en haut à gauche fige le fond (pour celles et ceux que le mouvement gêne) ; le choix est retenu
+    const boutonAnim = document.getElementById("anim-btn")!;
+    const majBoutonAnim = () => {
+      boutonAnim.setAttribute("aria-pressed", String(p.enPause));
+      const texte = p.enPause ? "Relancer l'animation du fond" : "Arrêter l'animation du fond";
+      boutonAnim.querySelector(".visually-hidden")!.textContent = texte;
+      boutonAnim.title = texte;
+    };
+    boutonAnim.addEventListener("click", () => {
+      p.definirPause(!p.enPause);
+      majBoutonAnim();
+    });
     majBoutonAnim();
+  }).catch(() => {
+    document.getElementById("piscine")!.classList.add("pool-fallback");
+    document.getElementById("anim-btn")!.style.visibility = "hidden"; // rien à arrêter
   });
-  majBoutonAnim();
   let incomplet = false;
   try {
     const [club, ...autres] = await chargementCatalogue;

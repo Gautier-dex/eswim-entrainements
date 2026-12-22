@@ -4,9 +4,10 @@ Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jo
 
 ## Le fond
 
-- La piscine est fixe derrière toute la page (`src/pool/`). Le fond du bassin carrelé, les lignes noires terminées par un T, les reflets de lumière et l'ondulation sont rendus en WebGL (`water.ts`). Les plages, les lignes d'eau, les nageurs, le requin et l'écume sont dessinés en canvas 2D (`plage.ts`, `swimmers.ts`, `requin.ts`).
+- La piscine est fixe derrière toute la page (`src/pool/`). Le fond du bassin carrelé, les lignes noires terminées par un T, les reflets de lumière et l'ondulation sont rendus en WebGL (`water.ts`). Les plages, les lignes d'eau, les nageurs, le requin et l'écume sont dessinés en canvas 2D (`plage.ts`, `swimmers.ts`, `requin.ts`), comme le décor de saison (`decor.ts`), les poissons (`poissons.ts`), les entraîneurs (`entraineurs.ts`) et les visiteurs (`passages.ts`).
 - Les lignes d'eau sont rouges sur les 5 m près des murs, et bleues et blanches au milieu.
-- Les nageurs font des longueurs dans les quatre nages : crawl, dos, brasse et papillon. Chacun garde sa nage 1 à 4 longueurs (au hasard), puis en change au mur pour une autre, tirée au hasard : pas de cycle. Ils nagent à droite de leur ligne, et un nageur plus rapide se cale derrière celui de devant au lieu de le traverser.
+- Les nageurs font des longueurs dans les quatre nages : crawl, dos, brasse et papillon. Chacun garde sa nage 1 à 4 longueurs (au hasard), puis en change au mur pour une autre, tirée au hasard : pas de cycle. Ils nagent à droite de leur ligne.
+- **Ils se doublent.** Chacun a sa forme, donc son allure. Quand un nageur en rattrape un plus lent, il se décale vers le milieu de la ligne, accélère un peu, passe à côté et se rabat une longueur de corps plus loin ; celui qu'il double se serre contre la ligne d'eau. Il ne se lance que s'il a la place : personne en face pendant tout le dépassement (y compris quelqu'un qui va virer au bout) et assez d'eau avant le mur ; sinon, il patiente dans les pieds de l'autre. Un champion n'attend pas : il double même si quelqu'un arrive en face, il y a tout juste la place à trois. Sur un grand écran, il y a jusqu'à trois nageurs par ligne pour que ça se double souvent.
 - En crawl et en dos, ils font une vraie culbute au mur : la tête plonge, le corps s'enroule, les jambes passent par-dessus, les pieds se posent au mur. Ils poussent sur le dos, puis se remettent sur le ventre pendant la coulée (les nageurs de dos restent sur le dos).
 - En brasse et en papillon, comme le veut le règlement, ils touchent le mur des deux mains en même temps, ramènent les genoux en pivotant sur le côté (un bras repasse par-dessus l'eau, l'autre par-dessous), puis poussent sur le côté et se remettent sur le ventre.
 - Chaque nageur est un petit squelette en 3D vu du dessus (tronc, tête, bras, jambes). Ce qui est sous l'eau prend la couleur de l'eau, ce qui en sort grossit un peu et projette une ombre plus loin sur le fond.
@@ -17,6 +18,34 @@ Le monde visuel d'ESWIM : une piscine de compétition vue de dessus, en plein jo
 - Ajouter `?requin` à l'adresse le fait venir au bout de quelques secondes, puis toutes les 15 à 20 s (pour le montrer ou le régler).
 - Sur un écran large, les plages sont entièrement visibles de chaque côté du catalogue ; sur un écran plus étroit, les cartes en cachent la plus grande partie.
 - Le fond tourne pour tous ; le bouton en haut à gauche le fige (et le requin ne vient plus), et ce choix est retenu. L'animation s'arrête aussi quand l'onglet est caché, en mode bassin, et sur téléphone quand une fiche ou la fenêtre Filtres couvre l'écran (rien à voir derrière, autant ménager la batterie).
+
+## Les visites et les surprises
+
+Le chef d'orchestre est `src/pool/evenements.ts`. Une seule vedette à la fois, et rien ne vient quand le fond est figé.
+
+- **Les vedettes**, une première 12 à 25 s après l'ouverture de la page (pour qu'une visite courte en voie une), puis toutes les 3 à 5 minutes :
+  - un **champion olympique** (`champions.ts`, seize fiches : Léon Marchand, Florent et Laure Manaudou, Summer McIntosh, Michael Phelps, Katie Ledecky…). Il arrive par l'allée, salue sur le plot, plonge, nage 2 à 6 longueurs environ deux fois plus vite que les autres, dans ses nages à lui (Marchand fait un 4 nages dans l'ordre), double tout le monde, puis sort et s'en va. On le reconnaît à son bonnet aux couleurs de son pays, à sa combinaison de course, à ses paillettes dorées, et surtout à son étiquette, comme à la télé : drapeau, nom, titres olympiques. L'étiquette se place toute seule là où l'eau se voit ;
+  - une **finale** : trois champions de la même nage dans trois lignes voisines, qui partent ensemble ; pastille d'or, d'argent ou de bronze à l'arrivée ;
+  - un **entraîneur** au bord (`entraineurs.ts`) : Philippe Lucas, qui engueule les nageurs du club, Bob Bowman, qui vient avec Marchand, Phelps ou McIntosh, ou l'entraîneur du club. Il suit un nageur des yeux et parle dans une bulle avec son portrait ; quand il crie, les nageurs près de lui accélèrent. Sa bulle se resserre selon la place entre le bord de l'écran et les cartes (sous 190 px, le portrait passe au-dessus du texte) ; sous 105 px, sur téléphone et tablette, il ne vient pas. Il ne s'arrête jamais sous un parasol ou une branche.
+- **Les surprises**, toutes les 2 à 3 minutes : le visiteur de la saison (`passages.ts`), ou une tortue ou une raie qui traverse au fond.
+- **Rien de faux sur de vraies personnes.** Les palmarès sont les titres olympiques vérifiés jusqu'à Paris 2024 ; un champion sans titre olympique (Lacourt, Grousset) porte un petit globe de champion du monde, jamais de médaille d'or. Dans `phrases.ts`, une phrase entre guillemets est une vraie citation, avec sa source en commentaire ; sans guillemets, c'est une réplique écrite pour le site.
+- Le requin ne croque jamais un champion.
+- **Léger d'abord.** Tout le fond est un fichier à part (`import("./pool")` dans `main.ts`), chargé sans retarder la liste ; le catalogue s'affiche sans l'attendre. Ce qui revient à chaque image est peint une fois pour toutes : les lignes d'eau en 24 bandes (une par moment de la houle), l'écume, les poissons, le décor. Au-delà de dix nageurs, chacun n'est repeint qu'une image sur deux. Repère : environ 4 ms de calcul par image sur un ordinateur portable, comme avant les visites.
+- **Les poissons** : quelques bancs (poissons-clowns, chirurgiens, demoiselles) et des solitaires nagent au fond, surtout près des murs où l'eau se voit. Ils s'écartent sous les nageurs, se reforment, et s'enfuient devant le requin ; le poisson-globe se gonfle quand on le frôle.
+- Pour montrer ou régler : `?evenement=marchand` (ou `champion`, `finale`, `lucas`, `bowman`, `eswim`, `tortue`, `traineau`…) en lance un dès l'ouverture ; `?evenements` les fait se succéder sans attendre.
+
+## Les saisons
+
+La saison suit la date de l'appareil (`src/pool/saison.ts`) ; `?saison=noel`, `hiver`, `printemps`, `ete`, `automne` ou `halloween` en montre une autre.
+
+- **Noël** (1er décembre – 6 janvier) : plages enneigées avec traces de pas, plots coiffés de neige, sapins, cadeaux, sucres d'orge, guirlande de plot en plot, et des nageurs en bonnet de Père Noël. Les flocons font un rond dans l'eau. La nuit, la guirlande scintille doucement et les projecteurs passent au rouge, au vert et au blanc chaud.
+- **Hiver** (7 janvier – fin février) : neige, givre au bord, bonshommes de neige, skis et luges ; des glaçons flottent, avec un manchot dessus ; eau plus froide.
+- **Printemps** (mars – mai) : cerisiers, tulipes, jonquilles, œufs de Pâques, papillons ; des pétales tombent et flottent.
+- **Été** (juin – août) : sable, parasols, palmiers, serviettes, bouées et ballons sur l'eau, mouettes ; grand soleil dans l'eau. La nuit, une guirlande de guinguette le long des plages.
+- **Automne** (septembre – novembre) : tas de feuilles, champignons, courges, parapluies, hérissons ; les feuilles tournoient, flottent, s'écartent devant les nageurs puis coulent ; un vol d'oies passe ; lumière dorée.
+- **Halloween** (15 octobre – 2 novembre) : citrouilles sculptées, chaudrons, toiles d'araignée, chauves-souris. La nuit, les citrouilles s'éclairent, des fantômes sortent et les projecteurs passent à l'orange et au violet.
+
+Le décor reste au bord (`decor.ts`, dessins dans `decor-dessins.ts`) et ses lumières restent plus faibles que le catalogue : c'est un fond. On passe sous ce qui est haut (parasols, palmiers, branches).
 
 ## La nuit
 

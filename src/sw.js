@@ -31,11 +31,25 @@ self.addEventListener("install", (event) => {
       const cache = await caches.open(CACHE);
       // Tout ou rien : une copie incomplète ne servirait à rien sans réseau (le navigateur réessaiera à la
       // prochaine visite). « no-cache » : on vérifie auprès du serveur, sans retélécharger ce qui n'a pas changé.
-      await cache.addAll(HORS_LIGNE.fichiers.map((f) => new Request(f, { cache: "no-cache" })));
+      await Promise.all(HORS_LIGNE.fichiers.map((f) => garder(cache, f)));
       await self.skipWaiting();
     })(),
   );
 });
+
+/**
+ * Pendant une mise en ligne, un fichier peut manquer encore, et une page HTML arriver à sa place. Gardée comme si c'était
+ * le script, elle laisserait le site vide à chaque visite : on la refuse, et l'ancienne version reste en service.
+ */
+async function garder(cache, fichier) {
+  const r = await fetch(new Request(fichier, { cache: "no-cache" }));
+  // la page du catalogue doit, elle, demander les fichiers de cette version-ci
+  const bon = fichier === "/" ? (await r.clone().text()).match(/\/assets\/[\w.-]+/g)?.every((f) => HORS_LIGNE.fichiers.includes(f)) : !estDuHtml(r);
+  if (!r.ok || !bon) throw new Error(`Pas encore en ligne : ${fichier}`);
+  await cache.put(fichier, r);
+}
+
+const estDuHtml = (r) => (r.headers.get("content-type") ?? "").includes("text/html");
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -89,7 +103,7 @@ async function seances(event, url) {
   const copie = await cache.match(cle, UNE_COPIE);
   if (!copie) {
     const r = await fetch(cle);
-    if (r.ok) event.waitUntil(cache.put(cle, r.clone()));
+    if (r.ok && !estDuHtml(r)) event.waitUntil(cache.put(cle, r.clone()));
     return r;
   }
   event.waitUntil(rafraichir(cache, cle, copie).catch(() => {}));
@@ -100,7 +114,7 @@ async function seances(event, url) {
 async function rafraichir(cache, cle, copie) {
   const etag = copie.headers.get("etag");
   const r = await fetch(cle, etag ? { headers: { "if-none-match": etag } } : { cache: "no-cache" });
-  if (r.ok) await cache.put(cle, r);
+  if (r.ok && !estDuHtml(r)) await cache.put(cle, r);
 }
 
 async function copieDabord(requete) {

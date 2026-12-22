@@ -1,4 +1,6 @@
-// Les entraîneurs au bord du bassin : Philippe Lucas, Bob Bowman et le coach du club, en petites caricatures amicales.
+// Les entraîneurs au bord du bassin : Philippe Lucas, Bob Bowman et le coach du club, en petites caricatures amicales ;
+// la prof d'aquagym, qui danse au bord de l'eau devant ses élèves ; et les coachs des clubs invités, qui sont le coach
+// du club dans une autre tenue, avec un autre visage.
 //
 // Un entraîneur arrive par l'allée, vient se poster au bord de l'eau entre deux plots, suit les nageurs des yeux,
 // fait quelques pas de côté, regarde son chrono, et leur crie des choses. Il est vu du dessus, comme tout le monde
@@ -10,12 +12,14 @@
 // Les têtes sont dessinées en rayons de tête, et les portraits dans un disque de rayon 50.
 
 import { allee, pxm, xEau, xPlage, yLigne, type Cote } from "./plage";
-import { TAU, angle, calque, clamp, clamp01, css, lerp, melange, pick, rand, rgb, type P2, type RGB, type Scene } from "./scene";
+import { TAU, angle, calque, clamp, clamp01, css, lerp, lisse, melange, pick, rand, rgb, type P2, type RGB, type Scene } from "./scene";
 
-export type IdEntraineur = "lucas" | "bowman" | "eswim";
+export type IdEntraineur = "lucas" | "bowman" | "eswim" | "gym";
+/** Les pas du cours d'aquagym : les nageurs les font dans l'eau, la prof les montre au bord. */
+export type PasGym = "bras" | "ciseaux" | "twist" | "cote" | "halteres" | "tour";
 type C2D = CanvasRenderingContext2D;
 type Ton = "crie" | "parle";
-type Geste = "repos" | "hanches" | "croises" | "chrono" | "leves" | "moulin" | "pointe" | "explique";
+type Geste = "repos" | "hanches" | "croises" | "chrono" | "leves" | "moulin" | "pointe" | "explique" | "tape" | "trotte";
 
 interface Fiche {
   nom: string;
@@ -30,6 +34,22 @@ interface Fiche {
   chaussures: string | null;
   /** Carrure : largeur des épaules par rapport à un nageur. */
   carrure: number;
+}
+
+/** La tenue d'un club invité : le coach du club la porte à la place de celle d'ESWIM. */
+export interface Tenue {
+  nom: string; // nom dans la bulle, « Coach des Flamants »
+  disque: string;
+  accent: string;
+  accentNuit: string;
+  polo: string;
+  casquette: string;
+  visiere: string;
+  peau?: string;
+  /** Son visage. Sans précision, il est choisi d'après le nom : toujours le même pour un même club. */
+  visage?: VisageInvite;
+  /** Dessine l'emblème du club, blanc ou coloré, centré en (0, 0) dans un rayon r. */
+  embleme(c: CanvasRenderingContext2D, r: number): void;
 }
 
 export const ENTRAINEURS: Record<IdEntraineur, Fiche> = {
@@ -66,7 +86,40 @@ export const ENTRAINEURS: Record<IdEntraineur, Fiche> = {
     chaussures: "#e0323f",
     carrure: 1,
   },
+  gym: {
+    nom: "Coach Aquagym",
+    disque: "#a58bf2",
+    accent: "#c2187a",
+    accentNuit: "#ff9fd2",
+    peau: "#f2b48d",
+    manche: null,
+    jambes: "#12b3bf",
+    chaussures: "#ffffff",
+    carrure: 0.92,
+  },
 };
+
+/** Les visages des coachs invités : la peau (si la tenue n'en donne pas), les cheveux et les yeux. */
+const INVITES = {
+  rase: { peau: "#f0c09c", cheveux: "#c98a34", yeux: "#3c7da8" },
+  moustache: { peau: "#d39a70", cheveux: "#2b2320", yeux: "#4a2c17" },
+  queue: { peau: "#8f5b3c", cheveux: "#38241c", yeux: "#3b2212" },
+};
+export type VisageInvite = keyof typeof INVITES;
+
+function visageInvite(t: Tenue): VisageInvite {
+  let n = 0;
+  for (const l of t.nom) n = (n * 31 + l.charCodeAt(0)) % 9973;
+  return t.visage ?? (Object.keys(INVITES) as VisageInvite[])[n % 3];
+}
+
+/** Sa fiche, aux couleurs du club invité s'il en porte la tenue. */
+function ficheDe(id: IdEntraineur, t: Tenue | null): Fiche {
+  const f = ENTRAINEURS[id];
+  if (!t) return f;
+  const { nom, disque, accent, accentNuit } = t;
+  return { ...f, nom, disque, accent, accentNuit, peau: t.peau ?? INVITES[visageInvite(t)].peau, manche: t.polo, chaussures: t.visiere };
+}
 
 const ENCRE = "#063049";
 const TRAIT = "#33211a"; // contour des portraits
@@ -75,11 +128,18 @@ const JAUNE = "#ffd23f";
 const NUIT_FOND: RGB = [15, 42, 62];
 const NUIT_TEXTE = "#e4f2f7";
 const OR = "#f5c542";
+// la prof d'aquagym : le bandeau et les poignets en éponge fluo, le débardeur, son liseré, les cheveux roux
+const FLUO = "#d6f542";
+const ROSE = "#ff3f97";
+const LAGON = "#19c6d1";
+const ROUX = { trait: "#6b2410", fond: "#c9521f", ombre: "#98350f", clair: "#f59a4c" };
 
 const MARCHE = 0.86; // vitesse de marche (S/s), un peu plus pressé qu'un nageur
 const BORD = 0.6; // où il se poste, en mètres du bord de l'eau
 const LIBRE = 0.8; // le milieu de la place libre à côté d'un plot, en mètres depuis le milieu de la ligne
 const JEU = 0.13; // les petits pas de côté, en mètres autour de cette place
+const CHASSE = 0.26; // les pas chassés de la prof d'aquagym, en mètres de chaque côté
+const RECUL = 0.12; // elle danse un peu plus loin du plot, en mètres
 const TETE = 0.112; // rayon de la tête (U)
 const PORTRAIT = 54; // diamètre du portrait dans la bulle, en px
 const ETROITE = 190; // largeur de bulle (px) sous laquelle le portrait passe au-dessus du texte
@@ -207,6 +267,71 @@ function peindreCriniere(c: C2D) {
   c.restore();
 }
 
+/** Une queue-de-cheval vue du dessus, en rayons de tête : où elle est attachée, sa taille, ses couleurs. */
+interface Queue {
+  x: number;
+  longueur: number;
+  largeur: number;
+  teinte: typeof ROUX;
+  attache: string; // le chouchou, et son contour
+  ourlet: string;
+  dessus: boolean; // attachée en haut du crâne : elle passe par-dessus la tête
+}
+
+const MECHE: P2[] = Array.from({ length: 11 }, () => [0, 0]); // le contour de la queue-de-cheval, recalculé à chaque image
+
+/** La base suit la tête, la pointe traîne derrière : « retard » est l'angle entre les deux. */
+function peindreQueue(c: C2D, q: Queue, retard: number, allonge: number) {
+  const L = q.longueur * allonge, l = q.largeur;
+  const a = Math.PI + 0.35 * retard, b = Math.PI + 1.25 * retard;
+  const ax = Math.cos(a), ay = Math.sin(a), bx = Math.cos(b), by = Math.sin(b);
+  const mx = q.x + 0.5 * L * ax, my = 0.5 * L * ay; // le milieu, où elle se courbe
+  const poser = (i: number, t: number, w: number) => {
+    // jusqu'au milieu elle suit la tête ; ensuite, elle suit son élan
+    const k = t < 0.5 ? 0 : 1, d = (t - 0.5) * L;
+    const dx = k ? bx : ax, dy = k ? by : ay;
+    MECHE[i][0] = mx + d * dx - w * dy;
+    MECHE[i][1] = my + d * dy + w * dx;
+  };
+  poser(0, 0, 0.17);
+  poser(1, 0.26, l);
+  poser(2, 0.62, l * 1.06);
+  poser(3, 0.95, l * 0.8);
+  poser(4, 1.2, l * 0.12);
+  poser(5, 0.98, -l * 0.02);
+  poser(6, 1.06, -l * 0.62);
+  poser(7, 0.8, -l * 0.95);
+  poser(8, 0.55, -l * 1.02);
+  poser(9, 0.26, -l);
+  poser(10, 0, -0.17);
+  c.beginPath();
+  galet(c, MECHE);
+  c.strokeStyle = q.teinte.trait;
+  c.lineWidth = 0.2;
+  c.stroke();
+  c.fillStyle = q.teinte.fond;
+  c.fill();
+  // deux mèches sombres, une claire
+  const meche = (w: number) => {
+    c.moveTo(q.x + 0.25 * ax, 0.25 * ay + 0.1 * w);
+    c.quadraticCurveTo(mx - l * w * ay, my + l * w * ax, mx + 0.36 * L * bx - l * w * by, my + 0.36 * L * by + l * w * bx);
+  };
+  c.strokeStyle = q.teinte.ombre;
+  c.lineWidth = 0.1;
+  c.beginPath();
+  meche(-0.5);
+  meche(0.62);
+  c.stroke();
+  c.strokeStyle = q.teinte.clair;
+  c.lineWidth = 0.17;
+  c.beginPath();
+  meche(0.12);
+  c.stroke();
+  // le chouchou
+  ovale(c, q.x + 0.02, 0, 0.2, 0.3, q.ourlet, a);
+  ovale(c, q.x + 0.02, 0, 0.13, 0.23, q.attache, a);
+}
+
 /** Le visage renversé vers l'avant : peau, nez, bouche (0 fermée, 1 grande ouverte). */
 function visageDessus(c: C2D, peau: string, ouverte: number) {
   c.beginPath();
@@ -256,10 +381,9 @@ function lunettesDessus(c: C2D, verre: string, monture: string, x: number, rx: n
 }
 
 /** La tête vue du dessus, en rayons de tête. */
-function peindreTete(c: C2D, id: IdEntraineur, ouverte: number) {
+function peindreTete(c: C2D, id: IdEntraineur, f: Fiche, tenue: Tenue | null, ouverte: number) {
   c.lineCap = "round";
   c.lineJoin = "round";
-  const f = ENTRAINEURS[id];
   visageDessus(c, f.peau, ouverte);
   if (id === "lucas") {
     lunettesDessus(c, "#0e141b", "#0e141b", 0.55, 0.2, 0.36);
@@ -326,8 +450,11 @@ function peindreTete(c: C2D, id: IdEntraineur, ouverte: number) {
     const m: number[][] = [];
     for (const y of [-0.62, -0.3, 0.02, 0.34]) m.push([-0.04, y, -0.3, y + 0.24, -0.72, y * 0.9 + 0.12]);
     meches(c, m, "#f7f9fa", 0.13);
+  } else if (id === "gym") {
+    teteGym(c, f, ouverte);
   } else {
     // la casquette du club : la visière devant, le dôme, le bouton et la bande claire du logo
+    const bord = tenue ? fonce(tenue.casquette, 0.72) : "#04202f";
     c.beginPath();
     galet(c, [
       [1.32, 0.35],
@@ -337,17 +464,17 @@ function peindreTete(c: C2D, id: IdEntraineur, ouverte: number) {
       [1.05, -0.85],
       [1.32, -0.35],
     ]);
-    c.fillStyle = "#1d5fd0";
+    c.fillStyle = tenue?.visiere ?? "#1d5fd0";
     c.fill();
-    c.strokeStyle = "#04202f";
+    c.strokeStyle = bord;
     c.lineWidth = 0.12;
     c.stroke();
     c.beginPath();
     c.arc(-0.1, 0, 1.06, 0, TAU);
-    c.fillStyle = "#0b3f63";
+    c.fillStyle = tenue?.casquette ?? "#0b3f63";
     c.fill();
     c.stroke();
-    c.strokeStyle = "rgba(143, 211, 223, 0.45)";
+    c.strokeStyle = tenue ? fonce(tenue.casquette, 0.3) : "rgba(143, 211, 223, 0.45)";
     c.lineWidth = 0.07;
     c.beginPath();
     for (const a of [0.9, 2.4, -0.9, -2.4]) {
@@ -355,6 +482,16 @@ function peindreTete(c: C2D, id: IdEntraineur, ouverte: number) {
       c.quadraticCurveTo(-0.1 + Math.cos(a) * 0.5, Math.sin(a) * 0.62, -0.1 + Math.cos(a) * 0.98, Math.sin(a) * 0.98);
     }
     c.stroke();
+    if (tenue) {
+      // l'emblème du club invité, à la place de l'aileron ; le haut vers la visière, comme lui
+      rond(c, -0.5, 0, 0.12, tenue.visiere);
+      c.save();
+      c.translate(0.32, 0);
+      c.rotate(Math.PI / 2);
+      tenue.embleme(c, 0.52);
+      c.restore();
+      return;
+    }
     // l'aileron du requin, sur le devant
     c.fillStyle = "#ffffff";
     c.beginPath();
@@ -367,11 +504,68 @@ function peindreTete(c: C2D, id: IdEntraineur, ouverte: number) {
   }
 }
 
+/** La prof d'aquagym : les yeux rieurs, le bandeau fluo, les cheveux tirés vers le chouchou, le micro devant la bouche. */
+function teteGym(c: C2D, f: Fiche, ouverte: number) {
+  if (ouverte < 0.3) {
+    // un grand sourire
+    c.beginPath();
+    c.moveTo(0.98, -0.36);
+    c.quadraticCurveTo(1.36, 0, 0.98, 0.36);
+    c.quadraticCurveTo(1.1, 0, 0.98, -0.36);
+    c.closePath();
+    c.fillStyle = "#ffffff";
+    c.fill();
+    c.strokeStyle = "#a02848";
+    c.lineWidth = 0.07;
+    c.stroke();
+  }
+  for (const s of [1, -1]) {
+    ovale(c, 0.86, 0.62 * s, 0.14, 0.17, "rgba(238, 84, 96, 0.4)");
+    ovale(c, 0.7, 0.4 * s, 0.13, 0.17, "#ffffff");
+    rond(c, 0.73, 0.38 * s, 0.1, "#1c4a35");
+    ovale(c, 0.12, 1.0 * s, 0.2, 0.13, fonce(f.peau, 0.12));
+  }
+  // les cheveux, tirés en arrière
+  c.beginPath();
+  c.moveTo(0.3, 0);
+  c.quadraticCurveTo(0.28, 0.6, -0.02, 0.94);
+  c.bezierCurveTo(-0.34, 1.16, -0.76, 1.04, -0.98, 0.72);
+  c.bezierCurveTo(-1.24, 0.36, -1.24, -0.36, -0.98, -0.72);
+  c.bezierCurveTo(-0.76, -1.04, -0.34, -1.16, -0.02, -0.94);
+  c.quadraticCurveTo(0.28, -0.6, 0.3, 0);
+  c.closePath();
+  c.fillStyle = ROUX.fond;
+  c.fill();
+  c.strokeStyle = ROUX.trait;
+  c.lineWidth = 0.11;
+  c.stroke();
+  meches(c, [-0.86, -0.5, 0.5, 0.86].map((y) => [0.05, y, -0.4, y * 0.95, -0.6, y * 0.2]), ROUX.ombre, 0.08);
+  meches(c, [-0.68, -0.24, 0.24, 0.68].map((y) => [-0.02, y, -0.34, y * 0.9, -0.55, y * 0.3]), ROUX.clair, 0.12);
+  // le bandeau en éponge
+  for (const [couleur, large] of [["#6d8409", 0.42], [FLUO, 0.28]] as [string, number][]) {
+    c.strokeStyle = couleur;
+    c.lineWidth = large;
+    c.beginPath();
+    c.moveTo(0.02, 0.98);
+    c.quadraticCurveTo(0.56, 0.6, 0.56, 0);
+    c.quadraticCurveTo(0.56, -0.6, 0.02, -0.98);
+    c.stroke();
+  }
+  // le micro-casque : l'écouteur sur l'oreille gauche, la tige, la petite boule de mousse
+  c.strokeStyle = "#1a1c26";
+  c.lineWidth = 0.09;
+  c.beginPath();
+  c.moveTo(0.1, -1.08);
+  c.quadraticCurveTo(0.96, -1.16, 1.24, -0.52);
+  c.stroke();
+  ovale(c, 0.06, -1.06, 0.22, 0.14, "#1a1c26");
+  rond(c, 1.26, -0.44, 0.15, "#1a1c26");
+}
+
 /** Les vêtements et les bijoux, sur le torse (en U, x vers l'avant). */
-function peindreTorse(c: C2D, id: IdEntraineur) {
+function peindreTorse(c: C2D, id: IdEntraineur, f: Fiche) {
   c.lineCap = "round";
   c.lineJoin = "round";
-  const f = ENTRAINEURS[id];
   const forme = new Path2D();
   galet(forme, TORSE);
   c.fillStyle = f.manche ?? f.peau;
@@ -408,6 +602,31 @@ function peindreTorse(c: C2D, id: IdEntraineur) {
       c.stroke();
     }
     rond(c, 0.128, 0, 0.017, "#ffe48a");
+  } else if (id === "gym") {
+    // débardeur rose : le dos nageur, deux larges bretelles, l'encolure bordée de turquoise
+    c.fillStyle = ROSE;
+    c.fillRect(-0.09, -0.07, 0.09, 0.14);
+    c.strokeStyle = ROSE;
+    c.lineWidth = 0.058;
+    c.beginPath();
+    for (const s of [1, -1]) {
+      c.moveTo(-0.05, 0.06 * s);
+      c.quadraticCurveTo(0.02, 0.112 * s, 0.13, 0.098 * s);
+    }
+    c.stroke();
+    c.beginPath();
+    c.moveTo(0.06, 0.14);
+    c.quadraticCurveTo(0.158, 0, 0.06, -0.14);
+    c.lineTo(0.19, -0.14);
+    c.lineTo(0.19, 0.14);
+    c.closePath();
+    c.fill();
+    c.strokeStyle = LAGON;
+    c.lineWidth = 0.018;
+    c.beginPath();
+    c.moveTo(0.02, 0.078);
+    c.bezierCurveTo(0.14, 0.074, 0.14, -0.074, 0.02, -0.078);
+    c.stroke();
   } else {
     // le reflet clair des épaules, le col, le cordon du sifflet
     const bow = id === "bowman";
@@ -541,6 +760,26 @@ function boucheOuverte(c: C2D, y: number, l: number, h: number, crie: boolean) {
   c.closePath();
   c.fill();
   c.restore();
+}
+
+/** La bouche fermée d'un grand sourire : un croissant, les dents du haut, les lèvres. */
+function sourire(c: C2D, y: number, l: number, h: number, levres: string) {
+  const trace = () => {
+    c.moveTo(-l, y);
+    c.quadraticCurveTo(0, y + h * 0.42, l, y);
+    c.bezierCurveTo(l * 0.72, y + h * 1.32, -l * 0.72, y + h * 1.32, -l, y);
+    c.closePath();
+  };
+  plein(c, "#ffffff", trace, levres, 2.2);
+  // les coins de la bouche, qui remontent dans les joues
+  c.strokeStyle = levres;
+  c.lineWidth = 1.7;
+  c.beginPath();
+  for (const s of [1, -1]) {
+    c.moveTo((l - 0.4) * s, y + 1);
+    c.quadraticCurveTo((l + 1.6) * s, y - 0.2, (l + 2) * s, y - 2.2);
+  }
+  c.stroke();
 }
 
 // La nuque longue de Philippe Lucas, vue de face : une moitié (l'autre est en miroir), des mèches qui finissent en pointe.
@@ -958,8 +1197,29 @@ function portraitBowman(c: C2D, m: Mine) {
   meches(c, [[-23.5, -24, -24.4, -31, -22.6, -39], [23.5, -24, 24.4, -31, 22.6, -39]], GRIS_F, 1.8);
 }
 
-function portraitEswim(c: C2D, m: Mine) {
-  const f = ENTRAINEURS.eswim, o = m.bouche;
+/** Le coach du club ; avec une tenue, le coach d'un club invité, qui a aussi son propre visage. */
+function portraitEswim(c: C2D, m: Mine, f: Fiche, tenue: Tenue | null) {
+  const o = m.bouche;
+  const sorte = tenue && visageInvite(tenue), v = sorte && INVITES[sorte];
+  const POIL = v ? v.cheveux : "#3b2618", SOURCIL = v ? fonce(v.cheveux, 0.45) : "#2c1b10";
+  const BORD = tenue ? fonce(tenue.casquette, 0.72) : "#04202f";
+  const femme = sorte === "queue";
+  if (femme) {
+    // sa queue-de-cheval, ramenée sur l'épaule
+    plein(
+      c,
+      POIL,
+      () => {
+        c.moveTo(16, -30);
+        c.bezierCurveTo(37, -30, 38, -4, 34, 12);
+        c.bezierCurveTo(32, 24, 40, 30, 34, 40);
+        c.bezierCurveTo(24, 38, 18, 26, 20, 10);
+        c.closePath();
+      },
+      fonce(POIL, 0.5),
+    );
+    meches(c, [[28, -16, 32, 0, 28, 16], [25, 14, 25, 26, 31, 34]], clair(POIL, 0.24), 2);
+  }
   // le cou, le polo bleu marine à col blanc
   plein(c, fonce(f.peau, 0.18), () => {
     c.moveTo(-11, 4);
@@ -989,7 +1249,7 @@ function portraitEswim(c: C2D, m: Mine) {
   }
   // les cheveux bruns sur les côtés, les oreilles
   for (const s of [1, -1]) {
-    plein(c, "#3b2618", () => {
+    plein(c, POIL, () => {
       c.moveTo(18 * s, -36);
       c.lineTo(25 * s, -34);
       c.quadraticCurveTo(26.5 * s, -24, 23 * s, -16);
@@ -998,27 +1258,39 @@ function portraitEswim(c: C2D, m: Mine) {
     });
     plein(c, fonce(f.peau, s > 0 ? 0.22 : 0.06), () => c.ellipse(23.5 * s, -14.5, 4.4, 6.6, 0.12 * s, 0, TAU));
   }
-  const menton = 16 + 6 * o;
-  plein(c, f.peau, () => visage(c, 22, menton, 13));
-  ombreVisage(c, f.peau, 22, menton, 13);
-  // une barbe courte
-  c.save();
-  c.beginPath();
-  visage(c, 22, menton, 13);
-  c.clip();
-  c.fillStyle = "#4a3020";
-  c.beginPath();
-  c.moveTo(-24, -16);
-  c.quadraticCurveTo(-19, 2, -12.5, 0);
-  c.quadraticCurveTo(-6, -3.4, 0, -1.6);
-  c.quadraticCurveTo(6, -3.4, 12.5, 0);
-  c.quadraticCurveTo(19, 2, 24, -16);
-  c.lineTo(26, 32);
-  c.lineTo(-26, 32);
-  c.closePath();
-  c.fill();
-  c.restore();
+  const menton = 16 + 6 * o, large = femme ? 21 : 22, carre = femme ? 10.5 : 13;
+  plein(c, f.peau, () => visage(c, large, menton, carre));
+  ombreVisage(c, f.peau, large, menton, carre);
+  if (sorte) {
+    // les joues, et la fossette du menton
+    for (const s of [1, -1]) ovale(c, 13.5 * s, -4.5, 5, 3.4, "rgba(222, 88, 78, 0.28)");
+    c.strokeStyle = fonce(f.peau, 0.35);
+    c.lineWidth = 1.4;
+    c.beginPath();
+    c.moveTo(-3, menton - 4.4);
+    c.quadraticCurveTo(0, menton - 5.4, 3, menton - 4.4);
+    c.stroke();
+  } else {
+    // une barbe courte
+    c.save();
+    c.beginPath();
+    visage(c, 22, menton, 13);
+    c.clip();
+    c.fillStyle = "#4a3020";
+    c.beginPath();
+    c.moveTo(-24, -16);
+    c.quadraticCurveTo(-19, 2, -12.5, 0);
+    c.quadraticCurveTo(-6, -3.4, 0, -1.6);
+    c.quadraticCurveTo(6, -3.4, 12.5, 0);
+    c.quadraticCurveTo(19, 2, 24, -16);
+    c.lineTo(26, 32);
+    c.lineTo(-26, 32);
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
   if (o > 0.15) boucheOuverte(c, 3.4, 7.6 + 2 * o, 3.6 + 9 * o, m.crie);
+  else if (sorte) sourire(c, 3.4, 9, 6.4, femme ? "#b8434f" : "#7a2f2a");
   else {
     c.strokeStyle = "#e4a58a";
     c.lineWidth = 2.6;
@@ -1027,53 +1299,80 @@ function portraitEswim(c: C2D, m: Mine) {
     c.quadraticCurveTo(0, 9, 7, 5);
     c.stroke();
   }
-  nez(c, f.peau, -4, 4.8);
+  if (sorte === "moustache") {
+    plein(
+      c,
+      POIL,
+      () => {
+        for (const s of [1, -1]) {
+          c.moveTo(0, -3);
+          c.bezierCurveTo(6 * s, -5.4, 13 * s, -1.4, 14.5 * s, 5.6);
+          c.bezierCurveTo(10 * s, 4.6, 4 * s, 5, 0, 2.6);
+        }
+      },
+      fonce(POIL, 0.4),
+      1.2,
+    );
+  }
+  nez(c, f.peau, -4, femme ? 4 : 4.8);
   // les yeux et les sourcils, sous la visière
   for (const s of [1, -1]) {
     ovale(c, 10 * s, -18, 4.6, 3.8, "#ffffff");
-    rond(c, 10 * s + 0.6, -17.6, 2.5, "#4a2c17");
+    rond(c, 10 * s + 0.6, -17.6, 2.5, v ? v.yeux : "#4a2c17");
     rond(c, 10 * s + 0.1, -18.5, 0.9, "#ffffff");
-    c.strokeStyle = "#2c1b10";
-    c.lineWidth = 1.7;
+    c.strokeStyle = femme ? "#1c1210" : SOURCIL;
+    c.lineWidth = femme ? 2.2 : 1.7;
     c.beginPath();
     c.moveTo(10 * s - 5, -18.6);
     c.quadraticCurveTo(10 * s, -23.6, 10 * s + 5, -18.6);
+    if (femme) {
+      // les cils
+      c.moveTo(14.6 * s, -19.4);
+      c.lineTo(17.4 * s, -21);
+    }
     c.stroke();
   }
-  c.strokeStyle = "#2c1b10";
-  c.lineWidth = 3;
+  c.strokeStyle = SOURCIL;
+  c.lineWidth = femme ? 2.2 : 3;
   c.beginPath();
   for (const s of [1, -1]) {
     c.moveTo(4.6 * s, m.crie ? -23.4 : -25.4);
     c.lineTo(16 * s, m.crie ? -27 : -26);
   }
   c.stroke();
-  // la casquette : le dôme, l'aileron du requin, la visière
+  // la casquette : le dôme, l'aileron du requin (ou l'emblème du club invité), la visière
   plein(
     c,
-    "#0b3f63",
+    tenue?.casquette ?? "#0b3f63",
     () => {
       c.moveTo(-26, -32);
       c.bezierCurveTo(-27, -50, -16, -62, 0, -62);
       c.bezierCurveTo(16, -62, 27, -50, 26, -32);
       c.closePath();
     },
-    "#04202f",
+    BORD,
   );
-  c.fillStyle = "rgba(143, 211, 223, 0.28)";
+  c.fillStyle = tenue ? "rgba(255, 255, 255, 0.24)" : "rgba(143, 211, 223, 0.28)";
   c.beginPath();
   c.ellipse(-13, -50, 7, 3.6, -0.75, 0, TAU);
   c.fill();
-  c.fillStyle = "#ffffff";
-  c.beginPath();
-  c.moveTo(-10, -37);
-  c.quadraticCurveTo(-5, -53, 9, -55);
-  c.quadraticCurveTo(4.5, -46, 10, -37);
-  c.closePath();
-  c.fill();
+  if (tenue) {
+    c.save();
+    c.translate(0, -47.6);
+    tenue.embleme(c, 10);
+    c.restore();
+  } else {
+    c.fillStyle = "#ffffff";
+    c.beginPath();
+    c.moveTo(-10, -37);
+    c.quadraticCurveTo(-5, -53, 9, -55);
+    c.quadraticCurveTo(4.5, -46, 10, -37);
+    c.closePath();
+    c.fill();
+  }
   plein(
     c,
-    "#1d5fd0",
+    tenue?.visiere ?? "#1d5fd0",
     () => {
       c.moveTo(-27, -31);
       c.quadraticCurveTo(0, -42, 27, -31);
@@ -1082,7 +1381,7 @@ function portraitEswim(c: C2D, m: Mine) {
       c.quadraticCurveTo(-27, -25.5, -27, -31);
       c.closePath();
     },
-    "#04202f",
+    BORD,
   );
   // le sifflet au bout de son cordon rouge
   c.strokeStyle = ROUGE;
@@ -1109,7 +1408,198 @@ function portraitEswim(c: C2D, m: Mine) {
   );
 }
 
-const PORTRAITS: Record<IdEntraineur, (c: C2D, m: Mine) => void> = { lucas: portraitLucas, bowman: portraitBowman, eswim: portraitEswim };
+/** La queue-de-cheval de la prof d'aquagym, vue de face : elle jaillit du haut du crâne et retombe sur le côté, en pointes. */
+const PALMIER = [
+  [-3, -70, 12, -71.5],
+  [33, -72, 42, -53],
+  [49, -38, 45.5, -20],
+  [43.5, -9, 50, 3],
+  [42, 3.5, 37.5, -3],
+  [37, 5, 40, 12],
+  [30, 7, 29.5, -8],
+  [30, -22, 28, -32],
+  [22, -47, 6, -50],
+];
+
+function portraitGym(c: C2D, m: Mine, f: Fiche) {
+  const o = m.bouche;
+  // la queue-de-cheval, derrière la tête
+  plein(
+    c,
+    ROUX.fond,
+    () => {
+      pointes(c, -4, -52, PALMIER);
+      c.closePath();
+    },
+    ROUX.trait,
+  );
+  meches(c, [[10, -61, 30, -60, 36, -40], [36, -40, 39, -24, 37, -12], [22, -53, 32, -44, 33, -26]], ROUX.ombre, 2);
+  meches(c, [[10, -66, 30, -67, 38.5, -50], [41, -44, 43.5, -32, 41, -18], [27, -52, 34, -45, 35, -32]], ROUX.clair, 2.6);
+
+  // le cou, les épaules, le débardeur rose au liseré turquoise
+  plein(c, fonce(f.peau, 0.14), () => {
+    c.moveTo(-9, 2);
+    c.bezierCurveTo(-9, 14, -9, 22, -13, 25);
+    c.bezierCurveTo(-24, 29, -39, 30, -44, 45);
+    c.lineTo(-44, 60);
+    c.lineTo(44, 60);
+    c.lineTo(44, 45);
+    c.bezierCurveTo(39, 30, 24, 29, 13, 25);
+    c.bezierCurveTo(9, 22, 9, 14, 9, 2);
+    c.closePath();
+  });
+  ovale(c, -32, 36.5, 6.5, 3, clair(f.peau, 0.2), -0.35);
+  plein(
+    c,
+    ROSE,
+    () => {
+      c.moveTo(-27, 29);
+      c.lineTo(-15, 26);
+      c.bezierCurveTo(-13, 38, -7, 42, 0, 42);
+      c.bezierCurveTo(7, 42, 13, 38, 15, 26);
+      c.lineTo(27, 29);
+      c.bezierCurveTo(27, 40, 32, 46, 36, 50);
+      c.lineTo(36, 60);
+      c.lineTo(-36, 60);
+      c.lineTo(-36, 50);
+      c.bezierCurveTo(-32, 46, -27, 40, -27, 29);
+      c.closePath();
+    },
+    "#7d0f45",
+    1.8,
+  );
+  c.strokeStyle = LAGON;
+  c.lineWidth = 3;
+  c.beginPath();
+  c.moveTo(-16.6, 27.6);
+  c.bezierCurveTo(-14.4, 40, -7.6, 44, 0, 44);
+  c.bezierCurveTo(7.6, 44, 14.4, 40, 16.6, 27.6);
+  c.stroke();
+
+  // les oreilles et leurs petites créoles
+  for (const s of [1, -1]) {
+    plein(c, fonce(f.peau, s > 0 ? 0.2 : 0.06), () => c.ellipse(22 * s, -13, 4, 6.4, 0.12 * s, 0, TAU));
+    c.strokeStyle = LAGON;
+    c.lineWidth = 2;
+    c.beginPath();
+    c.arc(22.6 * s, -3.4, 3.2, 0, TAU);
+    c.stroke();
+  }
+
+  // le visage, rond du haut, le menton fin
+  const menton = 15.5 + 6.5 * o;
+  plein(c, f.peau, () => visage(c, 21, menton, 10));
+  ombreVisage(c, f.peau, 21, menton, 10);
+  for (const s of [1, -1]) ovale(c, 13.4 * s, -4.6, 5, 3.6, "rgba(238, 84, 96, 0.4)");
+  // des taches de rousseur
+  const rousseur = [[-15.6, -7], [-12.4, -7.6], [-13.8, -4.4], [15.4, -7], [12.2, -7.6], [13.6, -4.4]];
+  for (const [x, y] of rousseur) rond(c, x, y, 0.75, "rgba(150, 74, 34, 0.65)");
+
+  if (o > 0.15) {
+    boucheOuverte(c, 2.4, 8.6 + 2.2 * o, 4.6 + 10 * o, false);
+    c.strokeStyle = "#d63a63";
+    c.lineWidth = 2.2;
+    c.beginPath();
+    const l = 8.6 + 2.2 * o, h = 4.6 + 10 * o;
+    c.moveTo(-l, 2.4);
+    c.bezierCurveTo(-l * 1.02, 2.4 + h * 0.75, -l * 0.55, 2.4 + h, 0, 2.4 + h);
+    c.bezierCurveTo(l * 0.55, 2.4 + h, l * 1.02, 2.4 + h * 0.75, l, 2.4);
+    c.stroke();
+  } else sourire(c, 1.4, 11, 9.4, "#d63a63");
+  nez(c, f.peau, -4.6, 3.6);
+
+  // les grands yeux verts, les cils, les sourcils haut levés
+  for (const s of [1, -1]) {
+    ovale(c, 9.8 * s, -17.6, 5.2, 5, "#ffffff");
+    rond(c, 9.8 * s + 0.5, -17.2, 3.2, "#2c9a6c");
+    rond(c, 9.8 * s + 0.5, -17.2, 1.7, "#0f1d18");
+    rond(c, 9.8 * s - 0.7, -18.7, 1.1, "#ffffff");
+    c.strokeStyle = "#2a120c";
+    c.lineWidth = 2.3;
+    c.beginPath();
+    c.moveTo((9.8 - 5.2) * s, -18.6);
+    c.quadraticCurveTo(9.6 * s, -25, 15 * s, -18.8);
+    c.lineTo(18 * s, -20.8);
+    c.stroke();
+  }
+  const h = m.crie ? -30 : -28.4;
+  c.strokeStyle = ROUX.ombre;
+  c.lineWidth = 2.4;
+  c.beginPath();
+  for (const s of [1, -1]) {
+    c.moveTo(4.8 * s, h + 1.8);
+    c.quadraticCurveTo(11 * s, h - 2.6, 17 * s, h + 2.6);
+  }
+  c.stroke();
+
+  // les cheveux tirés vers le haut du crâne, et deux petites mèches qui s'échappent aux tempes
+  plein(
+    c,
+    ROUX.fond,
+    () => {
+      c.moveTo(-24, -20);
+      c.bezierCurveTo(-28.5, -40, -20, -58, 0, -58.5);
+      c.bezierCurveTo(20, -58, 28.5, -40, 24, -20);
+      c.quadraticCurveTo(21.6, -24, 20.4, -34);
+      c.quadraticCurveTo(0, -44, -20.4, -34);
+      c.quadraticCurveTo(-21.6, -24, -24, -20);
+      c.closePath();
+    },
+    ROUX.trait,
+  );
+  meches(c, [[-19, -46, -14, -54, -4, -56], [-9, -46, -6, -52, -1, -56], [10, -46, 8, -52, 3, -56], [20, -45, 15, -54, 6, -56]], ROUX.ombre, 1.7);
+  meches(c, [[-14.6, -46.6, -10.6, -52, -3.6, -55.4], [15.4, -46.4, 11.4, -52, 5, -55.4]], ROUX.clair, 2.5);
+  c.strokeStyle = ROUX.fond;
+  c.lineWidth = 2;
+  c.beginPath();
+  for (const s of [1, -1]) {
+    c.moveTo(21.6 * s, -26);
+    c.quadraticCurveTo(19.4 * s, -18, 21 * s, -9.6);
+  }
+  c.stroke();
+  // le bandeau en éponge fluo
+  const bandeau = () => {
+    c.moveTo(-25.6, -31);
+    c.quadraticCurveTo(0, -41, 25.6, -31);
+    c.quadraticCurveTo(27.4, -36, 25.4, -41.4);
+    c.quadraticCurveTo(0, -52, -25.4, -41.4);
+    c.quadraticCurveTo(-27.4, -36, -25.6, -31);
+    c.closePath();
+  };
+  plein(c, FLUO, bandeau, "#5a6d06");
+  c.save();
+  c.beginPath();
+  bandeau();
+  c.clip();
+  c.strokeStyle = LAGON;
+  c.lineWidth = 2.6;
+  c.beginPath();
+  c.moveTo(-28, -35.4);
+  c.quadraticCurveTo(0, -46.4, 28, -35.4);
+  c.stroke();
+  c.restore();
+  // le chouchou
+  plein(c, LAGON, () => c.ellipse(1.5, -58.4, 8.4, 4.6, 0.12, 0, TAU), "#0a5b66", 1.8);
+  meches(c, [[-3, -60.4, -2.4, -58, -3, -56], [1.6, -61, 2, -58, 1.6, -55.6], [6, -60, 6, -58, 5.4, -56]], "#0a7f8c", 1.2);
+
+  // le micro-casque
+  c.strokeStyle = "#1a1c26";
+  c.lineWidth = 2.2;
+  c.beginPath();
+  c.moveTo(-23, -10);
+  c.bezierCurveTo(-24, 3, -21, 8, -15.4, 8.8);
+  c.stroke();
+  plein(c, "#2b2f3d", () => c.roundRect(-26.4, -19.4, 6.4, 11.4, 3), "#12141c", 1.6);
+  rond(c, -14.6, 8.8, 3.5, "#12141c");
+  rond(c, -15.6, 7.7, 1.1, "#5c6377");
+}
+
+const PORTRAITS: Record<IdEntraineur, (c: C2D, m: Mine, f: Fiche, tenue: Tenue | null) => void> = {
+  lucas: portraitLucas,
+  bowman: portraitBowman,
+  eswim: portraitEswim,
+  gym: portraitGym,
+};
 
 // ---------- La bulle ----------
 
@@ -1190,16 +1680,117 @@ type Bras = [number, number, number, number, number];
 
 const cible: Bras = [0, 0, 0, 0, 0]; // le geste visé, recalculé pour chaque bras
 
-/** Les contours des bras, plus foncés que la peau et la manche. */
-const CONTOURS = Object.fromEntries(
-  Object.entries(ENTRAINEURS).map(([id, f]) => [id, { peau: fonce(f.peau, 0.55), manche: fonce(f.manche ?? f.peau, 0.55) }]),
-) as Record<IdEntraineur, { peau: string; manche: string }>;
+/** Ce que la danse ajoute au corps. Tout est à 0 quand on ne danse pas. */
+interface Pose {
+  cote: number; // le pas chassé, vers le bas de l'écran (m)
+  tourne: number; // tout le corps tourne sur lui-même
+  vrille: number; // le buste tourne, la tête et les pieds restent en face
+  saut: number; // 1 : au plus haut
+  pied0x: number; // les pieds, le droit puis le gauche (U)
+  pied0y: number;
+  pied1x: number;
+  pied1y: number;
+  halteres: number; // 1 : ses haltères en mousse sont dans ses mains
+  queue: number; // le balancement de la queue-de-cheval (rad)
+}
+const immobile = (): Pose => ({ cote: 0, tourne: 0, vrille: 0, saut: 0, pied0x: 0, pied0y: 0, pied1x: 0, pied1y: 0, halteres: 0, queue: 0 });
+const poseCible = immobile(); // la pose visée, recalculée à chaque image
+const POSES = Object.keys(poseCible) as (keyof Pose)[];
+
+/** Les bras de la prof pendant un pas de danse (i : 0 le droit, 1 le gauche), dans le repère du buste. */
+function figure(pas: PasGym, u: number, i: number, cote: Cote, r: Bras) {
+  const s = i ? -1 : 1, sin = Math.sin(TAU * u), monte = 0.5 - 0.5 * Math.cos(TAU * u);
+  const placer = (ex: number, ey: number, hx: number, hy: number, h: number) => {
+    r[0] = ex;
+    r[1] = ey * s;
+    r[2] = hx;
+    r[3] = hy * s;
+    r[4] = h;
+  };
+  // un bras presque tendu, à hauteur d'épaule (a : 0 devant elle, π/2 sur le côté)
+  const tendre = (a: number, l: number, h: number) =>
+    placer(0.01 + 0.52 * l * Math.cos(a + 0.16), 0.132 + 0.52 * l * Math.sin(a + 0.16), 0.01 + l * Math.cos(a), 0.132 + l * Math.sin(a), h);
+  switch (pas) {
+    case "bras": {
+      // les mains montent par les côtés, jusqu'au-dessus de la tête
+      const large = Math.sin(Math.PI * monte);
+      const ey = lerp(0.18, 0.205, monte) + 0.04 * large, hy = lerp(0.185, 0.045, monte) + 0.22 * large;
+      return placer(-0.02 * monte, ey, lerp(0.06, -0.06, monte), hy, monte);
+    }
+    case "ciseaux":
+      return tendre(lerp(-0.9, 1.4, monte), 0.27, 0.35);
+    case "twist":
+      return placer(0.045, 0.235, 0.17, 0.115, 0.4);
+    case "cote": {
+      // les deux bras balancent du côté où elle va : l'un s'ouvre, l'autre passe devant elle
+      const w = sin * -cote * s;
+      return tendre(0.32 + 1.05 * w, 0.25 - 0.03 * w, 0.35);
+    }
+    case "halteres": {
+      const p = Math.max(0, sin * s);
+      return placer(lerp(0.0, 0.14, p), lerp(0.24, 0.19, p), lerp(0.1, 0.29, p), lerp(0.18, 0.15, p), lerp(0.3, 0.9, p));
+    }
+    case "tour":
+      return tendre(1.42, 0.24, 0.45);
+  }
+}
+
+/** Son corps pendant le même pas. */
+function posture(pas: PasGym, u: number, cote: Cote, p: Pose) {
+  const sin = Math.sin(TAU * u), monte = 0.5 - 0.5 * Math.cos(TAU * u), bond = Math.abs(sin);
+  switch (pas) {
+    case "bras":
+      // les pieds s'écartent quand les bras montent
+      p.pied0y = 0.045 * monte;
+      p.pied1y = -p.pied0y;
+      p.saut = bond;
+      p.queue = 0.35 * sin;
+      break;
+    case "ciseaux":
+      // un pied devant, l'autre derrière, sans dépasser le bord de l'eau
+      p.pied0x = -0.025 + 0.045 * sin;
+      p.pied1x = -0.025 - 0.045 * sin;
+      p.saut = 0.6 * bond;
+      p.queue = 0.3 * sin;
+      break;
+    case "twist":
+      p.vrille = 0.6 * sin;
+      p.pied0x = -0.01 - 0.03 * sin;
+      p.pied1x = -0.01 + 0.03 * sin;
+      p.saut = 0.3 * bond;
+      p.queue = -0.5 * sin;
+      break;
+    case "cote":
+      p.cote = CHASSE * sin;
+      // les pieds s'écartent pendant le pas, et se rejoignent au bout
+      p.pied0y = 0.04 * (1 - bond) - 0.012;
+      p.pied1y = -p.pied0y;
+      p.saut = 0.6 * (1 - bond);
+      p.queue = -0.55 * Math.cos(TAU * u) * cote; // elle traîne derrière
+      break;
+    case "halteres":
+      p.halteres = 1;
+      // le genou monte du côté opposé au bras
+      p.pied1x = -0.035 + 0.055 * Math.max(0, sin);
+      p.pied0x = -0.035 + 0.055 * Math.max(0, -sin);
+      p.saut = 0.5 * bond;
+      p.queue = 0.35 * sin;
+      break;
+    case "tour":
+      p.tourne = TAU * lisse(0, 1, u);
+      p.saut = 0.6 * Math.sin(Math.PI * u);
+      break;
+  }
+}
 
 export class Entraineur {
   /** Largeur maximale de la bulle, portrait compris (px). */
   static largeurBulle = 250;
   /** Largeur de la barre de défilement, posée sur le bord droit du bassin (px). */
   static barre = 0;
+
+  /** De quel côté va la bulle quand elle y tient (1 : au-dessus de lui, -1 : au-dessous, 0 : au-dessus, sauf s'il est trop haut). */
+  prefere: -1 | 0 | 1 = 0;
 
   x = 0;
   y = 0;
@@ -1217,6 +1808,7 @@ export class Entraineur {
   private cap = 0;
   private capTete = 0;
   private capCriniere = 0; // la crinière suit la tête avec un peu de retard
+  private vCriniere = 0; // une queue-de-cheval a de l'élan : elle se balance
   private amp = 0;
   private phase = 0;
   private ux = 1; // direction du pas, dans le repère du corps
@@ -1233,6 +1825,12 @@ export class Entraineur {
   ];
   private temps = rand(0, 10);
 
+  // la danse
+  private danse: { pas: PasGym; u: number } | null = null;
+  private pasVu: PasGym | null = null;
+  private raccord = 0; // 1 au changement de pas : elle rejoint le nouveau en douceur, puis le suit de près
+  private pose = immobile();
+
   // la parole
   private bulle: Bulle | null = null;
   private bouche = 0;
@@ -1247,13 +1845,28 @@ export class Entraineur {
   private criniere: HTMLCanvasElement | null = null;
   private disque!: HTMLCanvasElement;
   private portraits = new Map<string, HTMLCanvasElement>();
+  private readonly tenue: Tenue | null;
+  private readonly fiche: Fiche;
+  private readonly trait: { peau: string; manche: string }; // les contours des bras, plus foncés que la peau et la manche
+  private readonly queue: Queue | null = null;
 
+  /** Avec une tenue, le coach du club devient celui d'un club invité (la tenue ne sert qu'à « eswim »). */
   constructor(
     readonly id: IdEntraineur,
     scene: Scene,
     readonly cote: Cote,
     y: number,
+    tenue?: Tenue,
   ) {
+    this.tenue = (id === "eswim" && tenue) || null;
+    const f = (this.fiche = ficheDe(id, this.tenue));
+    this.trait = { peau: fonce(f.peau, 0.55), manche: fonce(f.manche ?? f.peau, 0.55) };
+    if (id === "gym") this.queue = { x: -0.62, longueur: 2.2, largeur: 0.47, teinte: ROUX, attache: LAGON, ourlet: "#0a5b66", dessus: true };
+    else if (this.tenue && visageInvite(this.tenue) === "queue") {
+      const h = INVITES.queue.cheveux, attache = this.tenue.visiere;
+      const teinte = { trait: fonce(h, 0.5), fond: h, ombre: fonce(h, 0.4), clair: clair(h, 0.16) };
+      this.queue = { x: -0.95, longueur: 1.7, largeur: 0.36, teinte, attache, ourlet: fonce(attache, 0.6), dessus: false };
+    }
     this.adapter(scene);
     const g = this.g, S = this.S;
     this.place = this.yCible = this.placeLibre(y);
@@ -1329,6 +1942,13 @@ export class Entraineur {
     return mieux;
   }
 
+  /** Où elle danse : au milieu de la place libre, un peu à l'écart du plot. */
+  private piste() {
+    const g = this.g, m = pxm(g), d = this.cote * LIBRE * m;
+    const k = Math.round((this.place - d - yLigne(g, 0)) / g.laneH);
+    return this.place + clamp(yLigne(g, k) + d - this.place, -JEU * m, JEU * m) + this.cote * RECUL * m;
+  }
+
   private versLaPlace() {
     const x = this.xAllee(Math.sign(this.place - this.y) || 1);
     this.chemin = [
@@ -1375,6 +1995,31 @@ export class Entraineur {
     this.versLaSortie();
   }
 
+  /** Le met tout de suite à son poste, tourné vers l'eau : son cours avait commencé avant l'ouverture de la page. */
+  installer(): void {
+    if (this._etat === "part" || this._etat === "fini") return;
+    this._etat = "bord";
+    this.chemin = [];
+    this.x = this.xBord();
+    this.y = this.yCible = this.place;
+    this.cap = this.capTete = this.capCriniere = this.cote < 0 ? 0 : Math.PI;
+    this.vCriniere = this.amp = 0;
+    this.changerGeste("hanches", rand(1, 4));
+    for (let i = 0; i < 2; i++) this.viser(i, this.bras[i]);
+  }
+
+  /**
+   * La prof d'aquagym montre ce pas (à appeler à chaque image, avant update) ; u va de 0 à 1 pendant le mouvement, puis
+   * recommence. Elle ne danse qu'arrivée au bord ; null : elle s'arrête. Les autres entraîneurs ne dansent pas.
+   */
+  danser(d: { pas: PasGym; u: number } | null): void {
+    this.danse = this.id === "gym" ? d : null;
+  }
+
+  private get dansant() {
+    return !!this.danse && this._etat === "bord" && !this.chemin.length;
+  }
+
   // ---------- La vie ----------
 
   update(dt: number) {
@@ -1383,6 +2028,7 @@ export class Entraineur {
     this.avancer(dt);
     this.parler(dt);
     this.gestes(dt);
+    if (this.queue) this.balancer(dt);
   }
 
   private avancer(dt: number) {
@@ -1417,7 +2063,8 @@ export class Entraineur {
       }
     } else {
       // au bord de l'eau : il suit le nageur d'un petit pas de côté, sans marcher sur le plot
-      if (this.vise) {
+      if (this.dansant) this.yCible = this.piste();
+      else if (this.vise) {
         const suivi = this.placeLibre(this.place) + clamp(this.vise[1] - this.place, -JEU * m, JEU * m) * 0.9;
         if (Math.abs(suivi - this.yCible) > 0.16 * m) this.yCible = suivi;
       } else this.yCible = this.place;
@@ -1441,7 +2088,7 @@ export class Entraineur {
     const libre = clamp(angle(but - this.cap), -1.15, 1.15);
     const rel = enMarche && !this.vise ? 0.25 * libre : enMarche ? 0.7 * libre : libre;
     this.capTete += angle(this.cap + rel - this.capTete) * (1 - Math.exp(-7 * dt));
-    this.capCriniere += angle(this.capTete - this.capCriniere) * (1 - Math.exp(-5 * dt));
+    if (!this.queue) this.capCriniere += angle(this.capTete - this.capCriniere) * (1 - Math.exp(-5 * dt));
   }
 
   private changerGeste(g: Geste, duree: number) {
@@ -1465,16 +2112,56 @@ export class Entraineur {
     } else if (enMarche) {
       if (this.geste !== "repos") this.changerGeste("repos", 99);
     } else if (cri || this.geste === "explique" || this.geste === "repos" || this.tGeste > this.finGeste) {
-      const choix = (["hanches", "croises", "chrono", "hanches"] as Geste[]).filter((g) => g !== this.geste);
-      const g = pick(choix);
-      this.changerGeste(g, g === "chrono" ? rand(1.6, 2.6) : rand(3, 7));
+      // la prof d'aquagym n'a pas de chrono : elle tape dans ses mains, ou trottine sur place
+      const gym = this.id === "gym";
+      const tous: Geste[] = gym ? ["hanches", "tape", "trotte"] : ["hanches", "croises", "chrono", "hanches"];
+      const g = pick(tous.filter((g) => g !== this.geste));
+      this.changerGeste(g, gym ? rand(1.8, 3.6) : g === "chrono" ? rand(1.6, 2.6) : rand(3, 7));
     }
-    const vif = 1 - Math.exp(-(cri ? 16 : 8) * dt);
+    const danse = this.dansant ? this.danse! : null;
+    let rapide = cri || this.geste === "tape" || this.geste === "trotte" ? 16 : 8;
+    if (this.id === "gym") rapide = this.suivreLePas(danse, dt) ?? rapide;
+    const vif = 1 - Math.exp(-rapide * dt);
     for (let i = 0; i < 2; i++) {
-      this.viser(i, cible);
+      if (danse) figure(danse.pas, danse.u, i, this.cote, cible);
+      else this.viser(i, cible);
       const bras = this.bras[i];
       for (let k = 0; k < 5; k++) bras[k] += (cible[k] - bras[k]) * vif;
     }
+  }
+
+  /** Le corps suit le pas de danse. Rend la vitesse à laquelle les bras le suivent (null : elle ne danse pas). */
+  private suivreLePas(d: { pas: PasGym; u: number } | null, dt: number): number | null {
+    const pas = d?.pas ?? null;
+    if (pas !== this.pasVu) {
+      this.pasVu = pas;
+      this.raccord = 1;
+    }
+    this.raccord = Math.max(0, this.raccord - dt / 0.35);
+    const b = poseCible, p = this.pose;
+    for (const k of POSES) b[k] = 0;
+    if (d) posture(d.pas, d.u, this.cote, b);
+    else if (this.geste === "trotte" && this.amp < 0.3) {
+      const w = Math.sin(this.tGeste * 13);
+      b.pied0x = -0.03 + 0.05 * w;
+      b.pied1x = -0.03 - 0.05 * w;
+      b.saut = 0.4 * Math.abs(w);
+      b.queue = 0.3 * w;
+    } else if (this.geste === "tape") b.queue = 0.2 * Math.sin(this.tGeste * 7);
+    const rapide = lerp(d ? 36 : this.geste === "trotte" ? 24 : 9, 8, this.raccord);
+    const vif = 1 - Math.exp(-rapide * dt);
+    for (const k of POSES) if (k !== "tourne") p[k] += (b[k] - p[k]) * vif;
+    // interrompue au milieu d'un tour, elle revient en face par le plus court, sans toupie
+    p.tourne = angle(p.tourne + clamp(angle(b.tourne - p.tourne) * vif, -14 * dt, 14 * dt));
+    return d ? rapide : null;
+  }
+
+  /** La queue-de-cheval : un ressort entre la tête et la pointe. */
+  private balancer(dt: number) {
+    const p = this.pose, marche = 0.28 * this.amp * Math.sin(TAU * this.phase);
+    const ecart = angle(this.capTete + p.tourne + p.queue + marche - this.capCriniere);
+    this.vCriniere += (95 * ecart - 9 * this.vCriniere) * dt;
+    this.capCriniere = angle(this.capCriniere + this.vCriniere * dt);
   }
 
   /** Où ce bras veut aller (0 : le droit, 1 : le gauche). */
@@ -1520,6 +2207,12 @@ export class Entraineur {
       case "explique":
         if (i) return feuille ? poser(0.07, 0.205, 0.165, 0.125) : poser(-0.045, 0.25, 0.05, 0.14);
         return poser(0.09, 0.205, 0.2 + 0.028 * Math.sin(t * 5.3), 0.15 + 0.045 * Math.sin(t * 3.7), 0.35);
+      case "tape":
+        return poser(0.085, 0.205, 0.195, 0.018 + 0.1 * Math.abs(Math.sin(t * 7)), 0.4);
+      case "trotte": {
+        const w = Math.sin(t * 13) * -s;
+        return poser(-0.03 + 0.05 * w, 0.215, 0.1 + 0.075 * w, 0.15, 0.2);
+      }
       default: {
         const w = this.amp * Math.sin(TAU * this.phase + (i ? 0 : Math.PI));
         if (feuille) return poser(0.04, 0.2, 0.13, 0.17);
@@ -1569,22 +2262,26 @@ export class Entraineur {
     this.bouche += (this.boucheCible - this.bouche) * (1 - Math.exp(-26 * dt));
   }
 
-  /** La bulle est au-dessus de lui quand elle y tient sous la barre du site, sinon au-dessous. */
+  /** La bulle est au-dessus de lui quand elle y tient sous la barre du site, sinon au-dessous (ou l'inverse, s'il préfère). */
   private choisirCote() {
     const b = this.bulle!;
     const place = this.y - this.ecart() - b.h - this.haut - (b.etroite ? PORTRAIT / 2 : 0);
-    if (place < -2) this.dessus = false;
+    if (this.prefere < 0) {
+      const dessous = this.g.height - MARGE - this.y - this.ecart() - b.h - (b.etroite ? PORTRAIT / 2 : 0);
+      if (dessous < -2) this.dessus = true;
+      else if (dessous > 10 || place < -2) this.dessus = false;
+    } else if (place < -2) this.dessus = false;
     else if (place > 10 || this.y + this.ecart() + b.h > this.g.height - MARGE) this.dessus = true;
   }
 
   /** De sa tête au bord de la bulle. */
   private ecart() {
-    return 0.2 * this.U + (this.bulle?.ton === "crie" ? 20 : 15);
+    return 0.2 * this.U + (this.bulle?.ton === "crie" ? 20 : 15) + (this.id === "gym" ? 5 : 0); // elle, elle bouge beaucoup
   }
 
   /** Compose la bulle : coupe le texte, choisit la taille, dessine le contour. */
   private composer(texte: string, ton: Ton): Bulle {
-    const f = ENTRAINEURS[this.id], crie = ton === "crie";
+    const f = this.fiche, crie = ton === "crie";
     const [, mesure] = calque(1, 1, 1);
     const mots = insecables(texte).split(" ");
     const pics = crie ? 7 : 0; // ce qui dépasse du contour
@@ -1670,12 +2367,12 @@ export class Entraineur {
     [this.torse, c] = calque(0.42 * U, 0.42 * U, fin);
     c.scale(U, U);
     c.translate(0.21, 0.21);
-    peindreTorse(c, this.id);
+    peindreTorse(c, this.id, this.fiche);
     this.tetes = [0, 1].map((ouverte) => {
       const [cv, x] = calque(3.6 * r, 3.6 * r, fin);
       x.scale(r, r);
       x.translate(1.8, 1.8);
-      peindreTete(x, this.id, ouverte);
+      peindreTete(x, this.id, this.fiche, this.tenue, ouverte);
       return cv;
     });
     if (this.id === "lucas") {
@@ -1692,7 +2389,7 @@ export class Entraineur {
     const R = PORTRAIT / 2;
     rond(c, 0, 0, R + 1, ENCRE);
     rond(c, 0, 0, R - 0.6, "#ffffff");
-    const f = ENTRAINEURS[this.id];
+    const f = this.fiche;
     const fond = c.createRadialGradient(-R * 0.35, -R * 0.4, R * 0.1, 0, 0, R);
     fond.addColorStop(0, clair(f.disque, 0.42));
     fond.addColorStop(1, f.disque);
@@ -1724,7 +2421,7 @@ export class Entraineur {
       c.arc(0, 0, 45.5, 0, Math.PI);
       c.closePath();
       c.clip();
-      PORTRAITS[this.id](c, { bouche: [0, 0.5, 1][k], crie });
+      PORTRAITS[this.id](c, { bouche: [0, 0.5, 1][k], crie }, this.fiche, this.tenue);
       this.portraits.set(cle, cv);
     }
     return cv;
@@ -1734,7 +2431,9 @@ export class Entraineur {
 
   dessiner(ctx: CanvasRenderingContext2D) {
     if (this._etat === "fini") return;
-    const U = this.U, S = this.S, f = ENTRAINEURS[this.id];
+    const p = this.pose, saut = p.saut;
+    const U = this.U * (1 + 0.05 * saut), S = this.S, f = this.fiche;
+    const x = this.x, y = this.y + p.cote * pxm(this.g), cap = this.cap + p.tourne;
     const large = f.carrure;
     const pas = this.amp * Math.sin(TAU * this.phase);
     const crie = this.parle && this.bulle!.ton === "crie";
@@ -1744,8 +2443,8 @@ export class Entraineur {
 
     // son ombre sur le carrelage
     ctx.save();
-    ctx.translate(this.x + 0.06 * S, this.y + 0.09 * S);
-    ctx.rotate(this.cap);
+    ctx.translate(x + (0.06 + 0.045 * saut) * S, y + (0.09 + 0.065 * saut) * S);
+    ctx.rotate(cap + p.vrille);
     ctx.scale(U, U);
     ctx.beginPath();
     galet(ctx, TORSE);
@@ -1758,17 +2457,22 @@ export class Entraineur {
       baton(ctx, 0.01, s * 0.14, b[0], b[1], 0.03);
       baton(ctx, b[0], b[1], b[2], b[3], 0.026);
     }
+    const q = this.queue;
+    if (q) {
+      const a = Math.PI + clamp(angle(this.capCriniere - cap), -2.2, 2.2) - p.vrille, l = (q.longueur + 0.35) * TETE;
+      baton(ctx, -0.06 + 0.5 * TETE * Math.cos(a), 0.5 * TETE * Math.sin(a), -0.06 + l * Math.cos(a), l * Math.sin(a), 0.042);
+    }
     ctx.fillStyle = "rgba(6, 48, 73, 0.24)";
     ctx.fill();
     ctx.restore();
 
-    ctx.translate(this.x, this.y);
-    ctx.rotate(this.cap);
+    ctx.translate(x, y);
+    ctx.rotate(cap);
     ctx.scale(U, U);
     // les jambes et les pieds, sous le corps
     for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, e = 0.15 * pas * s;
-      const fx = 0.035 + e * this.ux, fy = s * 0.062 + e * this.uy;
+      const fx = 0.035 + e * this.ux + (i ? p.pied1x : p.pied0x), fy = s * 0.062 + e * this.uy + (i ? p.pied1y : p.pied0y);
       ctx.strokeStyle = f.jambes;
       ctx.lineWidth = 0.088;
       ctx.beginPath();
@@ -1797,8 +2501,10 @@ export class Entraineur {
         ctx.stroke();
       }
     }
+    ctx.rotate(p.vrille);
     ctx.drawImage(this.torse, -0.21, -0.21 * large, 0.42, 0.42 * large);
     for (let i = 0; i < 2; i++) if (this.bras[i][4] <= 0.5) this.dessinerBras(ctx, i);
+    ctx.rotate(-p.vrille);
 
     // la tête : un peu en arrière, pour laisser voir le haut du torse ; elle avance quand il crie
     const rel = angle(this.capTete - this.cap);
@@ -1812,10 +2518,19 @@ export class Entraineur {
       ctx.drawImage(this.criniere, -2.8 * TETE, -2.8 * TETE, 5.6 * TETE, 5.6 * TETE);
       ctx.restore();
     }
+    const meche = () => {
+      ctx.save();
+      ctx.scale(TETE, TETE);
+      // en l'air, elle se soulève : vue du dessus, elle raccourcit
+      peindreQueue(ctx, q!, clamp(angle(this.capCriniere - this.capTete - p.tourne), -1.2, 1.2), 1 - 0.14 * saut);
+      ctx.restore();
+    };
     ctx.save();
     ctx.translate(hx, hy);
     ctx.rotate(rel);
+    if (q && !q.dessus) meche();
     ctx.drawImage(this.tetes[this.bouche > 0.35 ? 1 : 0], -1.8 * TETE, -1.8 * TETE, 3.6 * TETE, 3.6 * TETE);
+    if (q?.dessus) meche();
     if (crie && this.bouche > 0.3) {
       // sa voix porte
       ctx.strokeStyle = `rgba(224, 50, 63, ${(0.9 * this.bouche).toFixed(2)})`;
@@ -1829,15 +2544,16 @@ export class Entraineur {
       ctx.stroke();
     }
     ctx.restore();
+    ctx.rotate(p.vrille);
     for (let i = 0; i < 2; i++) if (this.bras[i][4] > 0.5) this.dessinerBras(ctx, i);
     ctx.restore();
   }
 
   private dessinerBras(ctx: C2D, i: number) {
-    const f = ENTRAINEURS[this.id], s = i ? -1 : 1;
+    const f = this.fiche, s = i ? -1 : 1, gym = this.id === "gym";
     const [ex, ey, hx, hy, h] = this.bras[i];
-    const ax = 0.01, ay = s * 0.142 * f.carrure, gros = (1 + 0.16 * h) * f.carrure;
-    const trait = CONTOURS[this.id];
+    const ax = 0.01, ay = s * 0.142 * f.carrure, gros = (1 + (gym ? 0.45 : 0.16) * h) * f.carrure;
+    const trait = this.trait;
     ctx.strokeStyle = trait.peau;
     ctx.lineWidth = 0.066 * gros;
     ctx.beginPath();
@@ -1891,6 +2607,38 @@ export class Entraineur {
       ctx.fillRect(0.052, -0.017, 0.03, 0.034);
       ctx.restore();
     }
+    if (gym) {
+      // les poignets en éponge, assortis au bandeau ; et les haltères en mousse, quand le pas en demande
+      const court = clamp(l / 0.12, 0.3, 1); // le bras pend : vu du dessus, l'avant-bras est tout court
+      const bx = hx - dx * 0.05 * court, by = hy - dy * 0.05 * court;
+      for (const [couleur, long, large] of [["#5a6d06", 0.052, 0.074], [FLUO, 0.034, 0.056]] as [string, number, number][]) {
+        ctx.strokeStyle = couleur;
+        ctx.lineWidth = large * gros;
+        ctx.lineCap = "butt";
+        ctx.beginPath();
+        ctx.moveTo(bx - dx * long * 0.5 * court, by - dy * long * 0.5 * court);
+        ctx.lineTo(bx + dx * long * 0.5 * court, by + dy * long * 0.5 * court);
+        ctx.stroke();
+      }
+      ctx.lineCap = "round";
+      const k = this.pose.halteres * gros;
+      if (k > 0.05) {
+        ctx.strokeStyle = "#3a1d8a";
+        ctx.lineWidth = 0.03 * k;
+        ctx.beginPath();
+        ctx.moveTo(hx, hy - 0.06 * k);
+        ctx.lineTo(hx, hy + 0.06 * k);
+        ctx.stroke();
+        for (const c of [1, -1]) {
+          ctx.beginPath();
+          ctx.roundRect(hx - 0.048 * k, hy + (c * 0.057 - 0.027) * k, 0.096 * k, 0.054 * k, 0.02 * k);
+          ctx.fillStyle = "#8b5cf6";
+          ctx.fill();
+          ctx.lineWidth = 0.013;
+          ctx.stroke();
+        }
+      }
+    }
     // la main ; la grosse gourmette au poignet droit, la montre en métal à gauche
     ctx.beginPath();
     ctx.arc(hx, hy, 0.034 * gros, 0, TAU);
@@ -1911,7 +2659,7 @@ export class Entraineur {
       if (i) rond(ctx, bx, by, 0.015, "#5d6b76");
     }
     // le chrono : Philippe Lucas ne le lâche jamais, le coach du club le sort pour prendre un temps
-    if (i === 0 && this.id !== "bowman" && (this.id === "lucas" || this.geste === "chrono")) {
+    if (i === 0 && !gym && this.id !== "bowman" && (this.id === "lucas" || this.geste === "chrono")) {
       rond(ctx, hx + 0.012, hy - 0.004, 0.036, "#141b24");
       rond(ctx, hx + 0.012, hy - 0.004, 0.026, "#f4f7f8");
       const a = this.temps * 1.2;
@@ -1952,7 +2700,7 @@ export class Entraineur {
     const X = Math.round(bx * d) / d, Y = Math.round(by * d) / d;
     // la pointe, du bord de la bulle à sa tête
     const vers = -this.cote;
-    const px = this.x + vers * 0.03 * this.U, py = this.y - sens * 0.2 * this.U;
+    const px = this.x + vers * 0.03 * this.U, py = this.y + this.pose.cote * pxm(g) - sens * 0.2 * this.U;
     const bout = sens > 0 ? Y + b.h : Y;
     const base = clamp(this.x + vers * 15, X + 24, X + b.w - 24);
 

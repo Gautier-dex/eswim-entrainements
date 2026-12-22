@@ -23,23 +23,30 @@
 // entre les cartes. Le nageur s'enfonce dans sa gueule, son bonnet reste à flotter, et un autre plongera
 // plus tard pour le remplacer.
 //
+// Certaines lignes sont parfois réservées à un club (creneaux.ts) : les autres nageurs en sortent, et tout un groupe
+// s'y entraîne avec son coach. Le groupe attend en file sur la plage, plonge l'un après l'autre, se repose au mur
+// entre deux séries (debout dans l'eau, une main au bord), repart, et finit par sortir. Il peut aussi sauter du bord
+// (les petits) et danser sur place (l'aquagym).
+//
 // Des champions olympiques viennent aussi faire quelques longueurs, plus vite que tout le monde. C'est le chef
 // d'orchestre (evenements.ts) qui les invite, avec leurs entraîneurs et les surprises de la saison ; le décor (decor.ts)
 // et les poissons (poissons.ts) ont chacun leur fichier.
 //
 // Repère du corps, en longueurs de nageur (S) : x vers la tête, y sur le côté, z vers le dos.
 
-import { Plages, allee, pxm, xEau, yLigne, PLOT_AVANCE, type Cote } from "./plage";
+import { Plages, allee, pxm, xEau, xPlage, yLigne, PLOT_AVANCE, PLOT_L, PLOT_P, type Cote } from "./plage";
 import { Requin } from "./requin";
 import { Decor } from "./decor";
 import { Poissons } from "./poissons";
 import { Evenements, type OptionsEvenements } from "./evenements";
 import { motifBonnet, type Champion } from "./champions";
-import { calque, type Corps, type Scene } from "./scene";
+import { haltere, housse, planche, pullBuoy, type Club, type Outil } from "./clubs";
+import type { PasGym } from "./entraineurs";
+import { calque, css, melange, type Corps, type Scene } from "./scene";
 import type { Saison } from "./saison";
 
-type Nage = "crawl" | "dos" | "brasse" | "papillon";
-type Etat = "nage" | "culbute" | "touche" | "coulee" | "sortie" | "marche" | "plot" | "plongeon" | "mange";
+export type Nage = "crawl" | "dos" | "brasse" | "papillon";
+type Etat = "nage" | "culbute" | "touche" | "coulee" | "sortie" | "marche" | "plot" | "plongeon" | "mange" | "repos" | "attente" | "saut";
 type V3 = [number, number, number];
 type RGB = [number, number, number];
 /** Point de passage d'une main : moment du cycle (0 à 1), puis x, y, z dans le repère du corps. */
@@ -90,6 +97,19 @@ interface Repere {
 export interface Course {
   membres: Nageur[];
   arrives: number; // combien ont touché le mur à la fin
+}
+
+/** Ceux qui viennent ensemble dans une ligne réservée. Le créneau (creneaux.ts) les dirige, le bassin les fait nager. */
+export interface Groupe {
+  club: Club;
+  /** À quelle distance du mur (en S) se posera le prochain qui finit sa série. */
+  profondeur: number;
+  /** Il arrive au mur, sa série est finie : le créneau lui donne sa place (« but »). */
+  poser(n: Nageur): void;
+  /** Sur le plot : est-ce son tour ? */
+  peutPlonger(n: Nageur): boolean;
+  /** Il touche le mur et sort de l'eau (le relais suivant peut partir). */
+  touche(n: Nageur): void;
 }
 
 export interface Nageur {
@@ -149,7 +169,7 @@ export interface Nageur {
   // hors de l'eau
   cote: Cote; // plage où il marche, ou mur par lequel il sort
   chemin: [number, number][]; // marche : points de passage
-  apres: "plot" | "partir"; // au bout du chemin : monter sur le plot, ou sortir de l'écran
+  apres: "plot" | "partir" | "attendre"; // au bout du chemin : monter sur le plot, sortir de l'écran, ou rester là
   sol: number; // hauteur du sol sous ses pieds, au-dessus de l'eau (en S)
   amp: number; // amplitude de la marche (0 à l'arrêt)
   pret: number; // sur le plot : temps depuis « à vos marques » (-1 : il attend)
@@ -172,7 +192,45 @@ export interface Nageur {
   booste: number; // s pendant lesquelles il accélère (son entraîneur vient de crier)
   lisere: RGB | null; // sa combinaison de course
   lutin: boolean; // à Noël, un bonnet rouge à pompon
+  taille: number; // 1 : un adulte ; les petits de l'école de natation, et quelques champions, sont plus petits ou plus grands
+  // dans une ligne réservée
+  groupe: Groupe | null;
+  duree: number; // s pour une longueur
+  nages: Nage[]; // une par longueur, en boucle
+  finit: "repos" | "sortie"; // au bout de la série : il se repose au mur, ou il sort
+  but: [number, number]; // au repos : sa place dans l'eau
+  capBut: number; // au repos, ou en attente sur la plage : où il regarde
+  gym: { pas: PasGym; u: number } | null; // il suit le cours d'aquagym
+  joie: number; // 0 → 1 : bras en l'air
+  apnee: number; // 0 → 1 : la tête sous l'eau
+  outil: Outil | null;
+  outilA: number; // 0 → 1 : le matériel apparaît
+  c1: RGB; // les couleurs de son matériel
+  c2: RGB;
+  brassards: boolean;
+  graine: number; // pour varier les fleurs des bonnets
+  glisse: number; // sortie depuis le repos : ce qui reste à rattraper, en px
   corps: Corps;
+}
+
+/** Une ligne réservée : ses flotteurs et son plot prennent les couleurs du club, en fondu. */
+interface Reserve {
+  club: Club;
+  a: number;
+  ouverte: boolean; // le créneau est fini : les couleurs s'effacent
+  housse: HTMLCanvasElement | null;
+}
+
+/** Ce qu'on choisit pour un nageur qui vient avec son groupe. */
+export interface Membre {
+  taille?: number;
+  femme?: boolean;
+  bonnet?: string;
+  maillot?: string;
+  brassards?: boolean;
+  graine?: number;
+  /** Il arrive par le haut de l'écran (sinon par le bas) ; sans réponse, par le plus proche. */
+  duHaut?: boolean;
 }
 
 /** Le bonnet d'un nageur croqué, qui flotte quelques secondes. */
@@ -227,6 +285,7 @@ const PEAUX = ["#efc09b", "#d79a6e", "#b27650", "#8a573a", "#f3cdb0", "#6e4630"]
 const MAILLOTS = ["#0f1c33", "#1e3a8a", "#7f1d1d", "#14243a", "#134e4a", "#3b0764"];
 const NAGES: Nage[] = ["crawl", "dos", "brasse", "papillon"];
 const ENCRE: RGB = [70, 74, 92]; // un bras tatoué
+const BRASSARD: RGB = [255, 122, 20];
 const EAU: RGB = [96, 198, 220];
 const EAU_NUIT: RGB = [34, 104, 138]; // l'eau de nuit, éclairée par les projecteurs
 
@@ -255,6 +314,8 @@ const SOL = 0.03; // hauteur de la plage au-dessus de l'eau (en S)
 const HAUT_PLOT = 0.42; // hauteur du dessus du plot (en S)
 const DEBOUT = 0.62; // hauteur du centre du corps au-dessus du sol, debout
 const MARCHE = 0.72; // vitesse de marche (S/s)
+const DUREE_SAUT = 0.95; // s
+const T_REPOS = 0.34; // la sortie par le mur commence là quand on était déjà debout contre lui
 const B_PLOT = -0.22; // où l'on se tient sur le plot, par rapport au bord de l'eau (en S, positif vers l'eau)
 
 // Sortie par le mur : t, distance au mur (a, en S, positive sur la plage), hauteur du centre, tangage,
@@ -285,6 +346,15 @@ const PLONGEON = [
   [0.55, 1.08, HAUT_PLOT + 0.18, 0.28, 0, 0, 0, 0, 1],
   [0.78, 1.58, 0, 0.58, 0, 0, 0, 0, 1],
   [1, 1.98, -0.3, 0.12, 0.05, 0.05, 0.05, 0.05, 1],
+];
+
+// Le saut du bord, en boule : t, position (b, en S, vers l'eau), hauteur du centre, flexion des hanches, des genoux.
+const SAUT = [
+  [0, -0.2, SOL + DEBOUT, 0.04, 0.08],
+  [0.2, -0.14, SOL + DEBOUT - 0.12, 0.7, 1.15],
+  [0.45, 0.22, SOL + DEBOUT + 0.24, 1.75, 2.1],
+  [0.72, 0.62, 0.12, 1.9, 2.2],
+  [1, 0.72, -0.5, 0.8, 1.2],
 ];
 
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
@@ -537,7 +607,7 @@ export class Bassin {
   private S = 80; // longueur d'un nageur en px
   private cote = 160; // taille du calque de chaque nageur, en px
   private flotteurs: Record<string, HTMLCanvasElement> = {};
-  private bandes: HTMLCanvasElement[] = []; // les lignes d'eau toutes prêtes, à chaque moment de la houle
+  private bandes = new Map<string, HTMLCanvasElement>(); // les lignes d'eau toutes prêtes, à chaque moment de la houle
   private ombreLigne: HTMLCanvasElement | null = null;
   private bulleBlanche: HTMLCanvasElement | null = null; // un rond d'écume
   private image = 0;
@@ -558,6 +628,8 @@ export class Bassin {
   private evenements: Evenements;
   private corps: Corps[] = []; // tout ce qui remue l'eau en ce moment
   private corpsRequin: Corps = { x: 0, y: 0, vx: 0, vy: 0, danger: true };
+  private reserves = new Map<number, Reserve>();
+  private chasses = 0; // nageurs qui ont dû quitter la ligne réservée : on ne les remplace pas ailleurs
 
   constructor(private canvas: HTMLCanvasElement, saison: Saison) {
     this.ctx = canvas.getContext("2d")!;
@@ -571,6 +643,17 @@ export class Bassin {
       gerbe: (x, y, n, force) => this.gerbe(x, y, n, force),
       couvert: (cote, y) => this.decor.couvert(cote, y),
       poissons: this.poissons,
+      encombre: (cote, lane) => this.decor.occupe(cote, lane),
+      reserver: (lane, club, vite) => this.reserver(lane, club, vite),
+      liberer: (lane) => this.rendre(lane),
+      occupants: (lane) => this.nageurs.filter((n) => n.lane === lane && !n.groupe && !n.partant).length,
+      membre: (groupe, lane, cote, rang, o) => this.arrivant(groupe, lane, cote, rang, o),
+      installer: (groupe, lane, dir, x, o) => this.installer(groupe, lane, dir, x, o),
+      monterAuPlot: (n) => this.monterAuPlot(n),
+      sauter: (n) => this.commencerSaut(n),
+      pousser: (n) => this.pousser(n),
+      sortir: (n) => this.sortirDuMur(n),
+      renvoyer: (n) => this.renvoyer(n),
     });
   }
 
@@ -592,9 +675,12 @@ export class Bassin {
       this.requin = null;
       this.proie = null;
       this.bonnets = [];
+      this.reserves.clear();
+      this.chasses = 0;
       this.peupler();
     } else {
       for (const n of this.nageurs) this.calques(n);
+      for (const r of this.reserves.values()) r.housse = null;
       this.requin?.calques(dpr);
     }
   }
@@ -767,6 +853,23 @@ export class Bassin {
       booste: 0,
       lisere: champion ? rgb(champion.lisere) : null,
       lutin: !champion && this.decor.saison === "noel" && Math.random() < 0.4,
+      taille: champion?.taille ?? 1,
+      groupe: null,
+      duree: 14,
+      nages: [nage],
+      finit: "repos",
+      but: [x, y],
+      capBut: 0,
+      gym: null,
+      joie: 0,
+      apnee: 0,
+      outil: null,
+      outilA: 0,
+      c1: [255, 210, 63],
+      c2: [31, 107, 255],
+      brassards: false,
+      graine: Math.floor(Math.random() * 5),
+      glisse: 0,
       corps: { x, y, vx: 0, vy: 0 },
     };
     if (champion) {
@@ -802,7 +905,10 @@ export class Bassin {
   /** Les lignes bien visibles à l'écran dont le plot est libre de ce côté, et combien de monde y nage. */
   private placesLibres(cote: Cote): { lane: number; monde: number }[] {
     const g = this.g, libres: { lane: number; monde: number }[] = [];
+    // un groupe attend en file dans l'allée : on ne le bouscule pas
+    if (this.nageurs.some((n) => n.groupe && !n.partant && n.cote === cote && (n.etat === "marche" || n.etat === "attente"))) return libres;
     for (let k = 0; k < g.lanes; k++) {
+      if (this.reserves.has(k)) continue;
       const y = yLigne(g, k);
       if (y < g.laneH * 0.6 || y > g.height - g.laneH * 0.6) continue;
       let monde = 0, plotPris = false;
@@ -825,10 +931,10 @@ export class Bassin {
   }
 
   /** Quelqu'un arrive par l'allée et va au plot de cette ligne. */
-  private faireVenir(lane: number, cote: Cote, champion: Champion | null): Nageur {
+  private faireVenir(lane: number, cote: Cote, champion: Champion | null, sens?: boolean): Nageur {
     const g = this.g, S = this.S, m = pxm(g);
     const yL = yLigne(g, lane);
-    const duHaut = yL < g.height / 2;
+    const duHaut = sens ?? yL < g.height / 2;
     // dans l'allée, on marche à droite
     const xA = allee(g, cote) + (duHaut ? -1 : 1) * 0.12 * m;
     const y0 = duHaut ? -0.7 * S : g.height + 0.7 * S;
@@ -849,13 +955,191 @@ export class Bassin {
     return n;
   }
 
+  // ---------- Les lignes réservées ----------
+
+  /** La ligne prend les couleurs du club, et ceux qui y nageaient sortent au prochain mur ; vite : elle l'est déjà. */
+  private reserver(lane: number, club: Club, vite: boolean) {
+    this.reserves.set(lane, { club, a: vite ? 1 : 0, ouverte: false, housse: null });
+    const la = this.nageurs.filter((n) => n.lane === lane && !n.champion && !n.partant);
+    this.chasses += la.length;
+    if (vite) this.nageurs = this.nageurs.filter((n) => !la.includes(n));
+  }
+
+  private rendre(lane: number) {
+    const r = this.reserves.get(lane);
+    if (r) r.ouverte = true;
+    this.chasses = 0; // les nageurs du club reviennent un par un
+  }
+
+  private majReserves(dt: number) {
+    if (!this.reserves.size) return;
+    for (const [k, r] of this.reserves) {
+      r.a = clamp01(r.a + (r.ouverte ? -0.6 : 0.8) * dt);
+      if (r.ouverte && r.a <= 0) this.reserves.delete(k);
+    }
+    for (const n of this.nageurs) {
+      if (n.groupe || n.champion || n.partant || n === this.proie) continue;
+      const r = this.reserves.get(n.lane);
+      if (!r || r.ouverte) continue;
+      if (dansLEau(n)) {
+        n.sortira = true;
+        n.booste = Math.max(n.booste, 0.3); // on se dépêche un peu
+      } else if ((n.etat === "plot" && n.pret < 0) || (n.etat === "marche" && n.apres === "plot")) this.renvoyer(n);
+    }
+  }
+
+  /** Il fait demi-tour sur la plage et s'en va par l'allée. */
+  private renvoyer(n: Nageur) {
+    const g = this.g, haut = n.y < g.height / 2;
+    const xA = allee(g, n.cote) + (haut ? 1 : -1) * 0.12 * pxm(g);
+    n.etat = "marche";
+    n.partant = true;
+    n.apres = "partir";
+    n.chemin = [[xA, n.y], [xA, haut ? -0.8 * this.S : g.height + 0.8 * this.S]];
+  }
+
+  private habiller(n: Nageur, groupe: Groupe, o: Membre) {
+    n.groupe = groupe;
+    n.bonnet = rgb(o.bonnet ?? groupe.club.bonnet);
+    n.maillot = rgb(o.maillot ?? groupe.club.maillot);
+    n.unePiece = o.femme ?? Math.random() < 0.5;
+    n.taille = o.taille ?? 1;
+    n.brassards = !!o.brassards;
+    n.graine = o.graine ?? n.graine;
+    n.lutin = false;
+    n.forme = 1;
+    n.sortira = false;
+  }
+
+  /** Quelqu'un du groupe arrive par l'allée et prend sa place dans la file (rang 0 : derrière le plot). */
+  private arrivant(groupe: Groupe, lane: number, cote: Cote, rang: number, o: Membre): Nageur {
+    const n = this.faireVenir(lane, cote, null, o.duHaut);
+    this.habiller(n, groupe, o);
+    const sens = Math.sign(yLigne(this.g, lane) - n.y) || 1; // la file remonte vers là d'où ils viennent
+    n.y -= sens * rang * 0.5 * this.S;
+    n.apres = "attendre";
+    n.capBut = n.cap;
+    n.chemin = [[n.x, yLigne(this.g, lane) - sens * rang * 0.46 * this.S]];
+    return n;
+  }
+
+  /** Quelqu'un du groupe qui nage déjà (la page s'ouvre au milieu de l'entraînement). */
+  private installer(groupe: Groupe, lane: number, dir: 1 | -1, x: number, o: Membre): Nageur {
+    const n = this.creer(lane, dir, x, this.yCote(lane, dir), "crawl");
+    this.habiller(n, groupe, o);
+    n.cote = dir === 1 ? -1 : 1;
+    this.allure(n, n.nage);
+    this.nageurs.push(n);
+    return n;
+  }
+
+  private monterAuPlot(n: Nageur) {
+    const g = this.g, yL = yLigne(g, n.lane);
+    n.etat = "marche";
+    n.apres = "plot";
+    n.chemin = [[n.x, yL], [xEau(g, n.cote) - n.cote * B_PLOT * this.S, yL]];
+  }
+
+  /** Il saute dans l'eau depuis le bord, juste devant lui, puis rejoint sa place. */
+  private commencerSaut(n: Nageur) {
+    n.etat = "saut";
+    n.t = 0;
+    n.cap = n.cote < 0 ? 0 : Math.PI;
+    n.depuis = copier(n.pose);
+    n.fondu = 0;
+    n.fonduDuree = 0.2;
+  }
+
+  private avancerSaut(n: Nageur, dt: number) {
+    const S = this.S, t0 = n.t;
+    n.t = Math.min(1, n.t + dt / DUREE_SAUT);
+    n.x = xEau(this.g, n.cote) - n.cote * courbe(SAUT, n.t)[1] * S;
+    if (t0 < 0.74 && n.t >= 0.74) this.gerbe(n.x, n.y, 26, 1.5 * Math.sqrt(n.taille));
+    if (t0 < 0.84 && n.t >= 0.84) this.gerbe(n.x, n.y, 12, 1);
+    if (n.t >= 1) this.seReposer(n, 0.6);
+  }
+
+  /** Debout dans l'eau. */
+  private seReposer(n: Nageur, fondu: number) {
+    n.etat = "repos";
+    n.t = 0;
+    n.double = null;
+    n.cadence = 0.5;
+    n.depuis = copier(n.pose);
+    n.depuis.roulis -= TAU * Math.round(n.depuis.roulis / TAU);
+    n.fondu = 0;
+    n.fonduDuree = fondu;
+    n.capBut = n.cote < 0 ? Math.PI : 0; // vers le mur, et le coach
+  }
+
+  private avancerRepos(n: Nageur, dt: number) {
+    const S = this.S, m = n.gym;
+    let [bx, by] = n.but, cap = n.capBut;
+    if (m) {
+      if (m.pas === "cote") by += 0.2 * S * Math.sin(TAU * m.u);
+      else if (m.pas === "twist") cap += 0.6 * Math.sin(TAU * m.u);
+      else if (m.pas === "tour") cap += TAU * lisse(0, 1, m.u);
+    }
+    const dx = bx - n.x, dy = by - n.y, d = Math.hypot(dx, dy);
+    const v = m ? Math.min(1.6 * S, 9 * d) : Math.min(1.05 * S, 2.2 * d);
+    if (d > 0.01) {
+      n.x += (dx / d) * Math.min(d, v * dt);
+      n.y += (dy / d) * Math.min(d, v * dt);
+    }
+    n.cap += angle(cap - n.cap) * (1 - Math.exp(-(m ? 12 : 4) * dt));
+    n.t += dt;
+  }
+
+  /** Il pousse sur le mur et repart ; il s'est déjà tourné vers le large. */
+  private pousser(n: Nageur) {
+    const g = this.g;
+    n.dir = (-n.cote) as 1 | -1;
+    n.lat = Math.max(-0.1, Math.min(0.34, (n.dir * (n.y - yLigne(g, n.lane))) / g.laneH));
+    n.cap = n.dir === 1 ? 0 : Math.PI;
+    n.etat = "coulee";
+    n.t = 0;
+    n.faites = 0;
+    n.nage = n.nages[0];
+    n.couleeTotal = n.couleeReste = (g.width - 2 * g.wall) * rand(0.06, 0.09);
+    n.roulisDebut = 0;
+    n.roulisFin = n.nage === "dos" ? Math.PI : 0;
+    this.allure(n, n.nage);
+    n.depuis = copier(n.pose);
+    n.fondu = 0;
+    n.fonduDuree = 0.4;
+  }
+
+  /** Du repos, il se hisse sur la plage à l'endroit où il est. */
+  private sortirDuMur(n: Nageur) {
+    const g = this.g, S = this.S;
+    n.dir = n.cote as 1 | -1;
+    n.etat = "sortie";
+    n.t = T_REPOS;
+    n.dDepart = DECLENCHE_TOUCHE;
+    n.xMur = xEau(g, n.cote);
+    n.yDepart = n.yCible = n.y;
+    n.glisse = n.x - (n.xMur + n.dir * courbe(this.tableSortie(n), n.t)[1] * S);
+    n.cap = n.dir === 1 ? 0 : Math.PI;
+    n.partant = true;
+    n.gym = null;
+    n.depuis = copier(n.pose);
+    n.fondu = 0;
+    n.fonduDuree = 0.45;
+    this.gerbe(n.xMur - n.dir * 0.25 * S, n.y, 6, 0.7);
+  }
+
+  /** Personne n'est en train de sortir au même endroit. */
+  private bordLibre(n: Nageur) {
+    return !this.nageurs.some((m) => m !== n && m.lane === n.lane && m.etat === "sortie" && m.t < 0.9 && m.cote === n.dir);
+  }
+
   /** Personne près du mur dans cette ligne : on peut plonger. Un champion est moins patient. */
   private ligneLibre(n: Nageur) {
     const xMur = xEau(this.g, n.cote);
     const marge = (n.champion ? Math.max(2.4, 4 - 0.2 * n.t) : 5) * this.S;
     for (const m of this.nageurs) {
       if (m === n || m.lane !== n.lane) continue;
-      if (m.etat === "marche" || m.etat === "plot") continue;
+      if (m.etat === "marche" || m.etat === "plot" || m.etat === "attente") continue;
       if (Math.abs(m.x - xMur) < marge) return false;
     }
     return true;
@@ -863,6 +1147,7 @@ export class Bassin {
 
   /** Sur le plot : est-ce le moment de plonger ? Pour une finale, tout le monde part en même temps. */
   private peutPartir(n: Nageur) {
+    if (n.groupe) return n.t > 0.35 && n.groupe.peutPlonger(n);
     if (!n.course) return n.t > (n.champion ? 2.2 : 1.4) && this.ligneLibre(n);
     const c = n.course.membres;
     return c.every((m) => m.pret >= 0 || m.etat === "plongeon" || (m.etat === "plot" && m.t > 2.2 && this.ligneLibre(m)));
@@ -871,6 +1156,17 @@ export class Bassin {
   /** Allure propre à chaque nage : temps pour une longueur, cadence des bras, rythme de respiration. */
   private allure(n: Nageur, nage: Nage) {
     const poolW = this.g.width - 2 * this.g.wall;
+    if (n.groupe) {
+      // tout le groupe nage à la même allure ; avec une planche ou un pull-buoy, on va moins vite, et avec des palmes, plus vite
+      n.nage = nage;
+      n.vitesse = (poolW / n.duree) * n.forme * (nage === "brasse" ? 1 / 0.75 : 1);
+      n.cadence = CADENCE[nage] * (n.outil === "planche" ? 0.62 : n.outil === "palmes" ? 0.82 : 0.76) * rand(0.96, 1.04);
+      n.motif = nage === "papillon" ? 2 : 3;
+      n.coups = 0;
+      n.respire = true;
+      n.respBras = -1;
+      return;
+    }
     if (n.champion) {
       const nages = n.champion.nages;
       n.nage = nages[n.faites % nages.length];
@@ -897,6 +1193,12 @@ export class Bassin {
 
   /** Au mur, le nageur garde sa nage quelques longueurs (1 à 4, au hasard), puis en prend une autre au hasard. */
   private prochaineNage(n: Nageur) {
+    if (n.groupe) {
+      n.faites++;
+      n.aFaire--;
+      this.allure(n, n.nages[n.faites % n.nages.length]);
+      return;
+    }
     if (n.champion) {
       n.faites++;
       n.aFaire--;
@@ -955,7 +1257,7 @@ export class Bassin {
   private tenterDeDoubler(n: Nageur) {
     const S = this.S, g = this.g;
     const reste = n.dir === 1 ? g.width - g.wall - n.x : n.x - g.wall;
-    if (reste < 3.5 * S || (n.sortira && !n.champion)) return;
+    if (reste < 3.5 * S || (n.sortira && !n.champion) || n.groupe) return;
     // celui de devant, et ceux qui le suivent de trop près pour qu'on se rabatte entre eux
     let devant: Nageur | null = null, loin = 0;
     for (let suite = true; suite; ) {
@@ -988,7 +1290,7 @@ export class Bassin {
     const place = (m: Nageur) => (n.dir === 1 ? m.x - g.wall : g.width - g.wall - m.x);
     const s0 = place(n);
     for (const m of this.nageurs) {
-      if (m === n || m.lane !== n.lane || m.etat === "marche" || m.etat === "sortie" || m.etat === "mange") continue;
+      if (m === n || m.lane !== n.lane || m.etat === "marche" || m.etat === "attente" || m.etat === "sortie" || m.etat === "mange") continue;
       const v = this.moyenne(m), sm = place(m);
       const vire = m.etat === "culbute" || m.etat === "touche";
       for (let i = 0; i <= 8; i++) {
@@ -1061,8 +1363,8 @@ export class Bassin {
     const S = this.S;
 
     // quand quelqu'un est sorti de l'eau, un autre finit par arriver au plot
-    const presents = this.nageurs.filter((n) => !n.partant && !n.champion).length;
-    if (presents < this.cible) {
+    const presents = this.nageurs.filter((n) => !n.partant && !n.champion && !n.groupe).length;
+    if (presents < this.cible - this.chasses) {
       this.attente -= dt;
       if (this.attente <= 0) {
         this.arrivee();
@@ -1071,6 +1373,7 @@ export class Bassin {
     }
 
     this.majRequin(dt);
+    this.majReserves(dt);
     this.majDepassements(dt);
 
     for (const n of this.nageurs) {
@@ -1088,11 +1391,14 @@ export class Bassin {
         const reste = n.dir === 1 ? width - wall - n.x : n.x - wall;
         const virageMains = n.nage === "brasse" || n.nage === "papillon";
         if (n.sortira && n !== this.proie && reste <= DECLENCHE_TOUCHE * S) {
-          if (n.champion || this.peutSortir()) this.commencerSortie(n, reste);
+          if (n.champion || n.groupe || (this.reserves.has(n.lane) ? this.bordLibre(n) : this.peutSortir())) this.commencerSortie(n, reste);
           n.sortira = false;
         }
         if (n.etat !== "nage") {
           // il sort de l'eau
+        } else if (n.groupe && n.finit === "repos" && n.aFaire <= 1 && n.dir === n.cote && reste <= (n.groupe.profondeur + 0.5) * S) {
+          this.seReposer(n, 0.8);
+          n.groupe.poser(n);
         } else if (virageMains && reste <= DECLENCHE_TOUCHE * S) this.commencerTouche(n, reste);
         else if (!virageMains && reste <= DECLENCHE * S) this.commencerCulbute(n);
       } else if (n.etat === "sortie") {
@@ -1105,6 +1411,14 @@ export class Bassin {
         this.avancerPlongeon(n, dt, poolW);
       } else if (n.etat === "mange") {
         this.avancerMange(n, dt);
+      } else if (n.etat === "repos") {
+        this.avancerRepos(n, dt);
+      } else if (n.etat === "saut") {
+        this.avancerSaut(n, dt);
+      } else if (n.etat === "attente") {
+        n.t += dt;
+        n.amp += -n.amp * Math.min(1, dt * 6);
+        n.cap += angle(n.capBut - n.cap) * Math.min(1, dt * 5);
       } else if (n.etat === "touche") {
         const t0 = n.t;
         n.t = Math.min(1, n.t + dt / DUREE_TOUCHE);
@@ -1161,7 +1475,7 @@ export class Bassin {
 
     // les poissons s'écartent, les feuilles et les ballons sont poussés
     this.corps.length = 0;
-    for (const n of this.nageurs) if (dansLEau(n) || n.etat === "plongeon") this.corps.push(n.corps);
+    for (const n of this.nageurs) if (dansLEau(n) || n.etat === "plongeon" || n.etat === "repos" || n.etat === "saut") this.corps.push(n.corps);
     if (this.requin) {
       const r = this.requin, c = this.corpsRequin;
       c.x = r.x;
@@ -1219,6 +1533,12 @@ export class Bassin {
         return this.posePlongeon(n);
       case "mange":
         return this.poseMange(n);
+      case "repos":
+        return this.poseRepos(n);
+      case "attente":
+        return this.poseDebout(n, 0, n.amp);
+      case "saut":
+        return this.poseSaut(n);
     }
   }
 
@@ -1245,7 +1565,7 @@ export class Bassin {
     };
     const choix: [Nageur, number, number, number][] = [];
     for (const n of this.nageurs) {
-      if (n.etat !== "nage" || n.partant || n.sortira || n.champion || n.double) continue; // on ne croque pas les champions
+      if (n.etat !== "nage" || n.partant || n.sortira || n.champion || n.groupe || n.double) continue; // ni les champions, ni un groupe qui s'entraîne
       if (n.y < 0.7 * S || n.y > g.height - 0.7 * S) continue;
       const suivi = this.nageurs.some(
         (m) => m !== n && m.lane === n.lane && dansLEau(m) && Math.abs(m.y - n.y) < 0.3 * S && (n.x - m.x) * n.dir > 0 && (n.x - m.x) * n.dir < 3.2 * S,
@@ -1381,6 +1701,7 @@ export class Bassin {
   private peutSortir() {
     let partants = 0, dedans = 0;
     for (const n of this.nageurs) {
+      if (n.groupe) continue;
       if (n.partant) partants++;
       else if (dansLEau(n)) dedans++;
     }
@@ -1401,6 +1722,8 @@ export class Bassin {
     n.partant = true;
     n.double = null;
     if (n.course) n.rang = ++n.course.arrives;
+    n.groupe?.touche(n);
+    n.glisse = 0;
     n.depuis = copier(n.pose);
     n.fondu = 0;
     n.fonduDuree = n.nage === "dos" ? 0.6 : 0.35;
@@ -1410,7 +1733,7 @@ export class Bassin {
     const S = this.S, t0 = n.t;
     n.t = Math.min(1, n.t + dt / DUREE_SORTIE);
     const a = courbe(this.tableSortie(n), n.t)[1];
-    n.x = n.xMur + n.dir * a * S;
+    n.x = n.xMur + n.dir * a * S + n.glisse * (1 - lisse(T_REPOS, 0.56, n.t));
     n.y = lerp(n.yDepart, n.yCible, lisse(0, 0.4, n.t));
     if (t0 < 0.3 && n.t >= 0.3) this.gerbe(n.xMur - n.dir * 0.25 * S, n.y, 9, 0.9); // le corps sort de l'eau
     if (t0 < 0.62 && n.t >= 0.62) this.gerbe(n.xMur - n.dir * 0.1 * S, n.y, 6, 0.7); // les jambes suivent
@@ -1418,7 +1741,8 @@ export class Bassin {
     // debout sur la plage : il s'en va par l'allée, vers le bord de l'écran le plus proche
     const g = this.g, m = pxm(g);
     const versLeHaut = n.y < g.height / 2;
-    const xA = allee(g, n.cote) + (versLeHaut ? 1 : -1) * 0.12 * m;
+    // pendant un relais, il passe entre les plots et la file de ceux qui attendent
+    const xA = n.groupe && n.finit === "sortie" ? xPlage(g, n.cote, 1.24) : allee(g, n.cote) + (versLeHaut ? 1 : -1) * 0.12 * m;
     n.etat = "marche";
     n.chemin = [
       [xA, n.y],
@@ -1448,6 +1772,11 @@ export class Bassin {
       if (n.chemin.length) return;
       if (n.apres === "partir") {
         n.parti = true;
+        return;
+      }
+      if (n.apres === "attendre") {
+        n.etat = "attente";
+        n.t = 0;
         return;
       }
       n.etat = "plot";
@@ -1614,7 +1943,7 @@ export class Bassin {
     n.etat = "nage";
     n.phase = 0;
     n.respBras = -1;
-    n.sortira = n.champion ? n.aFaire <= 1 : Math.random() < CHANCE_SORTIE;
+    n.sortira = n.groupe ? n.finit === "sortie" && n.aFaire <= 1 : n.champion ? n.aFaire <= 1 : Math.random() < CHANCE_SORTIE;
     const p = copier(n.pose);
     const base = n.nage === "dos" ? Math.PI : 0;
     p.roulis -= TAU * Math.round((p.roulis - base) / TAU);
@@ -1627,6 +1956,7 @@ export class Bassin {
   // ---------- Poses ----------
 
   private poseNage(n: Nageur): Pose {
+    if (n.outil === "planche") return this.posePlanche(n);
     if (n.nage === "crawl") return this.poseAlternee(n, CRAWL, false);
     if (n.nage === "dos") return this.poseAlternee(n, DOS, true);
     if (n.nage === "brasse") return this.poseBrasse(n);
@@ -1651,9 +1981,11 @@ export class Bassin {
       coudes.push(c);
       mains.push(m);
     }
+    // un pull-buoy entre les cuisses : les jambes ne battent plus ; des palmes : de grands battements
+    const batt = n.outil === "pull" ? 0.12 : n.outil === "palmes" ? 1.5 : 1;
     const j = this.jambes((s, i) => {
-      const k = Math.sin(TAU * 3 * u + i * Math.PI);
-      return jambe(s, 0.1 * k, 0.2 + 0.25 * Math.max(0, k), 0.03, 0.03, 0, 0);
+      const k = Math.sin(TAU * 3 * u + i * Math.PI) * batt;
+      return jambe(s, 0.1 * k, 0.2 * Math.min(1, batt) + 0.25 * Math.max(0, k), 0.03, 0.03, 0, 0);
     });
     let teteRoulis = 0;
     if (!dos && n.respBras >= 0) {
@@ -1671,6 +2003,104 @@ export class Bassin {
       ...j,
       ondulation: [0, 0],
     };
+  }
+
+  /** Les bras tendus sur la planche, la tête hors de l'eau, et de grands battements. */
+  private posePlanche(n: Nageur): Pose {
+    const u = n.phase;
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      const [c, m] = bras(epaule(s), [0.58, s * 0.075, 0.03], [0, s, 0.2]);
+      coudes.push(c);
+      mains.push(m);
+    }
+    const j = this.jambes((s, i) => {
+      const k = Math.sin(TAU * 4 * u + i * Math.PI);
+      return jambe(s, 0.16 * k, 0.28 + 0.34 * Math.max(0, k), 0.03, 0.04, 0, 0);
+    });
+    return {
+      roulis: 0.05 * Math.sin(TAU * 4 * u),
+      tangage: 0,
+      zc: 0,
+      tete: [0.36, 0, 0.09],
+      teteRoulis: 0,
+      mains,
+      coudes,
+      ...j,
+      ondulation: [0.03, 0],
+    };
+  }
+
+  /**
+   * Debout dans l'eau : on se repose au mur, une main au bord, ou l'on fait du sur-place ; on suit le cours d'aquagym ;
+   * on lève les bras quand le club crie son nom ; on met la tête sous l'eau.
+   */
+  private poseRepos(n: Nageur): Pose {
+    const S = this.S, u = n.phase, b = Math.sin(TAU * u), m = n.gym;
+    const saute = m ? Math.abs(Math.sin(Math.PI * m.u)) * 0.07 : 0.09 * n.joie * Math.abs(Math.sin(n.t * 8));
+    const tg = -1.36 + 0.03 * b;
+    const zc = -0.3 + 0.015 * b + saute - 0.3 * n.apnee;
+    const xMur = xEau(this.g, n.cote);
+    const auMur = !m && Math.abs(n.x - xMur) < 0.5 * S ? lisse(0.25, 0.7, n.t) * lisse(0.5, 0.9, Math.cos(n.cap - (n.cote < 0 ? Math.PI : 0))) : 0;
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      // de petits cercles des mains sous l'eau, pour se tenir
+      let main: V3 = [0.15, s * (0.27 + 0.05 * Math.sin(TAU * 2 * u)), -0.13 - 0.05 * Math.cos(TAU * 2 * u)];
+      let pole: V3 = [-1, s * 0.6, 0];
+      if (m) {
+        main = this.mainGym(m, s);
+        pole = [-0.5, s, 0.2];
+      } else if (n.outil === "planche" && n.outilA > 0.4) main = [0.2, s * 0.08, -0.25];
+      else if (s === n.cote && auMur > 0) {
+        const bord = this.versCorps(tg, n.cap, zc, [xMur + n.cote * 0.06 * S - n.x, 0.03 * S, 0.05 * S]);
+        main = lerp3(main, bord, auMur);
+      }
+      if (n.joie > 0) main = lerp3(main, [0.52, s * (0.19 + 0.05 * Math.sin(n.t * 11 + s)), -0.03], n.joie);
+      const [c, h] = bras(epaule(s), main, pole);
+      coudes.push(c);
+      mains.push(h);
+    }
+    const j = this.jambes((s, i) => {
+      const k = Math.sin(TAU * u + i * Math.PI);
+      return jambe(s, 0.45 + 0.2 * k, 1 + 0.3 * k, 0.07, 0.12, 0, 0.3);
+    });
+    return { roulis: 0, tangage: tg, zc, tete: [0.37, 0, -0.01], teteRoulis: 0, mains, coudes, ...j, ondulation: [0, 0] };
+  }
+
+  /** Où va une main dans chaque pas du cours (repère du corps debout : x vers le haut, z vers le dos). La prof fait pareil. */
+  private mainGym(m: { pas: PasGym; u: number }, s: number): V3 {
+    const o = 0.5 - 0.5 * Math.cos(TAU * m.u), w = Math.sin(TAU * m.u);
+    switch (m.pas) {
+      case "bras":
+        return lerp3([0.12, s * 0.42, -0.04], [0.56, s * 0.11, -0.04], o);
+      case "ciseaux":
+        return lerp3([0.2, -s * 0.07, -0.35], [0.2, s * 0.44, -0.08], o);
+      case "twist":
+        return [0.2, s * 0.14, -0.25];
+      case "cote":
+        return [0.2, s * 0.2 + 0.2 * w, -0.24];
+      case "halteres": {
+        const k = Math.max(0, s * w);
+        return lerp3([0.18, s * 0.24, -0.14], [0.5, s * 0.15, -0.2], k);
+      }
+      case "tour":
+        return [0.21, s * 0.43, -0.04];
+    }
+  }
+
+  /** Le saut du bord, en boule, les bras autour des genoux. */
+  private poseSaut(n: Nageur): Pose {
+    const [t, , zc, aH, aG] = courbe(SAUT, n.t);
+    const boule = lisse(0.28, 0.45, t) * (1 - lisse(0.75, 1, t)), elan = bosse(0.1, 0.45, t);
+    const mains: V3[] = [], coudes: V3[] = [];
+    for (const s of [1, -1]) {
+      const libre: V3 = lerp3([-0.15, s * 0.17, 0.02], [0.45, s * 0.2, -0.1], elan);
+      const [c, h] = bras(epaule(s), lerp3(libre, [0, s * 0.11, -0.24], boule), [0, s, 0.3]);
+      coudes.push(c);
+      mains.push(h);
+    }
+    const j = this.jambes((s) => jambe(s, aH, aG, 0.05, 0.03, 0, 0));
+    return { roulis: 0, tangage: -1.45, zc, tete: [0.36, 0, -0.03], teteRoulis: 0, mains, coudes, ...j, ondulation: [0, 0] };
   }
 
   private poseBrasse(n: Nageur): Pose {
@@ -1817,7 +2247,9 @@ export class Bassin {
     for (const s of [1, -1]) {
       // le bras balance à l'opposé de la jambe du même côté
       const phi = TAU * u + (s === 1 ? 0 : Math.PI);
-      const [c, h] = bras(epaule(s), [-0.15, s * 0.17, 0.02 + 0.15 * amp * Math.sin(phi)], [0, s * 0.25, 1]);
+      // les copains encouragent celui qui nage, bras en l'air
+      const cible: V3 = [-0.15, s * 0.17, 0.02 + 0.15 * amp * Math.sin(phi)];
+      const [c, h] = bras(epaule(s), n.joie > 0 ? lerp3(cible, [0.5, s * (0.24 + 0.05 * Math.sin(n.t * 10 + s)), -0.05], n.joie) : cible, [0, s * 0.25, 1]);
       coudes.push(c);
       mains.push(h);
     }
@@ -1992,23 +2424,32 @@ export class Bassin {
 
   private ecumeNageur(n: Nageur, dt: number, avant: number) {
     const m = n.monde, S = this.S;
+    if (n.etat === "repos") {
+      // de petits remous autour des épaules ; des bulles quand la tête est sous l'eau
+      if (Math.random() < dt * (n.gym || n.joie > 0.3 ? 14 : 2.5)) {
+        const a = Math.random() * TAU, R = rand(0.14, 0.26) * S * n.taille;
+        this.ecume.push({ x: n.x + R * Math.cos(a), y: n.y + R * Math.sin(a), vx: 9 * Math.cos(a), vy: 9 * Math.sin(a), r: rand(1, 2.1) * (S / 80), vie: 0, max: rand(0.4, 0.9) });
+      }
+      if (n.joie > 0.6 && Math.random() < dt * 5) this.gerbe(n.x + rand(-0.3, 0.3) * S, n.y + rand(-0.25, 0.25) * S, 6, 0.9);
+      if (n.apnee > 0.5 && Math.random() < dt * 16) this.bulle(n.x, n.y);
+    }
     for (const i of [0, 1]) {
       const z = m.mains[i][2], z0 = n.mainsZ[i];
-      if (n.etat === "nage" || n.etat === "touche") {
-        const x = n.x + m.mains[i][0], y = n.y + m.mains[i][1];
+      if (n.etat === "nage" || n.etat === "touche" || n.gym) {
+        const x = n.x + m.mains[i][0] * n.taille, y = n.y + m.mains[i][1] * n.taille;
         if (z0 >= 0 && z < 0) this.gerbe(x, y, n.nage === "papillon" ? 6 : 5, 0.7); // la main entre dans l'eau
         else if (z0 < 0 && z >= 0) this.gerbe(x, y, 3, 0.45); // elle en sort
       }
       n.mainsZ[i] = z;
     }
-    const px = n.x + (m.orteils[0][0] + m.orteils[1][0]) / 2;
-    const py = n.y + (m.orteils[0][1] + m.orteils[1][1]) / 2;
+    const px = n.x + (n.taille * (m.orteils[0][0] + m.orteils[1][0])) / 2;
+    const py = n.y + (n.taille * (m.orteils[0][1] + m.orteils[1][1])) / 2;
 
     if (n.etat === "nage") {
       const u = n.phase;
       if (n.nage === "crawl" || n.nage === "dos") {
         // battements de jambes : mousse continue aux pieds
-        if (Math.random() < dt * 40) {
+        if (Math.random() < dt * (n.outil === "pull" ? 5 : n.outil ? 75 : 40)) {
           this.ecume.push({ x: px, y: py + rand(-0.05, 0.05) * S, vx: -n.dir * rand(4, 14), vy: rand(-10, 10), r: rand(1.2, 2.6) * (S / 80), vie: 0, max: rand(0.6, 1.3) });
         }
       } else if (n.nage === "papillon") {
@@ -2078,6 +2519,7 @@ export class Bassin {
     this.eau = lerp3(EAU, EAU_NUIT, nuit);
 
     this.plages.dessiner(ctx, nuit);
+    this.dessinerHousses(nuit);
     this.dessinerTraces();
     this.dansLeBassin(() => {
       this.poissons.dessiner(ctx, this.eau, nuit);
@@ -2089,7 +2531,7 @@ export class Bassin {
     const S0 = this.S, beaucoup = this.nageurs.length > 10;
     this.nageurs.forEach((n, i) => {
       if (n.y < -S0 || n.y > g.height + S0) return;
-      const calme = n.etat === "nage" || n.etat === "marche" || (n.etat === "coulee" && n.t > 0.5);
+      const calme = n.etat === "nage" || n.etat === "marche" || n.etat === "repos" || n.etat === "attente" || (n.etat === "coulee" && n.t > 0.5);
       if (n.peint && beaucoup && calme && !n.champion && (i + this.image) % 2) return;
       this.peindre(n);
       n.peint = true;
@@ -2104,7 +2546,7 @@ export class Bassin {
     for (const n of this.nageurs) {
       const k = lerp(0.45, 1, lisse(-0.3 * S, 0, n.monde.tronc[2]));
       ctx.globalAlpha = n.etat === "mange" ? ombre * n.efface : ombre;
-      const cn = c * (n.champion?.taille ?? 1);
+      const cn = c * n.taille;
       ctx.drawImage(n.sil, n.x - cn / 2 + S * 0.07 * k, n.y - cn / 2 + S * 0.11 * k, cn, cn);
     }
     ctx.globalAlpha = 1;
@@ -2116,7 +2558,7 @@ export class Bassin {
     this.dessinerBonnets();
     for (const n of this.nageurs) {
       ctx.globalAlpha = n.alpha;
-      const cn = c * (n.champion?.taille ?? 1);
+      const cn = c * n.taille;
       ctx.drawImage(n.img, n.x - cn / 2, n.y - cn / 2, cn, cn);
     }
     ctx.globalAlpha = 1;
@@ -2181,22 +2623,9 @@ export class Bassin {
       blanc: ["#ffffff", "#b9c9d3"],
       ...this.decor.flotteurs(),
     };
-    for (const [nom, [clair, fonce]] of Object.entries(couleurs)) {
-      const c = document.createElement("canvas");
-      c.width = Math.ceil(w * this.dpr);
-      c.height = Math.ceil(h * this.dpr);
-      const x = c.getContext("2d")!;
-      x.scale(this.dpr, this.dpr);
-      const grad = x.createRadialGradient(w * 0.4, h * 0.35, 0.5, w / 2, h / 2, h * 0.7);
-      grad.addColorStop(0, clair);
-      grad.addColorStop(1, fonce);
-      x.fillStyle = grad;
-      x.beginPath();
-      x.roundRect(0.5, 0.5, w - 1, h - 1, Math.min(w, h) * 0.45);
-      x.fill();
-      this.flotteurs[nom] = c;
-    }
-    this.bandes = [];
+    this.flotteurs = {};
+    for (const [nom, [clair, fonce]] of Object.entries(couleurs)) this.flotteurs[nom] = this.flotteur(w, h, clair, fonce);
+    this.bandes.clear();
     const [ombre, o] = calque(4, 2 * h, this.dpr);
     const grad = o.createLinearGradient(0, 0, 0, 2 * h);
     grad.addColorStop(0, "rgba(6, 48, 73, 0)");
@@ -2207,13 +2636,32 @@ export class Bassin {
     this.ombreLigne = ombre;
   }
 
+  private flotteur(w: number, h: number, clair: string, fonce: string) {
+    const c = document.createElement("canvas");
+    c.width = Math.ceil(w * this.dpr);
+    c.height = Math.ceil(h * this.dpr);
+    const x = c.getContext("2d")!;
+    x.scale(this.dpr, this.dpr);
+    const grad = x.createRadialGradient(w * 0.4, h * 0.35, 0.5, w / 2, h / 2, h * 0.7);
+    grad.addColorStop(0, clair);
+    grad.addColorStop(1, fonce);
+    x.fillStyle = grad;
+    x.beginPath();
+    x.roundRect(0.5, 0.5, w - 1, h - 1, Math.min(w, h) * 0.45);
+    x.fill();
+    return c;
+  }
+
   /**
    * Une ligne d'eau entière (câble et flotteurs), à un moment de la houle. Les flotteurs montent et descendent d'un
    * pixel : au lieu de les poser un par un (plus de mille par image), on garde quelques bandes toutes prêtes,
    * peintes la première fois qu'elles servent. Toutes les lignes partagent les mêmes bandes, chacune à son heure.
+   * Une ligne réservée a les siennes, aux couleurs du club, avec moitié moins de moments.
    */
-  private bandeLigne(i: number): HTMLCanvasElement {
-    if (this.bandes[i]) return this.bandes[i];
+  private bandeLigne(i: number, club: Club | null = null): HTMLCanvasElement {
+    if (club) i -= i % 2;
+    const cle = `${club?.id ?? ""}${i}`, faite = this.bandes.get(cle);
+    if (faite) return faite;
     const { g } = this;
     const fl = this.flotteurs.blanc;
     const w = fl.width / this.dpr, h = fl.height / this.dpr;
@@ -2226,12 +2674,41 @@ export class Bassin {
     c.moveTo(0, y0);
     c.lineTo(poolW, y0);
     c.stroke();
+    if (club && !this.flotteurs[club.c1]) {
+      for (const teinte of [club.c1, club.c2]) {
+        const [clair, fonce] = [melange(rgb(teinte), [255, 255, 255], 0.22), melange(rgb(teinte), [4, 20, 44], 0.42)];
+        this.flotteurs[teinte] = this.flotteur(w, h, css(clair), css(fonce));
+      }
+    }
     let j = 0;
     for (let x = 2; x < poolW - w; x += w + 1.5, j++) {
-      const nom = Math.min(x, poolW - x) < zoneRouge ? "rouge" : (j >> 1) % 2 ? "blanc" : "bleu";
+      const nom = club
+        ? j % 8 < 4 ? club.c1 : j % 8 === 4 || j % 8 === 7 ? "blanc" : club.c2
+        : Math.min(x, poolW - x) < zoneRouge ? "rouge" : (j >> 1) % 2 ? "blanc" : "bleu";
       c.drawImage(this.flotteurs[nom], x, y0 - h / 2 + Math.sin(x * 0.045 + phase) * 1.1, w, h);
     }
-    return (this.bandes[i] = cv);
+    this.bandes.set(cle, cv);
+    return cv;
+  }
+
+  /** Le plot d'une ligne réservée, aux couleurs du club. */
+  private dessinerHousses(nuit: number) {
+    const { ctx, g } = this, m = pxm(g);
+    for (const [k, r] of this.reserves) {
+      const w = (PLOT_P - 0.07) * m, h = (PLOT_L - 0.07) * m;
+      r.housse ??= housse(r.club, w, h, this.dpr);
+      ctx.globalAlpha = r.a;
+      for (const cote of [-1, 1] as Cote[]) {
+        const x = xPlage(g, cote, (PLOT_P - 2 * PLOT_AVANCE) / 2) - w / 2, y = yLigne(g, k) - h / 2;
+        ctx.drawImage(r.housse, x, y, w, h);
+        if (nuit > 0) {
+          // le voile de nuit des plages est peint avec elles : la housse s'assombrit autant
+          ctx.fillStyle = `rgba(4, 18, 33, ${(0.4 * nuit).toFixed(3)})`;
+          ctx.fillRect(x, y, w, h);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
   }
 
   private dessinerLignes(t: number) {
@@ -2243,7 +2720,14 @@ export class Bassin {
       if (y0 < -2 * h || y0 > g.height + h) continue;
       ctx.drawImage(this.ombreLigne!, g.wall, y0 + 0.1 * h, poolW, 2 * h); // son ombre sur le fond
       const phase = (((t * 1.7 + k * 1.3) % TAU) + TAU) % TAU;
-      ctx.drawImage(this.bandeLigne(Math.floor((phase / TAU) * BANDES) % BANDES), g.wall, y0 - h / 2 - 3, poolW, h + 6);
+      const i = Math.floor((phase / TAU) * BANDES) % BANDES;
+      ctx.drawImage(this.bandeLigne(i), g.wall, y0 - h / 2 - 3, poolW, h + 6);
+      const r = this.reserves.get(k) ?? this.reserves.get(k - 1);
+      if (r) {
+        ctx.globalAlpha = r.a;
+        ctx.drawImage(this.bandeLigne(i, r.club), g.wall, y0 - h / 2 - 3, poolW, h + 6);
+        ctx.globalAlpha = 1;
+      }
     }
   }
 
@@ -2328,6 +2812,7 @@ export class Bassin {
     // on dessine du plus profond au plus haut
     const parts: [number, () => void][] = [];
     const ch0 = n.champion, integrale = !!ch0?.integrale;
+    const outil = n.outilA > 0.02 ? n.outil : null;
     const manche = integrale ? n.maillot : n.peau; // Ian Thorpe et sa combinaison intégrale
     parts.push([m.tronc[2], () => this.tronc(c, n)]);
     parts.push([m.tete[2] + 0.05 * S, () => this.tete(c, n)]);
@@ -2335,6 +2820,7 @@ export class Bassin {
       const ep = m.epaules[i], co = m.coudes[i], ma = m.mains[i];
       parts.push([(ep[2] + co[2]) / 2 - 0.015 * S, () => {
         this.membre(c, manche, ep, co, 0.066);
+        if (n.brassards) this.membre(c, BRASSARD, lerp3(ep, co, 0.42), lerp3(ep, co, 0.78), 0.125);
         if (ch0?.tatouage && i === 1) this.membre(c, ENCRE, lerp3(ep, co, 0.25), lerp3(ep, co, 0.9), 0.05);
       }]);
       parts.push([
@@ -2343,6 +2829,8 @@ export class Bassin {
           this.membre(c, manche, co, integrale ? lerp3(co, ma, 0.85) : ma, 0.056);
           if (integrale) this.membre(c, n.peau, lerp3(co, ma, 0.9), ma, 0.056);
           if (ch0?.tatouage && i === 1) this.membre(c, ENCRE, lerp3(co, ma, 0.1), lerp3(co, ma, 0.7), 0.04);
+          if (outil === "plaquettes") this.membre(c, n.c1, lerp3(co, ma, 0.98), lerp3(co, ma, 1.22), 0.1 * n.outilA);
+          else if (outil === "halteres") this.poserOutil(c, n, ma, 1, () => haltere(c, S, n.c1));
           if (ma[2] > 0.02 * S) {
             // gouttes qui tombent de la main hors de l'eau
             c.fillStyle = "rgba(255,255,255,0.8)";
@@ -2362,7 +2850,25 @@ export class Bassin {
         },
       ]);
       parts.push([(g[2] + ch[2]) / 2 - 0.02 * S, () => this.membre(c, manche, g, ch, 0.062)]);
-      parts.push([(ch[2] + o[2]) / 2 - 0.02 * S, () => this.membre(c, n.peau, ch, o, 0.046)]);
+      parts.push([(ch[2] + o[2]) / 2 - 0.02 * S, () => {
+        if (outil === "palmes") {
+          // la voilure s'élargit au bout du pied
+          const bout = lerp3(ch, o, 1 + 1.9 * n.outilA);
+          this.membre(c, n.c2, ch, lerp3(ch, o, 1.1), 0.066);
+          this.membre(c, n.c1, lerp3(ch, bout, 0.42), bout, 0.09 * n.outilA + 0.01);
+        } else this.membre(c, n.peau, ch, o, 0.046);
+      }]);
+    }
+    if (outil === "planche") {
+      // elle flotte devant lui, sous ses mains
+      const ma = lerp3(m.mains[0], m.mains[1], 0.5);
+      parts.push([ma[2] - 0.05 * S, () => this.poserOutil(c, n, ma, 1, () => {
+        c.translate(0.07 * S, 0);
+        planche(c, S, n.c1, "rgba(4, 34, 54, 0.35)");
+      })]);
+    } else if (outil === "pull") {
+      const k = lerp3(lerp3(m.hanches[0], m.hanches[1], 0.5), lerp3(m.genoux[0], m.genoux[1], 0.5), 0.55);
+      parts.push([k[2] + 0.12 * S, () => this.poserOutil(c, n, k, 1, () => pullBuoy(c, S, n.c1, n.c2))]);
     }
     parts.sort((a, b) => a[0] - b[0]);
     for (const [, dessiner] of parts) dessiner();
@@ -2375,6 +2881,17 @@ export class Bassin {
     sx.fillStyle = "#063049";
     sx.fillRect(0, 0, n.sil.width, n.sil.height);
     sx.globalCompositeOperation = "source-over";
+  }
+
+  /** Dessine un objet que le nageur tient, tourné comme lui ; il apparaît en grandissant. */
+  private poserOutil(c: CanvasRenderingContext2D, n: Nageur, p: V3, k: number, dessiner: () => void) {
+    const a = n.outilA * (2 - n.outilA) * k;
+    c.save();
+    c.translate(p[0], p[1]);
+    c.rotate(n.cap);
+    c.scale(a, a);
+    dessiner();
+    c.restore();
   }
 
   private membre(c: CanvasRenderingContext2D, couleur: RGB, a: V3, b: V3, w: number) {
@@ -2519,6 +3036,13 @@ export class Bassin {
       c.rotate(Math.atan2(fy, fx));
       motifBonnet(c, n.champion, r * 1.02);
       c.restore();
+    } else if (n.groupe) {
+      c.save();
+      c.clip();
+      c.translate(bx, by);
+      c.rotate(Math.atan2(fy, fx));
+      n.groupe.club.motif(c, r * 1.02);
+      c.restore();
     }
     if (vz > 0.45 && pendantRoulade > 0.5) {
       // sur le dos : les lunettes
@@ -2540,6 +3064,16 @@ export class Bassin {
     c.ellipse(bx + fx * r * 0.2 + fy * r * 0.3, by + fy * r * 0.2 - fx * r * 0.3, r * 0.4, r * 0.22, Math.atan2(fy, fx), 0, TAU);
     c.fill();
     c.restore();
+    const relief = n.groupe?.club.relief;
+    if (relief && cote < 0.6) {
+      // le bec, les yeux ou les fleurs du bonnet dépassent de la tête
+      c.save();
+      c.globalAlpha *= 1 - cote / 0.6;
+      c.translate(bx, by);
+      c.rotate(Math.atan2(fy, fx));
+      relief(c, r, n.graine);
+      c.restore();
+    }
     if (n.lutin) {
       // le bonnet du Père Noël : la fourrure blanche, et le pompon qui retombe sur la nuque
       c.strokeStyle = this.teinte([250, 250, 250], h[2]);

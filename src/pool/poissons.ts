@@ -1,8 +1,8 @@
 // Les poissons qui vivent au fond de la piscine, vus du dessus et un peu de biais (on devine un flanc, un œil).
 //
-// Quelques petits bancs (poissons-clowns, chirurgiens, demoiselles, barbiers) longent les murs, là où l'eau se voit
-// de chaque côté du catalogue, et changent parfois de côté. Deux ou trois solitaires se promènent : un poisson rouge
-// égaré, un poisson-papillon, et un poisson-globe qui se gonfle quand on lui passe trop près.
+// Deux petits bancs au plus (poissons-clowns, chirurgiens, demoiselles ou barbiers) longent les murs, là où l'eau se
+// voit de chaque côté du catalogue, et changent parfois de côté. Deux solitaires se promènent : un poisson rouge égaré
+// ou un poisson-papillon, et un poisson-globe qui se gonfle quand on lui passe trop près.
 // Quand un nageur passe au-dessus, le banc s'ouvre en éventail puis se reforme ; devant le requin, c'est la débandade.
 // De loin en loin (sur appel), une tortue de mer ou une raie léopard traverse le bassin au ras du fond.
 //
@@ -733,24 +733,22 @@ export class Poissons {
   // ---------- Population ----------
 
   private peupler() {
-    const { g, S } = this.s!;
+    const { g } = this.s!;
     this.bancs = [];
     this.globe = null;
     this.gonfle = this.vGonfle = this.boule = 0;
+    // Peu de poissons : c'est une piscine, pas un aquarium. Un petit banc et un solitaire de chaque côté
+    // (sur téléphone, un seul banc et un solitaire), jamais les mêmes d'une visite à l'autre.
     const petit = g.width < 700;
-    const surface = ((this.x1 - this.x0) * g.height) / (S * S);
-    const sortes: Sorte[] = petit
-      ? ["clown", pick(["chirurgien", "demoiselle"] as const)]
-      : surface > 240
-        ? ["clown", "chirurgien", "demoiselle", "barbier"]
-        : ["clown", "chirurgien", pick(["demoiselle", "demoiselle", "barbier"] as const)];
+    const premier = pick(["clown", "chirurgien", "demoiselle", "barbier"] as const);
+    const second = pick((["clown", "chirurgien", "demoiselle", "barbier"] as const).filter((x) => x !== premier));
+    const seul = pick(["rouge", "papillon"] as const);
     let cote: -1 | 1 = pick([-1, 1] as const);
-    for (const sorte of sortes) {
-      const n = petit ? 4 + Math.floor(rand(0, 2)) : sorte === "demoiselle" ? 6 + Math.floor(rand(0, 3)) : 5 + Math.floor(rand(0, 2));
-      this.ajouterBanc(sorte, n, cote);
+    for (const sorte of petit ? [premier] : [premier, second]) {
+      this.ajouterBanc(sorte, petit ? 3 : 4 + Math.floor(rand(0, 2)), cote);
       cote = cote === 1 ? -1 : 1;
     }
-    for (const sorte of petit ? (["rouge", "globe"] as const) : (["rouge", "globe", "papillon"] as const)) {
+    for (const sorte of petit ? [pick(["globe", seul] as const)] : (["globe", seul] as const)) {
       this.ajouterBanc(sorte, 1, cote);
       cote = cote === 1 ? -1 : 1;
     }

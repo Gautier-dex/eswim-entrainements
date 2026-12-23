@@ -35,7 +35,7 @@ const ICONE_LECTURE = svg(`<path d="M8 5.5v13l10.5-6.5z"/>`, 18).replace("<svg",
 const ICONE_CHRONO = svg(`<circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.2 1.6M10 3h4M12 3v3.5"/>`, 15);
 const ICONE_SUIVRE = svg(`<path d="M8 5.5v13l10.5-6.5z"/>`, 18);
 const ICONE_PARTAGER = svg(`<path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12"/>`, 18);
-const ICONE_GARDER = svg(`<path d="M7 3.5h10a1 1 0 0 1 1 1V20l-6-4.2L6 20V4.5a1 1 0 0 1 1-1z"/>`, 18);
+const ICONE_FAVORI = svg(`<path d="M7 3.5h10a1 1 0 0 1 1 1V20l-6-4.2L6 20V4.5a1 1 0 0 1 1-1z"/>`, 18);
 const ICONE_LIVRE = svg(`<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>`, 18);
 
 /** La page /admin/ (avec connexion) est le même catalogue, avec de quoi modifier et ajouter des séances. */
@@ -108,6 +108,8 @@ interface Etat {
   niveaux: string[];
   nages: string[];
   materiel: string[];
+  /** Seulement les séances mises en favori sur cet appareil. */
+  favoris: boolean;
   /** « recommandees » par défaut : une sélection variée, qui change chaque jour (selection.ts). */
   tri: "recommandees" | "populaires" | "distance" | "distance-desc" | "niveau";
   page: number;
@@ -116,7 +118,7 @@ interface Etat {
 /** 24 cartes par page : six rangées de quatre sur ordinateur, et un compte rond à deux ou trois colonnes. */
 const PAR_PAGE = 24;
 
-const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], durees: [], niveaux: [], nages: [], materiel: [], tri: "recommandees", page: 1 });
+const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], durees: [], niveaux: [], nages: [], materiel: [], favoris: false, tri: "recommandees", page: 1 });
 
 function lireUrl(): Etat {
   const p = new URLSearchParams(location.search);
@@ -130,6 +132,7 @@ function lireUrl(): Etat {
   e.niveaux = liste("niveau").filter((v) => DIFFICULTES_SLUG.includes(v));
   e.nages = liste("nage");
   e.materiel = liste("materiel");
+  e.favoris = p.has("favoris");
   const tri = p.get("tri");
   if (tri === "populaires" || tri === "distance" || tri === "distance-desc" || tri === "niveau") e.tri = tri;
   e.page = Math.max(1, Math.floor(Number(p.get("page"))) || 1);
@@ -141,6 +144,7 @@ function ecrireUrl(e: Etat) {
   if (e.q) p.set("q", e.q);
   if (e.objectif) p.set("objectif", e.objectif);
   for (const g of GROUPES) if (e[g].length) p.set(PARAM[g], e[g].join("|"));
+  if (e.favoris) p.set("favoris", "1");
   if (e.tri !== "recommandees") p.set("tri", e.tri);
   if (e.page > 1) p.set("page", String(e.page));
   const qs = p.toString();
@@ -349,7 +353,7 @@ function appliquerModifs() {
   valeursPresentes = null;
   construireIndex();
   classerRecommandees();
-  rendreCeSoir();
+  rendreFavori();
 }
 
 /** Les objectifs qu'un entraîneur peut cocher (pas « Toutes », ni l'origine Instagram / Internet). */
@@ -495,6 +499,7 @@ function construireIndex() {
 
 /** Une séance passe-t-elle les filtres ? `sauf` ignore un critère, pour compter les options de ce critère. */
 function correspond(s: Seance, sauf?: Groupe | "objectif"): boolean {
+  if (etat.favoris && !favori(s.id)) return false;
   if (sauf !== "objectif" && etat.objectif && !s.objectifs.includes(etat.objectif)) return false;
   if (sauf !== "distances" && etat.distances.length && !etat.distances.includes(tranche(s.distance))) return false;
   if (sauf !== "durees" && etat.durees.length && !etat.durees.includes(creneau(dureeDe(s)))) return false;
@@ -619,8 +624,9 @@ function rendreSquelette() {
           ENTRAINEUR
             ? `<p class="hero-coach" id="hero-coach">Espace entraîneurs : ouvre une séance puis « Modifier », ou ajoute une séance.
                 <span id="moi"></span> <a href="/">Voir le site public</a></p>`
-            : `<div class="ce-soir" id="ce-soir" hidden></div>`
+            : ""
         }
+        <div class="favori" id="favori" hidden></div>
       </div>
     </section>
 
@@ -646,6 +652,7 @@ function rendreSquelette() {
               (g) =>
                 `<button type="button" class="pill" data-groupe="${g}" aria-expanded="false" aria-controls="pop"><span class="pill-label">${NOM_GROUPE[g]}</span>${ICONE_CHEVRON}</button>`,
             ).join("")}
+            <button type="button" class="pill pill-favoris" id="voir-favoris" aria-pressed="false">${ICONE_FAVORI}<span class="pill-label">Favoris</span></button>
             <button type="button" class="link" id="effacer" hidden>Tout effacer</button>
           </div>
           <div class="toolbar-end">
@@ -745,6 +752,7 @@ function carte(s: Seance) {
           <span class="card-kit">${ICONE_SAC}<span class="visually-hidden">Matériel : </span>${materiel}</span>
         </span>
       </a>
+      <button type="button" class="card-favori" data-favori="${esc(s.id)}" aria-pressed="${!!favori(s.id)}" aria-label="Mettre en favori : ${esc(s.titre)}" title="${titreFavori(!!favori(s.id))}">${ICONE_FAVORI}</button>
     </li>`;
 }
 
@@ -800,16 +808,23 @@ function rendreListe() {
 
 /** Rien ne correspond : on dit pourquoi (la recherche, les filtres, la catégorie) et on propose d'en retirer. */
 function etatVideHtml() {
+  if (etat.favoris && !favorisPresents().length)
+    return `<li class="empty">
+      <p class="empty-title">Tu n'as pas encore de favori.</p>
+      <p>Appuie sur le marque-page d'une séance : elle t'attendra ici, sur cet appareil.</p>
+      <div class="empty-actions"><button type="button" class="btn" data-action="tout-effacer">Voir toutes les séances</button></div>
+    </li>`;
   const filtres = nbFiltres();
   const categorie = CATEGORIES.find((c) => c.val === etat.objectif && c.val);
   const raisons: string[] = [];
   if (etat.q) raisons.push(`la recherche « ${esc(etat.q)} »`);
   if (filtres) raisons.push(filtres > 1 ? `${filtres} filtres` : "un filtre");
   if (categorie) raisons.push(`la catégorie « ${esc(categorie.label)} »`);
+  if (etat.favoris) raisons.push("tes favoris seulement");
   const actions = [
     etat.q ? `<button type="button" class="btn btn-ghost" data-action="effacer-recherche">Effacer la recherche</button>` : "",
     filtres ? `<button type="button" class="btn btn-ghost" data-action="effacer-filtres">Retirer les filtres</button>` : "",
-    raisons.length > 1 || categorie ? `<button type="button" class="btn" data-action="tout-effacer">Tout effacer</button>` : "",
+    raisons.length > 1 || categorie || etat.favoris ? `<button type="button" class="btn" data-action="tout-effacer">Tout effacer</button>` : "",
   ].join("");
   const conseil = etat.q
     ? "Essaie un autre mot : « jambes », « pyramide », « 10x100 », « palmes »…"
@@ -866,6 +881,11 @@ function synchroniserControles() {
   const n = nbFiltres();
   document.getElementById("nb-filtres")!.textContent = n ? String(n) : "";
   document.getElementById("effacer")!.hidden = n === 0 && !etat.q && !etat.objectif;
+  const pastille = document.getElementById("voir-favoris")!;
+  pastille.setAttribute("aria-pressed", String(etat.favoris));
+  pastille.toggleAttribute("data-actif", etat.favoris);
+  const nb = favorisPresents().length;
+  pastille.querySelector(".pill-label")!.textContent = nb ? `Favoris · ${nb}` : "Favoris";
 }
 
 /** Après un changement de filtre, de recherche ou de tri : on repart de la première page. */
@@ -1024,7 +1044,8 @@ function rendreDetail(o: Seance, version: Version = "originale") {
       <footer class="sheet-actions">
         <button type="button" class="btn btn-ghost" data-action="lien">${peutPartager() ? `${ICONE_PARTAGER}<span>Partager</span>` : `${ICONE_LIEN}<span>Copier le lien</span>`}</button>
         <button type="button" class="btn btn-ghost" data-action="imprimer">${ICONE_IMPRIMER}<span>Imprimer</span></button>
-        ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : boutonGarder(o.id, v ? version : "originale")}
+        ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
+        ${boutonFavori(o.id, v ? version : "originale")}
         <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
       </footer>
     </article>`;
@@ -1067,9 +1088,10 @@ function ouvrirSuivi(o: Seance, version: Version) {
   document.title = `${s.titre} · au bassin · ESWIM`;
 }
 
-/** La piscine du fond ne tourne pas pour rien quand une fenêtre plein écran la cache (téléphone, mode bassin). */
+/** La piscine du fond ne tourne pas pour rien derrière une fenêtre (mode bassin, et toutes les fenêtres sur téléphone). */
 function majFond() {
-  const plein = bassinOuvert() || (telephone.matches && !!document.querySelector("dialog[open]"));
+  const petit = telephone.matches || "telephone" in document.documentElement.dataset;
+  const plein = bassinOuvert() || (petit && !!document.querySelector("dialog[open]"));
   piscine?.masquer(plein);
 }
 
@@ -1263,92 +1285,97 @@ function annoncer(texte: string) {
   setTimeout(() => t.remove(), 3500);
 }
 
-// ---------- Gardée pour ce soir ----------
+// ---------- Favoris ----------
 
 /**
- * Une séance gardée sur l'appareil pour la prochaine séance au bassin : elle s'affiche en haut du catalogue,
- * à un geste, même sans réseau (le site entier est déjà gardé hors ligne). Une seule à la fois.
+ * Les séances mises en favori, gardées sur l'appareil, la dernière d'abord. La pastille « Favoris » ne montre qu'elles ;
+ * la dernière s'affiche aussi en haut du catalogue, à un geste du mode bassin, même sans réseau (le site entier est
+ * déjà gardé hors ligne).
  */
-const CE_SOIR = "eswim-ce-soir";
-type Gardee = { id: string; version: Version };
+const FAVORIS = "eswim-favoris";
+const CE_SOIR = "eswim-ce-soir"; // l'ancienne séance « gardée pour ce soir » (une seule) : elle devient le premier favori
+type Favori = { id: string; version: Version };
 
-function gardee(): Gardee | null {
+function lireFavoris(): Favori[] {
   try {
-    const g = JSON.parse(localStorage.getItem(CE_SOIR) ?? "null");
-    if (!g || typeof g.id !== "string") return null;
-    return { id: g.id, version: g.version === "2000" || g.version === "1000" ? g.version : "originale" };
+    const liste: unknown = JSON.parse(localStorage.getItem(FAVORIS) ?? `[${localStorage.getItem(CE_SOIR) ?? ""}]`);
+    return (Array.isArray(liste) ? liste : [])
+      .filter((f) => typeof f?.id === "string")
+      .map((f) => ({ id: f.id, version: f.version === "2000" || f.version === "1000" ? f.version : "originale" }));
   } catch {
-    return null;
+    return [];
   }
 }
 
-/** Retient (ou oublie, avec null) la séance gardée ; faux si l'appareil refuse de stocker. */
-function garder(g: Gardee | null): boolean {
+let favoris = lireFavoris();
+const favori = (id: string) => favoris.find((f) => f.id === id);
+/** Sans ceux dont la séance manque : retirée par un entraîneur, ou pas chargée cette fois-ci (on ne les oublie donc pas). */
+const favorisPresents = () => favoris.filter((f) => seances.some((s) => s.id === f.id));
+
+/** Retient les favoris ; faux si l'appareil refuse de stocker. */
+function garderFavoris(liste: Favori[]): boolean {
   try {
-    if (g) localStorage.setItem(CE_SOIR, JSON.stringify(g));
-    else localStorage.removeItem(CE_SOIR);
+    localStorage.setItem(FAVORIS, JSON.stringify(liste));
+    localStorage.removeItem(CE_SOIR);
   } catch {
     return false;
   }
-  rendreCeSoir();
+  favoris = liste;
   return true;
 }
 
-function boutonGarder(id: string, version: Version) {
-  const g = gardee();
-  const oui = g?.id === id && g.version === version;
-  return `<button type="button" class="btn btn-ghost btn-garder" data-action="garder" data-id="${esc(id)}" data-garder-version="${version}" aria-pressed="${oui}">${ICONE_GARDER}<span>Garder pour ce soir</span></button>`;
+const titreFavori = (oui: boolean) => (oui ? "Retirer des favoris" : "Mettre en favori");
+
+function boutonFavori(id: string, version: Version) {
+  const oui = favori(id)?.version === version;
+  return `<button type="button" class="btn btn-ghost btn-favori" data-favori="${esc(id)}" data-version="${version}" aria-pressed="${oui}">${ICONE_FAVORI}<span>${oui ? "En favori" : "Mettre en favori"}</span></button>`;
 }
 
-function basculerGarde(b: HTMLButtonElement) {
-  const g: Gardee = { id: b.dataset.id!, version: b.dataset.garderVersion as Version };
-  const avant = gardee();
-  if (avant?.id === g.id && avant.version === g.version) {
-    garder(null);
-    b.setAttribute("aria-pressed", "false");
-    annoncer("Séance retirée de ce soir.");
-    return;
-  }
-  if (!garder(g)) return annoncer("Cet appareil refuse de garder la séance.");
-  b.setAttribute("aria-pressed", "true");
+/** Ajoute ou retire une séance. `version` : celle de la fiche ; sans elle (carte, bandeau), la séance entière. */
+function basculerFavori(id: string, version?: Version) {
+  const avant = favori(id), autres = favoris.filter((f) => f.id !== id);
+  const retirer = !!avant && (!version || avant.version === version);
+  if (!garderFavoris(retirer ? autres : [{ id, version: version ?? "originale" }, ...autres])) return annoncer("Cet appareil refuse de garder tes favoris.");
   // que le navigateur n'efface pas la copie hors ligne s'il manque de place
-  navigator.storage?.persist?.().catch(() => {});
-  const ancienne = avant && seances.find((x) => x.id === avant.id);
-  annoncer(
-    !ancienne
-      ? "Gardée pour ce soir : elle s'ouvre en haut du catalogue, même sans réseau."
-      : ancienne.id === g.id
-        ? "Gardée pour ce soir, dans cette version."
-        : `Gardée pour ce soir, à la place de « ${ancienne.titre} ».`,
-  );
+  if (!retirer) navigator.storage?.persist?.().catch(() => {});
+  majFavoris();
+  annoncer(retirer ? "Retirée de tes favoris." : avant ? "En favori, dans cette version." : "Ajoutée à tes favoris.");
 }
 
-/** Le bandeau « Pour ce soir » du panneau du catalogue (site public seulement). */
-function rendreCeSoir() {
-  const place = document.getElementById("ce-soir");
-  if (!place) return;
-  const g = gardee();
-  const o = g && seances.find((x) => x.id === g.id);
-  if (!g || !o) {
-    // une séance gardée qui n'existe plus (retirée par un entraîneur) : on l'oublie
-    if (g && seances.length) garder(null);
-    place.hidden = true;
-    place.replaceChildren();
-    return;
+/** Remet à jour tout ce qui montre les favoris : marque-pages, pastille, bandeau, et la liste si elle ne montre qu'eux. */
+function majFavoris() {
+  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-favori]")) {
+    const f = favori(b.dataset.favori!), oui = !!f && (!b.dataset.version || f.version === b.dataset.version);
+    b.setAttribute("aria-pressed", String(oui));
+    if (b.classList.contains("card-favori")) b.title = titreFavori(oui);
+    else if (b.classList.contains("btn-favori")) b.querySelector("span")!.textContent = oui ? "En favori" : "Mettre en favori";
   }
-  const v = g.version === "originale" ? undefined : versions[o.id]?.[g.version];
+  rendreFavori();
+  synchroniserControles();
+  if (!etat.favoris) return;
+  // la carte retirée disparaît, et le bouton avec : le focus va à la liste
+  rendreListe();
+  if (!document.querySelector("dialog[open]")) document.getElementById("liste")!.focus({ preventScroll: true });
+}
+
+/** Le bandeau du dernier favori, dans le panneau du catalogue. */
+function rendreFavori() {
+  const place = document.getElementById("favori")!;
+  const f = favorisPresents()[0], o = f && seances.find((x) => x.id === f.id);
+  place.hidden = !o;
+  if (!o) return place.replaceChildren();
+  const v = f.version === "originale" ? undefined : versions[o.id]?.[f.version];
   const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
-  const chemin = `#/seance/${o.id}${v ? "/" + g.version : ""}`;
+  const chemin = `#/seance/${o.id}${v ? "/" + f.version : ""}`;
   place.innerHTML = `
-    <span class="ce-soir-icone">${ICONE_GARDER}</span>
-    <a class="ce-soir-lien" href="${chemin}">
-      <span class="ce-soir-label">Pour ce soir</span>
-      <span class="ce-soir-titre">${esc(s.titre)}</span>
-      <span class="ce-soir-infos">${metres(s.distance)} · ≈ ${texteDuree(dureeEstimee(s))}</span>
+    <span class="favori-icone">${ICONE_FAVORI}</span>
+    <a class="favori-lien" href="${chemin}">
+      <span class="favori-label">${favorisPresents().length > 1 ? "Dernier favori" : "Ton favori"}</span>
+      <span class="favori-titre">${esc(s.titre)}</span>
+      <span class="favori-infos">${metres(s.distance)} · ≈ ${texteDuree(dureeEstimee(s))}</span>
     </a>
-    <a class="btn ce-soir-suivre" href="${chemin}/bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
-    <button type="button" class="ce-soir-retirer" aria-label="Ne plus garder cette séance" title="Ne plus garder cette séance">${ICONE_CROIX}</button>`;
-  place.hidden = false;
+    <a class="btn favori-suivre" href="${chemin}/bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
+    <button type="button" class="favori-retirer" data-favori="${esc(o.id)}" aria-label="Retirer des favoris" title="Retirer des favoris">${ICONE_CROIX}</button>`;
 }
 
 // ---------- Menus des pastilles (ordinateur) ----------
@@ -1425,19 +1452,23 @@ function toutEffacer() {
 
 function brancher() {
   suivreCategoriesCollees();
-  // « Pour ce soir » : « Suivre » ouvre le mode bassin, qu'on quitte pour revenir au catalogue
-  document.getElementById("ce-soir")?.addEventListener("click", (e) => {
+  // un favori ajouté ou retiré dans un autre onglet
+  addEventListener("storage", (e) => {
+    if (e.key !== FAVORIS) return;
+    favoris = lireFavoris();
+    majFavoris();
+  });
+  // le dernier favori : « Suivre » ouvre le mode bassin, qu'on quitte pour revenir au catalogue
+  document.getElementById("favori")!.addEventListener("click", (e) => {
     const el = e.target as HTMLElement;
-    if (el.closest(".ce-soir-retirer")) {
-      garder(null);
-      annoncer("Séance retirée de ce soir.");
-      // le bandeau disparaît : le focus va au titre de la page (pas à la recherche, qui ouvrirait le clavier)
+    if (el.closest("[data-favori]")) {
+      // le bandeau change ou disparaît : le focus va au titre de la page (pas à la recherche, qui ouvrirait le clavier)
       const titre = document.getElementById("titre-page");
       titre?.setAttribute("tabindex", "-1");
       titre?.focus({ preventScroll: true });
       return;
     }
-    const suivre = el.closest<HTMLAnchorElement>(".ce-soir-suivre");
+    const suivre = el.closest<HTMLAnchorElement>(".favori-suivre");
     if (suivre) {
       e.preventDefault();
       history.pushState(null, "", suivre.getAttribute("href"));
@@ -1507,7 +1538,10 @@ function brancher() {
   document.querySelector(".pills")!.addEventListener("click", (e) => {
     const el = e.target as HTMLElement;
     const pill = el.closest<HTMLButtonElement>(".pill");
-    if (pill) {
+    if (pill?.id === "voir-favoris") {
+      etat.favoris = !etat.favoris;
+      maj();
+    } else if (pill) {
       if (telephone.matches) ouvrirFiltres(pill.dataset.groupe as Groupe);
       else ouvrirPop(pill);
     } else if (el.closest("#effacer")) {
@@ -1515,9 +1549,11 @@ function brancher() {
     }
   });
 
-  // options (menus et fenêtre Filtres), effacements, fermetures
+  // options (menus et fenêtre Filtres), favoris, effacements, fermetures
   document.addEventListener("click", (e) => {
     const el = e.target as HTMLElement;
+    const marque = el.closest<HTMLButtonElement>("[data-favori]");
+    if (marque) return basculerFavori(marque.dataset.favori!, marque.dataset.version as Version | undefined);
     const opt = el.closest<HTMLButtonElement>(".opt");
     if (opt) {
       const g = opt.dataset.cle as Groupe;
@@ -1590,7 +1626,6 @@ function brancher() {
       dlg.querySelector<HTMLElement>(`a[data-version][aria-current]`)?.focus();
     } else if (el === dlg || el.closest("[data-action=fermer]")) fermerDetail();
     else if (el.closest("[data-action=imprimer]")) window.print();
-    else if (el.closest("[data-action=garder]")) basculerGarde(el.closest<HTMLButtonElement>("[data-action=garder]")!);
     else if (el.closest("[data-action=lien]")) {
       if (peutPartager()) {
         // téléphone : la feuille de partage du système (messagerie du groupe, mail…)

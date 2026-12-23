@@ -166,6 +166,8 @@ export interface Nageur {
   sil: HTMLCanvasElement;
   sx: CanvasRenderingContext2D;
   peint: boolean; // son calque est à jour (à une image près)
+  cache: boolean; // une carte le couvre en entier
+  ombre: boolean; // son ombre vient d'être repeinte
   // hors de l'eau
   cote: Cote; // plage où il marche, ou mur par lequel il sort
   chemin: [number, number][]; // marche : points de passage
@@ -278,6 +280,7 @@ export interface Geometrie {
   top: number;
   wall: number;
   lanes: number;
+  leger: boolean; // téléphone : des nageurs plus grands, moins d'écume, un dessin plus simple
 }
 
 const BONNETS = ["#e63946", "#ffd23f", "#1d4ed8", "#ffffff", "#141b2d", "#f97316", "#16a34a", "#db2777", "#7c3aed"];
@@ -586,6 +589,8 @@ const TRONC: [number, number, number][] = [
   [-0.255, 0.068, 0.05],
   [-0.28, 0.03, 0.03],
 ];
+/** Le même, avec une section sur deux : sur un téléphone, la différence ne se voit pas. */
+const TRONC_SIMPLE = TRONC.filter((_, i) => i === 1 || i === TRONC.length - 2 || i % 2 === 0);
 
 /** Largeur et épaisseur du tronc à une position donnée sur l'axe du corps. */
 function profil(x: number): [number, number] {
@@ -611,6 +616,10 @@ export class Bassin {
   private ombreLigne: HTMLCanvasElement | null = null;
   private bulleBlanche: HTMLCanvasElement | null = null; // un rond d'écume
   private image = 0;
+  private caches: (() => readonly [number, number, number, number][]) | null = null;
+  private couvert: readonly [number, number, number, number][] = [];
+  /** Appareil à la peine : les nageurs tranquilles sont repeints moins souvent. */
+  sobre = false;
   private dpr = 1;
   private eau: RGB = EAU;
   private plages = new Plages();
@@ -642,7 +651,6 @@ export class Bassin {
       placesLibres: (cote) => this.placesLibres(cote),
       gerbe: (x, y, n, force) => this.gerbe(x, y, n, force),
       couvert: (cote, y) => this.decor.couvert(cote, y),
-      poissons: this.poissons,
       encombre: (cote, lane) => this.decor.occupe(cote, lane),
       reserver: (lane, club, vite) => this.reserver(lane, club, vite),
       liberer: (lane) => this.rendre(lane),
@@ -663,7 +671,7 @@ export class Bassin {
     this.canvas.width = Math.round(g.width * dpr);
     this.canvas.height = Math.round(g.height * dpr);
     const poolW = g.width - 2 * g.wall;
-    this.S = Math.max(40, Math.min(104, poolW * 0.07, g.laneH * 0.8));
+    this.S = Math.max(g.leger ? 70 : 40, Math.min(104, poolW * 0.07, g.laneH * 0.8));
     this.cote = Math.ceil(this.S * 1.9);
     this.scene = { g, S: this.S, dpr };
     this.decor.preparer(this.scene, !garderNageurs);
@@ -830,6 +838,8 @@ export class Bassin {
       sil: null as unknown as HTMLCanvasElement,
       sx: null as unknown as CanvasRenderingContext2D,
       peint: false,
+      cache: false,
+      ombre: false,
       cote: dir === 1 ? 1 : -1,
       chemin: [],
       apres: "partir",
@@ -1360,7 +1370,7 @@ export class Bassin {
     dt = Math.max(0, Math.min(dt, 0.05));
     const { width, wall } = this.g;
     const poolW = width - 2 * wall;
-    const S = this.S;
+    const S = this.S, ecumeAvant = this.ecume.length;
 
     // quand quelqu'un est sorti de l'eau, un autre finit par arriver au plot
     const presents = this.nageurs.filter((n) => !n.partant && !n.champion && !n.groupe).length;
@@ -1498,6 +1508,15 @@ export class Bassin {
     }
     if (this.bonnets.length) this.bonnets = this.bonnets.filter((b) => b.vie < b.max);
 
+    // sur un téléphone, une bulle neuve sur deux, un peu plus grosse
+    if (this.g.leger) {
+      const neuves = this.ecume.splice(ecumeAvant);
+      for (const p of neuves) {
+        if (Math.random() < 0.5) continue;
+        p.r *= 1.25;
+        this.ecume.push(p);
+      }
+    }
     for (const p of this.ecume) {
       p.vie += dt;
       p.x += p.vx * dt;
@@ -2512,8 +2531,20 @@ export class Bassin {
   // ---------- Rendu ----------
 
   /** nuit : 0 en plein jour, 1 la nuit (entre les deux pendant le passage de l'un à l'autre). */
-  draw(t: number, nuit = 0) {
+  /** Ce qui cache l'eau en ce moment : des rectangles [gauche, haut, droite, bas]. */
+  cacher(caches: () => readonly [number, number, number, number][]) {
+    this.caches = caches;
+  }
+
+  /** Rien de ce qui est à moins de (rx, ry) de ce point ne se voit : une carte le couvre en entier. */
+  private estCache(x: number, y: number, rx: number, ry: number) {
+    return this.couvert.some(([g, h, d, b]) => x - rx > g && x + rx < d && y - ry > h && y + ry < b);
+  }
+
+  /** tout : peindre aussi ce que les cartes cachent (image figée, sur laquelle la page peut défiler). */
+  draw(t: number, nuit = 0, tout = false) {
     const { ctx, g } = this;
+    this.couvert = tout ? [] : (this.caches?.() ?? []);
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, g.width, g.height);
     this.eau = lerp3(EAU, EAU_NUIT, nuit);
@@ -2526,13 +2557,18 @@ export class Bassin {
       this.decor.dessinerEau(ctx, t, nuit);
     });
     // quand il y a du monde, on ne repeint les nageurs qu'une image sur deux (ils avancent quand même à chaque image),
-    // sauf dans les gestes rapides, et jamais ceux qui sont hors de l'écran
+    // sauf dans les gestes rapides, et jamais ceux qui sont hors de l'écran ou cachés par une carte
     this.image++;
-    const S0 = this.S, beaucoup = this.nageurs.length > 10;
+    const S0 = this.S, une = this.sobre ? 3 : this.nageurs.length > 10 ? 2 : 1;
     this.nageurs.forEach((n, i) => {
       if (n.y < -S0 || n.y > g.height + S0) return;
+      n.cache = this.estCache(n.x, n.y, S0 * n.taille, 0.8 * S0 * n.taille);
+      if (n.cache) {
+        n.peint = false; // repeint dès qu'il ressort
+        return;
+      }
       const calme = n.etat === "nage" || n.etat === "marche" || n.etat === "repos" || n.etat === "attente" || (n.etat === "coulee" && n.t > 0.5);
-      if (n.peint && beaucoup && calme && !n.champion && (i + this.image) % 2) return;
+      if (n.peint && calme && !n.champion && (i + this.image) % une) return;
       this.peindre(n);
       n.peint = true;
     });
@@ -2544,6 +2580,7 @@ export class Bassin {
     const ombre = 0.11 * (1 - 0.35 * nuit);
     this.evenements.dessinerPlage(ctx, t);
     for (const n of this.nageurs) {
+      if (n.cache) continue;
       const k = lerp(0.45, 1, lisse(-0.3 * S, 0, n.monde.tronc[2]));
       ctx.globalAlpha = n.etat === "mange" ? ombre * n.efface : ombre;
       const cn = c * n.taille;
@@ -2557,6 +2594,7 @@ export class Bassin {
     if (r && !dessus) r.dessinerAileron(ctx, this.eau);
     this.dessinerBonnets();
     for (const n of this.nageurs) {
+      if (n.cache) continue;
       ctx.globalAlpha = n.alpha;
       const cn = c * n.taille;
       ctx.drawImage(n.img, n.x - cn / 2, n.y - cn / 2, cn, cn);
@@ -2779,7 +2817,7 @@ export class Bassin {
       this.bulleBlanche = cv;
     }
     for (const p of this.ecume) {
-      if (!!p.haut !== haut) continue;
+      if (!!p.haut !== haut || this.estCache(p.x, p.y, p.r, p.r)) continue;
       const a = 1 - p.vie / p.max;
       ctx.globalAlpha = a * a * 0.75;
       ctx.drawImage(this.bulleBlanche, p.x - p.r, p.y - p.r, 2 * p.r, 2 * p.r);
@@ -2873,7 +2911,9 @@ export class Bassin {
     parts.sort((a, b) => a[0] - b[0]);
     for (const [, dessiner] of parts) dessiner();
 
-    // silhouette du nageur, pour son ombre au fond du bassin
+    // silhouette du nageur, pour son ombre au fond du bassin (à peine visible : une fois sur deux suffit sur un téléphone)
+    n.ombre = !n.ombre;
+    if (this.g.leger && n.peint && !n.ombre) return;
     const sx = n.sx;
     sx.globalCompositeOperation = "copy";
     sx.drawImage(n.img, 0, 0);
@@ -2913,7 +2953,9 @@ export class Bassin {
   private ruban(c: CanvasRenderingContext2D, n: Nageur, x0: number, x1: number, gonfle = 1) {
     const m = n.monde, S = this.S;
     const [o1, o2] = n.pose.ondulation;
-    const xs = [x1, ...TRONC.map((e) => e[0]).filter((x) => x < x1 && x > x0), x0];
+    const xs = [x1];
+    for (const e of this.g.leger ? TRONC_SIMPLE : TRONC) if (e[0] < x1 && e[0] > x0) xs.push(e[0]);
+    xs.push(x0);
     // direction perpendiculaire à l'axe du corps, sur l'écran
     const al = Math.hypot(m.ex[0], m.ex[1]);
     const nx = al > 0.12 ? -m.ex[1] / al : 0, ny = al > 0.12 ? m.ex[0] / al : 0;
@@ -2960,13 +3002,13 @@ export class Bassin {
     const m = n.monde, S = this.S, z = m.tronc[2];
     const [o1, o2] = n.pose.ondulation;
 
+    // maillot : short de bain, ou maillot une pièce qui laisse les épaules nues ; la peau ne se peint qu'au-dessus
+    const haut = n.champion?.integrale ? 0.27 : n.unePiece ? 0.13 : -0.08;
     c.fillStyle = this.teinte(n.peau, z);
     c.beginPath();
-    this.ruban(c, n, -0.28, 0.29);
+    this.ruban(c, n, haut - 0.04, 0.29);
     c.fill();
 
-    // maillot : short de bain, ou maillot une pièce qui laisse les épaules nues
-    const haut = n.champion?.integrale ? 0.27 : n.unePiece ? 0.13 : -0.08;
     c.fillStyle = this.teinte(n.maillot, z);
     c.beginPath();
     this.ruban(c, n, -0.28, haut, 1.012);

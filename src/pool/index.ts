@@ -18,16 +18,25 @@ const DUREE_FONDU = 4; // s, passage du jour à la nuit
 
 /**
  * Les qualités de dessin, de la plus fine à la plus légère, que choisit la cadence (cadence.ts) : sur un téléphone
- * qui n'arrive pas à suivre, on dessine moins finement, puis, s'il le faut encore, 30 fois par seconde au lieu de 60.
+ * qui n'arrive pas à suivre, on dessine moins finement, puis, en tout dernier recours, 30 fois par seconde au lieu de 60.
  *   - dessin : finesse maximale des nageurs et des lignes d'eau (pixels de l'écran par pixel CSS) ;
  *   - eau : finesse de l'eau, calculée bien plus grossièrement (elle est floue de toute façon) ;
+ *   - sobre : les nageurs tranquilles ne sont repeints qu'une image sur trois (ils avancent quand même à chaque image) ;
  *   - pas : écart minimal entre deux images, en ms (0 : au rythme de l'écran).
  */
 const QUALITES = [
-  { dessin: 2, eau: 1.25 * 0.75, pas: 0 },
-  { dessin: 1.25, eau: 0.6, pas: 0 },
-  { dessin: 1, eau: 0.5, pas: 30 },
+  { dessin: 2, eau: 1.25 * 0.75, sobre: false, pas: 0 },
+  { dessin: 1.25, eau: 0.6, sobre: false, pas: 0 },
+  { dessin: 1, eau: 0.45, sobre: true, pas: 0 },
+  { dessin: 1, eau: 0.45, sobre: true, pas: 30 },
 ];
+
+/**
+ * Sur un téléphone, la page est dessinée à 50 % (voir index.html) : un pixel CSS n'y fait qu'un demi-pixel d'avant.
+ * On ne calcule donc pas l'image plus finement qu'avant, et les nageurs restent assez grands pour se voir.
+ */
+const TELEPHONE = "telephone" in document.documentElement.dataset;
+const ECRAN = TELEPHONE ? 0.5 : 1;
 
 const CLE_PAUSE = "eswim-animation";
 const pauseRetenue = () => {
@@ -78,7 +87,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     return true;
   };
   // Des champions, des entraîneurs et des surprises passent de temps en temps (evenements.ts).
-  // ?evenement=marchand (ou champion, finale, lucas, bowman, club, ecole, aquagym, relais, tortue…) en lance un tout de suite ;
+  // ?evenement=marchand (ou champion, finale, lucas, bowman, club, ecole, aquagym, relais, traineau…) en lance un tout de suite ;
   // ?evenements les fait se succéder sans attendre.
   let premier = adresse.get("evenement");
   const reglerVisites = () => {
@@ -87,6 +96,18 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     premier = null;
   };
   reglerVisites();
+
+  // Un nageur entièrement caché par une carte ne se peint pas : sur un téléphone, c'est souvent près de la moitié.
+  const cartes = document.getElementsByClassName("card");
+  bassin.cacher(() => {
+    const caches: [number, number, number, number][] = [];
+    for (const el of cartes) {
+      const r = el.getBoundingClientRect();
+      // les coins sont arrondis, et la page peut avoir défilé un peu plus que ce qu'on en sait
+      if (r.bottom > 0 && r.top < window.innerHeight) caches.push([r.left + 6, r.top + 16, r.right - 6, r.bottom - 16]);
+    }
+    return caches;
+  });
 
   let geo: Geometrie | null = null;
   let nuit = nuitDepart ? 1 : 0;
@@ -98,7 +119,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     const height = hote.clientHeight;
     // dix lignes d'eau de 2,5 m, et de chaque côté une plage d'environ 2,3 m pour les plots et le matériel ;
     // sur ordinateur la page est dessinée à 67,5 % (taille du texte de base, voir style.css) : la piscine aussi
-    const echelle = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+    const echelle = TELEPHONE ? 1.7 : parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
     const laneH = Math.round(Math.max(68 * echelle, Math.min(150 * echelle, width / 11.8)));
     const wall = Math.round(Math.min(laneH * 0.92, width * 0.13));
     let lanes = Math.ceil(height / laneH) + 1;
@@ -111,7 +132,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
       top = Math.round(base - Math.ceil(base / laneH) * laneH);
       lanes = Math.ceil((height - top) / laneH);
     }
-    return { width, height, laneH, top, wall, lanes };
+    return { width, height, laneH, top, wall, lanes, leger: TELEPHONE };
   };
 
   let t0 = performance.now();
@@ -120,10 +141,13 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
   let tFige = 3; // l'heure de l'image figée
 
   const cadence = new Cadence(QUALITES.length - 1);
+  cadence.reprendre(t0, 4000); // pendant que la page se charge, des images lentes ne disent rien de l'appareil
+  let travail = 0; // ms de calcul de l'image précédente
 
+  // l'image figée ne se redessine pas quand la page défile : on y peint aussi ce que les cartes cachent
   const dessinerFige = () => {
     water?.draw(tFige, ambiance());
-    bassin.draw(tFige, ambiance());
+    bassin.draw(tFige, ambiance(), true);
   };
 
   const dimensionner = () => {
@@ -131,8 +155,9 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     const garder = !!geo && geo.width === g.width && geo.lanes === g.lanes && geo.laneH === g.laneH && geo.top === g.top;
     geo = g;
     const q = QUALITES[cadence.niveau];
-    const dpr = Math.min(window.devicePixelRatio || 1, q.dessin);
-    water?.resize({ width: g.width, height: g.height, laneH: g.laneH, top: g.top, wall: g.wall }, Math.min(dpr, q.eau));
+    const dpr = Math.min(window.devicePixelRatio || 1, q.dessin) * ECRAN;
+    water?.resize({ width: g.width, height: g.height, laneH: g.laneH, top: g.top, wall: g.wall }, Math.min(dpr, q.eau * ECRAN));
+    bassin.sobre = q.sobre;
     bassin.resize(g, dpr, garder);
     cadence.reprendre(performance.now());
     if (fige) dessinerFige();
@@ -142,10 +167,11 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     raf = requestAnimationFrame(image);
     const pas = QUALITES[cadence.niveau].pas;
     if (pas && now - precedent < pas - 4) return; // une image sur deux sur un écran à 60 Hz
-    if (cadence.noter(now, now - precedent)) {
+    if (cadence.noter(now, now - precedent, travail, pas)) {
       hote.dataset.qualite = String(cadence.niveau);
       dimensionner();
     }
+    const debut = performance.now();
     // l'heure d'une image peut précéder de peu celle du démarrage : jamais de pas de temps négatif
     const dt = Math.max(0, (now - precedent) / 1000);
     precedent = now;
@@ -154,6 +180,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
     bassin.update(dt);
     water?.draw(t, ambiance());
     bassin.draw(t, ambiance());
+    travail = performance.now() - debut;
   };
 
   let cache = false;
@@ -182,7 +209,7 @@ export function monterPiscine(hote: HTMLElement, nuitDepart = false, bandeClaire
   // les numéros des plots sont écrits dans la police du site : on repeint les plages quand elle est là
   document.fonts?.ready.then(() => {
     bassin.repeindrePlages();
-    if (fige) bassin.draw(tFige, ambiance());
+    if (fige) dessinerFige();
   });
   t0 = performance.now() - (fige ? tFige * 1000 : 0);
   demarrer();

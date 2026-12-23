@@ -58227,7 +58227,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "4000 à 4500 m",
-    "distance": 5000,
+    "distance": 5150,
     "notes": [
       "Niveau expert, thème « endurance »."
     ],
@@ -58260,7 +58260,7 @@
       },
       {
         "titre": "Série principale",
-        "volume": "3800 m",
+        "volume": "3950 m",
         "lignes": [
           {
             "niveau": 1,
@@ -58288,7 +58288,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × 300 :"
+            "texte": "3 × 350 :"
           },
           {
             "niveau": 2,
@@ -58297,6 +58297,10 @@
           {
             "niveau": 2,
             "texte": "50 crawl rapide, départ 1'00, pour souffler"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos souple"
           },
           {
             "niveau": 1,
@@ -58332,8 +58336,8 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 65,
-      "dos": 13,
+      "crawl": 63,
+      "dos": 15,
       "brasse": 13,
       "papillon": 1,
       "4 nages": 8

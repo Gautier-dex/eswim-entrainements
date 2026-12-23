@@ -33987,7 +33987,7 @@
    }
   },
   "2000": {
-   "distance": 2000,
+   "distance": 2100,
    "notes": [],
    "blocs": [
     {
@@ -34076,11 +34076,11 @@
     },
     {
      "titre": "Vitesse en fatigue",
-     "volume": "200 m",
+     "volume": "300 m",
      "lignes": [
       {
        "niveau": 1,
-       "texte": "2 × 100 (10 s récup entre les 25, nager joli malgré la fatigue) :"
+       "texte": "2 × 150 (10 s récup entre les 25, nager joli malgré la fatigue) :"
       },
       {
        "niveau": 2,
@@ -34097,6 +34097,10 @@
       {
        "niveau": 2,
        "texte": "25 cr rapide"
+      },
+      {
+       "niveau": 2,
+       "texte": "50 dos souple"
       }
      ]
     },
@@ -34117,9 +34121,9 @@
     "Planche"
    ],
    "nages": {
-    "crawl": 24,
-    "dos": 22,
-    "brasse": 20,
+    "crawl": 22,
+    "dos": 25,
+    "brasse": 19,
     "papillon": 12,
     "spécialité": 22
    }
@@ -132355,7 +132359,7 @@
  },
  "2702": {
   "1000": {
-   "distance": 1000,
+   "distance": 1050,
    "notes": [
     "Niveau expert, thème « endurance »."
    ],
@@ -132380,7 +132384,7 @@
     },
     {
      "titre": "Série principale",
-     "volume": "700 m",
+     "volume": "750 m",
      "lignes": [
       {
        "niveau": 1,
@@ -132397,6 +132401,10 @@
       {
        "niveau": 1,
        "texte": "50 crawl rapide, départ 1'00, pour souffler"
+      },
+      {
+       "niveau": 1,
+       "texte": "50 dos souple"
       },
       {
        "niveau": 1,
@@ -132419,14 +132427,14 @@
     "Pull-buoy"
    ],
    "nages": {
-    "crawl": 58,
-    "dos": 23,
+    "crawl": 55,
+    "dos": 26,
     "brasse": 12,
     "4 nages": 7
    }
   },
   "2000": {
-   "distance": 2000,
+   "distance": 2050,
    "notes": [
     "Niveau expert, thème « endurance »."
    ],
@@ -132451,7 +132459,7 @@
     },
     {
      "titre": "Série principale",
-     "volume": "1500 m",
+     "volume": "1550 m",
      "lignes": [
       {
        "niveau": 1,
@@ -132487,6 +132495,10 @@
       },
       {
        "niveau": 1,
+       "texte": "50 dos souple"
+      },
+      {
+       "niveau": 1,
        "texte": "200, départ 3'00 (100 4 nages, 100 crawl)"
       }
      ]
@@ -132506,9 +132518,9 @@
     "Pull-buoy"
    ],
    "nages": {
-    "crawl": 50,
-    "dos": 25,
-    "brasse": 20,
+    "crawl": 49,
+    "dos": 27,
+    "brasse": 19,
     "4 nages": 5
    }
   }

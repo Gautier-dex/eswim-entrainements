@@ -252,7 +252,7 @@ Demandé par le responsable du club, vérifié par [`qualite.mts`](../scripts/qu
 1. **On sait toujours quoi nager.** « 25 jb, 50 nage » ne suffit pas : jambes de quoi, et quelle nage ? On écrit « 25 jb crawl, 50 crawl », ou
    la nage est dite par la ligne du dessus ou le titre du bloc. « Nage au choix » est un choix, donc c'est clair.
 2. **Jamais trop d'affilée dans une nage dure.** Papillon : 200 m au plus, éducatifs et ondulations compris. Brasse 500, dos 600,
-   4 nages 1 200, jambes 800 (500 dans une même nage). Au-delà, une autre nage ou un 50 souple vient couper.
+   4 nages 1 200, jambes 800 (500 dans une même nage), comptés sur toute la séance, d'un bloc à l'autre. Au-delà, une autre nage ou un 50 souple vient couper.
 3. **On alterne.** « 6 × 100 pap », puis « 6 × 100 dos », puis « 6 × 100 br » devient « 5 × : » avec un 100 pap, un 100 dos, un 100 br et un 50 souple.
 4. **On ne s'ennuie pas.** Au-delà de 1 000 m dans une seule nage, quelque chose change : la respiration, l'allure, le matériel.
 5. **Le détail va dans des sous-lignes** dès qu'il a trois morceaux : « 600 souple », puis « 200 dos », « 200 brasse », « 200 crawl » en dessous.

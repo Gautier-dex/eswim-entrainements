@@ -50,7 +50,7 @@ export function couper(s: string): string[] {
     if (c === "(") prof++;
     if (c === ")") prof--;
     const suite = s.slice(i + 1);
-    const coupe = prof === 0 && (c === "," || c === "/" || c === "+" || c === ";") && /^\s*(?:puis\s+|et\s+)?(?:\d+\s*×\s*(?=\d))?\d{2,3}(?![\d,])(?!\s*(?:s\b|sec|min|m\b|%|['’]))/u.test(suite) && !(c === "," && /\d/.test(s[i - 1] ?? "") && /^\d/.test(suite));
+    const coupe = prof === 0 && (c === "," || c === "/" || c === "+" || c === ";") && /^\s*(?:puis\s+|et\s+)?(?:\d+\s*×\s*(?=\d))?\d{2,3}(?!\d|,\d)(?!\s*(?:s\b|sec|min|m\b|%|['’]))/u.test(suite) && !(c === "," && /\d/.test(s[i - 1] ?? "") && /^\d/.test(suite));
     if (coupe) {
       res.push(cur);
       cur = "";
@@ -69,7 +69,7 @@ export interface Decoupage {
 /** « 6 × 75 : 25 jb, 50 nage », « 4 × 75 dos (25 jb, 25 educ, 25 nage), 15 s de récup » : la tête et les morceaux, ou null. */
 export function decouper(texte: string): Decoupage | null {
   const t = texte.trim();
-  const q = t.match(/^(?:(\d+)\s*[×x]\s*)?(\d{2,4})(?![\d,])/u);
+  const q = t.match(/^(?:(\d+)\s*[×x]\s*)?(\d{2,4})(?!\d|,\d)/u);
   if (!q) return null;
   const unite = Number(q[2]);
   const essais: [string, string, string][] = [];
@@ -85,7 +85,7 @@ export function decouper(texte: string): Decoupage | null {
     const morceaux: Morceau[] = [];
     let total = 0;
     for (const p of parts) {
-      const m = p.match(/^(?:(\d+)\s*×\s*)?(\d{2,4})(?![\d,])(?!\s*(?:s\b|sec|min|%|['’]))/u);
+      const m = p.match(/^(?:(\d+)\s*×\s*)?(\d{2,4})(?!\d|,\d)(?!\s*(?:s\b|sec|min|%|['’]))/u);
       if (!m) break;
       const metres = Number(m[1] ?? 1) * Number(m[2]);
       total += metres;
@@ -119,7 +119,7 @@ const sousLignes = (b: Bloc, i: number) => {
 /** Le bloc déroulé dans l'ordre où on le nage, tours et répétitions compris. */
 function derouler(b: Bloc): Bout[] {
   const bouts: Bout[] = [];
-  const un = (texte: string, m: number, contexte: string[]) => {
+  const un = (texte: string, m: number, contexte: string[], ligne = texte) => {
     let nages: string[] = [];
     let source = texte;
     for (const c of [texte, ...contexte]) {
@@ -127,9 +127,18 @@ function derouler(b: Bloc): Bout[] {
       source = c;
       if (nages.length || NAGE_DITE.test(c)) break;
     }
-    // un choix laissé au nageur, ou une nage par répétition : pas une nage imposée d'affilée
-    if (/au choix|alterné|alternant|une? par nage|par nage|chaque nage|change/iu.test(source)) nages = [];
-    bouts.push({ m, nages, jambes: JAMBES.test(texte) || JAMBES.test(contexte[0] ?? "") || /ondul/iu.test(texte) });
+    // des ondulations sont du papillon, si aucune autre nage n'est dite
+    if (!nages.length && /ondul/iu.test(texte)) nages = ["papillon"];
+    // un choix laissé au nageur, ou plusieurs nages qui alternent : pas une nage imposée d'affilée
+    if (/au choix|une? par nage|par nage|chaque nage/iu.test(source) || (nages.length !== 1 && /alterné|alternant|change/iu.test(source))) nages = [];
+    // « jb cr / spé / cr par 25 », « impairs crawl, pairs jambes dos » ou « crawl, battements 6 temps » : pas que des jambes
+    const parties = ligne.match(/\bimpairs?\b[^,;]*|\bpairs?\b[^,;]*/giu) ?? [];
+    const melange =
+      / \/ .*(?:\bpar (?:25|50|100)\b|nage)|puis nage|moitié nage|battements \d|bras.*\+ battements|\d jambes, \d/iu.test(ligne) ||
+      (parties.length > 1 && parties.some((p) => !JAMBES.test(p) && !/ondul/iu.test(p)) && parties.some((p) => JAMBES.test(p)));
+    // « 50 crawl souple, pour récupérer » dans le bloc « Jambes » n'en est pas non plus
+    const herite = JAMBES.test(contexte[0] ?? "") && !(contexte.length === 1 && /nage|coul|\bet\b|\//iu.test(contexte[0])) && !/nage\b|pour récupérer/iu.test(texte);
+    bouts.push({ m, nages, jambes: !melange && (JAMBES.test(ligne) || herite || (/ondul/iu.test(ligne) && nages.every((n) => n === "papillon"))) });
   };
   const parcourir = (indices: number[], contexte: string[]) => {
     if (!indices.length) return;
@@ -143,7 +152,7 @@ function derouler(b: Bloc): Bout[] {
         for (let k = 0; k < lu.fois; k++) parcourir(sous, [l.texte, ...contexte]);
       } else if (lu.type === "distance" || l.metres !== undefined) {
         const m = l.metres ?? (lu.type === "distance" ? lu.m : 0);
-        const q = l.texte.match(/^(\d+)\s*[×x]\s*(\d{2,4})(?![\d,])/u);
+        const q = l.texte.match(/^(\d+)\s*[×x]\s*(\d{2,4})(?!\d|,\d)/u);
         const fois = q ? Number(q[1]) : 1;
         const unite = q ? Number(q[2]) : m;
         const directes = sous.filter((j) => b.lignes[j].niveau === niveau + 1);
@@ -153,7 +162,7 @@ function derouler(b: Bloc): Bout[] {
         if (somme === unite) for (let k = 0; k < fois; k++) directes.forEach((j, n) => lus[n] && un(b.lignes[j].texte, lus[n], [l.texte, ...contexte]));
         else if (somme === m) directes.forEach((j, n) => lus[n] && un(b.lignes[j].texte, lus[n], [l.texte, ...contexte]));
         else if (d) for (let k = 0; k < fois; k++) for (const x of d.morceaux) un(x.texte, x.m, [d.tete, ...contexte]);
-        else un([l.texte, ...sous.map((j) => b.lignes[j].texte)].join(" "), m, contexte);
+        else un([l.texte, ...sous.map((j) => b.lignes[j].texte)].join(" "), m, contexte, l.texte);
       } else if (sous.length) parcourir(sous, [l.texte, ...contexte]);
     }
   };
@@ -208,30 +217,15 @@ export function relire(blocs: Bloc[]): Defaut[] {
     });
     // « 20 × 50, 5 par nage » : cinq fois la même nage avant de changer
     b.lignes.forEach((l, i) => {
-      const q = l.texte.match(/^(\d+)\s*[×x]\s*(\d{2,4})(?![\d,])/u);
+      const q = l.texte.match(/^(\d+)\s*[×x]\s*(\d{2,4})(?!\d|,\d)/u);
       const n = Number(l.texte.match(/(\d+) (?:par|de chaque|dans chaque) nage/iu)?.[1] ?? 0) || Math.max(0, ...[...[l.texte, ...sousLignes(b, i).map((j) => b.lignes[j].texte)].join(", ").matchAll(/(?<![\d×x] ?)(\d+) (?:pap(?:illon)?|dos|brasse|br)(?![\p{L}])/giu)].map((x) => Number(x[1])).filter((x) => x < 25));
       if (q && n >= 3 && n < Number(q[1]) && n * Number(q[2]) >= 200) dire("alterner", l.texte);
     });
-    // d'affilée
-    const bouts = derouler(b);
-    for (const [nage, max] of Object.entries(LIMITES)) {
-      let suite = 0;
-      let pire = 0;
-      let avant = "";
-      for (const x of bouts) {
-        const seule = x.nages.length === 1 ? x.nages[0] : "";
-        const oui = nage.startsWith("jambes") ? x.jambes && (nage === "jambes" || seule !== "") : seule === nage;
-        suite = oui ? (nage.includes("même") && seule !== avant ? 0 : suite) + x.m : 0;
-        avant = seule;
-        pire = Math.max(pire, suite);
-      }
-      if (pire > max) dire("affilée", `${pire} m ${nage.startsWith("jambes") ? `de ${nage}` : `en ${nage}`}`);
-    }
     // une série par nage
     for (let i = 0; i < b.lignes.length; ) {
       const serie = (j: number) => {
         const l = b.lignes[j];
-        const q = l?.texte.match(/^(\d+)\s*[×x]\s*(\d{2,4})(?![\d,])/u);
+        const q = l?.texte.match(/^(\d+)\s*[×x]\s*(\d{2,4})(?!\d|,\d)/u);
         const n = l ? nagesDe(l.texte) : [];
         return q && n.length === 1 && n[0] !== "spécialité" ? { n: Number(q[1]), u: Number(q[2]), nage: n[0], niveau: l.niveau } : null;
       };
@@ -249,6 +243,22 @@ export function relire(blocs: Bloc[]): Defaut[] {
       if (a && lignes.length >= 2 && a.n >= 3 && a.n * a.u >= 100) dire("alterner", lignes.map((k) => b.lignes[k].texte).join(" | "));
       i = a ? Math.max(j, i + 1) : i + 1;
     }
+  }
+  // d'affilée, sur toute la séance : un bloc de papillon peut suivre un bloc de papillon
+  const bouts = blocs.flatMap((b) => derouler(b).map((x) => ({ ...x, bloc: b.titre })));
+  for (const [nage, max] of Object.entries(LIMITES)) {
+    let suite = 0;
+    let pire = 0;
+    let ou = "";
+    let avant = "";
+    for (const x of bouts) {
+      const seule = x.nages.length === 1 ? x.nages[0] : "";
+      const oui = nage.startsWith("jambes") ? x.jambes && (nage === "jambes" || seule !== "") : seule === nage;
+      suite = oui ? (nage.includes("même") && seule !== avant ? 0 : suite) + x.m : 0;
+      avant = seule;
+      if (suite > pire) [pire, ou] = [suite, x.bloc];
+    }
+    if (pire > max) res.push({ regle: "affilée", bloc: ou, texte: `${pire} m ${nage.startsWith("jambes") ? `de ${nage}` : `en ${nage}`}` });
   }
   return res;
 }

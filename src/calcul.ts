@@ -177,7 +177,7 @@ export function lireLigne(texte: string): Lecture {
 }
 
 /** « 6 × 75, départ 1'30 » : six fois 75. */
-const REPETITIONS = /^(\d+)\s*[×x*]\s*(\d{2,4})(?![\d,])/u;
+const REPETITIONS = /^(\d+)\s*[×x*]\s*(\d{2,4})(?!\d|,\d)/u;
 
 /**
  * Le détail d'une ligne écrit dans ses sous-lignes : « 6 × 75 » puis « 25 jb crawl » et « 50 crawl ». Rend chaque

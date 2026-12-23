@@ -2238,6 +2238,12 @@ export class Entraineur {
     }
   }
 
+  /** Cette phrase tient-elle dans la place qu'on lui laisse en ce moment ? */
+  tient(texte: string, ton: Ton) {
+    const b = this.composer(texte, ton);
+    return b.w <= Entraineur.largeurBulle + 2 && b.h <= 165;
+  }
+
   private parler(dt: number) {
     const b = this.bulle;
     if (b) {

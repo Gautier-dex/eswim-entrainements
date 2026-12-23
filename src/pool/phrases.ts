@@ -16,25 +16,45 @@ export interface Phrase {
   ton: "crie" | "parle";
   /** Sans moment : à n'importe quel moment. */
   moment?: Moment;
-  /** Seulement pour un champion, ou seulement pour les nageurs du club. */
-  pour?: "champion" | "club";
+  /** Seulement pour un champion, pour celui-là (son id dans champions.ts), ou seulement pour les nageurs du club. */
+  pour?: "champion" | "laure-manaudou" | "club";
 }
 
 export const PHRASES: Record<IdEntraineur, Phrase[]> = {
   lucas: [
-    // Philippe Lucas à l'un de ses nageurs, Dunkerque, 2012 (« Dernier Round », Intérieur Sport, Canal+), rapporté par
-    // https://www.lechosportif.com/articles/natation/la-tendresse-de-philippe-lucas-avec-amaury-levaux/
+    // À Amaury Leveaux, qui avait manqué l'entraînement du matin, Dunkerque, 2012 (« Dernier Round », Intérieur Sport,
+    // Canal+), rapporté par https://www.lechosportif.com/articles/natation/la-tendresse-de-philippe-lucas-avec-amaury-levaux/
+    // Des enfants lisent le site : les deux gros mots sont bipés, comme à la télé.
     { texte: "« Tu vas aux Jeux Olympiques ? Tu vas faire quoi ? Tu vas conduire le car ? »", ton: "crie", moment: "pendant", pour: "club" },
+    { texte: "« Regarde cette BIP de caméra, champion du monde de mes BIP ! »", ton: "crie", moment: "pendant", pour: "club" },
+    { texte: "« Ça fait trois fois que j'te dis ! »", ton: "crie", moment: "pendant", pour: "club" },
+    { texte: "« Tu veux que je vienne te border peut-être ? »", ton: "crie", moment: "pendant", pour: "club" },
+    // Entretien, « Paroles de Coaches II », Fédération Française de Natation, septembre 2021, pages 10 et suivantes :
+    // https://www.ffnatation.fr/sites/default/files/2023-11/paroles_de_coachesii.pdf
+    // les deux premières à Laure Manaudou, la troisième à Hanna Shcherba, la quatrième sur la première coulée de Laure
+    { texte: "« Hop hop hop, tu fais le 200. »", ton: "crie", moment: "pendant" },
+    { texte: "« Le dos, c'est bien gentil, mais tu vas faire du 400 mètres. »", ton: "crie", moment: "pendant", pour: "club" },
+    { texte: "« Oublie le 200 et fais du 200\u00a0m 4\u00a0nages. »", ton: "crie", moment: "pendant", pour: "club" },
+    { texte: "« Bam, puissante, explosive, boum, en ligne, feu, compétitrice ! »", ton: "crie", moment: "pendant", pour: "laure-manaudou" },
+    { texte: "« Moi, je l'ai vue tout de suite ! Dès la première coulée. »", ton: "parle", moment: "apres", pour: "laure-manaudou" },
+    { texte: "« Moi, j'ai l'œil, ça peut compenser. »", ton: "parle" },
+    { texte: "« Ce n'est pas parce que je n'écris pas que je fais n'importe quoi. »", ton: "parle" },
+    { texte: "« L'entraînement, ce n'est que de l'adaptation. »", ton: "parle" },
+    { texte: "« Si je n'entraîne plus, je vais passer ma vie au bistrot. »", ton: "parle" },
+    // https://www.eurosport.fr/natation/lucas-mentor-atypique_sto629188/story.shtml (21 août 2004, propos recueillis par l'AFP)
+    { texte: "« Si tu ne bosses pas, tu n'arrives à rien, et même quand tu bosses, tu n'es sûr de rien. »", ton: "parle" },
+    // sur sa carrière de nageur : https://fr.wikipedia.org/wiki/Philippe_Lucas
+    { texte: "Moi, nageur ? « J'étais une tringle. »", ton: "parle" },
+    // la phrase fétiche de sa marionnette, aux Guignols de l'info : sans guillemets, ce n'est pas lui
+    { texte: "Pis c'est tout !", ton: "crie" },
     { texte: "1'20 ? Avec ça, tu vas pas aux Jeux !", ton: "crie", moment: "pendant", pour: "club" },
     { texte: "On n'est pas là pour faire trempette !", ton: "crie", moment: "pendant", pour: "club" },
     { texte: "T'appelles ça des jambes ? Allez, ça bat !", ton: "crie", moment: "pendant", pour: "club" },
-    { texte: "Le dos, c'est bien gentil. Allez, 400 !", ton: "crie", moment: "pendant", pour: "club" },
-    { texte: "Hop, hop, hop ! On s'endort pas !", ton: "crie", moment: "pendant" },
+    { texte: "On s'endort pas, là !", ton: "crie", moment: "pendant" },
     { texte: "Allez ! Allez ! ALLEZ !", ton: "crie", moment: "pendant" },
     { texte: "Bon, ça suffit pas. Il faut être très, très bon !", ton: "crie", moment: "pendant" },
-    { texte: "La base ? L'entraînement !", ton: "parle" },
     { texte: "On parle moins, on nage plus.", ton: "parle" },
-    { texte: "Allez {prenom}, montre-leur qui c'est, la patronne !", ton: "crie", moment: "avant", pour: "champion" },
+    { texte: "Allez {prenom}, montre-leur qui c'est, la patronne !", ton: "crie", moment: "avant", pour: "laure-manaudou" },
     { texte: "{prenom}, on accélère, là !", ton: "crie", moment: "pendant", pour: "champion" },
     { texte: "C'est bien, {prenom}. Demain, on fait mieux.", ton: "parle", moment: "apres", pour: "champion" },
   ],

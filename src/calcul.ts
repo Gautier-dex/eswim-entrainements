@@ -3,7 +3,7 @@
  * distance totale, répartition des nages, nage principale et matériel.
  * Mêmes règles que scripts/import_docx.py, en un peu plus complet (« 3 × (50 + 25) », « 4 × : » suivi de sous-lignes…).
  */
-import type { Bloc, Ligne } from "./types";
+import type { Bloc } from "./types";
 
 /** Un mot entier, accents compris : `\b` ne connaît pas « é ». */
 const mot = (s: string) => new RegExp(`(?<![\\p{L}\\d])(?:${s})(?![\\p{L}\\d])`, "iu");
@@ -45,7 +45,7 @@ const propre = (t: string) => t.replace(/[\u00a0\u202f]/g, " ").trim();
  * ni « 10 à 20 s », « 10-15 s », « 85-95 % » ; mais « 50 à 95 % » et « 8 × 50 mini 4 nages », oui.
  */
 const DISTANCE =
-  /^(\d+(?:,\d+)?)(?![\d,])(?!\s*(?:min(?:utes?)?(?![a-zà-ÿ])|s\b|sec|'|’|tours?\b|blocs?\b|fois\b|séries?\b|rebonds?\b|sauts?\b|sur\b|h\b|%|e\b|er\b|squats?\b|pompes?\b))(?!\s*-\s*\d+(?:,\d+)?\s*(?:min|s\b|sec|secondes?\b|'|’|%))(?!\s*à\s*\d+(?:,\d+)?\s*(?:min|s\b|sec|secondes?\b|'|’))/iu;
+  /^(\d+(?:,\d+)?)(?![\d,])(?!\s*(?:min(?:utes?)?(?![a-zà-ÿ])|s\b|sec|'|’|tours?\b|blocs?\b|fois\b|séries?\b|rebonds?\b|sauts?\b|sur\s+\d|h\b|%|e\b|er\b|squats?\b|pompes?\b))(?!\s*-\s*\d+(?:,\d+)?\s*(?:min|s\b|sec|secondes?\b|'|’|%))(?!\s*à\s*\d+(?:,\d+)?\s*(?:min|s\b|sec|secondes?\b|'|’))/iu;
 const FOIS = /^(\d+)\s*(?:[×x*]|blocs?\s+de|séries?\s+de|fois)\s*/iu;
 
 /** Mètres d'une expression qui commence par une quantité : « 4 × 50 », « 2 × (75 nl + 50 dos) », « 37,5 ». */
@@ -176,6 +176,31 @@ export function lireLigne(texte: string): Lecture {
   return { type: "distance", m: m * double };
 }
 
+/** « 6 × 75, départ 1'30 » : six fois 75. */
+const REPETITIONS = /^(\d+)\s*[×x*]\s*(\d{2,4})(?!\d|,\d)/u;
+
+/**
+ * Le détail d'une ligne écrit dans ses sous-lignes : « 6 × 75 » puis « 25 jb crawl » et « 50 crawl ». Rend chaque
+ * sous-ligne avec ses mètres, comptés sur toute la ligne (150 et 300), ou null si elles ne disent pas toute la distance
+ * (« impairs vite, pairs souple », ou un seul morceau précisé).
+ */
+export function detailLigne(b: Bloc, i: number, m: number): { j: number; m: number }[] | null {
+  const l = b.lignes[i];
+  const q = l.texte.match(REPETITIONS);
+  const unite = q ? Number(q[2]) : m;
+  const res: { j: number; m: number }[] = [];
+  let somme = 0;
+  for (let j = i + 1; j < b.lignes.length && b.lignes[j].niveau > l.niveau; j++) {
+    if (b.lignes[j].niveau !== l.niveau + 1) continue;
+    const lu = lireLigne(b.lignes[j].texte);
+    if (lu.type !== "distance") continue;
+    somme += lu.m;
+    res.push({ j, m: lu.m });
+  }
+  if (somme <= 0 || (Math.round(somme) !== Math.round(unite) && Math.round(somme) !== Math.round(m))) return null;
+  return res.map((x) => ({ j: x.j, m: (x.m * m) / somme }));
+}
+
 export interface LigneCalculee {
   /** ce que la ligne compte elle-même, ou null si elle est comptée par sa ligne parent */
   lecture: Lecture | null;
@@ -226,12 +251,12 @@ export function calculerBloc(b: Bloc): BlocCalcule {
         // mètres saisis à la main : ils remplacent le calcul, sous-lignes comprises
         info.m = l.metres;
         sous.forEach((j) => (lignes[j].incluse = true));
-        repartir(l, sous, l.metres * fois);
+        repartir(i, sous, l.metres * fois);
         total += l.metres;
       } else if (lecture.type === "distance") {
         info.m = lecture.m;
         sous.forEach((j) => (lignes[j].incluse = true));
-        repartir(l, sous, lecture.m * fois);
+        repartir(i, sous, lecture.m * fois);
         total += lecture.m;
       } else if (lecture.type === "groupe" && sous.length) {
         const m = parcourir(sous, fois * lecture.fois);
@@ -245,10 +270,22 @@ export function calculerBloc(b: Bloc): BlocCalcule {
     return total;
   };
 
-  /** Répartit les mètres d'une ligne entre les nages qu'elle cite (ou, à défaut, que citent ses sous-lignes). */
-  const repartir = (l: Ligne, sous: number[], m: number) => {
-    let n = trouver(NAGES_MOTS, l.texte);
-    if (!n.length) n = trouver(NAGES_MOTS, sous.map((j) => b.lignes[j].texte).join(" "));
+  /**
+   * Répartit les mètres d'une ligne entre les nages : celles de chaque sous-ligne, au mètre près, quand elles détaillent
+   * toute la distance ; sinon les nages que la ligne cite (ou, à défaut, que citent ses sous-lignes).
+   */
+  const repartir = (i: number, sous: number[], m: number) => {
+    const ici = trouver(NAGES_MOTS, b.lignes[i].texte);
+    const detail = sous.length ? detailLigne(b, i, m) : null;
+    if (detail) {
+      for (const d of detail) {
+        const propres = trouver(NAGES_MOTS, [d.j, ...enfants(d.j)].map((j) => b.lignes[j].texte).join(" "));
+        const n = propres.length ? propres : ici;
+        for (const k of n) nages[k] = (nages[k] ?? 0) + (d.m * rep) / n.length;
+      }
+      return;
+    }
+    const n = ici.length ? ici : trouver(NAGES_MOTS, sous.map((j) => b.lignes[j].texte).join(" "));
     for (const k of n) nages[k] = (nages[k] ?? 0) + (m * rep) / n.length;
   };
 
@@ -353,7 +390,7 @@ const secondes = (t: string) => {
 };
 
 /** Secondes pour 100 m sur cette ligne : la nage citée, les jambes, les éducatifs, les palmes, l'allure demandée. */
-function allureLigne(texte: string, dessous: string): number {
+function allureLigne(texte: string, dessous = ""): number {
   const part = (motif: RegExp) => (motif.test(texte) ? 1 : motif.test(dessous) ? 0.5 : 0);
   let nages = trouver(NAGES_MOTS, texte);
   if (!nages.length) nages = trouver(NAGES_MOTS, dessous);
@@ -426,7 +463,11 @@ export function dureeEstimee(s: { distance: number; blocs: Bloc[] }): number {
         }
       const sous: string[] = [];
       for (let j = i + 1; j < b.lignes.length && b.lignes[j].niveau > l.niveau; j++) sous.push(b.lignes[j].texte);
-      const allure = allureLigne(contexte.join(" "), sous.join(" "));
+      // des sous-lignes qui détaillent toute la distance : chacune à son allure
+      const detail = sous.length ? detailLigne(b, i, info.m) : null;
+      const allure = detail
+        ? detail.reduce((a, d) => a + d.m * allureLigne([b.lignes[d.j].texte, ...contexte.filter((x) => trouver(NAGES_MOTS, b.lignes[d.j].texte).length === 0 || x !== b.titre)].join(" ")), 0) / info.m
+        : allureLigne(contexte.join(" "), sous.join(" "));
       const fois = Math.max(1, Number(t.match(FOIS)?.[1] ?? 1));
       const une = info.m / fois;
       const nage = (une * allure) / 100;

@@ -18,7 +18,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 : 50 crawl, 50 dos, 50 brasse, 50 crawl"
+            "texte": "200 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
           },
           {
             "niveau": 1,
@@ -73,9 +89,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 59,
-      "dos": 29,
-      "brasse": 12
+      "crawl": 63,
+      "dos": 27,
+      "brasse": 10
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -114,17 +130,18 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × 100 avec palmes : 25 en respirant le moins possible, 25 jambes dos"
+            "texte": "4 × 100 avec palmes en alternant 25 crawl en respirant le moins possible et 25 jambes dos"
           }
         ]
       },
       {
         "titre": "Corps",
         "volume": "2 × 600 m",
+        "repetitions": 2,
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 50 :"
+            "texte": "4 × 50 crawl :"
           },
           {
             "niveau": 2,
@@ -136,7 +153,7 @@
           },
           {
             "niveau": 1,
-            "texte": "100 : 2 × (25 éducatif, 25 crawl)"
+            "texte": "100 crawl en alternant 25 éducatif et 25 nage complète"
           },
           {
             "niveau": 1,
@@ -144,18 +161,17 @@
           },
           {
             "niveau": 2,
-            "texte": "1er et 3e : 25 vite, 25 lent"
+            "texte": "1er et 3e, en crawl : 25 vite, 25 lent"
           },
           {
             "niveau": 2,
-            "texte": "2e et 4e : 50 vite"
+            "texte": "2e et 4e, en dos : 50 vite"
           },
           {
             "niveau": 1,
-            "texte": "100 : 2 × (25 éducatif, 25 crawl)"
+            "texte": "100 crawl en alternant 25 éducatif et 25 nage complète"
           }
-        ],
-        "repetitions": 2
+        ]
       },
       {
         "titre": "Retour au calme",
@@ -163,7 +179,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "100 souple"
+            "texte": "100 souple : 50 crawl, 50 brasse"
           }
         ]
       }
@@ -177,9 +193,9 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 43,
-      "dos": 43,
-      "brasse": 14
+      "crawl": 63,
+      "dos": 26,
+      "brasse": 11
     },
     "nagePrincipale": "Dos",
     "source": {
@@ -210,7 +226,15 @@
           },
           {
             "niveau": 1,
-            "texte": "200 : 100 dos, 100 brasse"
+            "texte": "200 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           },
           {
             "niveau": 1,
@@ -282,7 +306,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 tranquille : 100 dos, 100 brasse"
+            "texte": "200 tranquille"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -357,11 +389,47 @@
           },
           {
             "niveau": 1,
-            "texte": "300 crawl : 50 progressif, 50 lent, 50 moyen, 50 lent, 50 moyen, 50 appuyé"
+            "texte": "300 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 progressif"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 lent"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 moyen"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 lent"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 moyen"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 appuyé"
           },
           {
             "niveau": 1,
-            "texte": "300 spé : 100 à fond, 100 allure moyenne, 100 en relançant comme en fin de course"
+            "texte": "300 spé"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 à fond"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 allure moyenne"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 en relançant comme en fin de course"
           }
         ]
       },
@@ -371,7 +439,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "300 souple avec palmes : 100 dos, 100 brasse, 100 crawl"
+            "texte": "300 souple avec palmes"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           }
         ]
       }
@@ -385,10 +465,11 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 53,
-      "dos": 29,
-      "brasse": 12,
-      "4 nages": 6
+      "crawl": 45,
+      "dos": 25,
+      "brasse": 10,
+      "4 nages": 5,
+      "spécialité": 15
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -433,7 +514,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 50 éducatifs :"
+            "texte": "4 × 50 éducatifs crawl :"
           },
           {
             "niveau": 2,
@@ -487,9 +568,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 63,
-      "dos": 25,
-      "brasse": 13
+      "crawl": 70,
+      "dos": 20,
+      "brasse": 10
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -529,7 +610,23 @@
           },
           {
             "niveau": 1,
-            "texte": "200 : 50 crawl, 50 dos, 50 brasse, 50 crawl"
+            "texte": "200 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
           }
         ]
       },
@@ -539,7 +636,31 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × 100 éducatifs : doigts qui frottent, semi-rattrapé, roulis, battements bras devant, poussée, nage complète"
+            "texte": "6 × 100 éducatifs crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 doigts qui frottent"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 semi-rattrapé"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 roulis"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 battements bras devant"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 poussée"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 nage complète"
           }
         ]
       },
@@ -561,7 +682,7 @@
           },
           {
             "niveau": 1,
-            "texte": "200 crawl éducatif et nage complète"
+            "texte": "200 crawl en alternant 50 éducatif et 50 nage complète"
           }
         ]
       },
@@ -571,7 +692,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 : 100 dos, 100 brasse"
+            "texte": "200 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           },
           {
             "niveau": 1,
@@ -589,10 +718,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 64,
-      "dos": 14,
-      "brasse": 8,
-      "4 nages": 13
+      "crawl": 71,
+      "dos": 12,
+      "brasse": 6,
+      "4 nages": 11
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -621,7 +750,15 @@
           },
           {
             "niveau": 1,
-            "texte": "200 : 100 dos, 100 brasse"
+            "texte": "200 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       },
@@ -647,7 +784,15 @@
           },
           {
             "niveau": 1,
-            "texte": "200 : 100 éducatifs dos, 100 crawl"
+            "texte": "200 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 éducatifs dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           },
           {
             "niveau": 1,
@@ -676,7 +821,7 @@
       "crawl": 62,
       "dos": 19,
       "brasse": 10,
-      "4 nages": 10
+      "4 nages": 9
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -701,7 +846,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 : 100 crawl, 50 dos, 50 brasse"
+            "texte": "200 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
           },
           {
             "niveau": 1,
@@ -741,7 +898,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -752,10 +917,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 53,
-      "dos": 19,
-      "brasse": 24,
-      "4 nages": 4
+      "crawl": 50,
+      "dos": 17,
+      "brasse": 14,
+      "4 nages": 4,
+      "spécialité": 15
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -782,7 +948,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "300 : 100 crawl, 100 dos, 100 brasse"
+            "texte": "300 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       },
@@ -834,7 +1012,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "150 souple : 75 dos, 50 brasse, 25 crawl"
+            "texte": "150 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "75 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 crawl"
           }
         ]
       }
@@ -849,9 +1039,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 66,
-      "dos": 13,
-      "brasse": 15,
+      "crawl": 63,
+      "dos": 14,
+      "brasse": 14,
+      "spécialité": 3,
       "4 nages": 6
     },
     "nagePrincipale": "Crawl",
@@ -891,7 +1082,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × 50 : 25 éducatif, 25 crawl"
+            "texte": "6 × 50 crawl : 25 éducatif, 25 nage complète"
           },
           {
             "niveau": 2,
@@ -935,7 +1126,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "12 × 50 jambes, impairs souples, pairs puissants : 4 crawl avec planche, 4 dos sans planche, 4 brasse avec planche"
+            "texte": "2 × :"
+          },
+          {
+            "niveau": 2,
+            "texte": "2 × 50 jambes crawl avec planche : 1 souple, 1 puissant"
+          },
+          {
+            "niveau": 2,
+            "texte": "2 × 50 jambes dos sans planche : 1 souple, 1 puissant"
+          },
+          {
+            "niveau": 2,
+            "texte": "2 × 50 jambes de brasse avec planche : 1 souple, 1 puissant"
           }
         ]
       },
@@ -988,7 +1191,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "400 souple : 100 crawl, 100 dos, 100 brasse, 100 crawl"
+            "texte": "400 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           },
           {
             "niveau": 1,
@@ -1024,7 +1243,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -1036,9 +1263,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 60,
-      "dos": 23,
-      "brasse": 7,
+      "crawl": 63,
+      "dos": 22,
+      "brasse": 6,
       "papillon": 9
     },
     "nagePrincipale": "Crawl",
@@ -1069,6 +1296,22 @@
             "texte": "400 souple"
           },
           {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
             "niveau": 1,
             "texte": "400 4 nages : 25 nage, 25 jambes, 100 de chaque nage"
           }
@@ -1092,7 +1335,7 @@
           },
           {
             "niveau": 1,
-            "texte": "100 souple"
+            "texte": "100 souple : 50 crawl, 50 brasse"
           },
           {
             "niveau": 1,
@@ -1107,7 +1350,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 100 : 25 sur le côté gauche, 25 côté droit, 25 sur le dos, 25 sur le ventre"
+            "texte": "2 × 100"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 sur le côté gauche"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 côté droit"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 sur le dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 sur le ventre"
           },
           {
             "niveau": 1,
@@ -1122,6 +1381,22 @@
           {
             "niveau": 1,
             "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
           }
         ]
       }
@@ -1135,9 +1410,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 50,
-      "dos": 8,
-      "4 nages": 42
+      "crawl": 52,
+      "dos": 7,
+      "brasse": 8,
+      "4 nages": 33
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -1164,7 +1440,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "10 × 100 allure progressive (les 3 premiers en échauffement), 30 s de récup : 3 crawl, 1 dos, 1 brasse, deux fois"
+            "texte": "2 × (allure progressive, 30 s de récup après chaque 100 ; les 3 premiers crawl servent d'échauffement) :"
+          },
+          {
+            "niveau": 2,
+            "texte": "3 × 100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       },
@@ -1204,23 +1492,43 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "20 × 50, 15 s de récup :"
+            "texte": "20 × 50 avec 15 s de récup"
           },
           {
             "niveau": 2,
-            "texte": "3 crawl jambes, 2 crawl nage complète"
+            "texte": "3 × 50 jambes crawl"
           },
           {
             "niveau": 2,
-            "texte": "3 dos jambes, 2 dos nage complète"
+            "texte": "2 × 50 crawl"
           },
           {
             "niveau": 2,
-            "texte": "3 brasse jambes, 2 brasse nage complète"
+            "texte": "3 × 50 jambes dos"
           },
           {
             "niveau": 2,
-            "texte": "3 crawl jambes, 1 dos et 1 brasse nage complète, souples"
+            "texte": "2 × 50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "3 × 50 jambes de brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "2 × 50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "3 × 50 jambes crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse souple"
           }
         ]
       }
@@ -1230,14 +1538,14 @@
       "Instagram"
     ],
     "materiel": [
-      "Pull-buoy",
+      "Palmes",
       "Plaquettes",
-      "Palmes"
+      "Pull-buoy"
     ],
     "nages": {
-      "crawl": 39,
-      "dos": 39,
-      "brasse": 22
+      "crawl": 50,
+      "dos": 33,
+      "brasse": 17
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -1266,7 +1574,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "100 nage libre"
+            "texte": "100 crawl"
           },
           {
             "niveau": 1,
@@ -1278,19 +1586,19 @@
           },
           {
             "niveau": 1,
-            "texte": "100 battements 2 temps + bras"
+            "texte": "100 crawl, battements 2 temps"
           },
           {
             "niveau": 1,
-            "texte": "100 battements 4 temps + bras"
+            "texte": "100 crawl, battements 4 temps"
           },
           {
             "niveau": 1,
-            "texte": "100 battements 6 temps + bras"
+            "texte": "100 crawl, battements 6 temps"
           },
           {
             "niveau": 1,
-            "texte": "100 battements en continu, accélération progressive, 25 derniers mètres en sprint"
+            "texte": "100 battements de crawl en continu, accélération progressive, 25 derniers mètres en sprint"
           }
         ]
       },
@@ -1308,7 +1616,15 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × 50 jambes de brasse avec planche, tous les 3 mouvements de jambes, un mouvement de bras de brasse en tenant la planche : lever juste la tête pour respirer, une respiration tous les 2 mouvements"
+            "texte": "3 × 50 jambes de brasse avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "tous les 3 mouvements de jambes, un mouvement de bras de brasse en tenant la planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "lever juste la tête pour respirer, une respiration tous les 2 mouvements"
           }
         ]
       },
@@ -1322,11 +1638,11 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × 50 bras de brasse + 2 jambes de brasse (un mouvement de bras sans jambes)"
+            "texte": "2 × 50 brasse décomposée : un mouvement de bras sans les jambes, puis 2 mouvements de jambes"
           },
           {
             "niveau": 1,
-            "texte": "5 × 50 bras + 2 jambes de brasse, 30 s de récup"
+            "texte": "5 × 50 brasse, un mouvement de bras pour 2 de jambes, 30 s de récup"
           }
         ]
       },
@@ -1346,7 +1662,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 100 nage libre, 20 s de récup, chaque 100 plus rapide que le précédent"
+            "texte": "4 × 100 crawl, 20 s de récup, chaque 100 plus rapide que le précédent"
           }
         ]
       },
@@ -1373,10 +1689,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 11,
-      "dos": 7,
-      "brasse": 78,
-      "4 nages": 4
+      "crawl": 47,
+      "dos": 4,
+      "brasse": 47,
+      "4 nages": 2
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -1405,7 +1721,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 nage libre"
+            "texte": "200 crawl"
           },
           {
             "niveau": 1,
@@ -1413,23 +1729,23 @@
           },
           {
             "niveau": 1,
+            "texte": "150 crawl, battements 2 temps"
+          },
+          {
+            "niveau": 1,
+            "texte": "150 crawl, battements 4 temps"
+          },
+          {
+            "niveau": 1,
             "texte": "150 dos"
           },
           {
             "niveau": 1,
-            "texte": "150 battements 2 temps + bras"
+            "texte": "150 crawl, battements 6 temps"
           },
           {
             "niveau": 1,
-            "texte": "150 battements 4 temps + bras"
-          },
-          {
-            "niveau": 1,
-            "texte": "150 battements 6 temps + bras"
-          },
-          {
-            "niveau": 1,
-            "texte": "200 battements en continu, accélération progressive, 50 derniers mètres en sprint"
+            "texte": "200 battements de crawl en continu, accélération progressive, 50 derniers mètres en sprint"
           }
         ]
       },
@@ -1447,13 +1763,25 @@
           },
           {
             "niveau": 1,
-            "texte": "200 avec planche (2 × 50 + 1 × 100), 3 tractions sans faire tomber la planche : la ramener vers soi en bras de brasse, respirer et repartir avec les jambes"
+            "texte": "200 jambes de brasse avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "3 tractions sans faire tomber la planche : la ramener vers soi en bras de brasse, respirer et repartir avec les jambes"
+          },
+          {
+            "niveau": 2,
+            "texte": "2 × 50"
+          },
+          {
+            "niveau": 2,
+            "texte": "1 × 100"
           }
         ]
       },
       {
         "titre": "Bras de brasse",
-        "volume": "700 m",
+        "volume": "750 m",
         "lignes": [
           {
             "niveau": 1,
@@ -1461,11 +1789,19 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × 50 bras de brasse + 2 jambes de brasse (un mouvement de bras sans jambes)"
+            "texte": "2 × 50 brasse décomposée : un mouvement de bras sans les jambes, puis 2 mouvements de jambes"
           },
           {
             "niveau": 1,
-            "texte": "5 × 100 brasse complète sur le long, coulée de brasse à chaque virage la plus longue possible, 30 s de récup"
+            "texte": "3 × 100 brasse complète en nageant long, coulée de brasse la plus longue possible à chaque virage, 30 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 dos souple, pour récupérer"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 100 brasse complète, mêmes consignes, 30 s de récup"
           }
         ]
       },
@@ -1485,17 +1821,17 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 100 nage libre, 15 s de récup, 25 derniers mètres à fond"
+            "texte": "4 × 100 crawl, 15 s de récup, 25 derniers mètres à fond"
           },
           {
             "niveau": 1,
-            "texte": "100 souple"
+            "texte": "100 souple : 50 crawl, 50 dos"
           }
         ]
       },
       {
         "titre": "Pour finir",
-        "volume": "600 m",
+        "volume": "550 m",
         "lignes": [
           {
             "niveau": 1,
@@ -1503,7 +1839,7 @@
           },
           {
             "niveau": 1,
-            "texte": "200 souple, nage au choix"
+            "texte": "150 souple, nage au choix"
           }
         ]
       }
@@ -1516,10 +1852,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 9,
-      "dos": 9,
-      "brasse": 79,
-      "4 nages": 3
+      "crawl": 47,
+      "dos": 8,
+      "brasse": 43,
+      "4 nages": 2
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -1578,7 +1914,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 75 : 50 crawl en exagérant la poussée, 25 crawl nage complète sprint"
+            "texte": "4 × 75"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl en exagérant la poussée"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 crawl nage complète sprint"
           }
         ]
       },
@@ -1588,7 +1932,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche : 50 crawl, 50 brasse, 50 dos (sans planche), 50 ondulations de papillon"
+            "texte": "200 jambes avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos (sans planche)"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 ondulations de papillon"
           }
         ]
       },
@@ -1598,7 +1958,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 150 crawl : 50 respiration tous les 3 temps, 50 tous les 5 temps, 50 tous les 3 temps"
+            "texte": "2 × 150 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 respiration tous les 3 temps"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 tous les 5 temps"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 tous les 3 temps"
           }
         ]
       },
@@ -1608,7 +1980,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -1652,7 +2032,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 200 (150 crawl + 50 dos)"
+            "texte": "4 × 200"
+          },
+          {
+            "niveau": 2,
+            "texte": "150 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
           },
           {
             "niveau": 1,
@@ -1666,7 +2054,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × (100 4 nages départ 1'45, 50 crawl rapide départ 1'00)"
+            "texte": "5 × :"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 4 nages départ 1'45"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl rapide départ 1'00"
           }
         ]
       },
@@ -1676,7 +2072,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "150 nage libre"
+            "texte": "150 crawl"
           }
         ]
       },
@@ -1706,7 +2102,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "150 nage libre"
+            "texte": "150 crawl"
           }
         ]
       }
@@ -1720,11 +2116,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 48,
-      "dos": 19,
+      "crawl": 62,
+      "dos": 9,
+      "4 nages": 27,
       "brasse": 1,
-      "papillon": 1,
-      "4 nages": 31
+      "papillon": 1
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -1751,7 +2147,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "50 crawl, 50 brasse, 50 crawl, 50 dos"
+            "texte": "200 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
           }
         ]
       },
@@ -1775,7 +2187,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (25 crawl en exagérant la poussée, 25 crawl nage complète progressif)"
+            "texte": "4 × :"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 crawl en exagérant la poussée"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 crawl nage complète progressif"
           }
         ]
       },
@@ -1799,7 +2219,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "50 crawl respiration 3 temps, 50 crawl 5 temps, 50 crawl 3 temps, sans arrêt"
+            "texte": "150 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl respiration 3 temps"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl 5 temps"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl 3 temps, sans arrêt"
           }
         ]
       },
@@ -1809,7 +2241,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "150 nage libre"
+            "texte": "150 crawl"
           }
         ]
       }
@@ -1823,9 +2255,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 61,
-      "dos": 3,
-      "brasse": 36
+      "crawl": 70,
+      "brasse": 25,
+      "dos": 5
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -1853,7 +2285,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 300 : 200 crawl, 100 4 nages"
+            "texte": "2 × 300"
+          },
+          {
+            "niveau": 2,
+            "texte": "200 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 4 nages"
           },
           {
             "niveau": 1,
@@ -1877,7 +2317,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 brasse, 100 dos"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
           }
         ]
       },
@@ -1911,10 +2359,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 57,
+      "crawl": 60,
+      "4 nages": 14,
       "dos": 21,
-      "brasse": 5,
-      "4 nages": 17
+      "brasse": 5
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -1963,7 +2411,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × 200 : 100 crawl, 20 s de récup, 100 dos, 20 s de récup"
+            "texte": "3 × 200, 20 s de récup"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl, 20 s de récup"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
           }
         ]
       },
@@ -2018,9 +2474,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 45,
-      "dos": 41,
-      "brasse": 14
+      "crawl": 58,
+      "dos": 32,
+      "brasse": 10
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -2057,7 +2513,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "50 crawl, 20 s de récup, 50 dos, 20 s de récup, 100 crawl"
+            "texte": "200 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl, 20 s de récup"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos, 20 s de récup"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           }
         ]
       },
@@ -2077,7 +2545,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "300 avec palmes, sans s'arrêter : 100 cr, 100 dos, 100 cr"
+            "texte": "300 avec palmes, sans s'arrêter"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 cr"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 cr"
           }
         ]
       },
@@ -2113,11 +2593,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 36,
-      "dos": 42,
-      "brasse": 22
+      "crawl": 48,
+      "dos": 33,
+      "brasse": 19
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "entrainement.natation",
       "url": "https://www.instagram.com/p/C0PiHEho5fq/"
@@ -2146,11 +2626,43 @@
           },
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche : 50 crawl, 50 dos, 50 brasse, 50 crawl"
+            "texte": "200 jambes avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
           },
           {
             "niveau": 1,
-            "texte": "200 pull-buoy : 50 crawl, 50 dos, 50 crawl, 50 dos"
+            "texte": "200 pull-buoy"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
           }
         ]
       },
@@ -2200,7 +2712,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -2217,9 +2737,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 65,
+      "crawl": 67,
       "dos": 19,
-      "brasse": 7,
+      "brasse": 6,
       "4 nages": 8
     },
     "nagePrincipale": "Crawl",
@@ -2251,11 +2771,43 @@
           },
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche : 50 crawl, 50 brasse, 50 dos, 50 brasse"
+            "texte": "200 jambes avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
           },
           {
             "niveau": 1,
-            "texte": "200 pull-buoy : 50 crawl, 50 dos, 50 crawl, 50 dos"
+            "texte": "200 pull-buoy"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
           }
         ]
       },
@@ -2323,8 +2875,8 @@
     ],
     "nages": {
       "crawl": 60,
-      "dos": 34,
-      "brasse": 6
+      "brasse": 7,
+      "dos": 33
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -2369,7 +2921,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 125 battements de crawl avec planche et palmes : 100 lents, 25 sprint"
+            "texte": "2 × 125 battements de crawl avec planche et palmes"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 lents"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 sprint"
           }
         ]
       },
@@ -2427,8 +2987,8 @@
     ],
     "nages": {
       "crawl": 59,
-      "dos": 32,
-      "brasse": 9
+      "brasse": 9,
+      "dos": 32
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -2455,7 +3015,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 150 : 50 crawl, 50 dos, 50 brasse"
+            "texte": "4 × 150"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
           }
         ]
       },
@@ -2465,7 +3037,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 75 brasse : 50 avec le moins de mouvements de bras possible, 25 sprint, 30 s de récup"
+            "texte": "4 × 75 brasse, 30 s de récup"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 avec le moins de mouvements de bras possible"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 sprint"
           }
         ]
       },
@@ -2475,7 +3055,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × 200 pull-buoy (150 crawl, 50 brasse), départ 3'00"
+            "texte": "5 × 200 pull-buoy, départ 3'00"
+          },
+          {
+            "niveau": 2,
+            "texte": "150 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
           }
         ]
       },
@@ -2518,9 +3106,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 26,
+      "crawl": 35,
       "dos": 14,
-      "brasse": 58,
+      "brasse": 49,
       "papillon": 2
     },
     "nagePrincipale": "Brasse",
@@ -2576,7 +3164,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × 200 (150 crawl, 50 brasse), 30 s de récup"
+            "texte": "3 × 200, 30 s de récup"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "150 crawl"
           }
         ]
       },
@@ -2624,9 +3220,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 26,
-      "dos": 3,
-      "brasse": 71
+      "crawl": 34,
+      "brasse": 63,
+      "dos": 3
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -2676,7 +3272,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 100 : 50 brasse dissociée, 50 bras de brasse et jambes de crawl"
+            "texte": "2 × 100"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse dissociée"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 bras de brasse et jambes de crawl"
           }
         ]
       },
@@ -2729,9 +3333,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 34,
-      "dos": 14,
-      "brasse": 52
+      "brasse": 57,
+      "crawl": 29,
+      "dos": 14
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -2762,11 +3366,19 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × 50 : 25 vite, 25 lent, un par nage (pap, dos, br, cr)"
+            "texte": "4 × 50 en changeant de nage (pap, dos, br, cr) : 25 vite, 25 lent"
           },
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 br"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 br"
           }
         ]
       },
@@ -2806,7 +3418,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 br, 100 cr"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 br"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 cr"
           }
         ]
       },
@@ -2826,7 +3446,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 cr"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 cr"
           }
         ]
       }
@@ -2838,10 +3466,11 @@
     "materiel": [],
     "nages": {
       "crawl": 36,
-      "dos": 23,
-      "brasse": 14,
-      "papillon": 5,
-      "4 nages": 23
+      "4 nages": 23,
+      "dos": 22,
+      "brasse": 13,
+      "papillon": 4,
+      "spécialité": 2
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -2868,7 +3497,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 300 : 100 crawl, 100 dos, 100 brasse"
+            "texte": "2 × 300"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       },
@@ -2888,7 +3529,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes souples avec planche : 50 crawl, 50 brasse, 50 dos (sans planche), 50 crawl"
+            "texte": "200 jambes souples avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos (sans planche)"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
           }
         ]
       },
@@ -2932,9 +3589,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 63,
-      "dos": 22,
-      "brasse": 16
+      "crawl": 65,
+      "dos": 20,
+      "brasse": 15
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -2965,11 +3622,35 @@
           },
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche : 50 crawl, 50 dos, 50 brasse, 50 crawl"
+            "texte": "200 jambes avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
           },
           {
             "niveau": 1,
-            "texte": "200 pull-buoy : 100 crawl, 100 dos"
+            "texte": "200 pull-buoy"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
           }
         ]
       },
@@ -2989,7 +3670,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "400 jambes 4 nages sans planche : 100 ondulations de papillon, 100 dos, 100 brasse, 100 crawl"
+            "texte": "400 jambes 4 nages sans planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 ondulations de papillon"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           }
         ]
       },
@@ -3009,7 +3706,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -3024,11 +3729,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 54,
+      "crawl": 57,
       "dos": 27,
       "brasse": 11,
-      "papillon": 4,
-      "4 nages": 4
+      "papillon": 5
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -3056,7 +3760,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 200 : 50 crawl, 50 jambes de crawl avec planche, 50 dos, 50 jambes de brasse avec planche"
+            "texte": "2 × 200"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 jambes de crawl avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 jambes de brasse avec planche"
           }
         ]
       },
@@ -3111,10 +3831,10 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 37,
-      "dos": 32,
-      "brasse": 24,
-      "4 nages": 8
+      "crawl": 40,
+      "dos": 30,
+      "brasse": 23,
+      "4 nages": 7
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -3207,9 +3927,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 40,
-      "dos": 30,
-      "brasse": 30
+      "crawl": 60,
+      "dos": 20,
+      "brasse": 20
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -3269,7 +3989,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes lentes : 50 crawl, 50 dos, 50 brasse, 50 ondulations de papillon"
+            "texte": "200 jambes lentes"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 ondulations de papillon"
           },
           {
             "niveau": 1,
@@ -3287,7 +4023,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       },
@@ -3415,7 +4159,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "300 souple : 100 crawl, 100 dos, 100 brasse"
+            "texte": "300 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -3490,7 +4246,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes : 50 crawl, 50 dos, 50 brasse, 50 ondulations de papillon"
+            "texte": "200 jambes"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 ondulations de papillon"
           }
         ]
       },
@@ -3510,7 +4282,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche : 100 brasse, 100 crawl"
+            "texte": "200 jambes avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           }
         ]
       },
@@ -3530,7 +4310,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -3548,8 +4336,8 @@
       "crawl": 59,
       "dos": 15,
       "brasse": 10,
-      "papillon": 1,
-      "4 nages": 15
+      "4 nages": 15,
+      "papillon": 1
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -3596,7 +4384,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 nage libre"
+            "texte": "200 crawl souple"
           }
         ]
       },
@@ -3616,7 +4404,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche"
+            "texte": "200 jambes souples avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -3630,9 +4426,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 19,
-      "dos": 40,
-      "brasse": 40
+      "dos": 20,
+      "brasse": 26,
+      "crawl": 54
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -3713,9 +4509,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 39,
-      "dos": 30,
-      "brasse": 30
+      "dos": 21,
+      "brasse": 21,
+      "crawl": 58
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -3784,7 +4580,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 150 : 100 crawl pull-buoy départ 1'45, puis 50 dos rapide départ 1'00"
+            "texte": "4 × 150"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl pull-buoy départ 1'45"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos rapide départ 1'00"
           }
         ]
       },
@@ -3794,7 +4598,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 brasse, 100 crawl"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           }
         ]
       },
@@ -3827,10 +4639,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 26,
-      "dos": 56,
+      "crawl": 29,
+      "dos": 53,
       "brasse": 11,
-      "4 nages": 6
+      "4 nages": 7
     },
     "nagePrincipale": "Dos",
     "source": {
@@ -3999,7 +4811,7 @@
       },
       {
         "titre": "Technique dos (palmes)",
-        "volume": "150 m",
+        "volume": "200 m",
         "lignes": [
           {
             "niveau": 1,
@@ -4008,6 +4820,10 @@
           {
             "niveau": 1,
             "texte": "75 dos en exagérant la rotation des épaules"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 brasse souple, pour récupérer"
           }
         ]
       },
@@ -4033,11 +4849,11 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "100 m",
+        "volume": "50 m",
         "lignes": [
           {
             "niveau": 1,
-            "texte": "100 souple : 50 brasse, 50 crawl"
+            "texte": "50 crawl souple"
           }
         ]
       }
@@ -4082,7 +4898,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 200 : 100 crawl, 100 4 nages"
+            "texte": "4 × 200"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 4 nages"
           }
         ]
       },
@@ -4102,7 +4926,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "10 × 50, 30 s de récup : 25 sprint, 25 souple ; 1 à 5 en crawl, 6 à 10 en papillon, dos ou brasse"
+            "texte": "5 × (30 s de récup après chaque 50) :"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl : 25 sprint, 25 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 papillon, dos ou brasse : 25 sprint, 25 souple"
           }
         ]
       },
@@ -4112,7 +4944,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche : 100 brasse, 100 crawl"
+            "texte": "200 jambes avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           }
         ]
       },
@@ -4122,7 +4962,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "10 × 50 avec plaquettes, 30 s de récup : 25 sprint, 25 souple ; 1 à 5 en crawl, 6 à 10 en dos"
+            "texte": "5 × (30 s de récup après chaque 50) :"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl avec plaquettes : 25 sprint, 25 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos avec plaquettes : 25 sprint, 25 souple"
           }
         ]
       },
@@ -4132,7 +4980,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -4146,13 +5002,13 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 41,
-      "dos": 24,
-      "brasse": 14,
-      "papillon": 5,
-      "4 nages": 17
+      "crawl": 46,
+      "4 nages": 17,
+      "dos": 22,
+      "brasse": 12,
+      "papillon": 3
     },
-    "nagePrincipale": "Mixte",
+    "nagePrincipale": "Crawl",
     "source": {
       "compte": "entrainement.natation",
       "url": "https://www.instagram.com/p/C02BtbEo_7T/"
@@ -4177,7 +5033,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "300 : 100 crawl, 100 dos, 100 brasse"
+            "texte": "300 m"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           },
           {
             "niveau": 1,
@@ -4201,7 +5069,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 100 : 25 sprint, 75 récupération ; 1er en crawl, 2e en dos, 3e en crawl, 4e en brasse"
+            "texte": "4 × 100 : crawl, dos, crawl, brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 sprint"
+          },
+          {
+            "niveau": 2,
+            "texte": "75 souple, pour récupérer"
           }
         ]
       },
@@ -4211,11 +5087,35 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "150 souple : 50 dos, 50 brasse, 50 crawl"
+            "texte": "150 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
           },
           {
             "niveau": 1,
-            "texte": "150 jambes souples : 50 crawl avec planche, 50 brasse avec planche, 50 dos"
+            "texte": "150 jambes souples"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
           }
         ]
       },
@@ -4311,7 +5211,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × 100 : 25 sprint, 75 récupération ; un crawl, un brasse, un dos"
+            "texte": "3 × 100 : crawl, brasse, dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 sprint"
+          },
+          {
+            "niveau": 2,
+            "texte": "75 souple, pour récupérer"
           }
         ]
       },
@@ -4427,7 +5335,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 crawl"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           }
         ]
       },
@@ -4447,7 +5363,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       }
@@ -4465,8 +5389,8 @@
       "crawl": 18,
       "dos": 14,
       "brasse": 55,
-      "papillon": 5,
-      "4 nages": 9
+      "4 nages": 9,
+      "papillon": 4
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -4522,22 +5446,22 @@
         ]
       },
       {
-        "titre": "Planche",
-        "volume": "200 m",
-        "lignes": [
-          {
-            "niveau": 1,
-            "texte": "200 jambes de brasse avec planche, avec le moins de mouvements possible"
-          }
-        ]
-      },
-      {
         "titre": "Pull-buoy",
         "volume": "400 m",
         "lignes": [
           {
             "niveau": 1,
             "texte": "4 × 100 pull-buoy (75 crawl, 25 brasse)"
+          }
+        ]
+      },
+      {
+        "titre": "Planche",
+        "volume": "200 m",
+        "lignes": [
+          {
+            "niveau": 1,
+            "texte": "200 jambes de brasse avec planche, avec le moins de mouvements possible"
           }
         ]
       },
@@ -4561,7 +5485,7 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 22,
+      "crawl": 21,
       "dos": 16,
       "brasse": 63
     },
@@ -4600,17 +5524,29 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 100 : 50 brasse dissociée, 50 brasse en alternant 1 mouvement de bras et 2 de jambes"
+            "texte": "2 × 100"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse dissociée"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse en alternant 1 mouvement de bras et 2 de jambes"
           }
         ]
       },
       {
         "titre": "Vitesse progressive",
-        "volume": "150 m",
+        "volume": "200 m",
         "lignes": [
           {
             "niveau": 1,
             "texte": "6 × 25 brasse nage complète : lent, moyen, vite, lent, moyen, vite"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 dos souple, pour récupérer"
           }
         ]
       },
@@ -4636,18 +5572,17 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "100 m",
+        "volume": "50 m",
         "lignes": [
           {
             "niveau": 1,
-            "texte": "100 souple : 50 dos, 50 crawl"
+            "texte": "50 crawl souple"
           }
         ]
       }
     ],
     "objectifs": [
       "Technique",
-      "Jambes",
       "Instagram"
     ],
     "materiel": [
@@ -4656,7 +5591,7 @@
     "nages": {
       "crawl": 13,
       "dos": 13,
-      "brasse": 73
+      "brasse": 74
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -4691,7 +5626,15 @@
           },
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       },
@@ -4711,7 +5654,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche : 50 crawl, 50 brasse, 50 dos (sans planche), 50 ondulations de papillon"
+            "texte": "200 jambes avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos (sans planche)"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 ondulations de papillon"
           }
         ]
       },
@@ -4731,7 +5690,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche : 100 crawl, 100 brasse"
+            "texte": "200 jambes avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       },
@@ -4766,11 +5733,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 59,
-      "dos": 9,
-      "brasse": 9,
-      "papillon": 2,
-      "4 nages": 21
+      "crawl": 66,
+      "4 nages": 18,
+      "dos": 7,
+      "brasse": 7,
+      "papillon": 2
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -4865,9 +5832,9 @@
     ],
     "nages": {
       "crawl": 56,
-      "dos": 31,
       "brasse": 8,
-      "papillon": 6
+      "dos": 31,
+      "papillon": 5
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -4961,9 +5928,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 60,
-      "dos": 30,
-      "brasse": 10
+      "crawl": 58,
+      "brasse": 8,
+      "dos": 34
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -5016,7 +5983,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 150 avec palmes : 50 crawl sprint, 50 crawl lent, 50 coulée la plus longue possible puis crawl"
+            "texte": "4 × 150 avec palmes"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl sprint"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl lent"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 coulée la plus longue possible puis crawl"
           }
         ]
       },
@@ -5026,7 +6005,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes avec planche : 50 crawl, 50 brasse, 50 dos (sans planche), 50 ondulations de papillon"
+            "texte": "200 jambes avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos (sans planche)"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 ondulations de papillon"
           }
         ]
       },
@@ -5046,7 +6041,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       },
@@ -5066,7 +6069,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 crawl"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           }
         ]
       }
@@ -5081,11 +6092,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 61,
+      "crawl": 62,
       "dos": 16,
       "brasse": 11,
-      "papillon": 2,
-      "4 nages": 9
+      "4 nages": 9,
+      "papillon": 2
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -5165,7 +6176,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 brasse"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse"
           }
         ]
       },
@@ -5185,7 +6204,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 souple : 100 dos, 100 crawl"
+            "texte": "200 souple"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
           }
         ]
       }
@@ -5200,7 +6227,7 @@
     "nages": {
       "crawl": 69,
       "dos": 19,
-      "brasse": 13
+      "brasse": 12
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -5351,7 +6378,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "300 jambes, un 25 rapide dans chaque 100 : 100 crawl avec planche, 100 brasse avec planche, 100 dos"
+            "texte": "300 jambes, un 25 rapide dans chaque 100"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 brasse avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
           }
         ]
       },
@@ -5406,7 +6445,7 @@
     ],
     "nages": {
       "crawl": 49,
-      "dos": 38,
+      "dos": 39,
       "brasse": 12
     },
     "nagePrincipale": "Crawl",
@@ -5509,7 +6548,7 @@
     ],
     "nages": {
       "crawl": 41,
-      "dos": 38,
+      "dos": 37,
       "brasse": 22
     },
     "nagePrincipale": "Mixte",
@@ -5547,7 +6586,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (50 crawl, 25 dos), 20 s de récup"
+            "texte": "4 × (20 s de récup) :"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "25 dos"
           }
         ]
       },
@@ -5571,7 +6618,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 sans s'arrêter au mur : 100 cr, 100 dos"
+            "texte": "200 sans s'arrêter au mur"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 cr"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
           }
         ]
       },
@@ -5753,7 +6808,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "200 jambes, fesses et pieds à la surface : 100 crawl avec planche, 50 brasse avec planche, 50 dos"
+            "texte": "200 jambes, fesses et pieds à la surface"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
           }
         ]
       },
@@ -5808,9 +6875,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 64,
-      "dos": 21,
-      "brasse": 14
+      "crawl": 67,
+      "dos": 20,
+      "brasse": 13
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -5847,7 +6914,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "400 départ 6'00, 300 départ 4'30, 200 départ 3'00, 100 crawl"
+            "texte": "1000 crawl en 4 fois"
+          },
+          {
+            "niveau": 2,
+            "texte": "400, départ 6'00"
+          },
+          {
+            "niveau": 2,
+            "texte": "300, départ 4'30"
+          },
+          {
+            "niveau": 2,
+            "texte": "200, départ 3'00"
+          },
+          {
+            "niveau": 2,
+            "texte": "100"
           }
         ]
       },
@@ -5902,11 +6985,11 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 50,
-      "dos": 15,
-      "brasse": 2,
-      "papillon": 8,
-      "4 nages": 25
+      "crawl": 60,
+      "dos": 11,
+      "papillon": 7,
+      "4 nages": 20,
+      "brasse": 2
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -5933,7 +7016,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 200 : 100 crawl, 100 4 nages"
+            "texte": "2 × 200"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 4 nages"
           }
         ]
       },
@@ -5953,7 +7044,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "300 jambes avec palmes : 100 crawl avec planche, 100 dos, 100 ondulations de papillon avec planche"
+            "texte": "300 jambes avec palmes"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl avec planche"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 ondulations de papillon avec planche"
           }
         ]
       },
@@ -5989,10 +7092,10 @@
     ],
     "nages": {
       "crawl": 60,
+      "4 nages": 10,
       "dos": 23,
-      "brasse": 3,
       "papillon": 5,
-      "4 nages": 10
+      "brasse": 2
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -6061,7 +7164,23 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "50 brasse, 100 crawl, 50 dos, 200 crawl, 15 s de récup entre chaque"
+            "texte": "400 m, 15 s de récup entre chaque"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse"
+          },
+          {
+            "niveau": 2,
+            "texte": "100 crawl"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 dos"
+          },
+          {
+            "niveau": 2,
+            "texte": "200 crawl"
           }
         ]
       },
@@ -6085,9 +7204,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 62,
-      "dos": 16,
-      "brasse": 22
+      "crawl": 68,
+      "dos": 14,
+      "brasse": 18
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -6152,7 +7271,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "100 souple"
+            "texte": "100 souple : 50 crawl, 50 dos"
           }
         ]
       }
@@ -6166,11 +7285,11 @@
       "Plaquettes"
     ],
     "nages": {
-      "crawl": 25,
-      "dos": 25,
+      "crawl": 27,
+      "dos": 27,
+      "4 nages": 31,
       "brasse": 8,
-      "papillon": 8,
-      "4 nages": 33
+      "papillon": 7
     },
     "nagePrincipale": "4 nages",
     "source": {

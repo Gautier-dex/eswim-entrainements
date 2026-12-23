@@ -129,7 +129,8 @@ Tout ce mouvement gêne ? Le bouton pause, en haut à gauche, fige le bassin, et
 
 Chaque entraîneur du club a son compte. Il peut corriger une séance, reprendre une de ses versions courtes ou en écrire une nouvelle.
 On tape « 8 × 75 » comme sur une feuille, et le reste se calcule tout seul : les mètres de chaque ligne, le total, la part de
-chaque nage, le matériel.
+chaque nage, le matériel. Une ligne se déplace en la faisant glisser, et se détaille avec des sous-lignes (« 600 », puis « 200 dos », « 200 brasse »,
+« 200 crawl »).
 
 La séance corrigée est tout de suite en ligne, les entraîneurs voient qui l'a modifiée, et on peut toujours revenir au texte d'origine.
 
@@ -139,7 +140,8 @@ La séance corrigée est tout de suite en ligne, les entraîneurs voient qui l'a
 - **De sites de clubs et de fédérations**, traduites elles aussi.
 - **De coachs sur Instagram.**
 
-Celles des sites et d'Instagram ont sur leur fiche le lien vers leur source. Les objectifs, la nage principale, le matériel
+Toutes ont été relues pour le club : la nage est toujours précisée, les nages dures alternent, le détail est clair. Celles des sites et
+d'Instagram ont sur leur fiche le lien vers leur source. Les objectifs, la nage principale, le matériel
 et la durée sont calculés automatiquement : ce sont de bons repères, qui peuvent parfois se tromper.
 
 Côté vie privée, un visiteur n'a ni compte ni cookie. Le site compte seulement combien de fois chaque séance est ouverte, sans savoir par qui.

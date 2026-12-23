@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "import": "py scripts/import_docx.py",
     "objectifs": "node scripts/objectifs.mts",
-    "verifier": "node scripts/verifier.mts"
+    "verifier": "node scripts/verifier.mts",
+    "qualite": "node scripts/qualite.mts"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

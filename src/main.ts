@@ -937,10 +937,12 @@ function cartesVersions(o: Seance, active: Version) {
   </ul>`;
 }
 
-/** Une ligne de série : les mots expliqués, et la quantité du début (« 4 × 150 », « 400 ») en gras. */
+/** Une ligne de série : les mots expliqués, et la quantité du début (« 4 × 150 », « 400 », « 5 × ») en gras. */
 function ligneHtml(texte: string) {
   const html = texteAvecTermes(texte);
-  return lireLigne(texte).type === "distance" ? html.replace(/^(\d+(?:\s*[×x]\s*\d+)?)/, `<b class="serie">$1</b>`) : html;
+  const lu = lireLigne(texte).type;
+  if (lu === "groupe") return html.replace(/^(\d+\s*(?:[×x]|tours?|fois|séries?))/, `<b class="serie">$1</b>`);
+  return lu === "distance" ? html.replace(/^(\d+(?:\s*[×x]\s*\d+)?)/, `<b class="serie">$1</b>`) : html;
 }
 
 /** Les mots du lexique présents dans la séance, rappelés sous le total. */
@@ -1018,7 +1020,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
         ${s.notes.map((n) => `<p class="sheet-note">${texteAvecTermes(n)}</p>`).join("")}
         ${
           s.source
-            ? `<p class="sheet-note"><b>Source :</b> publiée par <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${
+            ? `<p class="sheet-note"><b>Source :</b> d'après une séance de <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${
               s.source.site ? `${esc(s.source.compte)} (${esc(s.source.site)})` : `@${esc(s.source.compte)} sur Instagram`
             }</a>.</p>`
             : ""
@@ -1042,8 +1044,8 @@ function rendreDetail(o: Seance, version: Version = "originale") {
       </div>
 
       <footer class="sheet-actions">
-        <button type="button" class="btn btn-ghost" data-action="lien">${peutPartager() ? `${ICONE_PARTAGER}<span>Partager</span>` : `${ICONE_LIEN}<span>Copier le lien</span>`}</button>
-        <button type="button" class="btn btn-ghost" data-action="imprimer">${ICONE_IMPRIMER}<span>Imprimer</span></button>
+        <button type="button" class="btn btn-ghost" data-action="lien" title="${peutPartager() ? "Partager" : "Copier le lien"}">${peutPartager() ? `${ICONE_PARTAGER}<span>Partager</span>` : `${ICONE_LIEN}<span>Copier le lien</span>`}</button>
+        <button type="button" class="btn btn-ghost" data-action="imprimer" title="Imprimer">${ICONE_IMPRIMER}<span>Imprimer</span></button>
         ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
         ${boutonFavori(o.id, v ? version : "originale")}
         <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>

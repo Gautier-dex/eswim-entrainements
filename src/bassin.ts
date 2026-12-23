@@ -30,6 +30,17 @@ interface LigneBassin {
   niveau: number;
   /** mètres comptés quand la ligne est faite (0 pour une ligne de récup ou de consigne) */
   m: number;
+  /** ses sous-lignes qui la détaillent (« 25 jb crawl », « 50 crawl ») : elles se nagent avec elle, pas après */
+  detail: { texte: string; niveau: number }[];
+  /** les titres de série au-dessus d'elle (« 5 × : », « Avec palmes : ») : on ne les coche pas, on coche leurs lignes */
+  titres: { texte: string; niveau: number }[];
+}
+
+/** « 5 × : » se lit « À faire 5 fois », « 4 × (15 s de récup) : » « À faire 4 fois (15 s de récup) ». */
+function titreSerie(texte: string): string {
+  const t = texte.trim().replace(/\s*:$/u, "");
+  const q = t.match(/^(\d+)\s*(?:[×x*]|tours?|fois|séries?)\s*(.*)$/iu);
+  return q ? `À faire ${q[1]} fois${q[2] ? " " + q[2] : ""}` : t;
 }
 
 /** Les lignes de la séance, avec leurs mètres : la somme d'un bloc retombe sur son volume écrit. */
@@ -50,7 +61,17 @@ function lignesDe(blocs: Bloc[]): LigneBassin[] {
     // si le calcul ne lit aucune ligne du bloc, son volume est partagé entre elles
     const echelle = somme > 0 ? (ecrit > 0 ? ecrit / somme : 1) * rep : 0;
     const parLigne = somme === 0 && ecrit > 0 && b.lignes.length ? ecrit / b.lignes.length : 0;
-    b.lignes.forEach((l, i) => res.push({ bloc: ib, texte: l.texte, niveau: l.niveau, m: brut[i] * echelle || parLigne }));
+    let titres: LigneBassin["titres"] = [];
+    b.lignes.forEach((l, i) => {
+      const suite = b.lignes[i + 1];
+      const m = brut[i] * echelle || parLigne;
+      if (c.lignes[i].incluse && res.at(-1)?.bloc === ib) res.at(-1)!.detail.push({ texte: l.texte, niveau: l.niveau - res.at(-1)!.niveau });
+      else if (!m && suite && suite.niveau > l.niveau && !c.lignes[i + 1].incluse) titres.push({ texte: titreSerie(l.texte), niveau: l.niveau });
+      else {
+        res.push({ bloc: ib, texte: l.texte, niveau: l.niveau, m, detail: [], titres });
+        titres = [];
+      }
+    });
   });
   return res;
 }
@@ -110,9 +131,10 @@ export function ouvrirBassin(o: OptionsBassin) {
         .map(
           ({ l, i }) => `
           <li>
+            ${l.titres.map((t) => `<p class="bs-serie" style="--d:${t.niveau}">${esc(t.texte)}</p>`).join("")}
             <button type="button" class="bs-ligne" data-i="${i}" style="--d:${l.niveau}" aria-pressed="false">
               <span class="bs-case" aria-hidden="true">${ICONE_FAIT}</span>
-              <span class="bs-texte">${esc(l.texte)}</span>
+              <span class="bs-texte">${esc(l.texte)}${l.detail.map((d) => `<span class="bs-detail" style="--d:${d.niveau}">${esc(d.texte)}</span>`).join("")}</span>
             </button>
           </li>`,
         )
@@ -177,7 +199,10 @@ export function ouvrirBassin(o: OptionsBassin) {
     // la ligne en cours remonte vers le haut de l'écran (au premier quart), sauf tout au début de la séance
     if (defiler && n > 0) {
       const b = boutons[n];
-      const haut = b.getBoundingClientRect().top - corps.getBoundingClientRect().top + corps.scrollTop - corps.clientHeight * 0.25;
+      // sur téléphone, le mode bassin est agrandi (zoom) : les mesures à l'écran sont ramenées à l'échelle du défilement
+      const zone = corps.getBoundingClientRect();
+      const echelle = zone.height / corps.offsetHeight || 1;
+      const haut = (b.getBoundingClientRect().top - zone.top) / echelle + corps.scrollTop - corps.clientHeight * 0.25;
       corps.scrollTo({ top: Math.max(0, haut), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
   };

@@ -745,6 +745,9 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   content: ""; position: absolute; top: 0.8em; width: 0.5rem; height: 2px; border-radius: 1px;
   background: #9fc0cc; left: calc((var(--d, 1) - 1) * 1.4rem + 0.1rem);
 }
+/* les sous-lignes détaillent la ligne du dessus : un cran plus discrètes, pour lire d'abord les séries */
+.bloc li:is([style*="--d:2"], [style*="--d:3"], [style*="--d:4"]) { font-size: 0.94rem; color: var(--ink-2); padding-block: 0.08rem; }
+.bloc li:is([style*="--d:2"], [style*="--d:3"], [style*="--d:4"]) .serie { font-weight: 600; }
 .sheet-total {
   display: flex; justify-content: space-between; align-items: baseline; margin-top: 1rem; padding: 0.85rem 1.3rem;
   font-family: var(--f-display); font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums;
@@ -757,11 +760,19 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .btn-favori[aria-pressed="true"] svg { fill: currentColor; }
 .sheet-actions {
   position: sticky; bottom: 0;
+  container: pied / inline-size;
   display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem;
   padding: 0.9rem 1.6rem;
   background: color-mix(in srgb, var(--page) 92%, transparent);
   -webkit-backdrop-filter: blur(0.625rem); backdrop-filter: blur(0.625rem);
   border-top: 1px solid var(--line);
+}
+
+/* Côté entraîneurs, « Modifier » s'ajoute : si les cinq boutons ne tiennent pas en entier, « Copier le lien » et
+   « Imprimer » gardent seulement leur icône, pour que tout reste sur une ligne. */
+@container pied (max-width: 54rem) {
+  .sheet-actions:has(.btn-modifier) .btn-ghost:not(.btn-modifier, .btn-favori) { width: 2.875rem; padding: 0; }
+  .sheet-actions:has(.btn-modifier) .btn-ghost:not(.btn-modifier, .btn-favori) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* Espace entraîneurs (/admin/, avec connexion) */
@@ -914,6 +925,11 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .ed-resume .rope-empty { background: repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 0.375rem, transparent 0.375rem 0.625rem); }
 
 .ed-aide { margin: 0 0 1rem; font-size: 0.86rem; line-height: 1.5; color: var(--ink-2); max-width: 75ch; }
+.ed-aide p { margin: 0; }
+.ed-aide ul { list-style: none; display: grid; gap: 0.35rem; margin: 0.55rem 0 0; padding: 0; }
+.ed-aide li { display: flex; gap: 0.5rem; }
+.ed-aide b { font-weight: 600; color: var(--ink); }
+.ed-aide-ic { flex: none; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; margin-top: 0.05rem; border-radius: var(--r-s); background: var(--tint); }
 .ed-blocs { display: grid; gap: 0.9rem; }
 .ed-bloc { padding: 0.9rem 1rem 0.7rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); }
 .ed-bloc + .ed-bloc { border-top: 1px solid var(--line); }
@@ -931,11 +947,11 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .ed-icone:disabled { opacity: 0.3; cursor: default; }
 .ed-origine { margin: 0.5rem 0 0; padding: 0.45rem 0.7rem; font-size: 0.82rem; color: #7a4a00; background: #fff4df; border-radius: var(--r-s); }
 @media screen { [data-ambiance="nuit"] .ed-origine { color: #ffd9a0; background: rgba(221, 134, 22, 0.18); } }
-.ed-lignes { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
+.bloc .ed-lignes { container: lignes / inline-size; list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
 .ed-l {
-  display: grid; grid-template-columns: auto auto minmax(0, 1fr) 6.2rem auto; align-items: center; gap: 0.15rem;
-  padding-left: calc((var(--d, 1) - 1) * 1.6rem);
+  display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) 6.2rem auto auto auto; align-items: center; gap: 0.15rem;
 }
+.bloc .ed-l { max-width: none; padding: 0 0 0 calc((var(--d, 1) - 1) * 1.6rem); }
 .bloc .ed-l::before { content: none; }
 .ed-l .ed-texte { min-width: 0; margin-left: 0.2rem; }
 .ed-m { display: flex; align-items: center; justify-content: flex-end; margin-left: 0.4rem; }
@@ -943,6 +959,42 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .ed-statut { font-size: 0.82rem; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
 .ed-l[data-manuel] .ed-metres { border-color: var(--blue); font-weight: 600; }
 .ed-l[data-zero] .ed-metres { border-style: dashed; }
+/* Déplacer une ligne : la poignée, la ligne qu'on tient (elle suit le doigt), le trait qui montre où elle se posera */
+.ed-poignee { cursor: grab; touch-action: none; color: var(--ink-3); }
+.ed-blocs { position: relative; }
+.ed-glisse, .ed-glisse * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.ed-l-prise {
+  position: relative; z-index: 3; pointer-events: none;
+  background: var(--surface); border-radius: var(--r-s); box-shadow: 0 0.6rem 1.4rem -0.6rem rgba(4, 34, 54, 0.5), 0 0 0 1px var(--line-2);
+}
+.ed-trait {
+  position: absolute; z-index: 4; left: calc(1rem + (var(--d, 1) - 1) * 1.6rem); right: 1rem; height: 3px; pointer-events: none;
+  background: var(--blue); border-radius: 2px;
+}
+.ed-trait::before {
+  content: ""; position: absolute; left: -0.3rem; top: 50%; width: 0.65rem; height: 0.65rem; border-radius: 50%;
+  background: var(--blue); transform: translateY(-50%);
+}
+/* fiche étroite (téléphone) : le texte de la ligne prend toute la largeur ; les boutons et les mètres passent dessous */
+@container lignes (max-width: 45rem) {
+  .ed-l {
+    grid-template-columns: auto auto auto minmax(0, 1fr) 5.5rem auto auto auto; grid-template-areas: "t t t t t t t t" "p g d . m h b x";
+    gap: 0.15rem 0;
+  }
+  .bloc .ed-l { padding: 0.35rem 0 0.35rem calc((var(--d, 1) - 1) * 0.9rem); }
+  .ed-l + .ed-l { border-top: 1px solid var(--line); }
+  .ed-l .ed-texte { grid-area: t; margin-left: 0; }
+  .ed-l [data-ed=poignee] { grid-area: p; }
+  .ed-l [data-ed=gauche] { grid-area: g; }
+  .ed-l [data-ed=droite] { grid-area: d; }
+  .ed-l .ed-m { grid-area: m; }
+  .ed-l [data-ed=ligne-haut] { grid-area: h; }
+  .ed-l [data-ed=ligne-bas] { grid-area: b; }
+  .ed-l [data-ed=suppr-ligne] { grid-area: x; }
+}
+.ed-l-posee { border-radius: var(--r-s); animation: ed-posee 0.9s var(--ease-out); }
+@keyframes ed-posee { from { background: var(--tint-2); } }
+@media (prefers-reduced-motion: reduce) { .ed-l-posee { animation: none; } }
 .ed-ajout-ligne { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.5rem; }
 .ed-ajout { margin: 0.9rem 0 0.4rem; }
 .ed-actions { align-items: center; }
@@ -1069,6 +1121,18 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .bs-ligne[aria-pressed="true"] { color: var(--ink-3); }
 .bs-ligne[aria-pressed="true"] .bs-texte { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--ink-3) 60%, transparent); }
 .bs-ligne[aria-pressed="true"] .bs-case { color: var(--on-fill); background: var(--fill); border-color: var(--fill); }
+/* le détail d'une ligne (« 25 jb crawl », « 50 crawl »), nagé avec elle : une seule case à cocher */
+/* « À faire 5 fois », au-dessus des lignes du tour */
+.bs-serie { margin: 0.5rem 0 0.15rem calc(0.4rem + (var(--d) - 1) * 1.1rem); font-size: 1.05rem; font-weight: 700; color: var(--blue); }
+.bs-detail {
+  display: block; position: relative; padding-left: calc(1.1rem + (var(--d, 1) - 1) * 1.1rem);
+  font-size: 0.92em; font-weight: 400; color: var(--ink-2);
+}
+.bs-detail::before {
+  content: ""; position: absolute; left: calc(0.1rem + (var(--d, 1) - 1) * 1.1rem); top: 0.68em; width: 0.5rem; height: 2px;
+  border-radius: 1px; background: currentColor; opacity: 0.55;
+}
+.bs-ligne[aria-pressed="true"] .bs-detail { color: inherit; }
 .bs-fin {
   margin: 1.6rem 0.3rem 0; padding: 1.1rem 1.2rem; text-align: center;
   font-family: var(--f-display); font-size: 1.7rem; font-weight: 700; color: var(--on-fill); background: var(--fill); border-radius: var(--r-l);
@@ -1175,17 +1239,6 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .ed-actions .btn-ghost { flex: 1; width: auto; padding: 0 0.8rem; }
   .ed-resume { grid-template-columns: 1fr; padding: 0.6rem 1rem; }
   .ed-bloc { padding: 0.7rem 0.6rem; }
-  /* sur téléphone, le texte de la ligne prend toute la largeur ; les boutons et les mètres passent dessous */
-  .ed-l {
-    grid-template-columns: auto auto minmax(0, 1fr) 5.5rem auto; grid-template-areas: "t t t t t" "g d . m x";
-    gap: 0.15rem 0; padding: 0.35rem 0 0.35rem calc((var(--d, 1) - 1) * 0.9rem);
-  }
-  .ed-l + .ed-l { border-top: 1px solid var(--line); }
-  .ed-l .ed-texte { grid-area: t; margin-left: 0; }
-  .ed-l [data-ed=gauche] { grid-area: g; }
-  .ed-l [data-ed=droite] { grid-area: d; }
-  .ed-l .ed-m { grid-area: m; }
-  .ed-l [data-ed=suppr-ligne] { grid-area: x; }
 }
 
 /* Très petits écrans : les flèches seules, en carrés de 44 px */
@@ -1216,9 +1269,6 @@ html[data-telephone] { font-size: 100%; }
 [data-telephone] .topbar, [data-telephone] .sheet-actions, [data-telephone] dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
 [data-telephone] dialog::backdrop { background: rgba(4, 34, 54, 0.6); }
 [data-telephone] .sheet-actions { background: var(--page); }
-/* Pour un entraîneur, le bas de la fiche a un bouton de plus : les deux premiers ne gardent que leur icône. */
-[data-telephone] .sheet-actions:has(.btn-modifier) .btn-ghost:not(.btn-modifier, .btn-favori) { width: 2.875rem; padding: 0; }
-[data-telephone] .sheet-actions:has(.btn-modifier) .btn-ghost:not(.btn-modifier, .btn-favori) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Le mode bassin se lit de loin, avec des doigts mouillés : lui garde sa grande taille. */
 [data-telephone] .bassin { zoom: 1.75; }
 

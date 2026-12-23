@@ -99,7 +99,7 @@ function morceaux(s: string, barre = true): string[] {
 export type Lecture =
   /** la ligne compte ces mètres (une fois) */
   | { type: "distance"; m: number }
-  /** « 3 × : », « 5 tours : » : les sous-lignes sont répétées */
+  /** « 5 × 350 : », « 3 × : », « 5 tours : » : les sous-lignes sont répétées */
   | { type: "groupe"; fois: number }
   /** pas de distance trouvée */
   | { type: "aucune" };
@@ -176,6 +176,63 @@ export function lireLigne(texte: string): Lecture {
   return { type: "distance", m: m * double };
 }
 
+/** Les sous-lignes d'une ligne, à tous les niveaux. */
+function sousLignes(b: Bloc, i: number): number[] {
+  const res: number[] = [];
+  for (let j = i + 1; j < b.lignes.length && b.lignes[j].niveau > b.lignes[i].niveau; j++) res.push(j);
+  return res;
+}
+
+/** Mètres d'un tour : ce que font ensemble les lignes écrites sous la ligne i. */
+export function metresTour(b: Bloc, i: number): number {
+  const sous = sousLignes(b, i);
+  const niveau = Math.min(...sous.map((j) => b.lignes[j].niveau));
+  let total = 0;
+  for (const j of sous) {
+    const l = b.lignes[j];
+    if (l.niveau !== niveau) continue;
+    const lu = lireLigne(l.texte);
+    if (l.metres !== undefined && l.metres !== null) total += l.metres;
+    else if (lu.type === "distance") total += lu.m;
+    else total += metresTour(b, j) * (lu.type === "groupe" ? lu.fois : 1);
+  }
+  return total;
+}
+
+/**
+ * « 5 × 350 : », « 3 × 200 (15 s de récup) : » : des tours, avec les mètres d'un tour. Les deux-points de la fin annoncent les
+ * lignes du tour, nagées l'une après l'autre. « 6 × 75 » sans deux-points, ou « 4 × 100 crawl : » : une seule nage, détaillée.
+ */
+function toursEcrits(texte: string): { fois: number; m: number; suite: string } | null {
+  const q = propre(texte).match(/^(\d+)\s*[×x*]\s*(\d+(?:,\d+)?)(?!\d|,\d)(.*):$/u);
+  if (!q || trouver(NAGES_MOTS, q[3].replace(/\(.*\)/u, "")).length) return null;
+  return { fois: Number(q[1]), m: Number(q[2].replace(",", ".")), suite: q[3] };
+}
+
+/** Lit une ligne à sa place dans le bloc : « 5 × 350 : » est un groupe quand les lignes du dessous font bien 350. */
+export function lireDansBloc(b: Bloc, i: number): Lecture {
+  const t = toursEcrits(b.lignes[i].texte);
+  if (t && Math.abs(metresTour(b, i) - t.m) < 0.5) return { type: "groupe", fois: t.fois };
+  return lireLigne(b.lignes[i].texte);
+}
+
+/**
+ * Le titre d'une série de tours avec les mètres d'un tour : « 5 × : » → « 5 × 350 : », « 5 tours : » → « 5 × 350 : »,
+ * « Avec palmes, 2 × : » → « 2 × 150 avec palmes : ». Rend null si la ligne n'annonce pas des tours.
+ */
+export function titreTours(texte: string, m: number): string | null {
+  if (m <= 0) return null;
+  const t = propre(texte);
+  const n = String(Math.round(m * 10) / 10).replace(".", ",");
+  const deja = toursEcrits(t);
+  if (deja) return `${deja.fois} × ${n}${deja.suite}:`;
+  if (lireLigne(t).type !== "groupe") return null;
+  const q = t.match(/^(\d+)\s*(?:[×x*]|tours?|fois|séries?|blocs?)\s*(.*)$/iu);
+  if (q) return `${q[1]} × ${n}${q[2].startsWith(",") ? "" : " "}${q[2]}`;
+  const avec = t.match(/^((?:avec|sans)\s[^,\d]*),\s*(\d+)\s*[×x*]\s*:$/iu);
+  return avec ? `${avec[2]} × ${n} ${avec[1].toLowerCase()} :` : null;
+}
+
 /** « 6 × 75, départ 1'30 » : six fois 75. */
 const REPETITIONS = /^(\d+)\s*[×x*]\s*(\d{2,4})(?!\d|,\d)/u;
 
@@ -228,11 +285,7 @@ export function calculerBloc(b: Bloc): BlocCalcule {
   const rep = Math.max(1, b.repetitions ?? 1);
   let tour = 0;
 
-  const enfants = (i: number) => {
-    const res: number[] = [];
-    for (let j = i + 1; j < b.lignes.length && b.lignes[j].niveau > b.lignes[i].niveau; j++) res.push(j);
-    return res;
-  };
+  const enfants = (i: number) => sousLignes(b, i);
 
   /** Parcourt les lignes [debut, fin) d'un même niveau, multipliées par `fois`. Renvoie les mètres. */
   const parcourir = (indices: number[], fois: number): number => {
@@ -243,7 +296,7 @@ export function calculerBloc(b: Bloc): BlocCalcule {
       if (b.lignes[i].niveau !== premierNiveau) continue;
       const l = b.lignes[i];
       const sous = enfants(i);
-      const lecture = lireLigne(l.texte);
+      const lecture = lireDansBloc(b, i);
       const info = lignes[i];
       info.lecture = lecture;
       info.fois = fois;

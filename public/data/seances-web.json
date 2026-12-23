@@ -18,7 +18,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (glisser quelques 25 vite) :"
+            "texte": "4 × 100 (glisser quelques 25 vite) :"
           },
           {
             "niveau": 2,
@@ -253,7 +253,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -373,7 +373,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (45 s de récup) :"
+            "texte": "3 × 100 (45 s de récup) :"
           },
           {
             "niveau": 2,
@@ -385,7 +385,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (45 s de récup) :"
+            "texte": "3 × 100 (45 s de récup) :"
           },
           {
             "niveau": 2,
@@ -560,7 +560,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × :"
+            "texte": "6 × 100 :"
           },
           {
             "niveau": 2,
@@ -1743,7 +1743,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 300 :"
           },
           {
             "niveau": 2,
@@ -1755,7 +1755,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × (sans arrêt) :"
+            "texte": "6 × 100 (sans arrêt) :"
           },
           {
             "niveau": 2,
@@ -2119,7 +2119,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -6690,7 +6690,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (15 s de récup) :"
+            "texte": "4 × 450 (15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -7426,7 +7426,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (45 s de récup) :"
+            "texte": "2 × 1200 (45 s de récup) :"
           },
           {
             "niveau": 2,
@@ -7709,7 +7709,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 200 :"
           },
           {
             "niveau": 2,
@@ -7790,7 +7790,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (20 s de récup) :"
+            "texte": "2 × 1000 (20 s de récup) :"
           },
           {
             "niveau": 2,
@@ -7874,7 +7874,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (15 s de récup) :"
+            "texte": "3 × 800 (15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -8612,7 +8612,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 400 :"
           },
           {
             "niveau": 2,
@@ -11119,7 +11119,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 350 :"
           },
           {
             "niveau": 2,
@@ -12043,7 +12043,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (10 s de récup après les 200) :"
+            "texte": "3 × 700 (10 s de récup après les 200) :"
           },
           {
             "niveau": 2,
@@ -12149,7 +12149,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 600 :"
           },
           {
             "niveau": 2,
@@ -12409,7 +12409,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (chaque tour un peu plus vite, 15 s de récup) :"
+            "texte": "3 × 200 (chaque tour un peu plus vite, 15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -12875,7 +12875,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (15 s de récup) :"
+            "texte": "4 × 100 (15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -13122,7 +13122,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (15 s de récup) :"
+            "texte": "4 × 100 (15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -13275,7 +13275,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × (15 s de récup) :"
+            "texte": "6 × 100 (15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -13317,7 +13317,7 @@
           },
           {
             "niveau": 1,
-            "texte": "10 × (20 s de récup) :"
+            "texte": "10 × 100 (20 s de récup) :"
           },
           {
             "niveau": 2,
@@ -13471,7 +13471,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (15 s de récup) :"
+            "texte": "4 × 100 (15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -13493,7 +13493,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 1000 :"
           },
           {
             "niveau": 2,
@@ -14435,7 +14435,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (chaque tour un peu plus vite) :"
+            "texte": "4 × 200 (chaque tour un peu plus vite) :"
           },
           {
             "niveau": 2,
@@ -14546,7 +14546,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 800 :"
           },
           {
             "niveau": 2,
@@ -14899,7 +14899,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (avec palmes) :"
+            "texte": "2 × 300 (avec palmes) :"
           },
           {
             "niveau": 2,
@@ -14911,7 +14911,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (avec palmes) :"
+            "texte": "2 × 250 (avec palmes) :"
           },
           {
             "niveau": 2,
@@ -14923,7 +14923,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (avec palmes) :"
+            "texte": "2 × 150 (avec palmes) :"
           },
           {
             "niveau": 2,
@@ -14935,7 +14935,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (avec palmes) :"
+            "texte": "2 × 100 (avec palmes) :"
           },
           {
             "niveau": 2,
@@ -15049,7 +15049,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (15 s de récup) :"
+            "texte": "3 × 300 (15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -15179,7 +15179,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 200 :"
           },
           {
             "niveau": 2,
@@ -15444,7 +15444,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (30 s de récup) :"
+            "texte": "4 × 400 (30 s de récup) :"
           },
           {
             "niveau": 2,
@@ -16280,7 +16280,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 1800 :"
           },
           {
             "niveau": 2,
@@ -16524,7 +16524,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (20 s de récup) :"
+            "texte": "4 × 200 (20 s de récup) :"
           },
           {
             "niveau": 2,
@@ -18257,7 +18257,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 900 :"
           },
           {
             "niveau": 2,
@@ -18712,7 +18712,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 100 :"
           },
           {
             "niveau": 2,
@@ -19442,7 +19442,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 225 :"
           },
           {
             "niveau": 2,
@@ -22601,7 +22601,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (30 s de récup) :"
+            "texte": "3 × 300 (30 s de récup) :"
           },
           {
             "niveau": 2,
@@ -22821,7 +22821,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 550 :"
           },
           {
             "niveau": 2,
@@ -23044,7 +23044,7 @@
           },
           {
             "niveau": 1,
-            "texte": "8 × :"
+            "texte": "8 × 100 :"
           },
           {
             "niveau": 2,
@@ -23544,7 +23544,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × :"
+            "texte": "6 × 200 :"
           },
           {
             "niveau": 2,
@@ -23978,7 +23978,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × (avec palmes, départ 1'00 à chaque 25) :"
+            "texte": "8 × 50 (avec palmes, départ 1'00 à chaque 25) :"
           },
           {
             "niveau": 2,
@@ -24315,7 +24315,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (départ 2'15) :"
+            "texte": "2 × 400 (départ 2'15) :"
           },
           {
             "niveau": 2,
@@ -24533,7 +24533,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (départ 1'30) :"
+            "texte": "4 × 100 (départ 1'30) :"
           },
           {
             "niveau": 2,
@@ -24549,7 +24549,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (départ 1'30) :"
+            "texte": "4 × 100 (départ 1'30) :"
           },
           {
             "niveau": 2,
@@ -24860,7 +24860,7 @@
           },
           {
             "niveau": 1,
-            "texte": "10 × (départ 50 s à chaque 25, un tour sur deux plus vite) :"
+            "texte": "10 × 100 (départ 50 s à chaque 25, un tour sur deux plus vite) :"
           },
           {
             "niveau": 2,
@@ -25257,7 +25257,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "10 × (avec palmes) :"
+            "texte": "10 × 50 (avec palmes) :"
           },
           {
             "niveau": 2,
@@ -25573,7 +25573,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 100 :"
           },
           {
             "niveau": 2,
@@ -25789,7 +25789,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (départ 45 s) :"
+            "texte": "4 × 75 (départ 45 s) :"
           },
           {
             "niveau": 2,
@@ -27154,7 +27154,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 200 :"
           },
           {
             "niveau": 2,
@@ -27332,7 +27332,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (20 s de récup) :"
+            "texte": "3 × 200 (20 s de récup) :"
           },
           {
             "niveau": 2,
@@ -27354,7 +27354,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (pyramide de crawl vite, 20 s de récup) :"
+            "texte": "2 × 950 (pyramide de crawl vite, 20 s de récup) :"
           },
           {
             "niveau": 2,
@@ -27600,7 +27600,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (5 à 15 s de récup) :"
+            "texte": "4 × 300 (5 à 15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -28077,7 +28077,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 600 :"
           },
           {
             "niveau": 2,
@@ -28089,7 +28089,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (20 s de récup) :"
+            "texte": "2 × 250 (20 s de récup) :"
           },
           {
             "niveau": 2,
@@ -28583,7 +28583,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × :"
+            "texte": "5 × 400 :"
           },
           {
             "niveau": 2,
@@ -28603,7 +28603,7 @@
           },
           {
             "niveau": 1,
-            "texte": "5 × :"
+            "texte": "5 × 100 :"
           },
           {
             "niveau": 2,
@@ -29264,7 +29264,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (tours impairs régulier, tours pairs fort, 30 s de récup) :"
+            "texte": "4 × 300 (tours impairs régulier, tours pairs fort, 30 s de récup) :"
           },
           {
             "niveau": 2,
@@ -29688,7 +29688,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (plus vite à chaque tour, 20 s de récup) :"
+            "texte": "4 × 200 (plus vite à chaque tour, 20 s de récup) :"
           },
           {
             "niveau": 2,
@@ -29916,7 +29916,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (souple, 10 s de récup) :"
+            "texte": "2 × 500 (souple, 10 s de récup) :"
           },
           {
             "niveau": 2,
@@ -29946,7 +29946,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (10 s de récup) :"
+            "texte": "3 × 450 (10 s de récup) :"
           },
           {
             "niveau": 2,
@@ -31081,7 +31081,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (plus vite à chaque tour, 10 s de récup) :"
+            "texte": "3 × 200 (plus vite à chaque tour, 10 s de récup) :"
           },
           {
             "niveau": 2,
@@ -31131,7 +31131,7 @@
           },
           {
             "niveau": 1,
-            "texte": "5 × (30 s de récup) :"
+            "texte": "5 × 100 (30 s de récup) :"
           },
           {
             "niveau": 2,
@@ -31806,7 +31806,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (sans palmes) :"
+            "texte": "2 × 200 (sans palmes) :"
           },
           {
             "niveau": 2,
@@ -32253,7 +32253,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (allure aérobie soutenue, environ 30 pulsations sous la fréquence cardiaque max) :"
+            "texte": "2 × 1200 (allure aérobie soutenue, environ 30 pulsations sous la fréquence cardiaque max) :"
           },
           {
             "niveau": 2,
@@ -32337,7 +32337,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 2000 :"
           },
           {
             "niveau": 2,
@@ -32447,7 +32447,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (avec palmes) :"
+            "texte": "3 × 800 (avec palmes) :"
           },
           {
             "niveau": 2,
@@ -32656,7 +32656,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × :"
+            "texte": "8 × 100 :"
           },
           {
             "niveau": 2,
@@ -32674,7 +32674,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (départ 35 s) :"
+            "texte": "4 × 100 (départ 35 s) :"
           },
           {
             "niveau": 2,
@@ -32704,7 +32704,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × (sprint chronométré avec plongeon) :"
+            "texte": "6 × 100 (sprint chronométré avec plongeon) :"
           },
           {
             "niveau": 2,
@@ -32858,18 +32858,18 @@
       },
       {
         "titre": "Série principale",
-        "volume": "10 × 200 m",
+        "volume": "2000 m",
         "lignes": [
           {
             "niveau": 1,
-            "texte": "En 10 tours de :"
+            "texte": "10 × 200 :"
           },
           {
-            "niveau": 1,
+            "niveau": 2,
             "texte": "3 × 50 crawl avec palmes, départ 1'10"
           },
           {
-            "niveau": 1,
+            "niveau": 2,
             "texte": "50 dos avec palmes, départ 1'10"
           }
         ]
@@ -33504,7 +33504,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 400 :"
           },
           {
             "niveau": 2,
@@ -33540,7 +33540,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 100 :"
           },
           {
             "niveau": 2,
@@ -33605,7 +33605,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × (avec palmes, départ 1'00) :"
+            "texte": "5 × 200 (avec palmes, départ 1'00) :"
           },
           {
             "niveau": 2,
@@ -33737,7 +33737,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × :"
+            "texte": "5 × 100 :"
           },
           {
             "niveau": 2,
@@ -33775,7 +33775,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × (départ 1'00) :"
+            "texte": "6 × 150 (départ 1'00) :"
           },
           {
             "niveau": 2,
@@ -33795,7 +33795,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (jambes avec palmes, crawl puis dos puis ondulations, départ 1'00) :"
+            "texte": "3 × 200 (jambes avec palmes, crawl puis dos puis ondulations, départ 1'00) :"
           },
           {
             "niveau": 2,
@@ -34147,7 +34147,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × :"
+            "texte": "8 × 100 :"
           },
           {
             "niveau": 2,
@@ -34181,7 +34181,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (allure aérobie soutenue, environ 30 pulsations sous la fréquence cardiaque max) :"
+            "texte": "2 × 1150 (allure aérobie soutenue, environ 30 pulsations sous la fréquence cardiaque max) :"
           },
           {
             "niveau": 2,
@@ -34529,7 +34529,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 100 :"
           },
           {
             "niveau": 2,
@@ -34541,7 +34541,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 200 :"
           },
           {
             "niveau": 2,
@@ -35447,7 +35447,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (avec palmes) :"
+            "texte": "3 × 150 (avec palmes) :"
           },
           {
             "niveau": 2,
@@ -36075,7 +36075,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (avec palmes) :"
+            "texte": "4 × 225 (avec palmes) :"
           },
           {
             "niveau": 2,
@@ -36725,7 +36725,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 300 :"
           },
           {
             "niveau": 2,
@@ -37164,7 +37164,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (départ 1'15 au 1er tour, puis 1'10, 1'05 et 1'00 au dernier) :"
+            "texte": "4 × 200 (départ 1'15 au 1er tour, puis 1'10, 1'05 et 1'00 au dernier) :"
           },
           {
             "niveau": 2,
@@ -37576,7 +37576,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (départ 0'55 à 1'05, chaque tour plus vite que le précédent) :"
+            "texte": "4 × 200 (départ 0'55 à 1'05, chaque tour plus vite que le précédent) :"
           },
           {
             "niveau": 2,
@@ -37617,7 +37617,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 1050 :"
           },
           {
             "niveau": 2,
@@ -37758,7 +37758,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 1300 :"
           },
           {
             "niveau": 2,
@@ -37926,7 +37926,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 200 :"
           },
           {
             "niveau": 2,
@@ -37938,7 +37938,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 200 :"
           },
           {
             "niveau": 2,
@@ -39590,7 +39590,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (départ 0'30 à chaque 25) :"
+            "texte": "4 × 150 (départ 0'30 à chaque 25) :"
           },
           {
             "niveau": 2,
@@ -39628,7 +39628,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (départ 0'30 à chaque 25) :"
+            "texte": "4 × 150 (départ 0'30 à chaque 25) :"
           },
           {
             "niveau": 2,
@@ -40415,7 +40415,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 300 :"
           },
           {
             "niveau": 2,
@@ -41847,7 +41847,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (15 s de récup après chaque 50) :"
+            "texte": "3 × 150 (15 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -42489,7 +42489,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 350 :"
           },
           {
             "niveau": 2,
@@ -43065,7 +43065,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 100 :"
           },
           {
             "niveau": 2,
@@ -43460,7 +43460,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 550 :"
           },
           {
             "niveau": 2,
@@ -43542,7 +43542,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 900 :"
           },
           {
             "niveau": 2,
@@ -43642,7 +43642,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 800 :"
           },
           {
             "niveau": 2,
@@ -44062,7 +44062,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 1200 :"
           },
           {
             "niveau": 2,
@@ -44354,7 +44354,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (avec planche, 10 à 20 s de récup après chaque 25) :"
+            "texte": "4 × 50 (avec planche, 10 à 20 s de récup après chaque 25) :"
           },
           {
             "niveau": 2,
@@ -47459,7 +47459,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (sans matériel) :"
+            "texte": "4 × 150 (sans matériel) :"
           },
           {
             "niveau": 2,
@@ -51403,7 +51403,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 300 :"
           },
           {
             "niveau": 2,
@@ -51415,7 +51415,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 300 :"
           },
           {
             "niveau": 2,
@@ -53173,7 +53173,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 200 :"
           },
           {
             "niveau": 2,
@@ -54541,7 +54541,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (1er tour souple, 2e tour régulier, 3e tour vite) :"
+            "texte": "3 × 200 (1er tour souple, 2e tour régulier, 3e tour vite) :"
           },
           {
             "niveau": 2,
@@ -54654,7 +54654,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 200 :"
           },
           {
             "niveau": 2,
@@ -54763,7 +54763,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 600 :"
           },
           {
             "niveau": 2,
@@ -54789,7 +54789,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 250 :"
           },
           {
             "niveau": 2,
@@ -55564,7 +55564,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × :"
+            "texte": "8 × 200 :"
           },
           {
             "niveau": 2,
@@ -56444,7 +56444,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 500 :"
           },
           {
             "niveau": 2,
@@ -56456,7 +56456,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 600 :"
           },
           {
             "niveau": 2,
@@ -56685,7 +56685,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × :"
+            "texte": "6 × 100 :"
           },
           {
             "niveau": 2,
@@ -56725,7 +56725,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -56822,7 +56822,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 600 :"
           },
           {
             "niveau": 2,
@@ -56952,7 +56952,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 350 :"
           },
           {
             "niveau": 2,
@@ -57437,7 +57437,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × :"
+            "texte": "6 × 100 :"
           },
           {
             "niveau": 2,
@@ -57475,7 +57475,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 300 :"
           },
           {
             "niveau": 2,
@@ -57493,7 +57493,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 100 :"
           },
           {
             "niveau": 2,
@@ -57605,7 +57605,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (1er tour papillon, 2e tour dos, 3e tour brasse) :"
+            "texte": "3 × 350 (1er tour papillon, 2e tour dos, 3e tour brasse) :"
           },
           {
             "niveau": 2,
@@ -57631,7 +57631,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 200 :"
           },
           {
             "niveau": 2,
@@ -57746,7 +57746,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 300 :"
           },
           {
             "niveau": 2,
@@ -58072,7 +58072,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × 500 en pyramide vite-souple, sans arrêt :"
+            "texte": "3 × 500 en pyramide vite-souple, sans arrêt"
           },
           {
             "niveau": 2,
@@ -58200,7 +58200,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 300 :"
           },
           {
             "niveau": 2,
@@ -58312,7 +58312,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 500 :"
           },
           {
             "niveau": 2,
@@ -58429,7 +58429,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -58719,7 +58719,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 400 :"
           },
           {
             "niveau": 2,
@@ -58816,7 +58816,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -58838,7 +58838,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 600 :"
           },
           {
             "niveau": 2,
@@ -58934,7 +58934,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -58956,7 +58956,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 300 :"
           },
           {
             "niveau": 2,
@@ -58988,7 +58988,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 400 :"
           },
           {
             "niveau": 2,
@@ -60371,7 +60371,7 @@
           },
           {
             "niveau": 1,
-            "texte": "5 × :"
+            "texte": "5 × 200 :"
           },
           {
             "niveau": 2,
@@ -60473,7 +60473,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 300 :"
           },
           {
             "niveau": 2,
@@ -60574,7 +60574,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × :"
+            "texte": "8 × 100 :"
           },
           {
             "niveau": 2,
@@ -60710,7 +60710,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 100 :"
           },
           {
             "niveau": 2,
@@ -61076,7 +61076,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 200 :"
           },
           {
             "niveau": 2,
@@ -61108,7 +61108,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (départ croisière + 10 s) :"
+            "texte": "4 × 100 (départ croisière + 10 s) :"
           },
           {
             "niveau": 2,
@@ -62632,7 +62632,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (15 s de récup) :"
+            "texte": "4 × 300 (15 s de récup) :"
           },
           {
             "niveau": 2,
@@ -63264,7 +63264,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (une nage par tour : dos, brasse, papillon, dos) :"
+            "texte": "4 × 100 (une nage par tour : dos, brasse, papillon, dos) :"
           },
           {
             "niveau": 2,
@@ -63294,7 +63294,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (20 s de récup après chaque 200 ; crawl modéré, les autres nages fort) :"
+            "texte": "3 × 400 (20 s de récup après chaque 200 ; crawl modéré, les autres nages fort) :"
           },
           {
             "niveau": 2,
@@ -63751,7 +63751,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -65488,7 +65488,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -65520,7 +65520,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (départ 2'00) :"
+            "texte": "4 × 400 (départ 2'00) :"
           },
           {
             "niveau": 2,
@@ -66343,7 +66343,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 300 :"
           },
           {
             "niveau": 2,
@@ -66361,7 +66361,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (changement de nage au milieu du 50, départ 1'10) :"
+            "texte": "2 × 200 (changement de nage au milieu du 50, départ 1'10) :"
           },
           {
             "niveau": 2,
@@ -66391,7 +66391,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 500 :"
           },
           {
             "niveau": 2,
@@ -66602,7 +66602,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (avec palmes) :"
+            "texte": "2 × 200 (avec palmes) :"
           },
           {
             "niveau": 2,
@@ -66636,7 +66636,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (départ 1'40) :"
+            "texte": "3 × 400 (départ 1'40) :"
           },
           {
             "niveau": 2,
@@ -68862,7 +68862,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 250 :"
           },
           {
             "niveau": 2,
@@ -68890,7 +68890,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (départ 0'45) :"
+            "texte": "3 × 100 (départ 0'45) :"
           },
           {
             "niveau": 2,
@@ -69303,7 +69303,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -69347,7 +69347,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (départ 0'55) :"
+            "texte": "2 × 150 (départ 0'55) :"
           },
           {
             "niveau": 2,
@@ -69449,7 +69449,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 225 :"
           },
           {
             "niveau": 2,
@@ -69627,7 +69627,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (départ croisière + 40 s) :"
+            "texte": "3 × 300 (départ croisière + 40 s) :"
           },
           {
             "niveau": 2,
@@ -69735,7 +69735,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (une nage par tour : papillon, dos, brasse, crawl) :"
+            "texte": "4 × 225 (une nage par tour : papillon, dos, brasse, crawl) :"
           },
           {
             "niveau": 2,
@@ -70612,7 +70612,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (à 75 %, 20 s de récup, palmes courtes gardées aux pieds) :"
+            "texte": "3 × 200 (à 75 %, 20 s de récup, palmes courtes gardées aux pieds) :"
           },
           {
             "niveau": 2,
@@ -71087,7 +71087,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 100 :"
           },
           {
             "niveau": 2,
@@ -71478,7 +71478,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 800 :"
           },
           {
             "niveau": 2,
@@ -71498,7 +71498,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 600 :"
           },
           {
             "niveau": 2,
@@ -71514,7 +71514,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 400 :"
           },
           {
             "niveau": 2,
@@ -71682,7 +71682,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × (15 s de récup après chaque longueur) :"
+            "texte": "6 × 50 (15 s de récup après chaque longueur) :"
           },
           {
             "niveau": 2,
@@ -72524,7 +72524,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 600 :"
           },
           {
             "niveau": 2,
@@ -72540,7 +72540,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 600 :"
           },
           {
             "niveau": 2,
@@ -72907,7 +72907,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 600 :"
           },
           {
             "niveau": 2,
@@ -72923,7 +72923,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 300 :"
           },
           {
             "niveau": 2,
@@ -73088,7 +73088,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (sans arrêt) :"
+            "texte": "4 × 100 (sans arrêt) :"
           },
           {
             "niveau": 2,
@@ -73219,7 +73219,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 800 :"
           },
           {
             "niveau": 2,
@@ -73239,7 +73239,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 400 :"
           },
           {
             "niveau": 2,
@@ -73646,11 +73646,11 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 1200 :"
           },
           {
             "niveau": 2,
-            "texte": "2 × (départ 1'45) :"
+            "texte": "2 × 200 (départ 1'45) :"
           },
           {
             "niveau": 3,
@@ -74012,7 +74012,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 100 :"
           },
           {
             "niveau": 2,
@@ -74032,7 +74032,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 50 :"
           },
           {
             "niveau": 2,
@@ -74050,7 +74050,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (1'00 de récup) :"
+            "texte": "4 × 300 (1'00 de récup) :"
           },
           {
             "niveau": 2,
@@ -74239,7 +74239,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 300 :"
           },
           {
             "niveau": 2,
@@ -74358,7 +74358,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 75 :"
           },
           {
             "niveau": 2,
@@ -74370,7 +74370,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 75 :"
           },
           {
             "niveau": 2,
@@ -74392,7 +74392,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (30 s de récup avant chaque papillon) :"
+            "texte": "2 × 125 (30 s de récup avant chaque papillon) :"
           },
           {
             "niveau": 2,
@@ -74456,7 +74456,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 100 :"
           },
           {
             "niveau": 2,
@@ -74468,7 +74468,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 100 :"
           },
           {
             "niveau": 2,
@@ -74590,7 +74590,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (avec pull-buoy, sans arrêt entre les tours) :"
+            "texte": "4 × 125 (avec pull-buoy, sans arrêt entre les tours) :"
           },
           {
             "niveau": 2,
@@ -74683,7 +74683,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 250 :"
           },
           {
             "niveau": 2,
@@ -74709,7 +74709,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 150 :"
           },
           {
             "niveau": 2,
@@ -74731,7 +74731,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × :"
+            "texte": "6 × 150 :"
           },
           {
             "niveau": 2,
@@ -75001,7 +75001,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 75 :"
           },
           {
             "niveau": 2,
@@ -75013,7 +75013,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 75 :"
           },
           {
             "niveau": 2,
@@ -75123,7 +75123,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 100 :"
           },
           {
             "niveau": 2,
@@ -75139,7 +75139,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 100 :"
           },
           {
             "niveau": 2,
@@ -75208,7 +75208,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 100 :"
           },
           {
             "niveau": 2,
@@ -75220,7 +75220,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 100 :"
           },
           {
             "niveau": 2,
@@ -75238,7 +75238,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × (avec pull-buoy, sans arrêt, 1'00 de récup à la fin) :"
+            "texte": "5 × 100 (avec pull-buoy, sans arrêt, 1'00 de récup à la fin) :"
           },
           {
             "niveau": 2,
@@ -75250,7 +75250,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (sans arrêt, 1'00 de récup à la fin) :"
+            "texte": "4 × 100 (sans arrêt, 1'00 de récup à la fin) :"
           },
           {
             "niveau": 2,
@@ -75262,7 +75262,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (une nage par tour : crawl, dos, brasse ; 1'00 de récup à la fin) :"
+            "texte": "3 × 100 (une nage par tour : crawl, dos, brasse ; 1'00 de récup à la fin) :"
           },
           {
             "niveau": 2,
@@ -75274,7 +75274,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (sans arrêt, 1'00 de récup à la fin) :"
+            "texte": "2 × 100 (sans arrêt, 1'00 de récup à la fin) :"
           },
           {
             "niveau": 2,
@@ -75296,7 +75296,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 50 :"
           },
           {
             "niveau": 2,
@@ -75417,7 +75417,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (15 s de récup après chaque 50, en faisant moins de mouvements à chaque tour) :"
+            "texte": "4 × 150 (15 s de récup après chaque 50, en faisant moins de mouvements à chaque tour) :"
           },
           {
             "niveau": 2,
@@ -75699,7 +75699,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 100 :"
           },
           {
             "niveau": 2,
@@ -75737,7 +75737,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 300 :"
           },
           {
             "niveau": 2,
@@ -75840,7 +75840,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (10 à 15 s de récup après chaque 50) :"
+            "texte": "2 × 450 (10 à 15 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -76065,7 +76065,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 75 :"
           },
           {
             "niveau": 2,
@@ -76077,7 +76077,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 75 :"
           },
           {
             "niveau": 2,
@@ -76172,7 +76172,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 150 :"
           },
           {
             "niveau": 2,
@@ -76188,7 +76188,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 150 :"
           },
           {
             "niveau": 2,
@@ -76238,7 +76238,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (15 s de récup après chaque 50) :"
+            "texte": "2 × 200 (15 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -76334,7 +76334,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (15 s de récup après chaque distance) :"
+            "texte": "3 × 450 (15 s de récup après chaque distance) :"
           },
           {
             "niveau": 2,
@@ -76430,7 +76430,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 250 :"
           },
           {
             "niveau": 2,
@@ -76621,7 +76621,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × (10 s de récup après chaque distance) :"
+            "texte": "3 × 300 (10 s de récup après chaque distance) :"
           },
           {
             "niveau": 2,
@@ -76758,7 +76758,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (10 s de récup après chaque 50) :"
+            "texte": "3 × 200 (10 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -76874,7 +76874,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (10 s de récup après chaque distance) :"
+            "texte": "4 × 250 (10 s de récup après chaque distance) :"
           },
           {
             "niveau": 2,
@@ -76890,7 +76890,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (15 s de récup après chaque 50, en faisant moins de mouvements à chaque tour) :"
+            "texte": "4 × 150 (15 s de récup après chaque 50, en faisant moins de mouvements à chaque tour) :"
           },
           {
             "niveau": 2,
@@ -77118,7 +77118,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (20 s de récup après chaque 150) :"
+            "texte": "4 × 300 (20 s de récup après chaque 150) :"
           },
           {
             "niveau": 2,
@@ -77162,7 +77162,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × (10 s de récup après chaque 50) :"
+            "texte": "3 × 200 (10 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -77252,7 +77252,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (longues coulées, 10 s de récup après chaque 50) :"
+            "texte": "4 × 150 (longues coulées, 10 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -77388,7 +77388,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (10 s de récup après chaque distance) :"
+            "texte": "4 × 500 (10 s de récup après chaque distance) :"
           },
           {
             "niveau": 2,
@@ -77412,7 +77412,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × (10 s de récup après chaque 50) :"
+            "texte": "6 × 100 (10 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -77581,7 +77581,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (20 s de récup après chaque 400) :"
+            "texte": "2 × 800 (20 s de récup après chaque 400) :"
           },
           {
             "niveau": 2,
@@ -77617,7 +77617,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 300 :"
           },
           {
             "niveau": 2,
@@ -77786,7 +77786,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (10 s de récup après chaque 50) :"
+            "texte": "4 × 150 (10 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -78249,7 +78249,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × (longues coulées, 10 s de récup après chaque 50) :"
+            "texte": "4 × 150 (longues coulées, 10 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -78315,7 +78315,7 @@
           },
           {
             "niveau": 1,
-            "texte": "6 × (15 s de récup après chaque 100) :"
+            "texte": "6 × 200 (15 s de récup après chaque 100) :"
           },
           {
             "niveau": 2,
@@ -78339,7 +78339,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (10 s de récup après chaque 50) :"
+            "texte": "2 × 200 (10 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -78411,7 +78411,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 75 :"
           },
           {
             "niveau": 2,
@@ -78423,7 +78423,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 75 :"
           },
           {
             "niveau": 2,
@@ -78435,7 +78435,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × (palmes possibles) :"
+            "texte": "2 × 50 (palmes possibles) :"
           },
           {
             "niveau": 2,
@@ -78453,7 +78453,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (15 s de récup après chaque 100) :"
+            "texte": "2 × 300 (15 s de récup après chaque 100) :"
           },
           {
             "niveau": 2,
@@ -78527,7 +78527,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 100 :"
           },
           {
             "niveau": 2,
@@ -78539,7 +78539,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 150 :"
           },
           {
             "niveau": 2,
@@ -78561,7 +78561,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (15 s de récup après chaque 50) :"
+            "texte": "2 × 300 (15 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -78693,7 +78693,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (le 1er tour en crawl, le 2e dans une autre nage au choix, 20 s de récup après chaque 200) :"
+            "texte": "2 × 600 (le 1er tour en crawl, le 2e dans une autre nage au choix, 20 s de récup après chaque 200) :"
           },
           {
             "niveau": 2,
@@ -78850,7 +78850,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 100 :"
           },
           {
             "niveau": 2,
@@ -78903,7 +78903,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × :"
+            "texte": "3 × 300 :"
           },
           {
             "niveau": 2,
@@ -78937,7 +78937,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (10 à 15 s de récup après chaque 50) :"
+            "texte": "2 × 450 (10 à 15 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -78991,7 +78991,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 100 :"
           },
           {
             "niveau": 2,
@@ -79193,7 +79193,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (15 s de récup) :"
+            "texte": "2 × 600 (15 s de récup) :"
           },
           {
             "niveau": 2,

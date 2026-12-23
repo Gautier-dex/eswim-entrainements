@@ -32,14 +32,14 @@ interface LigneBassin {
   m: number;
   /** ses sous-lignes qui la détaillent (« 25 jb crawl », « 50 crawl ») : elles se nagent avec elle, pas après */
   detail: { texte: string; niveau: number }[];
-  /** les titres de série au-dessus d'elle (« 5 × : », « Avec palmes : ») : on ne les coche pas, on coche leurs lignes */
+  /** les titres de série au-dessus d'elle (« 5 × 350 : », « Avec palmes : ») : on ne les coche pas, on coche leurs lignes */
   titres: { texte: string; niveau: number }[];
 }
 
-/** « 5 × : » se lit « À faire 5 fois », « 4 × (15 s de récup) : » « À faire 4 fois (15 s de récup) ». */
+/** « 5 × 350 : » se lit « 5 × 350 » ; sans les mètres du tour, « 5 × : » se lit « À faire 5 fois ». */
 function titreSerie(texte: string): string {
   const t = texte.trim().replace(/\s*:$/u, "");
-  const q = t.match(/^(\d+)\s*(?:[×x*]|tours?|fois|séries?)\s*(.*)$/iu);
+  const q = t.match(/^(\d+)\s*(?:[×x*]|tours?|fois|séries?)(?!\s*\d)\s*(.*)$/iu);
   return q ? `À faire ${q[1]} fois${q[2] ? " " + q[2] : ""}` : t;
 }
 
@@ -143,7 +143,7 @@ export function ouvrirBassin(o: OptionsBassin) {
         <section class="bs-bloc" aria-labelledby="bs-b${ib}">
           <h3 id="bs-b${ib}">
             <span>${esc(b.titre || "Série")}</span>
-            ${rep > 1 ? `<span class="bs-rep">à faire ${rep} fois</span>` : /\d/.test(b.volume) ? `<span class="bs-vol">${esc(b.volume)}</span>` : ""}
+            ${rep > 1 ? `<span class="bs-rep">${/[×x]\s*\d/.test(b.volume) ? esc(b.volume) : `à faire ${rep} fois`}</span>` : /\d/.test(b.volume) ? `<span class="bs-vol">${esc(b.volume)}</span>` : ""}
           </h3>
           ${b.volume && !/\d/.test(b.volume) ? `<p class="bs-note">${esc(b.volume)}</p>` : ""}
           <ul>${items}</ul>

@@ -5,8 +5,9 @@
  *                   (« 6 × 75 : 25 jb, 50 nage » : jambes de quoi ? quelle nage ?) ;
  * - « affilée »   : trop de mètres d'affilée dans une nage qui use (papillon d'abord, puis brasse, dos, 4 nages, jambes) ;
  * - « alterner »  : une série entière par nage, à la suite (« 6 × 100 pap », « 6 × 100 dos », « 6 × 100 br »),
- *                   au lieu de tours qui alternent (« 5 × : » puis 100 pap, 100 dos, 100 br, 50 souple) ;
+ *                   au lieu de tours qui alternent (« 5 × 350 : » puis 100 pap, 100 dos, 100 br, 50 souple) ;
  * - « lasser »    : plus d'un kilomètre d'un trait, ou de la même série, dans une seule nage, sans rien qui change ;
+ * - « tours »     : « 5 × : » sans les mètres d'un tour, au lieu de « 5 × 350 : » ;
  * - « détailler » : un découpage en trois morceaux ou plus écrit sur une seule ligne, au lieu de sous-lignes.
  *
  *   npm run qualite                 (sort en erreur s'il reste des défauts)
@@ -15,11 +16,11 @@
  */
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { calculerBloc, JAMBES, lireLigne, NAGES_MOTS, repetitionsBloc } from "../src/calcul.ts";
+import { calculerBloc, JAMBES, lireDansBloc, lireLigne, metresTour, NAGES_MOTS, repetitionsBloc, titreTours } from "../src/calcul.ts";
 import type { Bloc } from "../src/types.ts";
 
 export interface Defaut {
-  regle: "nage" | "affilée" | "alterner" | "lasser" | "détailler";
+  regle: "nage" | "affilée" | "alterner" | "lasser" | "tours" | "détailler";
   bloc: string;
   texte: string;
 }
@@ -147,7 +148,7 @@ function derouler(b: Bloc): Bout[] {
       const l = b.lignes[i];
       if (l.niveau !== niveau) continue;
       const sous = sousLignes(b, i);
-      const lu = lireLigne(l.texte);
+      const lu = lireDansBloc(b, i);
       if (lu.type === "groupe" && sous.length) {
         for (let k = 0; k < lu.fois; k++) parcourir(sous, [l.texte, ...contexte]);
       } else if (lu.type === "distance" || l.metres !== undefined) {
@@ -209,6 +210,12 @@ export function relire(blocs: Bloc[]): Defaut[] {
         if (flou !== undefined) dire("nage", `${l.texte} → « ${flou} »`);
       } else if (!nageDite([l.texte, ...sous, contexte].join(" "))) dire("nage", l.texte);
     });
+    // des tours sans leurs mètres, ou avec un nombre qui ne tombe pas juste
+    b.lignes.forEach((l, i) => {
+      if (!sousLignes(b, i).length || (lireLigne(l.texte).type !== "groupe" && !/^\d+\s*×\s*\d.*:\s*$/u.test(l.texte))) return;
+      const juste = titreTours(l.texte, metresTour(b, i));
+      if (juste !== null && juste !== l.texte) dire("tours", `${l.texte} → « ${juste} »`);
+    });
     // une longue série sans rien qui change
     b.lignes.forEach((l, i) => {
       const info = c.lignes[i];
@@ -217,6 +224,7 @@ export function relire(blocs: Bloc[]): Defaut[] {
     });
     // « 20 × 50, 5 par nage » : cinq fois la même nage avant de changer
     b.lignes.forEach((l, i) => {
+      if (c.lignes[i].lecture?.type === "groupe") return;
       const q = l.texte.match(/^(\d+)\s*[×x]\s*(\d{2,4})(?!\d|,\d)/u);
       const n = Number(l.texte.match(/(\d+) (?:par|de chaque|dans chaque) nage/iu)?.[1] ?? 0) || Math.max(0, ...[...[l.texte, ...sousLignes(b, i).map((j) => b.lignes[j].texte)].join(", ").matchAll(/(?<![\d×x] ?)(\d+) (?:pap(?:illon)?|dos|brasse|br)(?![\p{L}])/giu)].map((x) => Number(x[1])).filter((x) => x < 25));
       if (q && n >= 3 && n < Number(q[1]) && n * Number(q[2]) >= 200) dire("alterner", l.texte);

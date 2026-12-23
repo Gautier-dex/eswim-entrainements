@@ -1126,7 +1126,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × :"
+            "texte": "2 × 300 :"
           },
           {
             "niveau": 2,
@@ -1440,7 +1440,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × (allure progressive, 30 s de récup après chaque 100 ; les 3 premiers crawl servent d'échauffement) :"
+            "texte": "2 × 500 (allure progressive, 30 s de récup après chaque 100 ; les 3 premiers crawl servent d'échauffement) :"
           },
           {
             "niveau": 2,
@@ -2054,7 +2054,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × :"
+            "texte": "5 × 150 :"
           },
           {
             "niveau": 2,
@@ -2187,7 +2187,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × :"
+            "texte": "4 × 50 :"
           },
           {
             "niveau": 2,
@@ -4926,7 +4926,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × (30 s de récup après chaque 50) :"
+            "texte": "5 × 100 (30 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -4962,7 +4962,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × (30 s de récup après chaque 50) :"
+            "texte": "5 × 100 (30 s de récup après chaque 50) :"
           },
           {
             "niveau": 2,
@@ -6586,7 +6586,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × (20 s de récup) :"
+            "texte": "4 × 75 (20 s de récup) :"
           },
           {
             "niveau": 2,

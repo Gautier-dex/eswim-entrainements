@@ -96,7 +96,7 @@ le reste du code : elle arrive quand elle arrive, sans retarder la liste.
 | `versions.json` | les versions courtes, 2 000 m et 1 000 m |
 
 Une séance contient des blocs, un bloc contient des lignes, et une ligne est du texte (« 8 × 75 dos »). Une ligne peut avoir des
-sous-lignes (`niveau: 2`) : elles la détaillent (« 25 jb », « 50 educ »), ou sont les lignes d'un tour (« 5 × : »). Les types sont dans
+sous-lignes (`niveau: 2`) : elles la détaillent (« 25 jb », « 50 educ »), ou sont les lignes d'un tour (« 5 × 350 : », avec les mètres d'un tour et les deux-points ; l'éditeur écrit ces mètres tout seul). Les types sont dans
 [`types.ts`](types.ts).
 
 **Ces fichiers ne sont jamais modifiés par le site.** Les corrections des entraîneurs vivent dans la base et s'appliquent par-dessus,
@@ -253,7 +253,7 @@ Demandé par le responsable du club, vérifié par [`qualite.mts`](../scripts/qu
    la nage est dite par la ligne du dessus ou le titre du bloc. « Nage au choix » est un choix, donc c'est clair.
 2. **Jamais trop d'affilée dans une nage dure.** Papillon : 200 m au plus, éducatifs et ondulations compris. Brasse 500, dos 600,
    4 nages 1 200, jambes 800 (500 dans une même nage), comptés sur toute la séance, d'un bloc à l'autre. Au-delà, une autre nage ou un 50 souple vient couper.
-3. **On alterne.** « 6 × 100 pap », puis « 6 × 100 dos », puis « 6 × 100 br » devient « 5 × : » avec un 100 pap, un 100 dos, un 100 br et un 50 souple.
+3. **On alterne.** « 6 × 100 pap », puis « 6 × 100 dos », puis « 6 × 100 br » devient « 5 × 350 : » avec un 100 pap, un 100 dos, un 100 br et un 50 souple.
 4. **On ne s'ennuie pas.** Au-delà de 1 000 m dans une seule nage, quelque chose change : la respiration, l'allure, le matériel.
 5. **Le détail va dans des sous-lignes** dès qu'il a trois morceaux : « 600 souple », puis « 200 dos », « 200 brasse », « 200 crawl » en dessous.
    Elles sont comprises dans les 600, au mètre près.

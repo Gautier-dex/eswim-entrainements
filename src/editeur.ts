@@ -4,7 +4,7 @@
  * répartition des nages en %, nage principale et matériel.
  */
 import type { Bloc } from "./types";
-import { calculerSeance, texteVolume, volumeBloc, type SeanceCalculee } from "./calcul";
+import { calculerSeance, lireDansBloc, metresTour, texteVolume, titreTours, volumeBloc, type SeanceCalculee } from "./calcul";
 import { DIFFICULTES, ICONE_CROIX, NAGE_CLASSE, barreNages, esc, legendeNages, metres, nombre, svg } from "./commun";
 
 export interface Brouillon {
@@ -63,6 +63,9 @@ export function ouvrirEditeur(o: OptionsEditeur) {
   const { dlg } = o;
   const b: Brouillon = structuredClone(o.brouillon);
   if (!b.blocs.length) b.blocs.push({ titre: "", volume: "", lignes: [{ niveau: 1, texte: "" }] });
+  /** les titres de tours (« 5 × 350 : ») dont les mètres suivent les lignes du dessous */
+  const suivis = new WeakSet<Ligne>();
+  suivreTours(b.blocs, suivis);
   const depart = JSON.stringify(b);
   // Les blocs dont le calcul ne retombe pas, dès l'ouverture, sur le volume écrit dans le texte d'origine
   // (une ligne que le calcul ne sait pas lire) : on les signale jusqu'à ce que les mètres collent.
@@ -128,7 +131,8 @@ export function ouvrirEditeur(o: OptionsEditeur) {
             se calculent tout seuls. Si une ligne n'est pas comptée, tape ses mètres dans la case de droite.
           </p>
           <ul>
-            <li><b class="ed-aide-ic">${ICONE_DROITE}</b><span><b>Détailler une ligne :</b> écris « 600 », puis « 200 dos », « 200 brasse », « 200 crawl » en dessous, et décale-les avec la flèche : elles sont comprises dans les 600. Pour des tours, écris « 5 × : ».</span></li>
+            <li><b class="ed-aide-ic">${ICONE_DROITE}</b><span><b>Détailler une ligne :</b> écris « 600 », puis « 200 dos », « 200 brasse », « 200 crawl » en dessous, et décale-les avec la flèche : elles sont comprises dans les 600. </span></li>
+            <li><b class="ed-aide-ic">×</b><span><b>Faire des tours :</b> écris « 5 × : », puis les lignes du tour en dessous, décalées avec la flèche. Les mètres d'un tour s'écrivent tout seuls : « 5 × 350 : ».</span></li>
             <li><b class="ed-aide-ic">${ICONE_POIGNEE}</b><span><b>Changer l'ordre :</b> attrape la poignée et fais glisser la ligne, même dans un autre bloc, ou utilise les flèches haut et bas. Ses sous-lignes la suivent.</span></li>
           </ul>
         </div>
@@ -156,6 +160,7 @@ export function ouvrirEditeur(o: OptionsEditeur) {
   const zoneBlocs = dlg.querySelector<HTMLElement>("#ed-blocs")!;
 
   function rendreBlocs() {
+    suivreTours(b.blocs, suivis);
     zoneBlocs.innerHTML = b.blocs
       .map(
         (bl, i) => `
@@ -240,6 +245,9 @@ export function ouvrirEditeur(o: OptionsEditeur) {
         const li = sec.querySelector<HTMLElement>(`[data-l="${j}"]`);
         if (!li) return;
         const info = c.lignes[j];
+        // « 5 × 350 : » a pu être mis à jour d'après ses sous-lignes
+        const ecrit = li.querySelector<HTMLInputElement>(".ed-texte")!;
+        if (ecrit.value !== l.texte) ecrit.value = l.texte;
         const champ = li.querySelector<HTMLInputElement>(".ed-metres")!;
         const statut = li.querySelector<HTMLElement>(".ed-statut")!;
         const aSous = j + 1 < bl.lignes.length && bl.lignes[j + 1].niveau > l.niveau;
@@ -249,7 +257,7 @@ export function ouvrirEditeur(o: OptionsEditeur) {
           texte = "inclus";
           cacher = true;
         } else if (info.lecture?.type === "groupe" && l.metres === undefined) {
-          texte = `× ${info.lecture.fois}${info.m ? ` = ${metres(info.m)}` : ""}`;
+          texte = info.m ? `= ${metres(info.m)}` : `× ${info.lecture.fois}`;
           cacher = true;
         } else if (info.lecture?.type === "aucune" && aSous && l.metres === undefined) {
           cacher = true;
@@ -299,6 +307,8 @@ export function ouvrirEditeur(o: OptionsEditeur) {
         if (el.value === "" || Number.isNaN(Number(el.value))) delete b.blocs[i].lignes[j].metres;
         else b.blocs[i].lignes[j].metres = Math.max(0, Number(el.value));
       }
+      // on ne touche pas à la ligne qu'on est en train d'écrire
+      suivreTours(b.blocs, suivis, champ === "texte" ? b.blocs[i].lignes[j] : undefined);
       majCalcul();
     },
     ecoute,
@@ -309,6 +319,8 @@ export function ouvrirEditeur(o: OptionsEditeur) {
     (e) => {
       const el = e.target as HTMLSelectElement;
       if (el.dataset.champ === "difficulte") b.difficulte = Number(el.value);
+      // la ligne est écrite : « 5 × : » prend les mètres de son tour
+      else if (el.dataset.champ === "texte" && suivreTours(b.blocs, suivis)) majCalcul();
     },
     ecoute,
   );
@@ -602,6 +614,34 @@ export function ouvrirEditeur(o: OptionsEditeur) {
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
   if (!b.titre) dlg.querySelector<HTMLInputElement>(".ed-titre")?.focus();
+}
+
+type Ligne = Bloc["lignes"][number];
+
+/**
+ * Écrit les mètres d'un tour dans son titre : « 5 × : » devient « 5 × 350 : », et ces 350 suivent quand une ligne du tour
+ * change. Un titre où l'entraîneur a tapé un autre nombre est laissé tel quel, comme la ligne `enFrappe`.
+ * Rend vrai si un titre a changé.
+ */
+function suivreTours(blocs: Bloc[], suivis: WeakSet<Ligne>, enFrappe?: Ligne): boolean {
+  let change = false;
+  for (const bl of blocs)
+    // de bas en haut : un tour dans un tour est à jour avant celui qui le contient
+    for (let j = bl.lignes.length - 1; j >= 0; j--) {
+      const l = bl.lignes[j];
+      if (l === enFrappe) {
+        suivis.delete(l);
+        continue;
+      }
+      if (finGroupe(bl.lignes, j) === j + 1 || l.metres !== undefined) continue;
+      if (lireDansBloc(bl, j).type === "groupe") suivis.add(l);
+      if (!suivis.has(l)) continue;
+      const titre = titreTours(l.texte, metresTour(bl, j));
+      if (titre === null || titre === l.texte) continue;
+      l.texte = titre;
+      change = true;
+    }
+  return change;
 }
 
 /** Où finit une ligne avec ses sous-lignes : la place de la première ligne qui n'en fait plus partie. */

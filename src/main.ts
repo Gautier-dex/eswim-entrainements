@@ -663,20 +663,6 @@ function rendreSquelette() {
         </div>
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
-        <p class="footnote" id="footnote">
-          Les séances du Word du club sont traduites de la série « Daily Swim Coach Workout » de SwimSwam, souvent écrite
-          pour un bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance
-          en plus. Les autres viennent d'Instagram et de sites de natation, avec le lien vers chaque source.
-          Les objectifs, la nage principale, le matériel et la durée sont calculés automatiquement : ce sont des repères,
-          qui peuvent se tromper. La durée est celle d'un nageur amateur de club qui prend son temps, quel que soit le niveau de la séance : environ
-          2'50 aux 100 m en crawl, plus lent en dos, en brasse, en jambes et en éducatifs, avec les récupérations écrites
-          (ou 30 à 50 s entre deux répétitions) et 4 min entre deux blocs, sans la préparation hors de l'eau. Une séance
-          de 2 400 m dure ainsi environ 1 h 40.
-          « Recommandées » mêle chaque jour des séances variées (objectifs, niveaux, distances, nages), un peu plus souvent
-          les plus vues ; celles déjà ouvertes sur cet appareil passent derrière (cette liste reste sur l'appareil). Pour
-          « Les plus vues », le site compte combien de fois chaque séance est ouverte : un simple compteur par séance, sans
-          cookie ni adresse IP, rien qui dise qui l'a ouverte.
-        </p>
       </div>
     </main>
 

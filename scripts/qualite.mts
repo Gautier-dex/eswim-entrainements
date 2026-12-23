@@ -8,7 +8,9 @@
  *                   au lieu de tours qui alternent (« 5 × 350 : » puis 100 pap, 100 dos, 100 br, 50 souple) ;
  * - « lasser »    : plus d'un kilomètre d'un trait, ou de la même série, dans une seule nage, sans rien qui change ;
  * - « tours »     : « 5 × : » sans les mètres d'un tour, au lieu de « 5 × 350 : » ;
- * - « détailler » : un découpage en trois morceaux ou plus écrit sur une seule ligne, au lieu de sous-lignes.
+ * - « détailler » : un découpage en trois morceaux ou plus écrit sur une seule ligne, au lieu de sous-lignes ;
+ * - « repos »     : des séries, mais ni repos ni départ écrit nulle part dans la séance ;
+ * - « fiche »     : une séance sans catégorie, ou un titre qui ne dit pas ce qu'on y nage (« séance du 11/09/2017 »).
  *
  *   npm run qualite                 (sort en erreur s'il reste des défauts)
  *   npm run qualite -- --liste      (tous les défauts, un par ligne)
@@ -20,7 +22,7 @@ import { calculerBloc, JAMBES, lireDansBloc, lireLigne, metresTour, NAGES_MOTS, 
 import type { Bloc } from "../src/types.ts";
 
 export interface Defaut {
-  regle: "nage" | "affilée" | "alterner" | "lasser" | "tours" | "détailler";
+  regle: "nage" | "affilée" | "alterner" | "lasser" | "tours" | "détailler" | "repos" | "fiche";
   bloc: string;
   texte: string;
 }
@@ -180,6 +182,20 @@ const VARIE =
 /** Au-delà, une série d'une seule nage doit proposer un changement. */
 export const LONGUEUR_MONOTONE = 1000;
 
+/** Un repos, un départ ou un enchaînement voulu : « 15 s de récup », « départ 1'45 », « sans arrêt ». */
+const REPOS = /récup(?![ée]r| active)|repos|départs? (?:toutes les )?\d|sur \d+['’:]|pause|sans arrêt|enchaîn|relais|(?<!\d,)\d+ ?s(?![\p{L}])|\d['’]\d\d/iu;
+
+/** Un titre qui n'est qu'une date ou un numéro. */
+const TITRE_VIDE = /séance du \d|(?:séance|entraînement|jour|n°) ?\d+(?: \(niv\. \d\))?\s*$/iu;
+
+/** Ce qui manque à la fiche d'une séance du catalogue : sa catégorie, un titre parlant. */
+export function relireFiche(s: { titre: string; objectifs: string[] }): Defaut[] {
+  const res: Defaut[] = [];
+  if (!s.objectifs.some((o) => o !== "Internet" && o !== "Instagram")) res.push({ regle: "fiche", bloc: "", texte: `« ${s.titre} » n'a pas de catégorie` });
+  if (TITRE_VIDE.test(s.titre)) res.push({ regle: "fiche", bloc: "", texte: `le titre « ${s.titre} » ne dit pas ce qu'on nage` });
+  return res;
+}
+
 /** Les défauts d'une séance ou d'une version. */
 export function relire(blocs: Bloc[]): Defaut[] {
   const res: Defaut[] = [];
@@ -252,6 +268,9 @@ export function relire(blocs: Bloc[]): Defaut[] {
       i = a ? Math.max(j, i + 1) : i + 1;
     }
   }
+  // des séries sans aucun repos dans toute la séance
+  const series = blocs.flatMap((b) => b.lignes).filter((l) => /^\d+\s*[×x]\s*\d/u.test(l.texte));
+  if (series.length >= 2 && !REPOS.test(blocs.flatMap((b) => [b.titre, b.volume, ...b.lignes.map((l) => l.texte)]).join("\n"))) res.push({ regle: "repos", bloc: "", texte: series[0].texte });
   // d'affilée, sur toute la séance : un bloc de papillon peut suivre un bloc de papillon
   const bouts = blocs.flatMap((b) => derouler(b).map((x) => ({ ...x, bloc: b.titre })));
   for (const [nage, max] of Object.entries(LIMITES)) {
@@ -281,11 +300,11 @@ function principal() {
   let relues = 0;
   const liste: string[] = [];
   for (const f of ["seances.json", "seances-web.json", "seances-instagram.json"])
-    for (const s of lire(f) as { id: string; titre: string; blocs: Bloc[] }[]) {
+    for (const s of lire(f) as { id: string; titre: string; objectifs: string[]; blocs: Bloc[] }[]) {
       if (un && s.id !== un) continue;
       for (const [v, x] of [["", s], ...Object.entries(versions[s.id] ?? {})] as [string, { blocs: Bloc[] }][]) {
         relues++;
-        for (const d of relire(x.blocs)) {
+        for (const d of [...relire(x.blocs), ...(v ? [] : relireFiche(s))]) {
           compte[d.regle] = (compte[d.regle] ?? 0) + 1;
           touchees.add(s.id);
           liste.push(`${s.id}${v ? "/" + v : ""} [${d.regle}] ${d.bloc} : ${d.texte}`);

@@ -6,7 +6,9 @@
   "niveauIndex": 0,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -18,11 +20,11 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 dos / br par 25, souple"
+      "texte": "4 × 50 dos / br par 25, souple, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 dans l'ordre du 4n : 25 jb, 25 nage"
+      "texte": "4 × 50 dans l'ordre du 4n : 25 jb, 25 nage, 15 s de repos"
      }
     ]
    },
@@ -32,15 +34,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 25 cr educ triple changement"
+      "texte": "6 × 25 cr educ triple changement, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 25 cr educ horloge"
+      "texte": "6 × 25 cr educ horloge, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 25 cr rattrapé en flèche (superman)"
+      "texte": "6 × 25 cr rattrapé en flèche (superman), 10 s de repos"
      },
      {
       "niveau": 1,
@@ -58,7 +60,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 :"
+      "texte": "3 × 100 (20 s de repos) :"
      },
      {
       "niveau": 2,
@@ -70,7 +72,7 @@
      },
      {
       "niveau": 1,
-      "texte": "12 × 25 jb cr, 1 sur 3 rapide"
+      "texte": "12 × 25 jb cr, 1 sur 3 rapide, 15 s de repos"
      }
     ]
    },
@@ -88,7 +90,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 pull cr, 3 respirations max"
+      "texte": "3 × 50 pull cr, 3 respirations max, 15 s de repos"
      }
     ]
    },
@@ -98,15 +100,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 cr"
+      "texte": "4 × 50 cr, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 dos"
+      "texte": "3 × 50 dos, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 br, en accélérant"
+      "texte": "2 × 50 br, en accélérant, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -114,7 +116,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 départ plongé (dans l'eau pour le dos) : pap / dos / br / cr"
+      "texte": "4 × 25 départ plongé (dans l'eau pour le dos) : pap / dos / br / cr, 15 s de repos"
      }
     ]
    },
@@ -155,7 +157,8 @@
   "tranche": "3000 à 3500 m",
   "distance": 3200,
   "notes": [
-   "Avant la mise en action, travail des départs : lever la tête et le regard au départ pour plus d'explosivité. 1 à 2 départs normaux, 5 levers de jambe / tête debout derrière le plot (sans plonger), 2 à 3 départs normaux, 2 à 3 passages de relais."
+   "Avant la mise en action, travail des départs : lever la tête et le regard au départ pour plus d'explosivité. 1 à 2 départs normaux, 5 levers de jambe / tête debout derrière le plot (sans plonger), 2 à 3 départs normaux, 2 à 3 passages de relais.",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -164,7 +167,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "7 × 75 jb / educ / nage par 25, les 4 nages :"
+      "texte": "7 × 75 jb / educ / nage par 25, les 4 nages, 20 s de repos :"
      },
      {
       "niveau": 2,
@@ -190,7 +193,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 50 cr en accélérant du 1 au 3, départ plongé"
+      "texte": "3 × 50 cr en accélérant du 1 au 3, départ plongé, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -208,15 +211,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 dos un bras, l'autre le long du corps (rotation, début de traction au-dessus de la tête)"
+      "texte": "4 × 25 dos un bras, l'autre le long du corps (rotation, début de traction au-dessus de la tête), 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 dos un bras, educ du bout des doigts"
+      "texte": "4 × 25 dos un bras, educ du bout des doigts, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 dos nage"
+      "texte": "4 × 25 dos nage, 10 s de repos"
      }
     ]
    },
@@ -230,11 +233,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 200 dos avec palmes, en accélérant du 1 au 2 (prise d'appui, traction)"
+      "texte": "2 × 200 dos avec palmes, en accélérant du 1 au 2 (prise d'appui, traction), 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 225 :"
+      "texte": "3 × 225 (20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -258,7 +261,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 br en accélérant du 1 au 3"
+      "texte": "3 × 100 br en accélérant du 1 au 3, 20 s de repos"
      }
     ]
    },
@@ -268,7 +271,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 25 sprint dans l'ordre du 4n (3 × 4 × 25) :"
+      "texte": "12 × 25 sprint dans l'ordre du 4n (3 × 4 × 25), 30 s de repos :"
      },
      {
       "niveau": 2,
@@ -433,7 +436,9 @@
   "niveauIndex": 0,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -445,11 +450,11 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 4n (jb, educ, nage)"
+      "texte": "3 × 100 4n (jb, educ, nage), 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 cr"
+      "texte": "4 × 50 cr, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -493,15 +498,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 200 cr avec palmes (endurance modérée, seuil)"
+      "texte": "2 × 200 cr avec palmes (endurance modérée, seuil), 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 100 4n (endurance modérée, seuil, endurance modérée, seuil, endurance modérée, rapide)"
+      "texte": "6 × 100 4n (endurance modérée, seuil, endurance modérée, seuil, endurance modérée, rapide), 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 200 cr avec palmes (endurance modérée, seuil)"
+      "texte": "2 × 200 cr avec palmes (endurance modérée, seuil), 30 s de repos"
      }
     ]
    },
@@ -656,7 +661,9 @@
   "niveauIndex": 0,
   "tranche": "3000 à 3500 m",
   "distance": 3250,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -686,7 +693,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 75 :"
+      "texte": "4 × 75 (15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -708,7 +715,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 75 souple / moyen / rapide par 25, en accélérant du 1 au 3 puis du 4 au 6 (impairs cr, pairs dos)"
+      "texte": "6 × 75 souple / moyen / rapide par 25, en accélérant du 1 au 3 puis du 4 au 6 (impairs cr, pairs dos), 20 s de repos"
      }
     ]
    },
@@ -718,11 +725,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 100 jb appuyé : 1er jb cr, 2e jb dos"
+      "texte": "2 × 100 jb appuyé : 1er jb cr, 2e jb dos, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 : 1er en cr, 2e en dos"
+      "texte": "2 × 100 : 1er en cr, 2e en dos, 45 s de repos"
      },
      {
       "niveau": 2,
@@ -734,7 +741,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 : 1er en cr, 2e en dos"
+      "texte": "2 × 100 : 1er en cr, 2e en dos, 45 s de repos"
      },
      {
       "niveau": 2,
@@ -746,7 +753,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 : 1er en cr, 2e en dos"
+      "texte": "2 × 100 : 1er en cr, 2e en dos, 45 s de repos"
      },
      {
       "niveau": 2,
@@ -758,7 +765,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 nage rapide : 1er en cr, 2e en dos"
+      "texte": "2 × 100 nage rapide : 1er en cr, 2e en dos, 45 s de repos"
      }
     ]
    },
@@ -782,15 +789,15 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 dos rapide"
+      "texte": "2 × 100 dos rapide, 45 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 br rapide"
+      "texte": "3 × 50 br rapide, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 cr allure course"
+      "texte": "4 × 25 cr allure course, 20 s de repos"
      }
     ]
    },
@@ -800,7 +807,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 dos / br par 25 souple, coulée jusqu'à l'arrêt à chaque mur"
+      "texte": "4 × 50 dos / br par 25 souple, coulée jusqu'à l'arrêt à chaque mur, 15 s de repos"
      }
     ]
    }
@@ -829,7 +836,9 @@
   "niveauIndex": 0,
   "tranche": "3500 à 4000 m",
   "distance": 3500,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -841,7 +850,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 75 jb cr"
+      "texte": "2 × 75 jb cr, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -849,11 +858,11 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 jb en accélérant jusqu'à rapide : impairs dos, pairs cr"
+      "texte": "6 × 75 jb en accélérant jusqu'à rapide : impairs dos, pairs cr, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 jb br"
+      "texte": "3 × 50 jb br, 15 s de repos"
      }
     ]
    },
@@ -864,7 +873,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 100 :"
+      "texte": "3 × 100 (15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -880,7 +889,7 @@
      },
      {
       "niveau": 1,
-      "texte": "7 × 25 bras de br avec ondulations, plaquettes"
+      "texte": "7 × 25 bras de br avec ondulations, plaquettes, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -892,7 +901,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 75 jb br avec palmes"
+      "texte": "2 × 75 jb br avec palmes, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -910,7 +919,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 br sprint, départs de plus en plus serrés"
+      "texte": "6 × 50 br sprint, départs de plus en plus serrés, 30 s à 1'00 de repos"
      }
     ]
    },
@@ -950,7 +959,9 @@
   "niveauIndex": 0,
   "tranche": "3000 à 3500 m",
   "distance": 3350,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -962,15 +973,15 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 coulée ondulée rapide puis cr (1 à 4 avec palmes)"
+      "texte": "8 × 25 coulée ondulée rapide puis cr (1 à 4 avec palmes), 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 coulée ondulée rapide puis dos (1er avec palmes)"
+      "texte": "3 × 50 coulée ondulée rapide puis dos (1er avec palmes), 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 4n, au mieux"
+      "texte": "3 × 100 4n, au mieux, 15 s de repos"
      }
     ]
    },
@@ -980,11 +991,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 cr educ souple"
+      "texte": "6 × 50 cr educ souple, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 75 : impairs cr, apnée des drapeaux au mur ; pairs dos en accélérant"
+      "texte": "8 × 75 : impairs cr, apnée des drapeaux au mur ; pairs dos en accélérant ; 20 s de repos"
      }
     ]
    },
@@ -998,15 +1009,15 @@
      },
      {
       "niveau": 2,
-      "texte": "6 × 25 rapide : pap / dos / br, coulée ondulée max"
+      "texte": "6 × 25 rapide : pap / dos / br, coulée ondulée max, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 125 : 75 jb cr rapide, 50 dos"
+      "texte": "3 × 125 : 75 jb cr rapide, 50 dos, 1'00 de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 50 rapide : 25 cr, 25 spé"
+      "texte": "3 × 50 rapide : 25 cr, 25 spé, 30 s de repos"
      },
      {
       "niveau": 2,
@@ -1018,15 +1029,15 @@
      },
      {
       "niveau": 2,
-      "texte": "6 × 25 pap rapide, coulée ondulée max"
+      "texte": "6 × 25 pap rapide, coulée ondulée max, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 125 : 75 jb pap sur le dos rapide, 50 cr"
+      "texte": "3 × 125 : 75 jb pap sur le dos rapide, 50 cr, 1'00 de repos"
      },
      {
       "niveau": 2,
-      "texte": "4 × 50 rapide : 25 cr, 25 spé"
+      "texte": "4 × 50 rapide : 25 cr, 25 spé, 30 s de repos"
      }
     ]
    },
@@ -1214,7 +1225,9 @@
   "niveauIndex": 0,
   "tranche": "3000 à 3500 m",
   "distance": 3425,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -1248,19 +1261,19 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 jb cr sprint avec planche"
+      "texte": "4 × 25 jb cr sprint avec planche, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 godille avec jb cr sprint"
+      "texte": "2 × 25 godille avec jb cr sprint, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 : 12,5 m godille + 12,5 m cr sprint"
+      "texte": "2 × 25 : 12,5 m godille + 12,5 m cr sprint, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 25 cr sprint, jambes rapides"
+      "texte": "3 × 25 cr sprint, jambes rapides, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -1274,19 +1287,19 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 25 jb br rapide"
+      "texte": "10 × 25 jb br rapide, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "5 × 100 cr, tenir le départ"
+      "texte": "5 × 100 cr, tenir le départ, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "12 × 25 jb cr rapide"
+      "texte": "12 × 25 jb cr rapide, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 br / cr par 25"
+      "texte": "6 × 50 br / cr par 25, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -1294,7 +1307,7 @@
      },
      {
       "niveau": 2,
-      "texte": "4 × 50 :"
+      "texte": "4 × 50 (1'00 de repos) :"
      },
      {
       "niveau": 3,
@@ -1306,11 +1319,11 @@
      },
      {
       "niveau": 2,
-      "texte": "50 jb cr sprint avec planche"
+      "texte": "50 jb cr sprint avec planche, 1'00 de repos"
      },
      {
       "niveau": 2,
-      "texte": "100 dos rapide"
+      "texte": "100 dos rapide, 45 s de repos"
      }
     ]
    },
@@ -1320,7 +1333,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 souple, dos et crawl alternés, coulée ondulée à chaque départ"
+      "texte": "8 × 25 souple, dos et crawl alternés, coulée ondulée à chaque départ, 10 s de repos"
      }
     ]
    }
@@ -1580,7 +1593,9 @@
   "niveauIndex": 0,
   "tranche": "3500 à 4000 m",
   "distance": 3500,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -1596,7 +1611,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 jb / educ / nage par 25 : impairs dos, pairs br"
+      "texte": "6 × 75 jb / educ / nage par 25 : impairs dos, pairs br, 15 s de repos"
      }
     ]
    },
@@ -1606,7 +1621,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 cr educ"
+      "texte": "4 × 25 cr educ, 10 s de repos"
      },
      {
       "niveau": 2,
@@ -1622,7 +1637,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 75 cr nage complète"
+      "texte": "2 × 75 cr nage complète, 15 s de repos"
      }
     ]
    },
@@ -1632,15 +1647,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 cr souple"
+      "texte": "4 × 25 cr souple, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 cr rapide"
+      "texte": "3 × 50 cr rapide, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 75 dos souple"
+      "texte": "2 × 75 dos souple, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -1654,11 +1669,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 jb : ondulations pap / dos / br / cr"
+      "texte": "4 × 50 jb : ondulations pap / dos / br / cr, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 jb cr / dos par 50"
+      "texte": "2 × 100 jb cr / dos par 50, 20 s de repos"
      }
     ]
    },
@@ -2207,7 +2222,9 @@
   "niveauIndex": 0,
   "tranche": "3500 à 4000 m",
   "distance": 3600,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -2219,7 +2236,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50, en changeant de nage à chaque fois (pap, dos, br, cr, dos, br) : 25 jb, 25 nage"
+      "texte": "6 × 50, en changeant de nage à chaque fois (pap, dos, br, cr, dos, br) : 25 jb, 25 nage, 15 s de repos"
      }
     ]
    },
@@ -2251,7 +2268,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 100 :"
+      "texte": "5 × 100 (15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -2269,7 +2286,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "20 × 50 cr à l'allure de ton meilleur 400 nl"
+      "texte": "20 × 50 cr à l'allure de ton meilleur 400 nl, 20 s de repos"
      }
     ]
    },
@@ -2774,7 +2791,9 @@
   "niveauIndex": 0,
   "tranche": "3500 à 4000 m",
   "distance": 3800,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -2782,15 +2801,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 100 : 1 cr, 1 dos, 1 br"
+      "texte": "3 × 100 : 1 cr, 1 dos, 1 br, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 jb au choix"
+      "texte": "3 × 50 jb au choix, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 nage au choix"
+      "texte": "3 × 50 nage au choix, 15 s de repos"
      }
     ]
    },
@@ -2800,7 +2819,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 75 :"
+      "texte": "6 × 75 (15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -2834,19 +2853,19 @@
      },
      {
       "niveau": 2,
-      "texte": "50 jb dos sans planche"
+      "texte": "50 jb dos sans planche, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 jb cr"
+      "texte": "50 jb cr, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "100 jb 4n sans planche"
+      "texte": "100 jb 4n sans planche, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 jb au choix"
+      "texte": "2 × 50 jb au choix, 20 s de repos"
      }
     ]
    },
@@ -2860,15 +2879,15 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 : 50 dos, 25 nl"
+      "texte": "4 × 75 : 50 dos, 25 nl, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 75 : 25 dos, 50 nl"
+      "texte": "3 × 75 : 25 dos, 50 nl, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 225 :"
+      "texte": "3 × 225 (20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -2884,7 +2903,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 en accélérant"
+      "texte": "6 × 50 en accélérant, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -2900,7 +2919,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 cr, départ plongé"
+      "texte": "4 × 25 cr, départ plongé, 15 s de repos"
      }
     ]
    },
@@ -3895,7 +3914,9 @@
   "niveauIndex": 0,
   "tranche": "4000 à 4500 m",
   "distance": 4100,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -3903,7 +3924,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 250 (tours : cr, dos, br, 4n)"
+      "texte": "4 × 250 (tours : cr, dos, br, 4n), 30 s de repos"
      },
      {
       "niveau": 2,
@@ -3929,11 +3950,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 cr avec plaquettes : impairs bras droit, pairs bras gauche"
+      "texte": "8 × 25 cr avec plaquettes : impairs bras droit, pairs bras gauche, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 125 cr pull plaquettes, amplitude max, rotation des épaules"
+      "texte": "4 × 125 cr pull plaquettes, amplitude max, rotation des épaules, 20 s de repos"
      }
     ]
    },
@@ -3947,27 +3968,27 @@
      },
      {
       "niveau": 2,
-      "texte": "100 jb dos, bonne position"
+      "texte": "100 jb dos, bonne position, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "4 × 25 jb dos, 6 ondulations sous l'eau"
+      "texte": "4 × 25 jb dos, 6 ondulations sous l'eau, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 dos educ un bras"
+      "texte": "2 × 50 dos educ un bras, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 jb dos bras le long du corps, rotation des épaules"
+      "texte": "2 × 50 jb dos bras le long du corps, rotation des épaules, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 dos educ « voilier », épaule haute"
+      "texte": "2 × 50 dos educ « voilier », épaule haute, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 brasse souple"
+      "texte": "50 brasse souple, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -3975,7 +3996,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 godille dos, bras le long du corps, remonter les bras et pousser vers le bas, épaules près du corps (fin de mouvement)"
+      "texte": "4 × 25 godille dos, bras le long du corps, remonter les bras et pousser vers le bas, épaules près du corps (fin de mouvement), 10 s de repos"
      }
     ]
    },
@@ -3985,7 +4006,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 25 coulée ondulée sur le dos avec palmes"
+      "texte": "12 × 25 coulée ondulée sur le dos avec palmes, 10 s de repos"
      }
     ]
    },
@@ -4454,7 +4475,9 @@
   "niveauIndex": 0,
   "tranche": "4000 à 4500 m",
   "distance": 4200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement avec palmes",
@@ -4462,7 +4485,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 300 endurance légère :"
+      "texte": "2 × 300 endurance légère, 20 s de repos après chaque distance :"
      },
      {
       "niveau": 2,
@@ -4478,11 +4501,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 endurance active : 1er pap, 2e nl"
+      "texte": "2 × 50 endurance active : 1er pap, 2e nl, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 jb pap, endurance active"
+      "texte": "2 × 50 jb pap, endurance active, 15 s de repos"
      }
     ]
    },
@@ -4506,7 +4529,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 150"
+      "texte": "3 × 150, 30 s de repos"
      },
      {
       "niveau": 2,
@@ -4518,11 +4541,11 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 150 : 50 dos appuyé, 100 br (idem)"
+      "texte": "3 × 150 : 50 dos appuyé, 100 br (idem), 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 150 : 50 br appuyé, 100 nl (idem)"
+      "texte": "3 × 150 : 50 br appuyé, 100 nl (idem), 30 s de repos"
      }
     ]
    },
@@ -4532,7 +4555,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 100 jb, à chaque 50 : 15 m jb pap sprint, 35 m jb cr endurance active"
+      "texte": "5 × 100 jb, à chaque 50 : 15 m jb pap sprint, 35 m jb cr endurance active, 45 s de repos"
      }
     ]
    },
@@ -4684,7 +4707,9 @@
   "niveauIndex": 0,
   "tranche": "4000 à 4500 m",
   "distance": 4400,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -4692,7 +4717,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 150 : 100 nl, 50 autre nage que nl"
+      "texte": "2 × 150 : 100 nl, 50 autre nage que nl, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -4700,7 +4725,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 4n dans l'ordre"
+      "texte": "4 × 50 4n dans l'ordre, 15 s de repos"
      }
     ]
    },
@@ -4710,15 +4735,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 25 cr en travaillant le nombre de coups de bras"
+      "texte": "10 × 25 cr en travaillant le nombre de coups de bras, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "10 × 25 nage puissante : impairs dos, pairs br"
+      "texte": "10 × 25 nage puissante : impairs dos, pairs br, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "10 × 25 cr, nombre de coups de bras et puissance"
+      "texte": "10 × 25 cr, nombre de coups de bras et puissance, 10 s de repos"
      }
     ]
    },
@@ -4732,15 +4757,15 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 jb br / cr"
+      "texte": "4 × 50 jb br / cr, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 jb au choix avec palmes"
+      "texte": "6 × 50 jb au choix avec palmes, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 jb avec palmes : impairs coulée ondulée, pairs nage rapide"
+      "texte": "8 × 25 jb avec palmes : impairs coulée ondulée, pairs nage rapide, 15 s de repos"
      }
     ]
    },
@@ -4750,23 +4775,23 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 150 nl"
+      "texte": "4 × 150 nl, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 125 : 100 nl, 25 dos"
+      "texte": "4 × 125 : 100 nl, 25 dos, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 : 50 cr, 25 br"
+      "texte": "6 × 75 : 50 cr, 25 br, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 50 : 2 tours de pap / dos / br / nl, une nage par 50"
+      "texte": "8 × 50 : 2 tours de pap / dos / br / nl, une nage par 50, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 dans l'ordre du 4n (3e et 7e départ plongé)"
+      "texte": "8 × 25 dans l'ordre du 4n (3e et 7e départ plongé), 15 s de repos"
      }
     ]
    },
@@ -4808,7 +4833,8 @@
   "tranche": "4000 à 4500 m",
   "distance": 4400,
   "notes": [
-   "Départs de base à adapter au groupe (par exemple 1'00 au 50), puis 5 s de moins à chaque resserrement."
+   "Départs de base à adapter au groupe (par exemple 1'00 au 50), puis 5 s de moins à chaque resserrement.",
+   "Repos dans les séries conseillés par ESWIM, à adapter à ton niveau."
   ],
   "blocs": [
    {
@@ -4821,7 +4847,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 50 nl avec plaquettes"
+      "texte": "8 × 50 nl avec plaquettes, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -4829,7 +4855,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 pap avec palmes"
+      "texte": "8 × 25 pap avec palmes, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -4843,11 +4869,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 50 cr en accélérant du 1 au 3"
+      "texte": "3 × 50 cr en accélérant du 1 au 3, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 cr en accélérant, départs plus serrés"
+      "texte": "2 × 50 cr en accélérant, départs plus serrés, 10 à 30 s de repos"
      },
      {
       "niveau": 1,
@@ -4855,15 +4881,15 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 cr en accélérant"
+      "texte": "2 × 50 cr en accélérant, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 cr en accélérant, départs plus serrés"
+      "texte": "2 × 50 cr en accélérant, départs plus serrés, 10 à 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 cr en accélérant, départs encore plus serrés"
+      "texte": "3 × 50 cr en accélérant, départs encore plus serrés, 10 à 30 s de repos"
      },
      {
       "niveau": 1,
@@ -4871,11 +4897,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 4n en accélérant : pap-dos, br-cr"
+      "texte": "2 × 50 4n en accélérant : pap-dos, br-cr, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 cr en accélérant, départs plus serrés"
+      "texte": "3 × 50 cr en accélérant, départs plus serrés, 10 à 30 s de repos"
      },
      {
       "niveau": 1,
@@ -4883,7 +4909,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 cr meilleure moyenne rapide"
+      "texte": "3 × 100 cr meilleure moyenne rapide, 45 s de repos"
      },
      {
       "niveau": 1,
@@ -4927,7 +4953,9 @@
   "niveauIndex": 0,
   "tranche": "4000 à 4500 m",
   "distance": 4450,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -4935,11 +4963,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 200 : cr, jb dos / br par 50, 4n educ, pull cr"
+      "texte": "4 × 200 : cr, jb dos / br par 50, 4n educ, pull cr, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "10 × 50 en accélérant : impairs cr, pairs dos"
+      "texte": "10 × 50 en accélérant : impairs cr, pairs dos, 15 s de repos"
      }
     ]
    },
@@ -4949,7 +4977,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 sprint de la nage du tour (tours : pap, dos, br, cr)"
+      "texte": "4 × 50 sprint de la nage du tour (tours : pap, dos, br, cr), 1'00 de repos"
      },
      {
       "niveau": 2,
@@ -4961,11 +4989,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 cr sprint"
+      "texte": "2 × 100 cr sprint, 2'00 de repos"
      },
      {
       "niveau": 1,
-      "texte": "10 × 25 jb rapide avec palmes : impairs ondulations pap, pairs cr"
+      "texte": "10 × 25 jb rapide avec palmes : impairs ondulations pap, pairs cr, 20 s de repos"
      }
     ]
    },
@@ -4975,7 +5003,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 25 cr sprint"
+      "texte": "6 × 25 cr sprint, 30 s de repos"
      },
      {
       "niveau": 1,
@@ -5340,7 +5368,9 @@
   "niveauIndex": 1,
   "tranche": "1500 à 2000 m",
   "distance": 1900,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Avant",
@@ -5366,7 +5396,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 dans l'ordre du 4n : impairs jb / educ par 25, pairs educ / nage par 25"
+      "texte": "6 × 50 dans l'ordre du 4n : impairs jb / educ par 25, pairs educ / nage par 25, 15 s de repos"
      }
     ]
    },
@@ -5376,7 +5406,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 75 : 1er pap, 2e dos, 3e br"
+      "texte": "3 × 75 : 1er pap, 2e dos, 3e br, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -5388,7 +5418,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 75 : 1er pap, 2e dos, 3e br"
+      "texte": "3 × 75 : 1er pap, 2e dos, 3e br, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -5400,7 +5430,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 75 : 1er pap, 2e dos, 3e br"
+      "texte": "3 × 75 : 1er pap, 2e dos, 3e br, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -5412,7 +5442,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 75 : 1er pap, 2e dos, 3e br"
+      "texte": "3 × 75 : 1er pap, 2e dos, 3e br, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -5457,7 +5487,9 @@
   "niveauIndex": 1,
   "tranche": "2500 à 3000 m",
   "distance": 2500,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -5465,15 +5497,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 75 cr"
+      "texte": "4 × 75 cr, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 dos / nl / dos"
+      "texte": "4 × 75 dos / nl / dos, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 jb br / dos / cr par 25"
+      "texte": "4 × 75 jb br / dos / cr par 25, 15 s de repos"
      }
     ]
    },
@@ -5483,7 +5515,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 educ souple (impairs cr, pairs dos), nombre de coups de bras constant"
+      "texte": "6 × 50 educ souple (impairs cr, pairs dos), nombre de coups de bras constant, 15 s de repos"
      }
     ]
    },
@@ -5493,7 +5525,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 jb en accélérant : impairs ondulations pap, pairs cr"
+      "texte": "4 × 50 jb en accélérant : impairs ondulations pap, pairs cr, 20 s de repos"
      }
     ]
    },
@@ -5521,7 +5553,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 souple"
+      "texte": "4 × 50 souple, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -5649,7 +5681,9 @@
   "niveauIndex": 1,
   "tranche": "3000 à 3500 m",
   "distance": 3050,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -5661,7 +5695,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 75 : impairs cr, pairs dos / br / pap à tour de rôle"
+      "texte": "8 × 75 : impairs cr, pairs dos / br / pap à tour de rôle, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -5679,7 +5713,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 :"
+      "texte": "4 × 50 (15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -5691,7 +5725,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 :"
+      "texte": "4 × 50 (15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -5703,7 +5737,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 :"
+      "texte": "2 × 50 (15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -5721,7 +5755,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 75 départ du milieu du bassin (impairs cr, pairs dos)"
+      "texte": "12 × 75 départ du milieu du bassin (impairs cr, pairs dos), 20 s de repos"
      }
     ]
    },
@@ -5881,7 +5915,8 @@
   "tranche": "3000 à 3500 m",
   "distance": 3200,
   "notes": [
-   "3 min de récup entre chaque partie"
+   "3 min de récup entre chaque partie",
+   "Repos dans les séries conseillés par ESWIM, à adapter à ton niveau."
   ],
   "blocs": [
    {
@@ -5900,7 +5935,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 25 jb d'équilibre cr / dos"
+      "texte": "2 × 25 jb d'équilibre cr / dos, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -5944,11 +5979,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 25 souple, crawl et dos alternés"
+      "texte": "2 × 25 souple, crawl et dos alternés, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 nage du 4n selon le tour (tours 1-2 pap, 3-4 dos, 5-6 br, 7-8 cr), soutenu / rapide"
+      "texte": "2 × 25 nage du 4n selon le tour (tours 1-2 pap, 3-4 dos, 5-6 br, 7-8 cr), soutenu / rapide, 15 s de repos"
      }
     ]
    },
@@ -6087,7 +6122,8 @@
   "tranche": "3000 à 3500 m",
   "distance": 3400,
   "notes": [
-   "Pour finir : virages à blanc (sans départ), pour préparer la compétition."
+   "Pour finir : virages à blanc (sans départ), pour préparer la compétition.",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -6104,7 +6140,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 pap / dos / cr : 25 jb, 25 nage"
+      "texte": "6 × 50 pap / dos / cr : 25 jb, 25 nage, 15 s de repos"
      }
     ]
    },
@@ -6126,7 +6162,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 50 jb avec planche, même nage que le 175 (cr, dos, br, 4n selon le tour), en accélérant du 1 au 5"
+      "texte": "5 × 50 jb avec planche, même nage que le 175 (cr, dos, br, 4n selon le tour), en accélérant du 1 au 5, 15 s de repos"
      }
     ]
    },
@@ -6136,11 +6172,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 50 avec palmes, coulées ondulées longues puis nage : impairs pap, pairs dos"
+      "texte": "10 × 50 avec palmes, coulées ondulées longues puis nage : impairs pap, pairs dos, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "12 × 25 avec palmes : moitié ondulations sous l'eau, moitié nage (4 pap, 4 dos, 4 cr)"
+      "texte": "12 × 25 avec palmes : moitié ondulations sous l'eau, moitié nage (4 pap, 4 dos, 4 cr), 10 s de repos"
      }
     ]
    },
@@ -6668,7 +6704,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3500,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -6676,11 +6714,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 100 : impairs cr, pairs dos (50 jb, 50 nage)"
+      "texte": "6 × 100 : impairs cr, pairs dos (50 jb, 50 nage), 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 : 50 dos, 50 cr, en accélérant du 1 au 4"
+      "texte": "4 × 100 : 50 dos, 50 cr, en accélérant du 1 au 4, 15 s de repos"
      }
     ]
    },
@@ -6690,7 +6728,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 50 pap / br / nl, départ du milieu du bassin"
+      "texte": "12 × 50 pap / br / nl, départ du milieu du bassin, 20 s de repos"
      }
     ]
    },
@@ -6736,7 +6774,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 50 jb dos / cr par 25, en accélérant"
+      "texte": "5 × 50 jb dos / cr par 25, en accélérant, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -6781,7 +6819,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3575,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -6789,7 +6829,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 100 : impairs nl, pairs dos"
+      "texte": "8 × 100 : impairs nl, pairs dos, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -6811,7 +6851,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 125 : impairs nl, pairs au choix"
+      "texte": "8 × 125 : impairs nl, pairs au choix, 1'00 de repos"
      },
      {
       "niveau": 2,
@@ -6823,7 +6863,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 150 : 100 4n nage, 50 4n jb"
+      "texte": "3 × 150 : 100 4n nage, 50 4n jb, 20 s de repos"
      }
     ]
    },
@@ -6890,7 +6930,9 @@
   "niveauIndex": 1,
   "tranche": "3000 à 3500 m",
   "distance": 3400,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -6922,11 +6964,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 200 jb : 1er crawl, 2e 4n (palmes possibles)"
+      "texte": "2 × 200 jb : 1er crawl, 2e 4n (palmes possibles), 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 : coulée de 4 à 6 ondulations, puis nl jusqu'au mur"
+      "texte": "8 × 25 : coulée de 4 à 6 ondulations, puis nl jusqu'au mur, 10 s de repos"
      }
     ]
    },
@@ -6949,7 +6991,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 spé rapide"
+      "texte": "2 × 50 spé rapide, 30 s de repos"
      }
     ]
    },
@@ -6968,7 +7010,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 nl à fond"
+      "texte": "2 × 50 nl à fond, 1'00 de repos"
      }
     ]
    },
@@ -6982,15 +7024,15 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 pull crawl en amplitude, efficace, pas rapide"
+      "texte": "2 × 50 pull crawl en amplitude, efficace, pas rapide, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 br, coulée longue jusqu'au repère"
+      "texte": "50 br, coulée longue jusqu'au repère, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 br, coulée de 6 ondulations à chaque mur"
+      "texte": "50 br, coulée de 6 ondulations à chaque mur, 15 s de repos"
      }
     ]
    },
@@ -7316,7 +7358,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3600,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -7328,7 +7372,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 50 pap / dos / br / cr : 25 jb, 25 nage"
+      "texte": "8 × 50 pap / dos / br / cr : 25 jb, 25 nage, 15 s de repos"
      }
     ]
    },
@@ -7342,11 +7386,11 @@
      },
      {
       "niveau": 2,
-      "texte": "3 × 150 jb, en accélérant par 50 (1er cr, 2e dos, 3e br)"
+      "texte": "3 × 150 jb, en accélérant par 50 (1er cr, 2e dos, 3e br), 30 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "200 cr nage complète, plus vite à chaque tour"
+      "texte": "200 cr nage complète, plus vite à chaque tour, 1'00 de repos"
      }
     ]
    },
@@ -7583,7 +7627,9 @@
   "niveauIndex": 1,
   "tranche": "3000 à 3500 m",
   "distance": 3450,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -7599,15 +7645,15 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 4n en accélérant chaque 25"
+      "texte": "2 × 100 4n en accélérant chaque 25, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 : impairs godille, pairs jb cr"
+      "texte": "4 × 25 : impairs godille, pairs jb cr, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 dans l'ordre du 4n : 25 educ, 25 nage"
+      "texte": "4 × 50 dans l'ordre du 4n : 25 educ, 25 nage, 15 s de repos"
      }
     ]
    },
@@ -7617,7 +7663,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 250"
+      "texte": "2 × 250, 45 s de repos"
      },
      {
       "niveau": 2,
@@ -7633,7 +7679,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 (1er pap, 2e dos, 3e br)"
+      "texte": "3 × 100 (1er pap, 2e dos, 3e br), 20 s de repos"
      },
      {
       "niveau": 2,
@@ -7649,7 +7695,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 150 (1er pap, 2e dos, 3e br)"
+      "texte": "3 × 150 (1er pap, 2e dos, 3e br), 20 s de repos"
      },
      {
       "niveau": 2,
@@ -7665,11 +7711,11 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 4n dans l'ordre : 25 educ, 50 jb rapide"
+      "texte": "4 × 75 4n dans l'ordre : 25 educ, 50 jb rapide, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 4n dans l'ordre : impairs educ, pairs sprint"
+      "texte": "8 × 25 4n dans l'ordre : impairs educ, pairs sprint, 20 s de repos"
      }
     ]
    },
@@ -7679,7 +7725,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "16 × 25 jb cr rapide"
+      "texte": "16 × 25 jb cr rapide, 20 s de repos"
      }
     ]
    },
@@ -7689,11 +7735,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 cr, respiration 3, 5, 7, 9 temps"
+      "texte": "4 × 50 cr, respiration 3, 5, 7, 9 temps, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 educ, une nage par 50 (pap, dos, br, cr)"
+      "texte": "4 × 50 educ, une nage par 50 (pap, dos, br, cr), 15 s de repos"
      }
     ]
    }
@@ -7902,7 +7948,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3700,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -7930,7 +7978,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 pap / dos / br : 25 jb, 25 nage"
+      "texte": "6 × 50 pap / dos / br : 25 jb, 25 nage, 15 s de repos"
      }
     ]
    },
@@ -7940,7 +7988,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 25 : impairs cr, pairs pap, travail des ondulations de sortie de coulée"
+      "texte": "12 × 25 : impairs cr, pairs pap, travail des ondulations de sortie de coulée, 10 s de repos"
      }
     ]
    },
@@ -7950,7 +7998,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 50 cr / dos / br, travail des virages"
+      "texte": "12 × 50 cr / dos / br, travail des virages, 20 s de repos"
      }
     ]
    },
@@ -8034,7 +8082,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3700,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -8046,7 +8096,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 50 avec palmes : impairs jb dos, pairs nl"
+      "texte": "8 × 50 avec palmes : impairs jb dos, pairs nl, 15 s de repos"
      }
     ]
    },
@@ -8056,7 +8106,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 75 avec palmes (impairs pap, pairs dos)"
+      "texte": "8 × 75 avec palmes (impairs pap, pairs dos), 15 s de repos"
      },
      {
       "niveau": 2,
@@ -8068,7 +8118,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 (impairs br, pairs nl)"
+      "texte": "4 × 75 (impairs br, pairs nl), 15 s de repos"
      },
      {
       "niveau": 2,
@@ -8140,7 +8190,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 allure course : impairs dans l'ordre du 4n, pairs nl"
+      "texte": "8 × 25 allure course : impairs dans l'ordre du 4n, pairs nl, 20 s de repos"
      }
     ]
    },
@@ -8281,7 +8331,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3700,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -8293,7 +8345,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 : impairs dos, pairs br"
+      "texte": "6 × 50 : impairs dos, pairs br, 15 s de repos"
      }
     ]
    },
@@ -8303,7 +8355,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 125 (impairs cr, pairs dos)"
+      "texte": "6 × 125 (impairs cr, pairs dos), 1'00 de repos"
      },
      {
       "niveau": 2,
@@ -8355,7 +8407,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 25 cr avec palmes : impairs contrôle respiratoire, pairs allure course"
+      "texte": "10 × 25 cr avec palmes : impairs contrôle respiratoire, pairs allure course, 15 s de repos"
      }
     ]
    },
@@ -8898,7 +8950,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3700,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -8914,7 +8968,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 4n dans l'ordre"
+      "texte": "4 × 75 4n dans l'ordre, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -8936,15 +8990,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 coulée ondulée en flèche, sortie dans la nage du tour (tour 1 pap, tour 2 dos, tour 3 br)"
+      "texte": "8 × 25 coulée ondulée en flèche, sortie dans la nage du tour (tour 1 pap, tour 2 dos, tour 3 br), 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 educ de la nage du tour (pap, dos, br)"
+      "texte": "4 × 50 educ de la nage du tour (pap, dos, br), 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 nage du tour (pap, dos, br ; en pap : 25 pap / 25 crawl)"
+      "texte": "2 × 100 nage du tour (pap, dos, br ; en pap : 25 pap / 25 crawl), 15 s de repos"
      }
     ]
    },
@@ -9017,7 +9071,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3700,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -9029,7 +9085,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 dos / br / cr : 25 jb, 25 nage complète"
+      "texte": "6 × 50 dos / br / cr : 25 jb, 25 nage complète, 15 s de repos"
      }
     ]
    },
@@ -9039,7 +9095,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 350 :"
+      "texte": "4 × 350 (30 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -9061,7 +9117,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 200"
+      "texte": "3 × 200, 1'00 de repos"
      },
      {
       "niveau": 2,
@@ -9081,7 +9137,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100"
+      "texte": "4 × 100, 45 s de repos"
      },
      {
       "niveau": 2,
@@ -9093,7 +9149,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 50 allure course : pap, dos, br, cr, puis ta meilleure nage"
+      "texte": "5 × 50 allure course : pap, dos, br, cr, puis ta meilleure nage, 30 s de repos"
      }
     ]
    },
@@ -9151,7 +9207,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3700,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -9163,7 +9221,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 : impairs cr, pairs dos"
+      "texte": "4 × 75 : impairs cr, pairs dos, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -9243,7 +9301,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 200 :"
+      "texte": "5 × 200 (30 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -9798,7 +9856,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3800,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -9810,7 +9870,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 : impairs dos, pairs br"
+      "texte": "6 × 50 : impairs dos, pairs br, 15 s de repos"
      }
     ]
    },
@@ -9820,7 +9880,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "9 × 75 avec palmes, en changeant de nage à chaque fois (pap, dos, cr)"
+      "texte": "9 × 75 avec palmes, en changeant de nage à chaque fois (pap, dos, cr), 15 s de repos"
      },
      {
       "niveau": 2,
@@ -9836,7 +9896,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 75 br, sans palmes"
+      "texte": "3 × 75 br, sans palmes, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -9858,23 +9918,23 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 200 (1er 4n, 2e cr), en accélérant"
+      "texte": "2 × 200 (1er 4n, 2e cr), en accélérant, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 200 (1er 4n, 2e cr) : 150 en accélérant, 50 allure course"
+      "texte": "2 × 200 (1er 4n, 2e cr) : 150 en accélérant, 50 allure course, 1'00 de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 200 (1er 4n, 2e cr) : 100 en accélérant, 100 allure course"
+      "texte": "2 × 200 (1er 4n, 2e cr) : 100 en accélérant, 100 allure course, 1'00 de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 200 (1er 4n, 2e cr) : 50 en accélérant, 150 allure course"
+      "texte": "2 × 200 (1er 4n, 2e cr) : 50 en accélérant, 150 allure course, 1'00 de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 200 (1er 4n, 2e cr), allure course"
+      "texte": "2 × 200 (1er 4n, 2e cr), allure course, 1'00 de repos"
      }
     ]
    },
@@ -9921,7 +9981,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3600,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -9937,7 +9999,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 4n : 25 jb, 25 nage"
+      "texte": "4 × 50 4n : 25 jb, 25 nage, 15 s de repos"
      }
     ]
    },
@@ -9947,7 +10009,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 100 br"
+      "texte": "4 × 100 br, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -9963,7 +10025,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 cr en accélérant"
+      "texte": "4 × 50 cr en accélérant, 20 s de repos"
      }
     ]
    },
@@ -9999,7 +10061,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 sprint départ plongé : impairs br, pairs cr"
+      "texte": "8 × 25 sprint départ plongé : impairs br, pairs cr, 30 s de repos"
      },
      {
       "niveau": 1,
@@ -10043,7 +10105,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3750,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Avant",
@@ -10061,7 +10125,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 100 progressif : cr, dos, br, cr, 4n"
+      "texte": "5 × 100 progressif : cr, dos, br, cr, 4n, 15 s de repos"
      }
     ]
    },
@@ -10071,15 +10135,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 coulée ondulée avec palmes (4 sur le côté, 2 de chaque ; 2 sur le dos ; 2 sur le ventre)"
+      "texte": "8 × 25 coulée ondulée avec palmes (4 sur le côté, 2 de chaque ; 2 sur le dos ; 2 sur le ventre), 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 cr amplitude, respiration tous les 5 temps"
+      "texte": "4 × 50 cr amplitude, respiration tous les 5 temps, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 75"
+      "texte": "2 × 75, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -10109,7 +10173,7 @@
      },
      {
       "niveau": 2,
-      "texte": "4 × 100, en accélérant à chaque fois :"
+      "texte": "4 × 100, en accélérant à chaque fois, 20 s de repos :"
      },
      {
       "niveau": 3,
@@ -10121,11 +10185,11 @@
      },
      {
       "niveau": 2,
-      "texte": "50 dos souple, nage complète"
+      "texte": "50 dos souple, nage complète, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 coulée ondulée sprint max"
+      "texte": "2 × 25 coulée ondulée sprint max, 30 s de repos"
      }
     ]
    },
@@ -10143,11 +10207,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 ondulations bras le long du corps, modéré, amplitude"
+      "texte": "2 × 50 ondulations bras le long du corps, modéré, amplitude, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 100, en accélérant à chaque fois :"
+      "texte": "4 × 100, en accélérant à chaque fois, 20 s de repos :"
      },
      {
       "niveau": 2,
@@ -10159,7 +10223,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 jb cr avec planche"
+      "texte": "4 × 25 jb cr avec planche, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -10216,7 +10280,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3850,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -10236,7 +10302,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 4n en accélérant"
+      "texte": "4 × 50 4n en accélérant, 15 s de repos"
      }
     ]
    },
@@ -10250,7 +10316,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 4n endurance active"
+      "texte": "4 × 100 4n endurance active, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -10262,7 +10328,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 4n endurance active"
+      "texte": "4 × 100 4n endurance active, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -10274,7 +10340,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 4n endurance active"
+      "texte": "4 × 100 4n endurance active, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -10292,7 +10358,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 400 :"
+      "texte": "2 × 400 (30 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -10338,7 +10404,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3650,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -10350,7 +10418,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 (dos, br, cr à tour de rôle)"
+      "texte": "6 × 50 (dos, br, cr à tour de rôle), 15 s de repos"
      },
      {
       "niveau": 2,
@@ -10368,7 +10436,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 200 :"
+      "texte": "4 × 200 (20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -10446,7 +10514,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3900,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -10458,7 +10528,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 4n dans l'ordre : 25 educ, 25 nage complète"
+      "texte": "4 × 50 4n dans l'ordre : 25 educ, 25 nage complète, 15 s de repos"
      }
     ]
    },
@@ -10517,7 +10587,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 100 nage au choix, en accélérant du 1 au 6"
+      "texte": "6 × 100 nage au choix, en accélérant du 1 au 6, 20 s de repos"
      }
     ]
    },
@@ -10699,7 +10769,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3900,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -10711,7 +10783,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 pap / dos / br / cr / 4n / au choix : 25 jb, 25 nage"
+      "texte": "6 × 50 pap / dos / br / cr / 4n / au choix : 25 jb, 25 nage, 15 s de repos"
      }
     ]
    },
@@ -10721,11 +10793,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 25 4n pull avec pull-buoy, nage longue"
+      "texte": "12 × 25 4n pull avec pull-buoy, nage longue, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "12 × 25 4n nage, nage longue"
+      "texte": "12 × 25 4n nage, nage longue, 10 s de repos"
      }
     ]
    },
@@ -10739,7 +10811,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 4n dans l'ordre"
+      "texte": "4 × 50 4n dans l'ordre, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -10747,7 +10819,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 4n dans l'ordre inverse"
+      "texte": "4 × 50 4n dans l'ordre inverse, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -10755,7 +10827,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 au choix rapide"
+      "texte": "8 × 25 au choix rapide, 20 s de repos"
      }
     ],
     "repetitions": 2
@@ -10808,7 +10880,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3900,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -10820,7 +10894,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 : impairs pap / dos / br, pairs nage au choix"
+      "texte": "6 × 50 : impairs pap / dos / br, pairs nage au choix, 15 s de repos"
      }
     ]
    },
@@ -10834,23 +10908,23 @@
      },
      {
       "niveau": 2,
-      "texte": "300 jb avec planche"
+      "texte": "300 jb avec planche, 45 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 75 nage complète : 1er dos, 2e br"
+      "texte": "2 × 75 nage complète : 1er dos, 2e br, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "200 jb avec planche"
+      "texte": "200 jb avec planche, 30 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 75 nage complète : 1er dos, 2e br"
+      "texte": "2 × 75 nage complète : 1er dos, 2e br, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "100 jb avec planche"
+      "texte": "100 jb avec planche, 20 s de repos"
      }
     ]
    },
@@ -10860,7 +10934,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 75 : 1er cr, 2e spé"
+      "texte": "2 × 75 : 1er cr, 2e spé, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -11041,7 +11115,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3900,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -11053,7 +11129,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 dans l'ordre du 4n (une nage par 75)"
+      "texte": "4 × 75 dans l'ordre du 4n (une nage par 75), 15 s de repos"
      },
      {
       "niveau": 2,
@@ -11075,7 +11151,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 350 :"
+      "texte": "4 × 350 (30 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -11113,11 +11189,11 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 nl, travail des virages"
+      "texte": "2 × 50 nl, travail des virages, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 100 4n"
+      "texte": "2 × 100 4n, 20 s de repos"
      }
     ]
    },
@@ -11127,7 +11203,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "20 × 25 nl allure course"
+      "texte": "20 × 25 nl allure course, 20 s de repos"
      }
     ]
    },
@@ -11315,7 +11391,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3800,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -11323,11 +11401,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 200 : cr, jb dos / br par 50, 4n educ"
+      "texte": "3 × 200 : cr, jb dos / br par 50, 4n educ, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 spé / cr"
+      "texte": "6 × 50 spé / cr, 15 s de repos"
      }
     ]
    },
@@ -11337,11 +11415,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 100 endurance active : impairs cr, pairs dos"
+      "texte": "6 × 100 endurance active : impairs cr, pairs dos, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 200 cr, en accélérant du 1 au 3"
+      "texte": "6 × 200 cr, en accélérant du 1 au 3, 30 s de repos"
      }
     ]
    },
@@ -11351,23 +11429,23 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 25 coulée ondulée rapide"
+      "texte": "6 × 25 coulée ondulée rapide, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 sprint cr ou pap"
+      "texte": "3 × 50 sprint cr ou pap, 1'00 de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 coulée ondulée rapide"
+      "texte": "4 × 25 coulée ondulée rapide, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 sprint cr ou pap"
+      "texte": "2 × 50 sprint cr ou pap, 1'00 de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 coulée ondulée rapide"
+      "texte": "2 × 25 coulée ondulée rapide, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -11381,7 +11459,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 jb (2 dos, 2 br, 2 cr)"
+      "texte": "6 × 50 jb (2 dos, 2 br, 2 cr), 20 s de repos"
      }
     ]
    },
@@ -11391,7 +11469,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 souple, dos / br par 25"
+      "texte": "4 × 50 souple, dos / br par 25, 15 s de repos"
      }
     ]
    }
@@ -11574,7 +11652,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3800,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -11582,11 +11662,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 200 nl ou spé, nage / pull par 100"
+      "texte": "2 × 200 nl ou spé, nage / pull par 100, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 150"
+      "texte": "4 × 150, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -11608,15 +11688,15 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 pap avec palmes : 25 explosif, 25 educ"
+      "texte": "2 × 50 pap avec palmes : 25 explosif, 25 educ, 30 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "100 nl ou spé, respi 3 temps au tour 1, puis un temps de plus à chaque tour"
+      "texte": "100 nl ou spé, respi 3 temps au tour 1, puis un temps de plus à chaque tour, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 nl ou spé : 1er respi 7 temps, 2e respi au choix"
+      "texte": "2 × 100 nl ou spé : 1er respi 7 temps, 2e respi au choix, 15 s de repos"
      }
     ]
    },
@@ -11626,7 +11706,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 100 nl ou spé : 2 soutenus, 1 à fond"
+      "texte": "3 × 100 nl ou spé : 2 soutenus, 1 à fond, 45 s de repos"
      },
      {
       "niveau": 1,
@@ -11634,7 +11714,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 nl ou spé : 1 soutenu, 2 à fond"
+      "texte": "3 × 100 nl ou spé : 1 soutenu, 2 à fond, 45 s de repos"
      },
      {
       "niveau": 1,
@@ -11642,7 +11722,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 nl ou spé, tous à fond"
+      "texte": "3 × 100 nl ou spé, tous à fond, 2'00 de repos"
      },
      {
       "niveau": 1,
@@ -11700,7 +11780,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4000,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -11724,7 +11806,7 @@
      },
      {
       "niveau": 1,
-      "texte": "10 × 50 pap / dos / br / cr / 4n, jb / nage"
+      "texte": "10 × 50 pap / dos / br / cr / 4n, jb / nage, 15 s de repos"
      }
     ]
    },
@@ -11738,7 +11820,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 même nage (pap, dos, br) : nage / jb par 25"
+      "texte": "3 × 50 même nage (pap, dos, br) : nage / jb par 25, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -11774,7 +11856,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "7 × 50 sprint : 2 pap, 2 dos, 2 br, 1 cr"
+      "texte": "7 × 50 sprint : 2 pap, 2 dos, 2 br, 1 cr, 1'00 de repos"
      }
     ]
    },
@@ -11814,7 +11896,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3600,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -11822,7 +11906,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 300 (1er nl, 2e nage au choix, 3e 4n)"
+      "texte": "3 × 300 (1er nl, 2e nage au choix, 3e 4n), 30 s de repos"
      },
      {
       "niveau": 2,
@@ -11848,7 +11932,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "16 × 25 ordre du 4n, en accélérant par 4"
+      "texte": "16 × 25 ordre du 4n, en accélérant par 4, 15 s de repos"
      }
     ]
    },
@@ -11941,7 +12025,8 @@
   "tranche": "3500 à 4000 m",
   "distance": 3800,
   "notes": [
-   "Entre le corps et le progressif, en fosse à plongeon : 16 virages, impairs avec coulée en réduisant la traînée, pairs virages normaux rapides."
+   "Entre le corps et le progressif, en fosse à plongeon : 16 virages, impairs avec coulée en réduisant la traînée, pairs virages normaux rapides.",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -11968,7 +12053,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 200 endurance légère, nage la plus efficace possible (placement de la respiration, alignement, prise d'appui…) : impairs cr, pairs dos / br par 50"
+      "texte": "8 × 200 endurance légère, nage la plus efficace possible (placement de la respiration, alignement, prise d'appui…) : impairs cr, pairs dos / br par 50, 20 s de repos"
      }
     ]
    },
@@ -11978,7 +12063,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "20 × 50 en tournant dos / br / cr / 4n, de l'endurance légère à l'endurance active (pas au-delà)"
+      "texte": "20 × 50 en tournant dos / br / cr / 4n, de l'endurance légère à l'endurance active (pas au-delà), 15 s de repos"
      }
     ]
    },
@@ -12157,7 +12242,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4000,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -12169,7 +12256,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 725 :"
+      "texte": "2 × 725 (30 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -12181,15 +12268,15 @@
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 pap un bras, l'autre bras le long du corps, respiration devant"
+      "texte": "2 × 25 pap un bras, l'autre bras le long du corps, respiration devant, 10 s de repos"
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 pap, 4 mouvements rapides après une bonne coulée"
+      "texte": "2 × 25 pap, 4 mouvements rapides après une bonne coulée, 20 s de repos"
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 jb pap rapide avec planche"
+      "texte": "2 × 25 jb pap rapide avec planche, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -12201,15 +12288,15 @@
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 dos educ"
+      "texte": "2 × 25 dos educ, 10 s de repos"
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 dos rapide"
+      "texte": "2 × 25 dos rapide, 20 s de repos"
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 jb dos en flèche, à fond"
+      "texte": "2 × 25 jb dos en flèche, à fond, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -12221,19 +12308,19 @@
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 br educ"
+      "texte": "2 × 25 br educ, 10 s de repos"
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 br avec double coulée"
+      "texte": "2 × 25 br avec double coulée, 10 s de repos"
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 jb br avec planche"
+      "texte": "2 × 25 jb br avec planche, 10 s de repos"
      },
      {
       "niveau": 3,
-      "texte": "2 × 25 jb cr à fond"
+      "texte": "2 × 25 jb cr à fond, 20 s de repos"
      }
     ]
    },
@@ -12247,11 +12334,11 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 sortie de coulée à fond"
+      "texte": "2 × 25 sortie de coulée à fond, 30 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 arrivée à fond"
+      "texte": "2 × 25 arrivée à fond, 20 s de repos"
      }
     ]
    },
@@ -12262,19 +12349,19 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 200 cr soutenu"
+      "texte": "2 × 200 cr soutenu, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 cr rapide"
+      "texte": "2 × 50 cr rapide, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 par 50 : 1er pap / dos, 2e dos / br, 3e br / cr"
+      "texte": "3 × 100 par 50 : 1er pap / dos, 2e dos / br, 3e br / cr, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 rapide, nage au choix"
+      "texte": "2 × 50 rapide, nage au choix, 30 s de repos"
      }
     ]
    },
@@ -12451,7 +12538,9 @@
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
   "distance": 3850,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -12475,7 +12564,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 25 : impairs cr, pairs dans l'ordre du 4n"
+      "texte": "6 × 25 : impairs cr, pairs dans l'ordre du 4n, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -12483,15 +12572,15 @@
      },
      {
       "niveau": 2,
-      "texte": "3 × 50 cr en accélérant jusqu'à l'allure 200"
+      "texte": "3 × 50 cr en accélérant jusqu'à l'allure 200, 30 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "4 × 25 : impairs sortie de coulée, pairs souples (tour 1 : pap, tour 2 : dos, tour 3 : br)"
+      "texte": "4 × 25 : impairs sortie de coulée, pairs souples (tour 1 : pap, tour 2 : dos, tour 3 : br), 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 50 jb avec planche (tour 1 : cr, tour 2 : dos, tour 3 : br)"
+      "texte": "3 × 50 jb avec planche (tour 1 : cr, tour 2 : dos, tour 3 : br), 15 s de repos"
      }
     ]
    },
@@ -12501,7 +12590,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 75"
+      "texte": "2 × 75, 45 s de repos"
      },
      {
       "niveau": 2,
@@ -12517,11 +12606,11 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 cr en ajoutant les plaquettes, amplitude max"
+      "texte": "3 × 50 cr en ajoutant les plaquettes, amplitude max, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 : 15 m à fond puis souple (tour 1 : pap, tour 2 : dos ; palmes seules, sans plaquettes)"
+      "texte": "4 × 25 : 15 m à fond puis souple (tour 1 : pap, tour 2 : dos ; palmes seules, sans plaquettes), 20 s de repos"
      }
     ]
    },
@@ -12531,7 +12620,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 100 spé (ou cr) : 1er 75 rapide + 25 souple, 2e 50 rapide + 50 souple, 3e 25 rapide + 75 souple, 4e 100 rapide"
+      "texte": "4 × 100 spé (ou cr) : 1er 75 rapide + 25 souple, 2e 50 rapide + 50 souple, 3e 25 rapide + 75 souple, 4e 100 rapide, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -12553,7 +12642,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 spé (ou cr) : 1er 15 m allure course + souple, 2e 25 allure course + 25 souple, 3e 35 m allure course + souple, 4e 50 allure course"
+      "texte": "4 × 50 spé (ou cr) : 1er 15 m allure course + souple, 2e 25 allure course + 25 souple, 3e 35 m allure course + souple, 4e 50 allure course, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -13074,7 +13163,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4100,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -13086,7 +13177,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 4n dans l'ordre"
+      "texte": "4 × 75 4n dans l'ordre, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -13123,7 +13214,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 200"
+      "texte": "5 × 200, 30 s de repos"
      },
      {
       "niveau": 2,
@@ -13135,7 +13226,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 100"
+      "texte": "5 × 100, 45 s de repos"
      },
      {
       "niveau": 2,
@@ -13147,7 +13238,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 cr allure course"
+      "texte": "8 × 25 cr allure course, 20 s de repos"
      }
     ]
    },
@@ -13157,7 +13248,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "32 × 25 : impairs pap, pairs cr souple"
+      "texte": "32 × 25 : impairs pap, pairs cr souple, 10 s de repos"
      }
     ]
    },
@@ -13205,7 +13296,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4100,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -13233,7 +13326,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 dos / br / cr : 25 jb, 25 nage complète"
+      "texte": "6 × 50 dos / br / cr : 25 jb, 25 nage complète, 15 s de repos"
      }
     ]
    },
@@ -13243,7 +13336,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 50 jb cr avec planche, en accélérant du 1 au 3"
+      "texte": "3 × 50 jb cr avec planche, en accélérant du 1 au 3, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -13265,7 +13358,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 75 pap / dos / cr : 50 jb, 25 nage complète"
+      "texte": "6 × 75 pap / dos / cr : 50 jb, 25 nage complète, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -13273,7 +13366,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 125 (1er pap, 2e dos, 3e cr) : 100 nage complète, 25 jb"
+      "texte": "3 × 125 (1er pap, 2e dos, 3e cr) : 100 nage complète, 25 jb, 30 s de repos"
      },
      {
       "niveau": 1,
@@ -13281,7 +13374,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 pap / dos / cr : 50 nage complète, 25 jb"
+      "texte": "6 × 75 pap / dos / cr : 50 nage complète, 25 jb, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -13289,7 +13382,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 75 sprint : 1er pap, 2e dos, 3e cr"
+      "texte": "3 × 75 sprint : 1er pap, 2e dos, 3e cr, 1'30 de repos"
      }
     ]
    },
@@ -13299,7 +13392,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 75 br : 50 jb, 25 nage"
+      "texte": "2 × 75 br : 50 jb, 25 nage, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -13311,7 +13404,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 75 br : 50 nage, 25 jb"
+      "texte": "2 × 75 br : 50 nage, 25 jb, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -13478,7 +13571,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4000,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -13494,15 +13589,15 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 4n en accélérant"
+      "texte": "2 × 100 4n en accélérant, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 : impairs godille, pairs jb cr"
+      "texte": "4 × 25 : impairs godille, pairs jb cr, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 dans l'ordre du 4n : 25 educ, 25 nage complète"
+      "texte": "4 × 50 dans l'ordre du 4n : 25 educ, 25 nage complète, 15 s de repos"
      }
     ]
    },
@@ -13517,15 +13612,15 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 (tour 1 : pap, tour 2 : dos, tour 3 : br)"
+      "texte": "2 × 100 (tour 1 : pap, tour 2 : dos, tour 3 : br), 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 jb sprint, 4n dans l'ordre"
+      "texte": "4 × 50 jb sprint, 4n dans l'ordre, 1'00 de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 sprint, 4n dans l'ordre"
+      "texte": "8 × 25 sprint, 4n dans l'ordre, 30 s de repos"
      },
      {
       "niveau": 1,
@@ -13768,7 +13863,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Avant",
@@ -13785,7 +13882,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 100 en changeant de nage : cr, dos, au choix, dos, cr"
+      "texte": "5 × 100 en changeant de nage : cr, dos, au choix, dos, cr, 15 s de repos"
      }
     ]
    },
@@ -13799,27 +13896,27 @@
      },
      {
       "niveau": 2,
-      "texte": "3 × 25 jb pap : sur le dos, puis bras le long du corps, puis bras en Y"
+      "texte": "3 × 25 jb pap : sur le dos, puis bras le long du corps, puis bras en Y, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "25 pap bras droit, jb cr"
+      "texte": "25 pap bras droit, jb cr, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "25 pap bras gauche, jb cr"
+      "texte": "25 pap bras gauche, jb cr, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "25 pap, jb cr"
+      "texte": "25 pap, jb cr, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "25 pap, nage complète"
+      "texte": "25 pap, nage complète, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "25 crawl souple"
+      "texte": "25 crawl souple, 10 s de repos"
      }
     ]
    },
@@ -13829,7 +13926,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 175 :"
+      "texte": "4 × 175 (15 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -13871,23 +13968,23 @@
      },
      {
       "niveau": 2,
-      "texte": "4 × 25 jb dos, bras le long du corps (position du corps)"
+      "texte": "4 × 25 jb dos, bras le long du corps (position du corps), 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 25 jb dos, une épaule sortie, tête fixe"
+      "texte": "3 × 25 jb dos, une épaule sortie, tête fixe, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 25 dos educ : 6 battements, changement de bras"
+      "texte": "3 × 25 dos educ : 6 battements, changement de bras, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 dos, nage complète"
+      "texte": "2 × 25 dos, nage complète, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "25 crawl souple"
+      "texte": "25 crawl souple, 10 s de repos"
      }
     ]
    },
@@ -13897,23 +13994,23 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 jb cr avec planche"
+      "texte": "8 × 25 jb cr avec planche, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 25 cr educ 10-10-10"
+      "texte": "3 × 25 cr educ 10-10-10, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 25 cr educ bout des doigts puis rattrapé"
+      "texte": "3 × 25 cr educ bout des doigts puis rattrapé, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 25 cr educ rattrapé"
+      "texte": "3 × 25 cr educ rattrapé, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 25 cr, nage complète"
+      "texte": "3 × 25 cr, nage complète, 10 s de repos"
      }
     ]
    },
@@ -13923,7 +14020,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "7 × 50 allure course, départ plongé (dans l'eau en dos)"
+      "texte": "7 × 50 allure course, départ plongé (dans l'eau en dos), 30 s de repos"
      },
      {
       "niveau": 2,
@@ -14109,7 +14206,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4050,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -14125,7 +14224,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 4n dans l'ordre, amplitude"
+      "texte": "4 × 50 4n dans l'ordre, amplitude, 15 s de repos"
      }
     ]
    },
@@ -14153,7 +14252,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 25 : impairs nl, pairs pap, amplitude"
+      "texte": "10 × 25 : impairs nl, pairs pap, amplitude, 10 s de repos"
      }
     ]
    },
@@ -14163,7 +14262,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 pull : impairs cr respi 3 / 5 temps, pairs dos souple"
+      "texte": "6 × 50 pull : impairs cr respi 3 / 5 temps, pairs dos souple, 15 s de repos"
      }
     ]
    }
@@ -14309,7 +14408,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4100,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -14363,7 +14464,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 100 en changeant de nage (pap, dos, br, cr, spé)"
+      "texte": "5 × 100 en changeant de nage (pap, dos, br, cr, spé), 20 s de repos"
      },
      {
       "niveau": 2,
@@ -14375,15 +14476,15 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 educ un bras, dos et cr en alternance : bras droit / bras gauche par 25"
+      "texte": "4 × 100 educ un bras, dos et cr en alternance : bras droit / bras gauche par 25, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 spé : educ / nage complète par 25"
+      "texte": "3 × 100 spé : educ / nage complète par 25, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 spé, meilleure moyenne possible"
+      "texte": "2 × 100 spé, meilleure moyenne possible, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -14395,11 +14496,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 br : 50 jb, 50 nage complète"
+      "texte": "2 × 100 br : 50 jb, 50 nage complète, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 spé"
+      "texte": "3 × 100 spé, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -14415,11 +14516,11 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 4n"
+      "texte": "4 × 100 4n, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "5 × 100 cr : impairs en accélérant par 25, pairs jb"
+      "texte": "5 × 100 cr : impairs en accélérant par 25, pairs jb, 20 s de repos"
      }
     ]
    },
@@ -15074,7 +15175,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -15082,15 +15185,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 200 : nl, dos, 4n"
+      "texte": "3 × 200 : nl, dos, 4n, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 jb / nage / educ / nage (par 25), un 100 en cr, un en dos, un en br"
+      "texte": "3 × 100 jb / nage / educ / nage (par 25), un 100 en cr, un en dos, un en br, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 cr : impairs fartlek, pairs en accélérant"
+      "texte": "6 × 50 cr : impairs fartlek, pairs en accélérant, 15 s de repos"
      }
     ]
    },
@@ -15100,7 +15203,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 200 pull cr en accélérant, en comptant les coups de bras"
+      "texte": "3 × 200 pull cr en accélérant, en comptant les coups de bras, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -15108,7 +15211,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 100 jb br : 1-4 souple, 5 modéré"
+      "texte": "5 × 100 jb br : 1-4 souple, 5 modéré, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -15116,7 +15219,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 50 en amplitude : impairs cr, pairs dos"
+      "texte": "8 × 50 en amplitude : impairs cr, pairs dos, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -15124,7 +15227,7 @@
      },
      {
       "niveau": 1,
-      "texte": "12 × 25 cr par 4 : 1-3 souple, 4e de plus en plus vite"
+      "texte": "12 × 25 cr par 4 : 1-3 souple, 4e de plus en plus vite, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -15138,11 +15241,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 25 br technique, educ"
+      "texte": "12 × 25 br technique, educ, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 br en accélérant"
+      "texte": "4 × 50 br en accélérant, 20 s de repos"
      }
     ]
    },
@@ -15160,7 +15263,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 br en ralentissant jusqu'au ralenti"
+      "texte": "4 × 25 br en ralentissant jusqu'au ralenti, 10 s de repos"
      }
     ]
    }
@@ -15989,7 +16092,9 @@
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
   "distance": 4350,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -16019,27 +16124,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 150 cr endurance légère"
+      "texte": "4 × 150 cr endurance légère, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 125 endurance légère : impairs dos, pairs br"
-     },
-     {
-      "niveau": 1,
-      "texte": "300 cr en négatif"
-     },
-     {
-      "niveau": 1,
-      "texte": "2 × 50 rapide : 1 pap, 1 dos"
-     },
-     {
-      "niveau": 1,
-      "texte": "3 × 150 cr endurance légère"
-     },
-     {
-      "niveau": 1,
-      "texte": "3 × 125 endurance légère : dos / br / dos"
+      "texte": "4 × 125 endurance légère : impairs dos, pairs br, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -16047,15 +16136,15 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 rapide : 1 pap, 1 dos"
+      "texte": "2 × 50 rapide : 1 pap, 1 dos, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 150 cr endurance légère"
+      "texte": "3 × 150 cr endurance légère, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 125 endurance légère : 1 dos, 1 br"
+      "texte": "3 × 125 endurance légère : dos / br / dos, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -16063,7 +16152,23 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 rapide : 1 pap, 1 dos"
+      "texte": "2 × 50 rapide : 1 pap, 1 dos, 30 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "2 × 150 cr endurance légère, 20 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "2 × 125 endurance légère : 1 dos, 1 br, 20 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "300 cr en négatif"
+     },
+     {
+      "niveau": 1,
+      "texte": "2 × 50 rapide : 1 pap, 1 dos, 30 s de repos"
      }
     ]
    },
@@ -16429,7 +16534,9 @@
   "niveauIndex": 2,
   "tranche": "2500 à 3000 m",
   "distance": 2750,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -16441,7 +16548,7 @@
      },
      {
       "niveau": 2,
-      "texte": "200 m"
+      "texte": "200 m, 20 s de repos"
      },
      {
       "niveau": 3,
@@ -16457,19 +16564,19 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 75 jb br"
+      "texte": "2 × 75 jb br, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 br en amplitude"
+      "texte": "50 br en amplitude, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 br, appuyé sur les bras"
+      "texte": "2 × 25 br, appuyé sur les bras, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 br, propulsion par les jambes"
+      "texte": "2 × 25 br, propulsion par les jambes, 10 s de repos"
      }
     ]
    },
@@ -16483,7 +16590,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 200 br en accélérant du 1 au 2"
+      "texte": "2 × 200 br en accélérant du 1 au 2, 30 s de repos"
      },
      {
       "niveau": 1,
@@ -16491,15 +16598,15 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 br allure 100"
+      "texte": "4 × 25 br allure 100, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 br à fond"
+      "texte": "2 × 50 br à fond, 1'00 de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 br allure du 3e quart de course"
+      "texte": "4 × 25 br allure du 3e quart de course, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -16507,15 +16614,15 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 75 br en amplitude, soutenu"
+      "texte": "2 × 75 br en amplitude, soutenu, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 br à fond"
+      "texte": "4 × 25 br à fond, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 br en accélérant du 1 au 2"
+      "texte": "2 × 100 br en accélérant du 1 au 2, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -16529,7 +16636,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 br départ plongé, coulée complète, 37,5 rapide, fin en amplitude"
+      "texte": "6 × 50 br départ plongé, coulée complète, 37,5 rapide, fin en amplitude, 20 s de repos"
      }
     ]
    },
@@ -16564,7 +16671,9 @@
   "niveauIndex": 2,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -16592,7 +16701,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 accélérations 4n : 1 de chaque nage"
+      "texte": "4 × 50 accélérations 4n : 1 de chaque nage, 15 s de repos"
      }
     ]
    },
@@ -16602,7 +16711,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 educ, nage du tour (pap, dos, br, cr ; tours 5 et 6 : spé)"
+      "texte": "4 × 25 educ, nage du tour (pap, dos, br, cr ; tours 5 et 6 : spé), 10 s de repos"
      },
      {
       "niveau": 1,
@@ -16610,11 +16719,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 educ, nage du tour (pap, dos, br, cr ou spé)"
+      "texte": "2 × 25 educ, nage du tour (pap, dos, br, cr ou spé), 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 sprint, 100 fractionné le plus près possible de ton meilleur temps (pap, dos, br, cr ou spé)"
+      "texte": "4 × 25 sprint, 100 fractionné le plus près possible de ton meilleur temps (pap, dos, br, cr ou spé), 10 s de repos"
      },
      {
       "niveau": 1,
@@ -16657,7 +16766,9 @@
   "niveauIndex": 2,
   "tranche": "3000 à 3500 m",
   "distance": 3300,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -16685,11 +16796,11 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 : 25 pap, 25 dos"
+      "texte": "6 × 50 : 25 pap, 25 dos, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 : 25 br, 25 pap, virage à deux mains rapide"
+      "texte": "6 × 50 : 25 br, 25 pap, virage à deux mains rapide, 30 s de repos"
      }
     ]
    },
@@ -16770,7 +16881,9 @@
   "niveauIndex": 2,
   "tranche": "3000 à 3500 m",
   "distance": 3300,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -16782,23 +16895,23 @@
      },
      {
       "niveau": 2,
-      "texte": "200 jb dos avec palmes"
+      "texte": "200 jb dos avec palmes, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 25 ondulations de pap sous l'eau sur le ventre, puis cr souple"
+      "texte": "3 × 25 ondulations de pap sous l'eau sur le ventre, puis cr souple, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 25 ondulations sous l'eau sur le dos, puis dos souple"
+      "texte": "3 × 25 ondulations sous l'eau sur le dos, puis dos souple, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 cr souple, nage complète"
+      "texte": "50 cr souple, nage complète, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "100 jb avec planche : 50 cr, 50 br"
+      "texte": "100 jb avec planche : 50 cr, 50 br, 15 s de repos"
      }
     ]
    },
@@ -16808,15 +16921,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 cr entrée et prise d'eau : impairs bras droit, pairs bras gauche"
+      "texte": "4 × 50 cr entrée et prise d'eau : impairs bras droit, pairs bras gauche, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 cr trajet de traction"
+      "texte": "4 × 50 cr trajet de traction, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 cr fin de poussée et retour de bras, coude haut"
+      "texte": "4 × 50 cr fin de poussée et retour de bras, coude haut, 15 s de repos"
      }
     ]
    },
@@ -16830,11 +16943,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 cr en pensant au trajet de la main et de l'avant-bras"
+      "texte": "2 × 50 cr en pensant au trajet de la main et de l'avant-bras, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 cr en pensant à la fin de poussée et au retour de bras"
+      "texte": "2 × 50 cr en pensant à la fin de poussée et au retour de bras, 20 s de repos"
      }
     ]
    },
@@ -16844,19 +16957,19 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 cr 6 temps, en amplitude"
+      "texte": "8 × 25 cr 6 temps, en amplitude, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 25 cr 6 temps, respiration tous les 3 mouvements"
+      "texte": "6 × 25 cr 6 temps, respiration tous les 3 mouvements, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 cr 6 temps, en accélérant du 1 au 4"
+      "texte": "4 × 25 cr 6 temps, en accélérant du 1 au 4, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 cr 6 temps, rapide"
+      "texte": "2 × 25 cr 6 temps, rapide, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -16901,7 +17014,8 @@
   "tranche": "3000 à 3500 m",
   "distance": 3200,
   "notes": [
-   "2 min de récup entre chaque série"
+   "2 min de récup entre chaque série",
+   "Repos dans les séries conseillés par ESWIM, à adapter à ton niveau."
   ],
   "blocs": [
    {
@@ -16932,7 +17046,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "16 × 50 cr educ 5/5/5 depuis le milieu du bassin : à chaque mur, 5 battements sur le dos, 5 sur le côté, 5 sur le ventre"
+      "texte": "16 × 50 cr educ 5/5/5 depuis le milieu du bassin : à chaque mur, 5 battements sur le dos, 5 sur le côté, 5 sur le ventre, 15 s de repos"
      }
     ]
    },
@@ -16942,7 +17056,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "16 × 25 sprint avec palmes : impairs cr, pairs pap ou dos"
+      "texte": "16 × 25 sprint avec palmes : impairs cr, pairs pap ou dos, 30 s de repos"
      }
     ]
    },
@@ -16952,7 +17066,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 75 jb pap / dos / br"
+      "texte": "8 × 75 jb pap / dos / br, 20 s de repos"
      }
     ]
    },
@@ -16962,7 +17076,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 50 sprint départ plongé en spé (ou cr), en 2 vagues"
+      "texte": "8 × 50 sprint départ plongé en spé (ou cr), en 2 vagues, 1'00 de repos"
      }
     ]
    },
@@ -16972,7 +17086,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 50 souple : 25 dos, 25 br"
+      "texte": "8 × 50 souple : 25 dos, 25 br, 15 s de repos"
      }
     ]
    }
@@ -17142,7 +17256,9 @@
   "niveauIndex": 2,
   "tranche": "3000 à 3500 m",
   "distance": 3450,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -17154,7 +17270,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 en changeant de nage à chaque fois (crawl, dos, brasse)"
+      "texte": "6 × 75 en changeant de nage à chaque fois (crawl, dos, brasse), 15 s de repos"
      },
      {
       "niveau": 2,
@@ -17172,7 +17288,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 75 :"
+      "texte": "8 × 75 (15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -17194,7 +17310,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 350 :"
+      "texte": "5 × 350 (20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -17563,7 +17679,9 @@
   "niveauIndex": 2,
   "tranche": "3000 à 3500 m",
   "distance": 3450,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -17587,7 +17705,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 100 relâché : cr, dos, 4n, cr, dos, 4n"
+      "texte": "6 × 100 relâché : cr, dos, 4n, cr, dos, 4n, 15 s de repos"
      }
     ]
    },
@@ -17597,7 +17715,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "24 × 25 spé"
+      "texte": "24 × 25 spé, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -17631,11 +17749,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 75 pull cr, en montant les vitesses (modéré, soutenu, rapide)"
+      "texte": "2 × 75 pull cr, en montant les vitesses (modéré, soutenu, rapide), 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 spé : impairs modéré, pairs allure course"
+      "texte": "4 × 50 spé : impairs modéré, pairs allure course, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -17649,7 +17767,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "16 × 25 spé : impairs modéré, pairs allure course, départ poussé"
+      "texte": "16 × 25 spé : impairs modéré, pairs allure course, départ poussé, 15 s de repos"
      }
     ]
    },
@@ -17671,7 +17789,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 75 nage souple : dos / br / cr par 25"
+      "texte": "8 × 75 nage souple : dos / br / cr par 25, 15 s de repos"
      }
     ]
    }
@@ -18023,7 +18141,9 @@
   "niveauIndex": 2,
   "tranche": "3500 à 4000 m",
   "distance": 3500,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Avant",
@@ -18061,7 +18181,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 jb / nage par 25 (pap, dos, br, cr, dos, br)"
+      "texte": "6 × 50 jb / nage par 25 (pap, dos, br, cr, dos, br), 15 s de repos"
      }
     ]
    },
@@ -18071,7 +18191,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 225 (tour 1 : cr, 2 : dos, 3 : br, 4 : pap, 5 : spé) :"
+      "texte": "5 × 225 (tour 1 : cr, 2 : dos, 3 : br, 4 : pap, 5 : spé ; 20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -18113,11 +18233,11 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 75 : 25 m au seuil, 50 m en amplitude"
+      "texte": "2 × 75 : 25 m au seuil, 50 m en amplitude, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 75 : 35 m au seuil, 40 m en amplitude"
+      "texte": "2 × 75 : 35 m au seuil, 40 m en amplitude, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -18430,7 +18550,9 @@
   "niveauIndex": 2,
   "tranche": "3500 à 4000 m",
   "distance": 3550,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Avant",
@@ -18464,7 +18586,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 godille en surface avec pull-buoy"
+      "texte": "8 × 25 godille en surface avec pull-buoy, 10 s de repos"
      }
     ]
    },
@@ -18478,15 +18600,15 @@
      },
      {
       "niveau": 2,
-      "texte": "4 × 25 godille « essuie-glace » avec pull-buoy"
+      "texte": "4 × 25 godille « essuie-glace » avec pull-buoy, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "4 × 50 br educ : 25 double godille, 25 séparation des temps"
+      "texte": "4 × 50 br educ : 25 double godille, 25 séparation des temps, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 75 br, 1 mouvement de moins par 25"
+      "texte": "3 × 75 br, 1 mouvement de moins par 25, 15 s de repos"
      }
     ]
    },
@@ -18500,23 +18622,23 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 jb cr sur le côté, puis cr avec poussée de la main"
+      "texte": "2 × 25 jb cr sur le côté, puis cr avec poussée de la main, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 cr un bras"
+      "texte": "2 × 25 cr un bras, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 cr rattrapé bras tendus"
+      "texte": "2 × 25 cr rattrapé bras tendus, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 cr avec le moins de mouvements possible"
+      "texte": "2 × 25 cr avec le moins de mouvements possible, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 300 cr en gardant peu de mouvements par longueur"
+      "texte": "3 × 300 cr en gardant peu de mouvements par longueur, 45 s de repos"
      }
     ]
    },
@@ -18526,7 +18648,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 25 ondulations amples avec palmes : impairs pap sur le ventre, pairs sur le dos"
+      "texte": "12 × 25 ondulations amples avec palmes : impairs pap sur le ventre, pairs sur le dos, 10 s de repos"
      }
     ]
    },
@@ -18705,7 +18827,9 @@
   "niveauIndex": 2,
   "tranche": "3500 à 4000 m",
   "distance": 3550,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -18713,7 +18837,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 100"
+      "texte": "4 × 100, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -18725,15 +18849,15 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 godille / educ / nage, un 75 par nage (pap, dos, br, cr)"
+      "texte": "4 × 75 godille / educ / nage, un 75 par nage (pap, dos, br, cr), 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 nl, respiration réduite"
+      "texte": "4 × 50 nl, respiration réduite, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 nl hypoxie, relâché"
+      "texte": "4 × 25 nl hypoxie, relâché, 10 s de repos"
      }
     ]
    },
@@ -18743,7 +18867,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "16 × 25 cr (4 bras droit-gauche, 4 poings fermés, 4 poussée sur les plaquettes, 4 educ poussée)"
+      "texte": "16 × 25 cr (4 bras droit-gauche, 4 poings fermés, 4 poussée sur les plaquettes, 4 educ poussée), 10 s de repos"
      }
     ]
    },
@@ -18753,11 +18877,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 ondulations sous l'eau / en surface, relâché (tour 1 : sur le ventre, tour 2 : sur le dos)"
+      "texte": "4 × 50 ondulations sous l'eau / en surface, relâché (tour 1 : sur le ventre, tour 2 : sur le dos), 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 spé, sortie de coulée à vitesse max"
+      "texte": "4 × 25 spé, sortie de coulée à vitesse max, 30 s de repos"
      },
      {
       "niveau": 1,
@@ -18771,11 +18895,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "18 × 50 spé par 3 : 1 educ / nage en accélérant, 1 vitesse haute, 1 en accélérant jusqu'à l'allure course (jeu d'allures)"
+      "texte": "18 × 50 spé par 3 : 1 educ / nage en accélérant, 1 vitesse haute, 1 en accélérant jusqu'à l'allure course (jeu d'allures), 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 relâché : dos / nl / dos par 25"
+      "texte": "6 × 75 relâché : dos / nl / dos par 25, 15 s de repos"
      }
     ]
    }
@@ -19079,7 +19203,8 @@
   "tranche": "3500 à 4000 m",
   "distance": 3650,
   "notes": [
-   "Rappels jambes de br : pieds pointés, flexion, pointés ; talons remontés vite, fouetté ; glisse."
+   "Rappels jambes de br : pieds pointés, flexion, pointés ; talons remontés vite, fouetté ; glisse.",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -19092,7 +19217,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 br"
+      "texte": "4 × 25 br, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -19100,7 +19225,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 dos"
+      "texte": "4 × 25 dos, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -19108,7 +19233,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 pap"
+      "texte": "4 × 25 pap, 10 s de repos"
      }
     ]
    },
@@ -19118,15 +19243,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 br educ « dos d'âne » (passer par-dessus la bosse)"
+      "texte": "4 × 25 br educ « dos d'âne » (passer par-dessus la bosse), 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 br educ : 10 ciseaux rapides, 4 ciseaux glissés"
+      "texte": "4 × 25 br educ : 10 ciseaux rapides, 4 ciseaux glissés, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 br educ : 2 glissés, pieds rapides"
+      "texte": "4 × 25 br educ : 2 glissés, pieds rapides, 15 s de repos"
      }
     ]
    },
@@ -19136,11 +19261,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 br, longue glisse et coulée"
+      "texte": "8 × 25 br, longue glisse et coulée, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 pap / br, virages"
+      "texte": "8 × 25 pap / br, virages, 15 s de repos"
      }
     ]
    },
@@ -19154,11 +19279,11 @@
      },
      {
       "niveau": 2,
-      "texte": "4 × 50 br, sans respirer sur une demi-longueur"
+      "texte": "4 × 50 br, sans respirer sur une demi-longueur, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 dos souple"
+      "texte": "50 dos souple, 15 s de repos"
      }
     ]
    },
@@ -19168,7 +19293,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 300 :"
+      "texte": "2 × 300 (20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -19194,7 +19319,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 175"
+      "texte": "6 × 175, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -19212,7 +19337,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 25 souple, crawl et dos alternés, nombre de coups de bras constant"
+      "texte": "8 × 25 souple, crawl et dos alternés, nombre de coups de bras constant, 10 s de repos"
      }
     ]
    }
@@ -19797,7 +19922,9 @@
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
   "distance": 4000,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -19805,7 +19932,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 200"
+      "texte": "3 × 200, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -19825,11 +19952,11 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 dos, coulée jusqu'à la 3e ligne noire"
+      "texte": "4 × 75 dos, coulée jusqu'à la 3e ligne noire, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "5 × 50 br avec plaquettes"
+      "texte": "5 × 50 br avec plaquettes, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -19841,7 +19968,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 25 cr, dernier 12,5 sans respirer"
+      "texte": "6 × 25 cr, dernier 12,5 sans respirer, 10 s de repos"
      }
     ]
    },
@@ -19851,7 +19978,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 allure 200, départs de plus en plus serrés (tour 1 crawl, tour 2 spé : dos, brasse ou pap)"
+      "texte": "6 × 50 allure 200, départs de plus en plus serrés (tour 1 crawl, tour 2 spé : dos, brasse ou pap), 15 à 40 s de repos"
      },
      {
       "niveau": 1,
@@ -19882,7 +20009,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 cr en alternant 1 respiration / sans respirer"
+      "texte": "4 × 25 cr en alternant 1 respiration / sans respirer, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -20179,7 +20306,9 @@
   "niveauIndex": 2,
   "tranche": "3500 à 4000 m",
   "distance": 3900,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -20187,19 +20316,19 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 souple : 25 cr, 25 dos"
+      "texte": "4 × 50 souple : 25 cr, 25 dos, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 cr plus vite"
+      "texte": "4 × 50 cr plus vite, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 souple : 25 br, 25 cr"
+      "texte": "4 × 50 souple : 25 br, 25 cr, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 plus vite : 25 pap, 25 cr"
+      "texte": "4 × 50 plus vite : 25 pap, 25 cr, 30 s de repos"
      },
      {
       "niveau": 1,
@@ -20217,7 +20346,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 cr educ avec palmes (prise et poussée)"
+      "texte": "2 × 100 cr educ avec palmes (prise et poussée), 15 s de repos"
      }
     ]
    },
@@ -20227,7 +20356,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 br tête hors de l'eau avec jb cr"
+      "texte": "4 × 25 br tête hors de l'eau avec jb cr, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -20235,7 +20364,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 cr avec palmes, plus vite que ton meilleur 50"
+      "texte": "2 × 50 cr avec palmes, plus vite que ton meilleur 50, 1'00 de repos"
      },
      {
       "niveau": 1,
@@ -20249,7 +20378,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "16 × 25 jb à fond avec palmes, en flèche : impairs cr sur le ventre, pairs dos"
+      "texte": "16 × 25 jb à fond avec palmes, en flèche : impairs cr sur le ventre, pairs dos, 30 s de repos"
      }
     ]
    },
@@ -20419,7 +20548,9 @@
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
   "distance": 4000,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -20443,7 +20574,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 : coulée en flèche jusqu'à l'arrêt, puis crawl modéré"
+      "texte": "4 × 25 : coulée en flèche jusqu'à l'arrêt, puis crawl modéré, 10 s de repos"
      }
     ]
    },
@@ -20469,7 +20600,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 modéré : tours impairs 2 coulées de brasse, tours pairs flèche + 6 ondulations sous l'eau"
+      "texte": "4 × 25 modéré : tours impairs 2 coulées de brasse, tours pairs flèche + 6 ondulations sous l'eau, 10 s de repos"
      }
     ]
    },
@@ -20483,15 +20614,15 @@
      },
      {
       "niveau": 2,
-      "texte": "150 jb avec palmes rapide, par 50 (tours impairs pap-dos-pap, tours pairs dos-pap-dos)"
+      "texte": "150 jb avec palmes rapide, par 50 (tours impairs pap-dos-pap, tours pairs dos-pap-dos), 1'00 de repos"
      },
      {
       "niveau": 2,
-      "texte": "3 × 50 jb cr avec palmes, en accélérant du 1 au 3"
+      "texte": "3 × 50 jb cr avec palmes, en accélérant du 1 au 3, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 crawl souple, nage complète"
+      "texte": "50 crawl souple, nage complète, 15 s de repos"
      }
     ]
    },
@@ -20501,7 +20632,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 pap rapide, 2 respirations / 1 sans"
+      "texte": "4 × 25 pap rapide, 2 respirations / 1 sans, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -20552,7 +20683,9 @@
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
   "distance": 4000,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -20580,11 +20713,11 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 : impairs educ dos / br par 25, pairs spé en accélérant"
+      "texte": "6 × 50 : impairs educ dos / br par 25, pairs spé en accélérant, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 :"
+      "texte": "2 × 50 (30 s de repos) :"
      },
      {
       "niveau": 2,
@@ -20602,7 +20735,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "7 × 100 spé, zone bleue puis zone rouge (plus rapide) :"
+      "texte": "7 × 100 spé, zone bleue puis zone rouge (plus rapide), 20 s de repos :"
      },
      {
       "niveau": 2,
@@ -20624,7 +20757,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 25 : impairs spé en accélérant, pairs 12,5 sprint en coulée ondulée puis retour souple dos ou nl"
+      "texte": "10 × 25 : impairs spé en accélérant, pairs 12,5 sprint en coulée ondulée puis retour souple dos ou nl, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -20654,7 +20787,9 @@
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
   "distance": 4000,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -20682,7 +20817,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 125 jb avec palmes, 3 ondulations ventre / côté / dos à chaque mur"
+      "texte": "4 × 125 jb avec palmes, 3 ondulations ventre / côté / dos à chaque mur, 20 s de repos"
      }
     ]
    },
@@ -20692,7 +20827,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 200 nl : 1er amplitude max, technique parfaite ; 2e 25 modéré / 25 soutenu ; 3e sprint"
+      "texte": "3 × 200 nl : 1er amplitude max, technique parfaite ; 2e 25 modéré / 25 soutenu ; 3e sprint ; 1'00 de repos"
      },
      {
       "niveau": 1,
@@ -20710,7 +20845,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 75 souple"
+      "texte": "4 × 75 souple, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -21174,7 +21309,9 @@
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
   "distance": 4050,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -21206,11 +21343,11 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 educ, bonne technique (cr puis dos)"
+      "texte": "2 × 25 educ, bonne technique (cr puis dos), 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 sprint très court (cr puis dos)"
+      "texte": "2 × 25 sprint très court (cr puis dos), 20 s de repos"
      }
     ]
    },
@@ -21220,51 +21357,51 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 150 cr endurance légère"
+      "texte": "2 × 150 cr endurance légère, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 cr endurance active"
+      "texte": "4 × 75 cr endurance active, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 dos endurance légère"
+      "texte": "2 × 100 dos endurance légère, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 : 25 pap ou br sprint, 25 souple"
+      "texte": "2 × 50 : 25 pap ou br sprint, 25 souple, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 150 cr endurance légère"
+      "texte": "2 × 150 cr endurance légère, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 cr endurance active"
+      "texte": "6 × 75 cr endurance active, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 dos endurance légère"
+      "texte": "2 × 100 dos endurance légère, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 : 25 pap ou br sprint, 25 souple"
+      "texte": "2 × 50 : 25 pap ou br sprint, 25 souple, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 150 cr endurance légère"
+      "texte": "2 × 150 cr endurance légère, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 75 cr endurance active"
+      "texte": "8 × 75 cr endurance active, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 dos endurance légère"
+      "texte": "2 × 100 dos endurance légère, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 : 25 pap ou br sprint, 25 souple"
+      "texte": "2 × 50 : 25 pap ou br sprint, 25 souple, 30 s de repos"
      }
     ]
    },
@@ -21712,7 +21849,8 @@
   "tranche": "4000 à 4500 m",
   "distance": 4150,
   "notes": [
-   "2 min de récup entre chaque série"
+   "2 min de récup entre chaque série",
+   "Repos dans les séries conseillés par ESWIM, à adapter à ton niveau."
   ],
   "blocs": [
    {
@@ -21737,7 +21875,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 100 (une nage par tour : pap, dos, br, cr, dos, br) :"
+      "texte": "6 × 100 (une nage par tour : pap, dos, br, cr, dos, br ; 15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -21749,7 +21887,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 75"
+      "texte": "3 × 75, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -21765,7 +21903,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 75"
+      "texte": "3 × 75, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -21787,7 +21925,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 cr"
+      "texte": "6 × 50 cr, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -21803,7 +21941,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 jb pap en course à deux (palmes possibles)"
+      "texte": "8 × 25 jb pap en course à deux (palmes possibles), 15 s de repos"
      }
     ]
    },
@@ -21817,11 +21955,11 @@
      },
      {
       "niveau": 2,
-      "texte": "25 crawl souple"
+      "texte": "25 crawl souple, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 pap"
+      "texte": "2 × 25 pap, 10 s de repos"
      },
      {
       "niveau": 3,
@@ -21851,15 +21989,15 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 100 spé rapide"
+      "texte": "2 × 100 spé rapide, 45 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 100 dos ou br modéré"
+      "texte": "2 × 100 dos ou br modéré, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 cr allure 500"
+      "texte": "2 × 100 cr allure 500, 20 s de repos"
      }
     ]
    },
@@ -21869,7 +22007,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 25 sprint : impairs jb, pairs nage (tour 1 : pap, 2 : dos, 3 : br, 4 : cr, 5 : spé)"
+      "texte": "6 × 25 sprint : impairs jb, pairs nage (tour 1 : pap, 2 : dos, 3 : br, 4 : cr, 5 : spé), 30 s de repos"
      }
     ]
    },
@@ -21879,7 +22017,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 50 souple : 25 dos, 25 cr"
+      "texte": "5 × 50 souple : 25 dos, 25 cr, 15 s de repos"
      }
     ]
    }
@@ -22072,7 +22210,9 @@
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
   "distance": 4400,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -22096,15 +22236,15 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 cr, virages pap"
+      "texte": "3 × 100 cr, virages pap, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 jb ondulations"
+      "texte": "4 × 25 jb ondulations, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 godille extérieure avec jb pap"
+      "texte": "4 × 25 godille extérieure avec jb pap, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -22118,15 +22258,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 cr / pap par 25 (2e 25 : moitié en coulée ondulée)"
+      "texte": "6 × 50 cr / pap par 25 (2e 25 : moitié en coulée ondulée), 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 crawl, avec 2 mouvements pap en sortie de chaque mur"
+      "texte": "4 × 75 crawl, avec 2 mouvements pap en sortie de chaque mur, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 25 sortie de coulée pap propre, technique parfaite"
+      "texte": "6 × 25 sortie de coulée pap propre, technique parfaite, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -22144,15 +22284,15 @@
      },
      {
       "niveau": 2,
-      "texte": "4 × 25 pap : impairs jb, pairs educ"
+      "texte": "4 × 25 pap : impairs jb, pairs educ, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "25 dos souple"
+      "texte": "25 dos souple, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 125"
+      "texte": "4 × 125, 30 s de repos"
      },
      {
       "niveau": 2,
@@ -22168,7 +22308,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 :"
+      "texte": "3 × 50 (30 s de repos) :"
      },
      {
       "niveau": 2,
@@ -22180,7 +22320,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 150"
+      "texte": "3 × 150, 1'00 de repos"
      },
      {
       "niveau": 2,
@@ -22192,7 +22332,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 :"
+      "texte": "3 × 50 (20 s de repos) :"
      },
      {
       "niveau": 2,
@@ -22204,7 +22344,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 150"
+      "texte": "3 × 150, 30 s de repos"
      },
      {
       "niveau": 2,
@@ -22220,7 +22360,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 pap à fond"
+      "texte": "4 × 25 pap à fond, 30 s de repos"
      }
     ]
    },
@@ -22323,22 +22463,22 @@
     ]
    },
    {
-    "titre": "Récupération",
-    "volume": "100 m",
-    "lignes": [
-     {
-      "niveau": 1,
-      "texte": "100 dos récup"
-     }
-    ]
-   },
-   {
     "titre": "Pull / jb",
     "volume": "800 m",
     "lignes": [
      {
       "niveau": 1,
       "texte": "8 × 100 fluide : impairs pull cr, pairs jb 4n"
+     }
+    ]
+   },
+   {
+    "titre": "Récupération",
+    "volume": "100 m",
+    "lignes": [
+     {
+      "niveau": 1,
+      "texte": "100 dos récup"
      }
     ]
    }
@@ -22469,7 +22609,9 @@
   "niveauIndex": 2,
   "tranche": "3500 à 4000 m",
   "distance": 3600,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -22493,7 +22635,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 souple en accélérant (tour 1 : cr, tour 2 : dos)"
+      "texte": "2 × 100 souple en accélérant (tour 1 : cr, tour 2 : dos), 15 s de repos"
      },
      {
       "niveau": 2,
@@ -22509,7 +22651,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 spé"
+      "texte": "2 × 50 spé, 30 s de repos"
      },
      {
       "niveau": 2,
@@ -22651,7 +22793,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 200 :"
+      "texte": "2 × 200 (20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -23094,7 +23236,9 @@
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
   "distance": 4200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -23122,7 +23266,7 @@
      },
      {
       "niveau": 1,
-      "texte": "12 × 50 : 4 jb / educ, 4 jb / nage, 4 educ / nage (un 50 par nage dans l'ordre du 4n)"
+      "texte": "12 × 50 : 4 jb / educ, 4 jb / nage, 4 educ / nage (un 50 par nage dans l'ordre du 4n), 15 s de repos"
      }
     ]
    },
@@ -23132,7 +23276,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 100 jb avec planche, un 25 rapide par 100 en décalant (br, cr, br, cr)"
+      "texte": "4 × 100 jb avec planche, un 25 rapide par 100 en décalant (br, cr, br, cr), 45 s de repos"
      }
     ]
    },
@@ -23142,23 +23286,23 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 sprint, un 25 par nage dans l'ordre du 4n"
+      "texte": "4 × 25 sprint, un 25 par nage dans l'ordre du 4n, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 spé allure course (demi-fond : cr)"
+      "texte": "4 × 50 spé allure course (demi-fond : cr), 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 25 spé en accélérant du 1 au 3"
+      "texte": "3 × 25 spé en accélérant du 1 au 3, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 spé allure course"
+      "texte": "3 × 50 spé allure course, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 spé rapide"
+      "texte": "2 × 25 spé rapide, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -23898,7 +24042,8 @@
   "tranche": "4000 à 4500 m",
   "distance": 4300,
   "notes": [
-   "2 min de récup entre chaque série"
+   "2 min de récup entre chaque série",
+   "Repos dans les séries conseillés par ESWIM, à adapter à ton niveau."
   ],
   "blocs": [
    {
@@ -23907,7 +24052,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 100, une nage par 100 (cr, dos, br, pap, cr, dos) : 50 educ, 50 nage complète"
+      "texte": "6 × 100, une nage par 100 (cr, dos, br, pap, cr, dos) : 50 educ, 50 nage complète, 15 s de repos"
      }
     ]
    },
@@ -23921,7 +24066,7 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 pap"
+      "texte": "2 × 25 pap, 10 s de repos"
      },
      {
       "niveau": 3,
@@ -23941,7 +24086,7 @@
      },
      {
       "niveau": 2,
-      "texte": "25 crawl souple"
+      "texte": "25 crawl souple, 10 s de repos"
      }
     ]
    },
@@ -23955,11 +24100,11 @@
      },
      {
       "niveau": 2,
-      "texte": "5 × 25 spé (pap, dos ou br, pas de cr), sprint à allure course"
+      "texte": "5 × 25 spé (pap, dos ou br, pas de cr), sprint à allure course, 30 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "25 crawl souple"
+      "texte": "25 crawl souple, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -23967,11 +24112,11 @@
      },
      {
       "niveau": 2,
-      "texte": "3 × 50 spé educ / nage par 25"
+      "texte": "3 × 50 spé educ / nage par 25, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 crawl souple"
+      "texte": "50 crawl souple, 15 s de repos"
      }
     ]
    },
@@ -23985,15 +24130,15 @@
      },
      {
       "niveau": 2,
-      "texte": "4 × 50 jb spé : rapide / sprint par 25, le 4e tout en sprint"
+      "texte": "4 × 50 jb spé : rapide / sprint par 25, le 4e tout en sprint, 30 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 crawl souple"
+      "texte": "50 crawl souple, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "100 jb dos : 9 battements rapides, 10 modérés"
+      "texte": "100 jb dos : 9 battements rapides, 10 modérés, 20 s de repos"
      }
     ]
    },
@@ -24003,7 +24148,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 25 br avec jambes de cr, bras le plus vite possible"
+      "texte": "12 × 25 br avec jambes de cr, bras le plus vite possible, 30 s de repos"
      }
     ]
    },
@@ -24013,7 +24158,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 50 souple : 25 dos, 25 cr"
+      "texte": "10 × 50 souple : 25 dos, 25 cr, 15 s de repos"
      }
     ]
    }
@@ -25173,7 +25318,9 @@
   "niveauIndex": 3,
   "tranche": "2500 à 3000 m",
   "distance": 2850,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -25201,19 +25348,19 @@
      },
      {
       "niveau": 2,
-      "texte": "4 × 25 coulée ondulée, grandes ondulations"
+      "texte": "4 × 25 coulée ondulée, grandes ondulations, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 jb spé, sans planche, bras devant"
+      "texte": "2 × 50 jb spé, sans planche, bras devant, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "4 × 25 coulée ondulée, petites ondulations rapides"
+      "texte": "4 × 25 coulée ondulée, petites ondulations rapides, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 spé : 25 educ prise d'appui, 25 seuil"
+      "texte": "2 × 50 spé : 25 educ prise d'appui, 25 seuil, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -25227,15 +25374,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 crawl allure 400"
+      "texte": "4 × 25 crawl allure 400, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 crawl seuil"
+      "texte": "4 × 25 crawl seuil, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 crawl sprint, 3 cycles de respiration"
+      "texte": "4 × 25 crawl sprint, 3 cycles de respiration, 30 s de repos"
      },
      {
       "niveau": 1,
@@ -25253,7 +25400,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 crawl sprint, départ plongé"
+      "texte": "4 × 25 crawl sprint, départ plongé, 30 s de repos"
      }
     ]
    },
@@ -25263,11 +25410,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 50 jb dos, 5 à 8 ondulations à chaque mur"
+      "texte": "10 × 50 jb dos, 5 à 8 ondulations à chaque mur, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "10 × 25 : impairs coulée ondulée à cadence rapide, pairs crawl souple"
+      "texte": "10 × 25 : impairs coulée ondulée à cadence rapide, pairs crawl souple, 15 s de repos"
      }
     ]
    },
@@ -25767,7 +25914,8 @@
   "tranche": "3500 à 4000 m",
   "distance": 3500,
   "notes": [
-   "Pour finir, si le temps le permet : départs, virages et arrivées."
+   "Pour finir, si le temps le permet : départs, virages et arrivées.",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -25796,7 +25944,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 50 sous l'eau / en surface : 2 technique, 2 en accélérant, 2 technique, 2 rapides (impairs crawl, pairs dos)"
+      "texte": "8 × 50 sous l'eau / en surface : 2 technique, 2 en accélérant, 2 technique, 2 rapides (impairs crawl, pairs dos), 20 s de repos"
      }
     ]
    },
@@ -25806,7 +25954,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 50 4n jb / nage, soutenu (3 de chaque nage, dans l'ordre)"
+      "texte": "12 × 50 4n jb / nage, soutenu (3 de chaque nage, dans l'ordre), 20 s de repos"
      }
     ]
    },
@@ -25816,7 +25964,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "20 × 25 crawl : 4 bras droit, 4 bras gauche, 4 poussée des plaquettes, 4 plaquettes aux pieds, 4 pull en accélérant jusqu'au max"
+      "texte": "20 × 25 crawl : 4 bras droit, 4 bras gauche, 4 poussée des plaquettes, 4 plaquettes aux pieds, 4 pull en accélérant jusqu'au max, 10 s de repos"
      }
     ]
    },
@@ -25830,19 +25978,19 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 150 dos"
+      "texte": "2 × 150 dos, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 crawl"
+      "texte": "3 × 100 crawl, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 brasse"
+      "texte": "4 × 50 brasse, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 crawl en accélérant, arrivée à fond"
+      "texte": "8 × 25 crawl en accélérant, arrivée à fond, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -26297,7 +26445,8 @@
   "tranche": "3500 à 4000 m",
   "distance": 3550,
   "notes": [
-   "Pour finir : virages, accélérations et arrivées, puis récupération."
+   "Pour finir : virages, accélérations et arrivées, puis récupération.",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -26310,7 +26459,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 4n : 1 jb, 1 godille, 1 educ"
+      "texte": "3 × 100 4n : 1 jb, 1 godille, 1 educ, 15 s de repos"
      }
     ]
    },
@@ -26320,7 +26469,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 50 crawl avec plaquettes, en respirant de moins en moins"
+      "texte": "10 × 50 crawl avec plaquettes, en respirant de moins en moins, 15 s de repos"
      }
     ]
    },
@@ -26330,7 +26479,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 150 (tours impairs : ta meilleure nage, tours pairs : ta 2e nage) :"
+      "texte": "5 × 150 (tours impairs : ta meilleure nage, tours pairs : ta 2e nage ; 20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -26366,7 +26515,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 75 souple : impairs dos / brasse / dos, pairs brasse / dos / crawl, départs de plus en plus longs"
+      "texte": "8 × 75 souple : impairs dos / brasse / dos, pairs brasse / dos / crawl, départs de plus en plus longs, 10 à 25 s de repos"
      }
     ]
    }
@@ -26662,7 +26811,9 @@
   "niveauIndex": 3,
   "tranche": "3500 à 4000 m",
   "distance": 3700,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Avant",
@@ -26680,7 +26831,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 100 :"
+      "texte": "4 × 100 (20 s de repos) :"
      },
      {
       "niveau": 2,
@@ -26692,7 +26843,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 200 crawl en jouant sur le nombre de mouvements par longueur, qui change à chaque 50"
+      "texte": "4 × 200 crawl en jouant sur le nombre de mouvements par longueur, qui change à chaque 50, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -26704,7 +26855,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 300 :"
+      "texte": "3 × 300 (20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -26726,7 +26877,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 jb br sur le dos, planche sur les genoux"
+      "texte": "4 × 50 jb br sur le dos, planche sur les genoux, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -26734,19 +26885,19 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 godille en surface avec pull-buoy"
+      "texte": "2 × 25 godille en surface avec pull-buoy, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 br petits mouvements de bras"
+      "texte": "2 × 25 br petits mouvements de bras, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 br quart de mouvement de bras"
+      "texte": "2 × 25 br quart de mouvement de bras, 10 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 25 br educ : quart de bras et séparation, 3 jambes"
+      "texte": "2 × 25 br educ : quart de bras et séparation, 3 jambes, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -26754,15 +26905,15 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 br educ : 25 un bras + 3 jambes, 25 séparation"
+      "texte": "2 × 50 br educ : 25 un bras + 3 jambes, 25 séparation, 15 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "50 crawl souple"
+      "texte": "50 crawl souple, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 br educ 3-2-1 séparation"
+      "texte": "2 × 50 br educ 3-2-1 séparation, 15 s de repos"
      }
     ]
    },
@@ -26826,7 +26977,9 @@
   "niveauIndex": 3,
   "tranche": "3500 à 4000 m",
   "distance": 3700,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -26848,7 +27001,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "16 × 25 : impairs ondulations souples, pairs allure course spé, sortie de coulée à 15 m"
+      "texte": "16 × 25 : impairs ondulations souples, pairs allure course spé, sortie de coulée à 15 m, 15 s de repos"
      }
     ]
    },
@@ -26858,15 +27011,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 50 brasse souple, très relâché"
+      "texte": "3 × 50 brasse souple, très relâché, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 en accélérant par 25 : impairs spé, pairs cr"
+      "texte": "4 × 75 en accélérant par 25 : impairs spé, pairs cr, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 cr / dos en amplitude, fluide"
+      "texte": "3 × 100 cr / dos en amplitude, fluide, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -26874,7 +27027,7 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 : impairs godille, pairs allure course spé"
+      "texte": "8 × 25 : impairs godille, pairs allure course spé, 20 s de repos"
      }
     ]
    },
@@ -26921,7 +27074,8 @@
   "notes": [
    "Début de saison : bases techniques, endurance, mental et esprit d'équipe.",
    "Série hors distance : jambes à la verticale, jambes au mur, remontées depuis le fond, arrivées.",
-   "Hors distance, avant le retour au calme : prises de relais (pieds joints ou départ en pas, apprendre et essayer les deux), virages cr / dos / dos-br et virages ouverts."
+   "Hors distance, avant le retour au calme : prises de relais (pieds joints ou départ en pas, apprendre et essayer les deux), virages cr / dos / dos-br et virages ouverts.",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -26934,7 +27088,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 25 godille (type de godille selon le tour)"
+      "texte": "5 × 25 godille (type de godille selon le tour), 10 s de repos"
      }
     ]
    },
@@ -26944,7 +27098,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "20 × 25 avec plaquettes, par 4 : 2 crawl, 2 dos"
+      "texte": "20 × 25 avec plaquettes, par 4 : 2 crawl, 2 dos, 10 s de repos"
      },
      {
       "niveau": 2,
@@ -27008,7 +27162,7 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 75 jb"
+      "texte": "2 × 75 jb, 20 s de repos"
      },
      {
       "niveau": 3,
@@ -27024,7 +27178,7 @@
      },
      {
       "niveau": 2,
-      "texte": "2 × 75 crawl pull, respiration tous les 5 temps"
+      "texte": "2 × 75 crawl pull, respiration tous les 5 temps, 15 s de repos"
      }
     ]
    },
@@ -27034,7 +27188,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 50 sortie de coulée à 15 m, en changeant de nage à chaque 50 (ordre du 4n)"
+      "texte": "12 × 50 sortie de coulée à 15 m, en changeant de nage à chaque 50 (ordre du 4n), 15 s de repos"
      }
     ]
    },
@@ -27322,7 +27476,9 @@
   "niveauIndex": 3,
   "tranche": "3500 à 4000 m",
   "distance": 3800,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Avant",
@@ -27356,7 +27512,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 100 spé en accélérant du 1 au 5, départ plongé"
+      "texte": "5 × 100 spé en accélérant du 1 au 5, départ plongé, 15 s de repos"
      }
     ]
    },
@@ -27396,7 +27552,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 25 départ plongé, une nage par 25 (pap, dos, br, cr) : coulée, sortie de coulée, puis jb à fond jusqu'au mur"
+      "texte": "4 × 25 départ plongé, une nage par 25 (pap, dos, br, cr) : coulée, sortie de coulée, puis jb à fond jusqu'au mur, 20 s de repos"
      }
     ]
    },
@@ -27406,7 +27562,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 25 crawl, départ plongé"
+      "texte": "3 × 25 crawl, départ plongé, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -28154,7 +28310,9 @@
   "niveauIndex": 3,
   "tranche": "4000 à 4500 m",
   "distance": 4000,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -28178,19 +28336,19 @@
      },
      {
       "niveau": 1,
-      "texte": "8 × 25 coulée ondulée souple"
+      "texte": "8 × 25 coulée ondulée souple, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 spé : 25 educ / 50 jb"
+      "texte": "4 × 75 spé : 25 educ / 50 jb, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 150 4n souple, 10 m de coulée ondulée et virages rapides"
+      "texte": "2 × 150 4n souple, 10 m de coulée ondulée et virages rapides, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 25 spé rapide (anaérobie)"
+      "texte": "6 × 25 spé rapide (anaérobie), 20 s de repos"
      },
      {
       "niveau": 1,
@@ -28212,7 +28370,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 crawl rapide, juste sous l'allure course"
+      "texte": "4 × 25 crawl rapide, juste sous l'allure course, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -28234,7 +28392,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 50 jb en accélérant du 1 au 4, 3 fois : 1re fois crawl, 2e dos, 3e brasse"
+      "texte": "12 × 50 jb en accélérant du 1 au 4, 3 fois : 1re fois crawl, 2e dos, 3e brasse, 20 s de repos"
      }
     ]
    },
@@ -28272,7 +28430,9 @@
   "niveauIndex": 3,
   "tranche": "4000 à 4500 m",
   "distance": 4450,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -28280,23 +28440,23 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 200 : 1 crawl, 1 dos / brasse par 50"
+      "texte": "2 × 200 : 1 crawl, 1 dos / brasse par 50, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 educ : crawl, dos, brasse, papillon"
+      "texte": "4 × 75 educ : crawl, dos, brasse, papillon, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 jb, en accélérant du 4 au 6 : 2 dos, 2 brasse, 2 ondulations"
+      "texte": "6 × 50 jb, en accélérant du 4 au 6 : 2 dos, 2 brasse, 2 ondulations, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 150 crawl pull en accélérant"
+      "texte": "2 × 150 crawl pull en accélérant, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 spé en accélérant"
+      "texte": "4 × 25 spé en accélérant, 10 s de repos"
      }
     ]
    },
@@ -28306,7 +28466,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 75 spé en accélérant"
+      "texte": "2 × 75 spé en accélérant, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -28314,7 +28474,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 50 spé, impairs allure 200, pairs souple"
+      "texte": "5 × 50 spé, impairs allure 200, pairs souple, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -28328,15 +28488,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 75 crawl pull, amplitude, long et souple"
+      "texte": "4 × 75 crawl pull, amplitude, long et souple, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 crawl pull, cadence un peu plus rapide, même nombre de mouvements"
+      "texte": "3 × 100 crawl pull, cadence un peu plus rapide, même nombre de mouvements, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 125 crawl pull, cadence un peu plus rapide, même nombre de mouvements"
+      "texte": "2 × 125 crawl pull, cadence un peu plus rapide, même nombre de mouvements, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -28350,15 +28510,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 25 coulée ondulée, ondulations amples et puissantes"
+      "texte": "2 × 25 coulée ondulée, ondulations amples et puissantes, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 coulée ondulée, ondulations courtes et rapides"
+      "texte": "2 × 25 coulée ondulée, ondulations courtes et rapides, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 coulée ondulée, amples puis en augmentant la fréquence"
+      "texte": "2 × 25 coulée ondulée, amples puis en augmentant la fréquence, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -28614,7 +28774,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3100,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -28650,7 +28812,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 jb (1 crawl, 1 dos, 1 brasse)"
+      "texte": "3 × 100 jb (1 crawl, 1 dos, 1 brasse), 20 s de repos"
      },
      {
       "niveau": 2,
@@ -28668,7 +28830,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 100 crawl en accélérant du 1 au 4"
+      "texte": "4 × 100 crawl en accélérant du 1 au 4, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -28676,7 +28838,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 4n en accélérant du 1 au 4"
+      "texte": "4 × 100 4n en accélérant du 1 au 4, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -28684,7 +28846,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 crawl en accélérant du 1 au 4"
+      "texte": "4 × 100 crawl en accélérant du 1 au 4, 20 s de repos"
      }
     ]
    },
@@ -28982,7 +29144,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3150,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -29002,7 +29166,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 100 (une nage par tour : dos, brasse, pap, dos, brasse) :"
+      "texte": "5 × 100 (une nage par tour : dos, brasse, pap, dos, brasse ; 15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -29020,7 +29184,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 200 avec plaquettes, pull ou palmes, endurance, départs alternativement plus larges et plus serrés"
+      "texte": "10 × 200 avec plaquettes, pull ou palmes, endurance, départs alternativement plus larges et plus serrés, 15 à 40 s de repos"
      },
      {
       "niveau": 2,
@@ -29339,7 +29503,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -29369,11 +29535,11 @@
      },
      {
       "niveau": 2,
-      "texte": "3 × 100"
+      "texte": "3 × 100, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 100, départ plus serré"
+      "texte": "2 × 100, départ plus serré, 10 à 30 s de repos"
      },
      {
       "niveau": 2,
@@ -29381,7 +29547,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 25 jb souple / rapide, dos et brasse en alternance"
+      "texte": "6 × 25 jb souple / rapide, dos et brasse en alternance, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -29395,7 +29561,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50 spé, départs de plus en plus serrés : le 1er rapide, puis tenir ou améliorer le temps, le dernier à fond (objectif allure 200)"
+      "texte": "6 × 50 spé, départs de plus en plus serrés : le 1er rapide, puis tenir ou améliorer le temps, le dernier à fond (objectif allure 200), 15 à 40 s de repos"
      }
     ]
    },
@@ -29447,7 +29613,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -29459,7 +29627,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 (dos, brasse, dos) : 50 nage complète, 50 jb"
+      "texte": "3 × 100 (dos, brasse, dos) : 50 nage complète, 50 jb, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -29509,23 +29677,23 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 crawl rapide"
+      "texte": "4 × 25 crawl rapide, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 jb brasse rapide"
+      "texte": "2 × 50 jb brasse rapide, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 spé rapide"
+      "texte": "4 × 25 spé rapide, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 jb rapide : dos, brasse, ondulations"
+      "texte": "3 × 50 jb rapide : dos, brasse, ondulations, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 crawl rapide"
+      "texte": "4 × 25 crawl rapide, 20 s de repos"
      }
     ]
    },
@@ -29787,7 +29955,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -29809,11 +29979,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 25 crawl un bras (droit puis gauche), amplitude, le moins de coups de bras possible"
+      "texte": "2 × 25 crawl un bras (droit puis gauche), amplitude, le moins de coups de bras possible, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 jb en accélérant : 1 dos, 1 brasse"
+      "texte": "2 × 25 jb en accélérant : 1 dos, 1 brasse, 10 s de repos"
      },
      {
       "niveau": 1,
@@ -29845,7 +30015,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 crawl rapide"
+      "texte": "2 × 25 crawl rapide, 20 s de repos"
      }
     ]
    },
@@ -30102,7 +30272,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -30114,11 +30286,11 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 en amplitude, 12 coups de bras par longueur : impairs crawl, pairs brasse"
+      "texte": "6 × 50 en amplitude, 12 coups de bras par longueur : impairs crawl, pairs brasse, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 : 25 jb brasse, 50 crawl en accélérant"
+      "texte": "4 × 75 : 25 jb brasse, 50 crawl en accélérant, 15 s de repos"
      }
     ]
    },
@@ -30128,15 +30300,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 100 crawl, en accélérant d'un tour à l'autre"
+      "texte": "4 × 100 crawl, en accélérant d'un tour à l'autre, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 en accélérant du 1 au 4 : dos et brasse en alternance"
+      "texte": "4 × 50 en accélérant du 1 au 4 : dos et brasse en alternance, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 jb dos (15 battements rapides par longueur)"
+      "texte": "4 × 25 jb dos (15 battements rapides par longueur), 20 s de repos"
      }
     ]
    },
@@ -30289,7 +30461,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -30297,7 +30471,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 75"
+      "texte": "8 × 75, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -30309,11 +30483,11 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 crawl pull"
+      "texte": "6 × 50 crawl pull, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 crawl : impairs educ, pairs en amplitude (18 coups de bras max)"
+      "texte": "4 × 25 crawl : impairs educ, pairs en amplitude (18 coups de bras max), 10 s de repos"
      }
     ]
    },
@@ -30323,11 +30497,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 100 crawl en accélérant"
+      "texte": "3 × 100 crawl en accélérant, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 125 dos ou brasse (ou crawl pull)"
+      "texte": "2 × 125 dos ou brasse (ou crawl pull), 30 s de repos"
      },
      {
       "niveau": 1,
@@ -30335,11 +30509,11 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 75 crawl en accélérant"
+      "texte": "3 × 75 crawl en accélérant, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 dos ou brasse (ou crawl pull)"
+      "texte": "2 × 100 dos ou brasse (ou crawl pull), 20 s de repos"
      },
      {
       "niveau": 1,
@@ -30347,11 +30521,11 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 crawl en accélérant"
+      "texte": "3 × 50 crawl en accélérant, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 75 dos ou brasse (ou crawl pull)"
+      "texte": "2 × 75 dos ou brasse (ou crawl pull), 20 s de repos"
      },
      {
       "niveau": 1,
@@ -30359,11 +30533,11 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 25 crawl en accélérant"
+      "texte": "3 × 25 crawl en accélérant, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 dos ou brasse (ou crawl pull)"
+      "texte": "2 × 50 dos ou brasse (ou crawl pull), 20 s de repos"
      },
      {
       "niveau": 1,
@@ -30506,7 +30680,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -30538,7 +30714,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 en accélérant : dos, brasse, crawl"
+      "texte": "3 × 50 en accélérant : dos, brasse, crawl, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -30552,7 +30728,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 200 :"
+      "texte": "3 × 200 (20 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -30568,7 +30744,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 200 crawl (palmes sur un au choix)"
+      "texte": "3 × 200 crawl (palmes sur un au choix), 20 s de repos"
      },
      {
       "niveau": 2,
@@ -30648,7 +30824,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -30656,11 +30834,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 50 : impairs crawl en accélérant, pairs dos / brasse par 25"
+      "texte": "8 × 50 : impairs crawl en accélérant, pairs dos / brasse par 25, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 crawl pull en accélérant"
+      "texte": "3 × 100 crawl pull en accélérant, 15 s de repos"
      }
     ]
    },
@@ -30670,11 +30848,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 75 par 4, départ plus serré à chaque bloc de 4 : crawl, puis dos, puis crawl"
+      "texte": "12 × 75 par 4, départ plus serré à chaque bloc de 4 : crawl, puis dos, puis crawl, 10 à 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 75 jb"
+      "texte": "4 × 75 jb, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -30690,19 +30868,19 @@
      },
      {
       "niveau": 1,
-      "texte": "12 × 50 par 4, départ plus serré à chaque bloc de 4 : crawl, puis brasse, puis crawl"
+      "texte": "12 × 50 par 4, départ plus serré à chaque bloc de 4 : crawl, puis brasse, puis crawl, 10 à 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 jb dos"
+      "texte": "4 × 50 jb dos, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "12 × 25 4n dans l'ordre, par 4 : départ plus serré à chaque bloc"
+      "texte": "12 × 25 4n dans l'ordre, par 4 : départ plus serré à chaque bloc, 10 à 25 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 25 jb crawl"
+      "texte": "4 × 25 jb crawl, 15 s de repos"
      }
     ]
    },
@@ -30741,7 +30919,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3200,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -30779,7 +30959,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 crawl soutenu"
+      "texte": "2 × 50 crawl soutenu, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -30787,7 +30967,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 spé soutenu"
+      "texte": "3 × 50 spé soutenu, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -30795,7 +30975,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 crawl soutenu"
+      "texte": "4 × 50 crawl soutenu, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -30803,7 +30983,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 50 soutenu : impairs crawl, pairs dos"
+      "texte": "5 × 50 soutenu : impairs crawl, pairs dos, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -30817,7 +30997,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 50 souple : impairs jb brasse, pairs dos"
+      "texte": "5 × 50 souple : impairs jb brasse, pairs dos, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -30825,7 +31005,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 souple : impairs jb dos, pairs brasse"
+      "texte": "4 × 50 souple : impairs jb dos, pairs brasse, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -30833,7 +31013,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 50 souple : impairs jb brasse, pairs dos"
+      "texte": "3 × 50 souple : impairs jb brasse, pairs dos, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -30841,7 +31021,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 souple : impairs jb dos, pairs brasse"
+      "texte": "2 × 50 souple : impairs jb dos, pairs brasse, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -31037,7 +31217,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3250,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -31061,7 +31243,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 :"
+      "texte": "4 × 100 (15 s de repos) :"
      },
      {
       "niveau": 2,
@@ -31073,7 +31255,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 crawl pull, en accélérant du 1 au 3 et du 4 au 6"
+      "texte": "6 × 75 crawl pull, en accélérant du 1 au 3 et du 4 au 6, 15 s de repos"
      }
     ]
    },
@@ -31095,11 +31277,11 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 : 25 pap, 75 crawl"
+      "texte": "4 × 100 : 25 pap, 75 crawl, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 50 : impairs crawl en accélérant, pairs dos souple"
+      "texte": "8 × 50 : impairs crawl en accélérant, pairs dos souple, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -31111,7 +31293,7 @@
      },
      {
       "niveau": 1,
-      "texte": "16 × 25, départ plongé un arrêt sur deux"
+      "texte": "16 × 25, départ plongé un arrêt sur deux, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -31129,7 +31311,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 50 souple, nage originale au choix"
+      "texte": "4 × 50 souple, nage originale au choix, 15 s de repos"
      }
     ]
    }
@@ -31159,7 +31341,8 @@
   "tranche": "3000 à 3500 m",
   "distance": 3250,
   "notes": [
-   "Séance de récupération ou d'affûtage selon la période et l'épreuve visée"
+   "Séance de récupération ou d'affûtage selon la période et l'épreuve visée",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -31198,7 +31381,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "6 × 50"
+      "texte": "6 × 50, 30 s de repos"
      },
      {
       "niveau": 2,
@@ -31214,7 +31397,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 25, nage au choix"
+      "texte": "4 × 25, nage au choix, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -31226,7 +31409,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 spé : 15 premiers m et 25 derniers m rapides"
+      "texte": "4 × 50 spé : 15 premiers m et 25 derniers m rapides, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -31240,7 +31423,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 150 en accélérant par 50"
+      "texte": "4 × 150 en accélérant par 50, 30 s de repos"
      },
      {
       "niveau": 2,
@@ -31260,7 +31443,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 200 spé, 2e moitié plus rapide"
+      "texte": "2 × 200 spé, 2e moitié plus rapide, 30 s de repos"
      },
      {
       "niveau": 1,
@@ -31443,7 +31626,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3300,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -31455,7 +31640,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 jb / educ / nage par 25 : 2 crawl, 2 dos, 2 brasse"
+      "texte": "6 × 75 jb / educ / nage par 25 : 2 crawl, 2 dos, 2 brasse, 15 s de repos"
      }
     ]
    },
@@ -31483,7 +31668,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 25 jb rapide : 1 brasse, 1 ondulations"
+      "texte": "2 × 25 jb rapide : 1 brasse, 1 ondulations, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -31537,7 +31722,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3300,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -31559,7 +31746,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 100 crawl, départs de plus en plus serrés"
+      "texte": "3 × 100 crawl, départs de plus en plus serrés, 10 à 30 s de repos"
      },
      {
       "niveau": 1,
@@ -31577,27 +31764,27 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 50 jb dos"
+      "texte": "2 × 50 jb dos, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 crawl"
+      "texte": "2 × 50 crawl, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 jb brasse"
+      "texte": "2 × 50 jb brasse, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 dos"
+      "texte": "2 × 50 dos, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 jb ondulations"
+      "texte": "2 × 50 jb ondulations, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 crawl"
+      "texte": "2 × 50 crawl, 20 s de repos"
      }
     ]
    },
@@ -31635,7 +31822,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3300,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -31681,7 +31870,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 100 :"
+      "texte": "3 × 100 (20 s de repos) :"
      },
      {
       "niveau": 2,
@@ -31693,11 +31882,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 175 crawl pull avec plaquettes ou nage, 2e moitié plus rapide"
+      "texte": "2 × 175 crawl pull avec plaquettes ou nage, 2e moitié plus rapide, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 25 spé : 12,5 m souple / 12,5 m rapide, puis l'inverse"
+      "texte": "6 × 25 spé : 12,5 m souple / 12,5 m rapide, puis l'inverse, 15 s de repos"
      }
     ]
    },
@@ -31744,7 +31933,9 @@
   "niveauIndex": 4,
   "tranche": "3500 à 4000 m",
   "distance": 3500,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -31778,15 +31969,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "20 × 25 crawl avec plaquettes, respiration tous les 3 à 5 temps"
+      "texte": "20 × 25 crawl avec plaquettes, respiration tous les 3 à 5 temps, 10 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "15 × 50 : impairs jb brasse, pairs dos en accélérant"
+      "texte": "15 × 50 : impairs jb brasse, pairs dos en accélérant, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "10 × 100 en alternant 1 crawl rapide, 1 dos souple"
+      "texte": "10 × 100 en alternant 1 crawl rapide, 1 dos souple, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -31794,11 +31985,11 @@
      },
      {
       "niveau": 2,
-      "texte": "50 jb ondulations"
+      "texte": "50 jb ondulations, 20 s de repos"
      },
      {
       "niveau": 2,
-      "texte": "2 × 50 crawl, 2e 25 rapide"
+      "texte": "2 × 50 crawl, 2e 25 rapide, 30 s de repos"
      }
     ]
    },
@@ -31808,7 +31999,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 25 spé à fond"
+      "texte": "2 × 25 spé à fond, 30 s de repos"
      }
     ]
    },
@@ -31980,7 +32171,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3300,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -32004,11 +32197,11 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 jb : 1 en 4n, 1 crawl"
+      "texte": "2 × 100 jb : 1 en 4n, 1 crawl, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 : 25 educ dos ou brasse, 25 crawl"
+      "texte": "4 × 50 : 25 educ dos ou brasse, 25 crawl, 15 s de repos"
      },
      {
       "niveau": 1,
@@ -32038,15 +32231,15 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 200 crawl : impairs souples (70-75 %, pull possible), pairs en accélérant par 50 jusqu'à soutenu (90 %)"
+      "texte": "4 × 200 crawl : impairs souples (70-75 %, pull possible), pairs en accélérant par 50 jusqu'à soutenu (90 %), 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 400 crawl : 1 negative split, 2 par 100 (25 amplitude, 75 en accélérant)"
+      "texte": "2 × 400 crawl : 1 negative split, 2 par 100 (25 amplitude, 75 en accélérant), 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 crawl soutenu"
+      "texte": "3 × 100 crawl soutenu, 20 s de repos"
      }
     ]
    },
@@ -32188,7 +32381,9 @@
   "niveauIndex": 4,
   "tranche": "3500 à 4000 m",
   "distance": 3500,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -32214,11 +32409,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 50 crawl, 4 respirations seulement par 50"
+      "texte": "3 × 50 crawl, 4 respirations seulement par 50, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "3 × 25 : coulée ondulée jusqu'à 10 m puis dos souple"
+      "texte": "3 × 25 : coulée ondulée jusqu'à 10 m puis dos souple, 10 s de repos"
      }
     ]
    },
@@ -32228,11 +32423,11 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 100 (crawl aux tours 1 et 3, dos au tour 2), départ plus serré à chaque 100"
+      "texte": "4 × 100 (crawl aux tours 1 et 3, dos au tour 2), départ plus serré à chaque 100, 10 à 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 50 avec palmes (tour 1 : crawl un bras, tour 2 : jb dos, tour 3 : nage au choix)"
+      "texte": "4 × 50 avec palmes (tour 1 : crawl un bras, tour 2 : jb dos, tour 3 : nage au choix), 15 s de repos"
      }
     ]
    },
@@ -32510,7 +32705,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3350,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -32544,7 +32741,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "8 × 100 crawl : impairs educ un œil hors de l'eau / dans l'eau, pairs respi 3 temps"
+      "texte": "8 × 100 crawl : impairs educ un œil hors de l'eau / dans l'eau, pairs respi 3 temps, 15 s de repos"
      }
     ]
    },
@@ -32554,15 +32751,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 50 vitesse 1 (souple) : crawl, dos, brasse"
+      "texte": "3 × 50 vitesse 1 (souple) : crawl, dos, brasse, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 50 crawl vitesse 2"
+      "texte": "2 × 50 crawl vitesse 2, 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 spé vitesse 3 (aux 2 derniers tours : vitesse 4 puis 5)"
+      "texte": "2 × 25 spé vitesse 3 (aux 2 derniers tours : vitesse 4 puis 5), 15 s de repos"
      },
      {
       "niveau": 1,
@@ -33064,7 +33261,9 @@
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
   "distance": 3400,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -33114,7 +33313,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 50 en accélérant dans le 50 et du 1 au 10 (impairs crawl, pairs dos ou brasse)"
+      "texte": "10 × 50 en accélérant dans le 50 et du 1 au 10 (impairs crawl, pairs dos ou brasse), 20 s de repos"
      }
     ]
    },
@@ -33124,15 +33323,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "10 × 100 (impairs crawl, pairs spé), respiration tous les 2 à 4 ou 3 à 5 temps"
+      "texte": "10 × 100 (impairs crawl, pairs spé), respiration tous les 2 à 4 ou 3 à 5 temps, 15 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 50 sprint départ arrêté (impairs crawl, pairs spé)"
+      "texte": "6 × 50 sprint départ arrêté (impairs crawl, pairs spé), 1'00 de repos"
      },
      {
       "niveau": 1,
-      "texte": "20 × 25 : impairs spé sprint départ arrêté, pairs dos souple"
+      "texte": "20 × 25 : impairs spé sprint départ arrêté, pairs dos souple, 20 s de repos"
      }
     ]
    },
@@ -33383,7 +33582,9 @@
   "niveauIndex": 4,
   "tranche": "3500 à 4000 m",
   "distance": 3700,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -33445,7 +33646,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 75 crawl, départ serré (défi aérobie)"
+      "texte": "3 × 75 crawl, départ serré (défi aérobie), 10 à 30 s de repos"
      }
     ]
    },
@@ -33463,7 +33664,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 25 spé rapide"
+      "texte": "2 × 25 spé rapide, 20 s de repos"
      }
     ]
    },
@@ -33505,7 +33706,8 @@
   "tranche": "3500 à 4000 m",
   "distance": 3500,
   "notes": [
-   "Toutes les distances peuvent être divisées par deux pour les débutants ou pour une séance plus courte"
+   "Toutes les distances peuvent être divisées par deux pour les débutants ou pour une séance plus courte",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -33538,7 +33740,7 @@
      },
      {
       "niveau": 1,
-      "texte": "5 × 100 (crawl, dos, brasse, crawl, dos)"
+      "texte": "5 × 100 (crawl, dos, brasse, crawl, dos), 15 s de repos"
      },
      {
       "niveau": 2,
@@ -33560,7 +33762,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 200 crawl pull"
+      "texte": "2 × 200 crawl pull, 30 s de repos"
      },
      {
       "niveau": 2,
@@ -33572,7 +33774,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 en accélérant du 1 au 3 : dos, brasse, crawl"
+      "texte": "3 × 100 en accélérant du 1 au 3 : dos, brasse, crawl, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -33588,7 +33790,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100"
+      "texte": "4 × 100, 15 s de repos"
      },
      {
       "niveau": 2,
@@ -33614,7 +33816,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "2 × 150 dos en ralentissant, de 80 % à 70 %"
+      "texte": "2 × 150 dos en ralentissant, de 80 % à 70 %, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -33649,7 +33851,9 @@
   "niveauIndex": 4,
   "tranche": "3500 à 4000 m",
   "distance": 3550,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement et aérobie",
@@ -33665,11 +33869,11 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 100 nl avec palmes et plaquettes, départ plus serré tous les 2"
+      "texte": "6 × 100 nl avec palmes et plaquettes, départ plus serré tous les 2, 10 à 25 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "6 × 125 4n"
+      "texte": "6 × 125 4n, 20 s de repos"
      },
      {
       "niveau": 2,
@@ -33832,7 +34036,8 @@
   "tranche": "3500 à 4000 m",
   "distance": 3600,
   "notes": [
-   "Possibilité de faire en pull 2 des 5 blocs du corps au choix"
+   "Possibilité de faire en pull 2 des 5 blocs du corps au choix",
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
@@ -33869,7 +34074,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 150 crawl respi 3/5/7/3 (ou 2/4/6/2), pull possible"
+      "texte": "2 × 150 crawl respi 3/5/7/3 (ou 2/4/6/2), pull possible, 20 s de repos"
      }
     ]
    },
@@ -33879,7 +34084,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 100 en accélérant : technique, endurance, endurance active (crawl, dos, crawl)"
+      "texte": "3 × 100 en accélérant : technique, endurance, endurance active (crawl, dos, crawl), 15 s de repos"
      },
      {
       "niveau": 1,
@@ -33887,7 +34092,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 250 pyramide par 50 : technique, endurance, endurance active, endurance, technique (1 crawl, 1 dos)"
+      "texte": "2 × 250 pyramide par 50 : technique, endurance, endurance active, endurance, technique (1 crawl, 1 dos), 30 s de repos"
      },
      {
       "niveau": 1,
@@ -33895,7 +34100,7 @@
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 spé : rapide / technique en alternance"
+      "texte": "4 × 100 spé : rapide / technique en alternance, 20 s de repos"
      }
     ]
    },
@@ -34225,7 +34430,9 @@
   "niveauIndex": 4,
   "tranche": "4000 à 4500 m",
   "distance": 4100,
-  "notes": [],
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -34249,7 +34456,7 @@
      },
      {
       "niveau": 1,
-      "texte": "6 × 75 jb / nage : 2 crawl, 2 dos, 2 brasse"
+      "texte": "6 × 75 jb / nage : 2 crawl, 2 dos, 2 brasse, 15 s de repos"
      }
     ]
    },
@@ -34271,7 +34478,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 100 crawl, 2e moitié plus rapide"
+      "texte": "3 × 100 crawl, 2e moitié plus rapide, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -34279,7 +34486,7 @@
      },
      {
       "niveau": 1,
-      "texte": "2 × 100 spé, 2e moitié plus rapide"
+      "texte": "2 × 100 spé, 2e moitié plus rapide, 20 s de repos"
      },
      {
       "niveau": 1,
@@ -34295,7 +34502,7 @@
      },
      {
       "niveau": 1,
-      "texte": "3 × 150 crawl :"
+      "texte": "3 × 150 crawl, 30 s de repos :"
      },
      {
       "niveau": 2,
@@ -34321,15 +34528,15 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 100 crawl pull"
+      "texte": "4 × 100 crawl pull, 20 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "4 × 100 dos et brasse en alternance, départ plus serré"
+      "texte": "4 × 100 dos et brasse en alternance, départ plus serré, 10 à 30 s de repos"
      },
      {
       "niveau": 1,
-      "texte": "8 × 50 jb avec palmes : dos et ondulations en alternance"
+      "texte": "8 × 50 jb avec palmes : dos et ondulations en alternance, 20 s de repos"
      }
     ]
    },

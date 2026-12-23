@@ -7,7 +7,7 @@
  */
 import type { Bloc } from "./types";
 import { calculerBloc, repetitionsBloc, volumeBloc } from "./calcul";
-import { ICONE_CROIX, esc, nombre, svg } from "./commun";
+import { ICONE_CROIX, esc, escTexte, nombre, svg } from "./commun";
 
 const ICONE_FAIT = svg(`<path d="M5 12.5l4.5 4.5L19 7.5"/>`, 22);
 const ICONE_ANNULER = svg(`<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>`, 20);
@@ -131,10 +131,10 @@ export function ouvrirBassin(o: OptionsBassin) {
         .map(
           ({ l, i }) => `
           <li>
-            ${l.titres.map((t) => `<p class="bs-serie" style="--d:${t.niveau}">${esc(t.texte)}</p>`).join("")}
+            ${l.titres.map((t) => `<p class="bs-serie" style="--d:${t.niveau}">${escTexte(t.texte)}</p>`).join("")}
             <button type="button" class="bs-ligne" data-i="${i}" style="--d:${l.niveau}" aria-pressed="false">
               <span class="bs-case" aria-hidden="true">${ICONE_FAIT}</span>
-              <span class="bs-texte">${esc(l.texte)}${l.detail.map((d) => `<span class="bs-detail" style="--d:${d.niveau}">${esc(d.texte)}</span>`).join("")}</span>
+              <span class="bs-texte">${escTexte(l.texte)}${l.detail.map((d) => `<span class="bs-detail" style="--d:${d.niveau}">${escTexte(d.texte)}</span>`).join("")}</span>
             </button>
           </li>`,
         )
@@ -156,7 +156,7 @@ export function ouvrirBassin(o: OptionsBassin) {
     <article class="bassin" aria-labelledby="bs-titre">
       <header class="bs-tete">
         <div class="bs-tete-l">
-          <h2 id="bs-titre">${esc(o.titre)}</h2>
+          <h2 id="bs-titre">${escTexte(o.titre)}</h2>
           <p class="bs-meta">${nombre(o.distance)} m · ≈ ${esc(o.duree)}<span class="bs-ecran" hidden>${ICONE_SOLEIL}Écran gardé allumé</span></p>
         </div>
         <button type="button" class="bs-fermer" data-bs="fermer" aria-label="Quitter le mode bassin">${ICONE_CROIX}</button>

@@ -5,7 +5,7 @@ import { TERMES, termesDe, texteAvecTermes } from "./lexique";
 import { bassinOuvert, fermerBassin, ouvrirBassin } from "./bassin";
 import {
   DIFFICULTES, DIFFICULTES_SLUG, ICONE_CROIX, NAGE_CLASSE, NAGE_INFO, NIVEAUX,
-  barreNages, barresDifficulte, difficulteParDefaut, esc, legendeNages, metres, nombre, quand, slugNiveau, svg,
+  barreNages, barresDifficulte, difficulteParDefaut, esc, escTexte, legendeNages, metres, nombre, quand, slugNiveau, svg, typo,
 } from "./commun";
 import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
 import { api, brancherCompte, htmlFenetres } from "./compte";
@@ -744,7 +744,7 @@ function carte(s: Seance) {
         <span class="card-top">${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
           <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
-          <span class="card-title">${esc(s.titre)}</span>
+          <span class="card-title">${escTexte(s.titre)}</span>
           <span class="card-foot">
             <span class="card-dist-wrap"><span class="card-dist">${nombre(s.distance)}<small>m</small></span><span class="card-time">${ICONE_CHRONO}${duree}</span></span>
             <span class="card-stroke"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(s.nagePrincipale)}</span>
@@ -939,7 +939,7 @@ function cartesVersions(o: Seance, active: Version) {
 
 /** Une ligne de série : les mots expliqués, et la quantité du début (« 4 × 150 », « 400 », « 5 × ») en gras. */
 function ligneHtml(texte: string) {
-  const html = texteAvecTermes(texte);
+  const html = typo(texteAvecTermes(texte));
   const lu = lireLigne(texte).type;
   if (lu === "groupe") return html.replace(/^(\d+\s*(?:[×x]|tours?|fois|séries?))/, `<b class="serie">$1</b>`);
   return lu === "distance" ? html.replace(/^(\d+(?:\s*[×x]\s*\d+)?)/, `<b class="serie">$1</b>`) : html;
@@ -977,7 +977,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
           <span class="sheet-level">${barresDifficulte(difficulte(s))}${esc(libelleNiveau(s))}</span>
           <button type="button" class="sheet-close" data-action="fermer" aria-label="Fermer la séance">${ICONE_CROIX}</button>
         </div>
-        <h2 id="detail-titre" tabindex="-1">${esc(s.titre)}</h2>
+        <h2 id="detail-titre" tabindex="-1">${escTexte(s.titre)}</h2>
         <div class="sheet-facts">
           <span class="sheet-dist">${nombre(s.distance)}<small>m</small></span>
           <span class="sheet-fact" title="Durée estimée">${ICONE_CHRONO}<span class="visually-hidden">Durée estimée : </span>≈ ${texteDuree(dureeEstimee(s))}</span>
@@ -1017,7 +1017,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
             ? `<p class="sheet-note"><b>Matériel :</b> ${esc(s.materielTexte ?? s.materiel.join(", ").toLowerCase())}</p>`
             : ""
         }
-        ${s.notes.map((n) => `<p class="sheet-note">${texteAvecTermes(n)}</p>`).join("")}
+        ${s.notes.map((n) => `<p class="sheet-note">${typo(texteAvecTermes(n))}</p>`).join("")}
         ${
           s.source
             ? `<p class="sheet-note"><b>Source :</b> d'après une séance de <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${
@@ -1146,7 +1146,7 @@ function rendreImpression(s: Seance, o: Seance, version: Version) {
         <p class="imp-kicker"><img src="${import.meta.env.BASE_URL}logo-eswim.webp" alt="" width="28" height="28">ESWIM · Entraînement${
           version === "originale" ? "" : ` · version ${version === "2000" ? "2 000" : "1 000"} m (originale : ${metres(o.distance)})`
         }</p>
-        <h1>${esc(s.titre)}</h1>
+        <h1>${escTexte(s.titre)}</h1>
       </div>
       <p class="imp-dist">${nombre(s.distance)}<small>m</small></p>
     </header>
@@ -1156,7 +1156,7 @@ function rendreImpression(s: Seance, o: Seance, version: Version) {
       ${info("Matériel", materiel ? esc(materiel[0].toUpperCase() + materiel.slice(1)) : "Aucun")}
       ${info("Nages", nages || esc(s.nagePrincipale))}
     </dl>
-    ${s.notes.length ? `<div class="imp-notes">${s.notes.map((n) => `<p>${esc(n)}</p>`).join("")}</div>` : ""}
+    ${s.notes.length ? `<div class="imp-notes">${s.notes.map((n) => `<p>${escTexte(n)}</p>`).join("")}</div>` : ""}
     <div class="imp-blocs">
       ${s.blocs
         .map(
@@ -1164,7 +1164,7 @@ function rendreImpression(s: Seance, o: Seance, version: Version) {
         <section class="imp-bloc">
           ${b.titre ? `<h2><span>${esc(b.titre)}</span>${/\d/.test(b.volume) ? `<b>${esc(b.volume)}</b>` : ""}</h2>` : ""}
           ${b.volume && !/\d/.test(b.volume) ? `<p class="imp-bloc-note">${esc(b.volume)}</p>` : ""}
-          ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${esc(l.texte).replace(/ ([:;!?])/g, "\u00a0$1")}</li>`).join("")}</ul>` : ""}
+          ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${escTexte(l.texte)}</li>`).join("")}</ul>` : ""}
         </section>`,
         )
         .join("")}
@@ -1373,7 +1373,7 @@ function rendreFavori() {
     <span class="favori-icone">${ICONE_FAVORI}</span>
     <a class="favori-lien" href="${chemin}">
       <span class="favori-label">${favorisPresents().length > 1 ? "Dernier favori" : "Ton favori"}</span>
-      <span class="favori-titre">${esc(s.titre)}</span>
+      <span class="favori-titre">${escTexte(s.titre)}</span>
       <span class="favori-infos">${metres(s.distance)} · ≈ ${texteDuree(dureeEstimee(s))}</span>
     </a>
     <a class="btn favori-suivre" href="${chemin}/bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>

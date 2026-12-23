@@ -73,6 +73,21 @@ export const NAGE_INFO: Record<string, { label: string; cls: string }> = {
 export const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+/**
+ * Texte français prêt à afficher : « : », « ; », « × » et les unités restent collés à leur voisin,
+ * pour ne jamais se retrouver seuls en début de ligne. À passer après esc() (ou sur du HTML déjà échappé).
+ */
+export const typo = (html: string) =>
+  html
+    .replace(/ (?=[:;!?»])/g, "\u00a0")
+    .replace(/« /g, "«\u00a0")
+    .replace(/(\d) × (?=\d)/g, "$1\u00a0×\u00a0")
+    .replace(/(\d) (?=(?:s|m|min|%)(?![\p{L}\d]))/gu, "$1\u00a0")
+    .replace(/(séance|jour|tour|niv\.|sem\.|n°) (?=\d)/giu, "$1\u00a0");
+
+/** Un texte de séance (titre, ligne, note), échappé et bien coupé. */
+export const escTexte = (s: string) => typo(esc(s));
+
 export const nombre = (n: number) => n.toLocaleString("fr-FR").replace(/ /g, " ");
 export const metres = (n: number) => nombre(n) + " m";
 

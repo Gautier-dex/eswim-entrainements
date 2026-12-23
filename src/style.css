@@ -559,12 +559,6 @@ svg { flex: none; }
 .empty .empty-title { font-weight: 600; font-size: 1.15rem; color: var(--ink); }
 .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
 
-.footnote {
-  margin: 2rem 0 0; padding: 1rem 1.2rem; max-width: 80ch;
-  font-size: max(0.8rem, 11px); line-height: 1.55; color: var(--ink-2);
-  background: var(--panel); border-radius: var(--r-m);
-}
-
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
   min-height: 2.875rem; padding: 0 1.3rem; cursor: pointer; font-weight: 600; font-size: 0.95rem;

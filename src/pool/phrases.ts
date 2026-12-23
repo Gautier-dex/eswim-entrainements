@@ -1,7 +1,7 @@
 // Ce que disent les entraîneurs au bord du bassin (entraineurs.ts les dessine, evenements.ts choisit le moment).
 //
 // Le site est public, et deux de ces entraîneurs existent vraiment. Donc :
-//   - entre guillemets français : une vraie phrase, documentée, avec sa source ici ;
+//   - entre guillemets français : une vraie phrase, documentée, avec sa source ici, mot pour mot (gros mots compris) ;
 //   - sans guillemets : une réplique écrite pour le site, dans le ton du personnage ou d'après une idée qu'il a exprimée.
 // Pas de phrase blessante, et rien qui prête à quelqu'un des propos embarrassants.
 
@@ -24,9 +24,9 @@ export const PHRASES: Record<IdEntraineur, Phrase[]> = {
   lucas: [
     // À Amaury Leveaux, qui avait manqué l'entraînement du matin, Dunkerque, 2012 (« Dernier Round », Intérieur Sport,
     // Canal+), rapporté par https://www.lechosportif.com/articles/natation/la-tendresse-de-philippe-lucas-avec-amaury-levaux/
-    // Des enfants lisent le site : les deux gros mots sont bipés, comme à la télé.
+    // Mot pour mot, gros mots compris : c'est la demande du responsable, ne pas les censurer.
     { texte: "« Tu vas aux Jeux Olympiques ? Tu vas faire quoi ? Tu vas conduire le car ? »", ton: "crie", moment: "pendant", pour: "club" },
-    { texte: "« Regarde cette BIP de caméra, champion du monde de mes BIP ! »", ton: "crie", moment: "pendant", pour: "club" },
+    { texte: "« Regarde cette putain de caméra, champion du monde de mes couilles ! »", ton: "crie", moment: "pendant", pour: "club" },
     { texte: "« Ça fait trois fois que j'te dis ! »", ton: "crie", moment: "pendant", pour: "club" },
     { texte: "« Tu veux que je vienne te border peut-être ? »", ton: "crie", moment: "pendant", pour: "club" },
     // Entretien, « Paroles de Coaches II », Fédération Française de Natation, septembre 2021, pages 10 et suivantes :

@@ -51,13 +51,13 @@ pour ça : on filtre, on ouvre, on nage. Pas de compte à créer, rien à instal
   <tr>
     <td width="25%"><img src="docs/captures/telephone-catalogue.webp" alt="Le catalogue sur téléphone"></td>
     <td width="25%"><img src="docs/captures/telephone-fiche.webp" alt="Une fiche sur téléphone, avec le mot « rattrapé » expliqué dans une bulle"></td>
-    <td width="25%"><img src="docs/captures/telephone-ce-soir.webp" alt="La séance gardée pour ce soir, en haut du catalogue"></td>
+    <td width="25%"><img src="docs/captures/telephone-favoris.webp" alt="Les séances mises en favori, et la dernière en haut du catalogue"></td>
     <td width="25%"><img src="docs/captures/telephone-bassin.webp" alt="Le mode bassin : les lignes déjà faites sont barrées, 2 300 m nagés sur 3 050"></td>
   </tr>
   <tr>
     <td align="center"><b>Choisir</b><br>tout tient dans la main</td>
     <td align="center"><b>Comprendre</b><br>chaque mot a sa bulle</td>
-    <td align="center"><b>Garder pour ce soir</b><br>elle attend en haut de la page</td>
+    <td align="center"><b>Mettre en favori</b><br>elle attend en haut de la page</td>
     <td align="center"><b>Nager</b><br>le mode bassin</td>
   </tr>
 </table>

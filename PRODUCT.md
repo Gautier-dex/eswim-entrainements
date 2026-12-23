@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adaptée grâce à des filtres combinables (fourchette de distance, durée estimée, niveau, objectif, nage principale, matériel) et une recherche libre, puis lire la séance complète bloc par bloc, et la suivre au bord du bassin ligne par ligne (mode bassin).
+Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adaptée grâce à des filtres combinables (fourchette de distance, durée estimée, niveau, objectif, nage principale, matériel) et une recherche libre, puis lire la séance complète bloc par bloc, la mettre en favori sur son appareil, et la suivre au bord du bassin ligne par ligne (mode bassin).
 
 ## Operating Context
 
@@ -34,7 +34,7 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 ## Brand Commitments
 
 - Nom : ESWIM.
-- Thème demandé par le responsable : une piscine vue de dessus en fond de toute la page, eau claire de journée, lignes d'eau, et des nageurs qui font des allers-retours en changeant de nage au hasard. De 18 h à 7 h, le site passe tout seul en mode nuit : piscine éclairée par les projecteurs dans l'eau. Le fond vit aussi au fil de l'année et de la visite (demande du responsable) : décor de saison, nageurs qui se doublent, champions olympiques et entraîneurs connus qui passent toutes les quelques minutes, lignes réservées où tout un groupe du club s'entraîne avec son coach, poissons.
+- Thème demandé par le responsable : une piscine vue de dessus en fond de toute la page, eau claire de journée, lignes d'eau, et des nageurs qui font des allers-retours en changeant de nage au hasard. De 18 h à 7 h, le site passe tout seul en mode nuit : piscine éclairée par les projecteurs dans l'eau. Le fond vit aussi au fil de l'année et de la visite (demande du responsable) : décor de saison, nageurs qui se doublent, champions olympiques et entraîneurs connus qui passent toutes les quelques minutes, lignes réservées où tout un groupe du club s'entraîne avec son coach, et deux poissons seulement (un poisson-clown et un chirurgien bleu).
 - Langue : français, ton simple et direct.
 
 ## Evidence on Hand

@@ -307,25 +307,25 @@ svg { flex: none; }
 }
 .hero-title:focus { outline: none; }
 
-/* « Pour ce soir » : la séance gardée sur l'appareil, à un geste du mode bassin, même sans réseau */
-.ce-soir {
+/* Le dernier favori, à un geste du mode bassin, même sans réseau */
+.favori {
   flex-basis: 100%; display: flex; align-items: center; gap: 0.75rem;
   margin: 0.55rem 0 0.35rem; padding: 0.5rem 0.5rem 0.5rem 0.9rem;
   background: var(--water-pale); border-radius: var(--r-l);
 }
-.ce-soir-icone { display: grid; flex: none; color: var(--blue); }
-.ce-soir-icone svg { fill: currentColor; }
-.ce-soir-lien { flex: 1; min-width: 0; display: grid; color: var(--ink); text-decoration: none; }
-.ce-soir-label { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
-.ce-soir-titre { overflow: hidden; font-weight: 600; color: var(--heading); white-space: nowrap; text-overflow: ellipsis; }
-.ce-soir-lien:hover .ce-soir-titre { text-decoration: underline; text-underline-offset: 2px; }
-.ce-soir-infos { font-size: var(--t-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.ce-soir-suivre { flex: none; min-height: 2.5rem; padding: 0 1rem; text-decoration: none; }
-.ce-soir-retirer {
+.favori-icone { display: grid; flex: none; color: var(--blue); }
+.favori-icone svg { fill: currentColor; }
+.favori-lien { flex: 1; min-width: 0; display: grid; color: var(--ink); text-decoration: none; }
+.favori-label { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
+.favori-titre { overflow: hidden; font-weight: 600; color: var(--heading); white-space: nowrap; text-overflow: ellipsis; }
+.favori-lien:hover .favori-titre { text-decoration: underline; text-underline-offset: 2px; }
+.favori-infos { font-size: var(--t-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.favori-suivre { flex: none; min-height: 2.5rem; padding: 0 1rem; text-decoration: none; }
+.favori-retirer {
   flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
   color: var(--ink-2); background: none; border: 0; border-radius: 50%; cursor: pointer;
 }
-.ce-soir-retirer:hover { color: var(--heading); background: var(--tint-2); }
+.favori-retirer:hover { color: var(--heading); background: var(--tint-2); }
 
 /* Catégories (objectifs) : collées sous la barre du haut, en onglet arrondi une fois détachées du panneau */
 .cats { position: sticky; top: var(--bar-h); z-index: 20; padding-inline: var(--gutter); }
@@ -487,10 +487,24 @@ svg { flex: none; }
 }
 .cards:focus { outline: none; }
 
+/* Le marque-page d'une carte, à côté du lien (pas dedans), dans le coin du bandeau */
+.cards > li { position: relative; }
+.card-favori {
+  position: absolute; top: 0.45rem; right: 0.45rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0;
+  color: var(--ink-2); background: none; border: 0; border-radius: 50%; cursor: pointer;
+  transition: transform 0.3s var(--ease-out), background-color 0.2s, color 0.2s;
+}
+.card-favori[aria-pressed="true"] { color: var(--blue); }
+.card-favori[aria-pressed="true"] svg, .pill-favoris[aria-pressed="true"] svg { fill: currentColor; }
+@media (hover: hover) {
+  .card-favori:hover { color: var(--blue); background: var(--surface); }
+  .cards > li:hover .card-favori { transform: translateY(-0.1875rem); }
+}
+
 /* Ce que la séance travaille, avec les mêmes icônes que la barre des catégories */
 .card-top {
   display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.4rem;
-  min-height: 3.6rem; padding: 0.85rem 1rem; background: var(--water-pale);
+  min-height: 3.6rem; padding: 0.85rem 2.9rem 0.85rem 1rem; background: var(--water-pale);
 }
 .goal {
   display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.7rem 0.28rem 0.5rem;
@@ -738,9 +752,9 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 }
 @media screen { [data-ambiance="nuit"] .sheet-total { background: #0c3350; } }
 .btn-suivre { text-decoration: none; }
-/* « Garder pour ce soir » : le marque-page se remplit quand la séance est gardée */
-.btn-garder[aria-pressed="true"] { background: var(--tint-2); }
-.btn-garder[aria-pressed="true"] svg { fill: currentColor; }
+/* « Mettre en favori » : le marque-page se remplit quand la séance est dans les favoris */
+.btn-favori[aria-pressed="true"] { background: var(--tint-2); }
+.btn-favori[aria-pressed="true"] svg { fill: currentColor; }
 .sheet-actions {
   position: sticky; bottom: 0;
   display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem;
@@ -1080,6 +1094,10 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .login-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .login { width: 2.75rem; padding: 0; justify-content: center; }
   .profil-bouton { width: 2.75rem; padding: 0; justify-content: center; }
+  /* les six pastilles, favoris compris, sur une ligne */
+  .pills { gap: 0.4rem; }
+  .pill { padding: 0 0.6rem 0 0.8rem; }
+  .pill-favoris { padding-right: 0.8rem; }
 }
 
 /* ---------- Téléphone ---------- */
@@ -1145,14 +1163,14 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .sheet-actions .btn { flex: 1; padding: 0 0.8rem; }
   .sheet-actions:not(.ed-actions) .btn-ghost span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .sheet-actions .btn-suivre { flex: 1; }
-  /* 2,75 rem (44 px, assez pour le doigt) : avec « Garder pour ce soir », « Suivre la séance » tient sur une ligne */
+  /* 2,75 rem (44 px, assez pour le doigt) : avec « Mettre en favori », « Suivre la séance » tient sur une ligne */
   .sheet-actions .btn-ghost { flex: none; width: 2.75rem; padding: 0; }
   .sheet-actions .btn-suivre { padding: 0 0.6rem; }
-  /* « Pour ce soir » : le titre en entier, et « Suivre la séance » dessous, en grand pour les doigts mouillés */
-  .ce-soir { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.6rem 0.4rem 0.6rem 0.8rem; }
-  .ce-soir-titre { white-space: normal; }
-  .ce-soir-retirer { order: 2; align-self: flex-start; }
-  .ce-soir-suivre { order: 3; flex: 1 0 100%; margin-right: 0.4rem; min-height: 2.875rem; }
+  /* le dernier favori : le titre en entier, et « Suivre la séance » dessous, en grand pour les doigts mouillés */
+  .favori { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.6rem 0.4rem 0.6rem 0.8rem; }
+  .favori-titre { white-space: normal; }
+  .favori-retirer { order: 2; align-self: flex-start; }
+  .favori-suivre { order: 3; flex: 1 0 100%; margin-right: 0.4rem; min-height: 2.875rem; }
   .ed-actions .btn-ghost span { display: inline; }
   .ed-actions .btn-ghost { flex: 1; width: auto; padding: 0 0.8rem; }
   .ed-resume { grid-template-columns: 1fr; padding: 0.6rem 1rem; }
@@ -1183,9 +1201,26 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 @media (pointer: coarse) {
   .pill, .sort select, .pager-n, .pager-step { height: 2.75rem; }
   .pager-n { min-width: 2.75rem; }
-  .opt, .ce-soir-suivre { min-height: 2.75rem; }
-  .ce-soir-retirer, .fd-close, .sheet-close { width: 2.75rem; height: 2.75rem; }
+  .opt, .favori-suivre { min-height: 2.75rem; }
+  .favori-retirer, .fd-close, .sheet-close { width: 2.75rem; height: 2.75rem; }
 }
+
+/* ---------- Téléphone : tout à 50 % ----------
+   index.html y donne à la page deux fois la largeur de l'écran (comme le zoom du navigateur à 50 %).
+   Le texte de base reste à 16 px, même couché, où la page est aussi large que sur un ordinateur. */
+html[data-telephone] { font-size: 100%; }
+/* Flouter ce qui bouge derrière un panneau oblige le téléphone à tout recalculer à chaque image :
+   ici, des panneaux presque opaques, et une eau fluide. */
+:root[data-telephone] { --panel: rgba(255, 255, 255, 0.97); --panel-blur: none; --topbar: rgba(4, 34, 54, 0.9); }
+@media screen { :root[data-telephone][data-ambiance="nuit"] { --panel: rgba(8, 28, 46, 0.95); --topbar: rgba(2, 14, 26, 0.92); } }
+[data-telephone] .topbar, [data-telephone] .sheet-actions, [data-telephone] dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-telephone] dialog::backdrop { background: rgba(4, 34, 54, 0.6); }
+[data-telephone] .sheet-actions { background: var(--page); }
+/* Pour un entraîneur, le bas de la fiche a un bouton de plus : les deux premiers ne gardent que leur icône. */
+[data-telephone] .sheet-actions:has(.btn-modifier) .btn-ghost:not(.btn-modifier, .btn-favori) { width: 2.875rem; padding: 0; }
+[data-telephone] .sheet-actions:has(.btn-modifier) .btn-ghost:not(.btn-modifier, .btn-favori) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Le mode bassin se lit de loin, avec des doigts mouillés : lui garde sa grande taille. */
+[data-telephone] .bassin { zoom: 1.75; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

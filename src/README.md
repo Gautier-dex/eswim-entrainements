@@ -153,12 +153,12 @@ permet une vraie culbute au mur.
 | `evenements.ts` | le chef d'orchestre : qui vient, et quand |
 | `champions.ts`, `entraineurs.ts`, `phrases.ts` | les vedettes, les coachs et ce qu'ils disent |
 | `creneaux.ts`, `clubs.ts` | les lignes réservées et les couleurs des clubs |
-| `requin.ts`, `poissons.ts`, `passages.ts` | le requin, les poissons, les surprises de saison |
+| `requin.ts`, `poissons.ts`, `passages.ts` | le requin, les deux poissons, les surprises de saison |
 | `saison.ts`, `decor.ts`, `decor-dessins.ts`, `plage.ts` | la saison, son décor et le bord du bassin |
-| `cadence.ts` | dessine moins finement si l'appareil n'arrive pas à suivre |
+| `cadence.ts` | dessine moins finement si l'appareil n'arrive pas à suivre, et remonte quand ça va mieux |
 
 Pour rester léger, ce qui revient à chaque image est peint une fois puis réutilisé. L'animation s'arrête quand on ne la voit pas : onglet
-caché, mode bassin, fiche en plein écran sur téléphone.
+caché, mode bassin, fiche ouverte sur téléphone.
 
 > [!IMPORTANT]
 > Les champions et deux des entraîneurs sont de vraies personnes. Dans `phrases.ts`, une phrase entre guillemets est une vraie citation, avec sa
@@ -200,7 +200,7 @@ Pas besoin d'attendre Noël ni le requin. Ces paramètres marchent aussi sur le 
 | `?ambiance=nuit` ou `jour` | force la nuit ou le jour |
 | `?saison=noel` | une saison : `noel`, `hiver`, `printemps`, `ete`, `automne`, `halloween` |
 | `?requin` | le requin arrive vite, et revient souvent |
-| `?evenement=finale` | une scène : `champion`, `marchand`, `finale`, `lucas`, `bowman`, `eswim`, `tortue`, `raie`… |
+| `?evenement=finale` | une scène : `champion`, `marchand`, `finale`, `lucas`, `bowman`, `eswim`, `traineau`… |
 | `?evenement=club` | une ligne réservée : `club`, `ecole`, `aquagym`, `invites`, `relais` |
 | `?evenements` | tout s'enchaîne sans attendre |
 

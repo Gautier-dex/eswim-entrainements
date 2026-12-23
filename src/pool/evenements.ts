@@ -5,7 +5,7 @@
 //   - Les créneaux (creneaux.ts) : une ligne d'eau réservée à un groupe et à son coach. Le plus souvent l'entraînement
 //     d'ESWIM ; parfois l'école de natation, l'aquagym, un club invité, ou un relais. Une fois sur deux, il y en a un
 //     déjà lancé quand on ouvre la page.
-//   - Les surprises, entre deux : le visiteur de la saison (passages.ts), une tortue ou une raie au fond (poissons.ts).
+//   - Les surprises, entre deux : un visiteur de la saison (passages.ts).
 //
 // Une première vedette passe peu après l'ouverture de la page, pour que même une visite courte voie quelque chose.
 // Le bassin (swimmers.ts) fait nager les champions ; ici on les invite, on leur met une étiquette comme à la télé,
@@ -17,7 +17,6 @@ import { Entraineur, type IdEntraineur } from "./entraineurs";
 import { PASSAGES, Passage, type SortePassage } from "./passages";
 import { PHRASES, type Moment, type Phrase } from "./phrases";
 import { xEau, yLigne, type Cote } from "./plage";
-import type { Poissons } from "./poissons";
 import type { Saison } from "./saison";
 import { TAU, clamp, clamp01, lisse, pick, rand, type Corps } from "./scene";
 import type { Course, Nageur } from "./swimmers";
@@ -27,7 +26,7 @@ export interface OptionsEvenements {
   souvent?: boolean;
   /** L'eau se voit-elle là, entre les cartes ? */
   visible?: (x: number, y: number) => boolean;
-  /** À lancer dès l'ouverture : « champion », « marchand », « finale », « lucas », « traineau », « tortue »… */
+  /** À lancer dès l'ouverture : « champion », « marchand », « finale », « lucas », « traineau »… */
   premier?: string | null;
 }
 
@@ -36,7 +35,6 @@ export interface Hote extends HoteCreneau {
   inviter(c: Champion, lane: number, cote: Cote, course: Course | null): Nageur;
   placesLibres(cote: Cote): { lane: number; monde: number }[];
   gerbe(x: number, y: number, n: number, force: number): void;
-  poissons: Poissons;
 }
 
 /** Un champion en visite, et son étiquette qui le suit. */
@@ -75,6 +73,11 @@ interface Paillette {
 }
 
 const estCreneau = (nom: string | null): nom is SorteCreneau => (CRENEAUX as readonly (string | null)[]).includes(nom);
+const estPassage = (nom: string): nom is SortePassage => Object.values(PASSAGES).some((l) => (l as string[]).includes(nom));
+const trouverChampion = (nom: string) => CHAMPIONS.find((x) => x.id === nom) ?? CHAMPIONS.find((x) => x.id.endsWith(`-${nom}`));
+/** Un nom inconnu dans l'adresse est ignoré : sinon on le redemanderait sans fin, et plus aucune vedette ne viendrait. */
+const connu = (nom: string) =>
+  ["champion", "finale", "lucas", "bowman", "eswim"].includes(nom) || estCreneau(nom) || estPassage(nom) || !!trouverChampion(nom);
 
 const BULLE_MIN = 105, BULLE_MAX = 250; // px, largeur de la bulle d'un entraîneur
 const RANGS = ["#ffd23f", "#dfe7ec", "#e09a5b"]; // or, argent, bronze
@@ -102,7 +105,7 @@ export class Evenements {
   regler(options: OptionsEvenements | null) {
     this.options = options;
     if (!options) return;
-    this.premier = options.premier ?? null;
+    this.premier = options.premier && connu(options.premier) ? options.premier : null;
     if (estCreneau(this.premier)) {
       this.voulu = this.premier;
       this.premier = null;
@@ -153,14 +156,10 @@ export class Evenements {
     if (nom === "champion") return this.inviterChampion(this.tirerChampion());
     if (nom === "finale") return this.finale();
     if (nom === "lucas" || nom === "bowman" || nom === "eswim") return this.inviterEntraineur(nom, null, null, 5);
-    if (nom === "tortue" || nom === "raie") {
-      this.h.poissons.visiteur(nom);
-      return true;
-    }
-    const c = CHAMPIONS.find((x) => x.id === nom) ?? CHAMPIONS.find((x) => x.id.endsWith(`-${nom}`));
+    const c = trouverChampion(nom);
     if (c) return this.inviterChampion(c);
-    if (this.passage || !Object.values(PASSAGES).some((l) => l.includes(nom as SortePassage))) return false;
-    this.passage = new Passage(nom as SortePassage, this.h.scene());
+    if (this.passage || !estPassage(nom)) return false;
+    this.passage = new Passage(nom, this.h.scene());
     return true;
   }
 
@@ -199,8 +198,7 @@ export class Evenements {
 
   private lancerSurprise() {
     const saison = PASSAGES[this.saison] ?? [];
-    if (saison.length && Math.random() < 0.72) return this.lancer(this.varier(saison));
-    return this.lancer(this.varier(["tortue", "raie"]));
+    return saison.length > 0 && this.lancer(this.varier(saison));
   }
 
   /** Tire au hasard, en évitant ce qu'on vient de voir. */

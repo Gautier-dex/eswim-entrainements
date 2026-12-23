@@ -10,6 +10,8 @@
  * - « tours »     : « 5 × : » sans les mètres d'un tour, au lieu de « 5 × 350 : » ;
  * - « détailler » : un découpage en trois morceaux ou plus écrit sur une seule ligne, au lieu de sous-lignes ;
  * - « repos »     : des séries, mais ni repos ni départ écrit nulle part dans la séance ;
+ * - « récupérer » : une version courte qui enchaîne deux séries dures, alors que l'originale mettait du souple entre les deux
+ *                   (voir recuperer.mts) ;
  * - « fiche »     : une séance sans catégorie, ou un titre qui ne dit pas ce qu'on y nage (« séance du 11/09/2017 »).
  *
  *   npm run qualite                 (sort en erreur s'il reste des défauts)
@@ -20,9 +22,10 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { calculerBloc, JAMBES, lireDansBloc, lireLigne, metresTour, NAGES_MOTS, repetitionsBloc, titreTours } from "../src/calcul.ts";
 import type { Bloc } from "../src/types.ts";
+import { recuperationsPerdues } from "./recuperer.mts";
 
 export interface Defaut {
-  regle: "nage" | "affilée" | "alterner" | "lasser" | "tours" | "détailler" | "repos" | "fiche";
+  regle: "nage" | "affilée" | "alterner" | "lasser" | "tours" | "détailler" | "repos" | "récupérer" | "fiche";
   bloc: string;
   texte: string;
 }
@@ -304,7 +307,8 @@ function principal() {
       if (un && s.id !== un) continue;
       for (const [v, x] of [["", s], ...Object.entries(versions[s.id] ?? {})] as [string, { blocs: Bloc[] }][]) {
         relues++;
-        for (const d of [...relire(x.blocs), ...(v ? [] : relireFiche(s))]) {
+        const propres: Defaut[] = v ? recuperationsPerdues(x.blocs, s.blocs).map((d) => ({ regle: "récupérer", ...d })) : relireFiche(s);
+        for (const d of [...relire(x.blocs), ...propres]) {
           compte[d.regle] = (compte[d.regle] ?? 0) + 1;
           touchees.add(s.id);
           liste.push(`${s.id}${v ? "/" + v : ""} [${d.regle}] ${d.bloc} : ${d.texte}`);

@@ -260,6 +260,9 @@ Demandé par le responsable du club, vérifié par [`qualite.mts`](../scripts/qu
 6. **On sait combien se reposer.** Une séance avec des séries dit ses repos ou ses départs. Quand l'auteur n'en donnait aucun, ESWIM en a ajouté,
    selon la distance et l'allure (un 50 souple : 15 s ; normal : 20 s ; rapide : 30 s ; à fond : 1'00), avec une note « Repos conseillés par ESWIM ».
 7. **Le titre dit ce qu'on nage**, pas une date ni un numéro, et chaque séance a au moins une catégorie.
+8. **On récupère entre deux séries dures.** Un 50 ou un 100 souple, dans une autre nage, sépare « 4 × 50 allure course » de « 200 allure course ».
+   Une version courte garde la récupération de sa séance d'origine : elle peut donc faire 1 050 ou 2 200 m, pas forcément 1 000 ou 2 000 pile
+   (contrôle dans [`recuperer.mts`](../scripts/recuperer.mts)).
 
 ## Mettre en ligne
 

@@ -1312,14 +1312,14 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
-    "distance": 2900,
+    "distance": 2950,
     "notes": [
       "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
         "titre": "Échauffement",
-        "volume": "500 m",
+        "volume": "550 m",
         "lignes": [
           {
             "niveau": 1,
@@ -1328,6 +1328,10 @@
           {
             "niveau": 1,
             "texte": "100 crawl vite"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 dos souple"
           }
         ]
       },
@@ -1387,8 +1391,8 @@
     "materiel": [],
     "nages": {
       "4 nages": 14,
-      "crawl": 72,
-      "dos": 4,
+      "crawl": 71,
+      "dos": 5,
       "brasse": 10
     },
     "nagePrincipale": "Crawl",
@@ -3196,8 +3200,8 @@
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
-    "tranche": "1500 à 2000 m",
-    "distance": 1900,
+    "tranche": "2000 à 2500 m",
+    "distance": 2000,
     "notes": [
       "Niveau expert, thème « vitesse »."
     ],
@@ -3226,7 +3230,7 @@
       },
       {
         "titre": "Corps de séance",
-        "volume": "1400 m",
+        "volume": "1500 m",
         "lignes": [
           {
             "niveau": 1,
@@ -3234,7 +3238,15 @@
           },
           {
             "niveau": 1,
+            "texte": "50 dos souple"
+          },
+          {
+            "niveau": 1,
             "texte": "8 × 25 jambes vite, 20 s de récup : crawl, dos, brasse, ondulations de papillon"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 brasse souple"
           },
           {
             "niveau": 1,
@@ -3259,9 +3271,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 48,
-      "dos": 27,
-      "brasse": 22,
+      "crawl": 46,
+      "dos": 28,
+      "brasse": 23,
       "papillon": 3
     },
     "nagePrincipale": "Crawl",
@@ -3951,7 +3963,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
-    "distance": 2000,
+    "distance": 2050,
     "notes": [
       "Niveau expert, thème « vitesse »."
     ],
@@ -3976,7 +3988,7 @@
       },
       {
         "titre": "Corps de séance",
-        "volume": "1200 m",
+        "volume": "1250 m",
         "lignes": [
           {
             "niveau": 1,
@@ -3997,6 +4009,10 @@
           {
             "niveau": 1,
             "texte": "8 × 25 crawl vite (maximum), 45 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 crawl souple"
           },
           {
             "niveau": 1,
@@ -4025,9 +4041,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 60,
+      "crawl": 61,
       "4 nages": 10,
-      "dos": 15,
+      "dos": 14,
       "papillon": 5,
       "brasse": 10
     },
@@ -4880,7 +4896,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
-    "distance": 1300,
+    "distance": 1350,
     "notes": [
       "Niveau intermédiaire, thème « vitesse »."
     ],
@@ -4905,11 +4921,15 @@
       },
       {
         "titre": "Corps de séance",
-        "volume": "800 m",
+        "volume": "850 m",
         "lignes": [
           {
             "niveau": 1,
             "texte": "12 × 25 crawl allure course, 20 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 brasse souple"
           },
           {
             "niveau": 1,
@@ -4962,9 +4982,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 62,
-      "dos": 23,
-      "brasse": 15
+      "crawl": 59,
+      "dos": 22,
+      "brasse": 19
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -6939,14 +6959,14 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
-    "distance": 2000,
+    "distance": 2050,
     "notes": [
       "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
         "titre": "Échauffement",
-        "volume": "800 m",
+        "volume": "850 m",
         "lignes": [
           {
             "niveau": 1,
@@ -6967,6 +6987,10 @@
           {
             "niveau": 1,
             "texte": "8 × 25 sprint (impairs crawl, pairs dos), 30 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 brasse souple"
           }
         ]
       },
@@ -7009,10 +7033,10 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 50,
+      "crawl": 49,
       "4 nages": 10,
-      "dos": 25,
-      "brasse": 15
+      "dos": 24,
+      "brasse": 17
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -7194,14 +7218,14 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
-    "distance": 2800,
+    "distance": 2850,
     "notes": [
       "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
         "titre": "Échauffement",
-        "volume": "800 m",
+        "volume": "850 m",
         "lignes": [
           {
             "niveau": 1,
@@ -7222,6 +7246,10 @@
           {
             "niveau": 1,
             "texte": "4 × 50 crawl allure course, 20 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 dos souple"
           }
         ]
       },
@@ -7264,9 +7292,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 57,
-      "4 nages": 29,
-      "dos": 7,
+      "crawl": 56,
+      "4 nages": 28,
+      "dos": 9,
       "brasse": 7
     },
     "nagePrincipale": "Crawl",
@@ -7382,15 +7410,15 @@
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
-    "tranche": "3500 à 4000 m",
-    "distance": 3800,
+    "tranche": "4000 à 4500 m",
+    "distance": 4050,
     "notes": [
       "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
         "titre": "Échauffement",
-        "volume": "1200 m",
+        "volume": "1250 m",
         "lignes": [
           {
             "niveau": 1,
@@ -7419,16 +7447,20 @@
           {
             "niveau": 2,
             "texte": "pairs : 1 de chaque nage (ordre du 4n)"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 dos souple"
           }
         ]
       },
       {
         "titre": "Série principale",
-        "volume": "2400 m",
+        "volume": "2600 m",
         "lignes": [
           {
             "niveau": 1,
-            "texte": "2 × 1200 (45 s de récup) :"
+            "texte": "2 × 1300 (45 s de récup) :"
           },
           {
             "niveau": 2,
@@ -7436,7 +7468,15 @@
           },
           {
             "niveau": 2,
+            "texte": "50 dos souple"
+          },
+          {
+            "niveau": 2,
             "texte": "400 4 nages allure course"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 brasse souple"
           }
         ]
       },
@@ -7461,10 +7501,10 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 53,
-      "dos": 8,
-      "brasse": 8,
-      "4 nages": 31
+      "crawl": 49,
+      "dos": 11,
+      "brasse": 10,
+      "4 nages": 30
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -26527,7 +26567,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
-    "distance": 1500,
+    "distance": 1550,
     "notes": [
       "Niveau intermédiaire, thème « vitesse »."
     ],
@@ -26556,11 +26596,15 @@
       },
       {
         "titre": "Série principale",
-        "volume": "1000 m",
+        "volume": "1050 m",
         "lignes": [
           {
             "niveau": 1,
             "texte": "8 × 25 à intensité maximale, 4 crawl puis 4 dos, 20 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 brasse souple"
           },
           {
             "niveau": 1,
@@ -26592,9 +26636,9 @@
       "Planche"
     ],
     "nages": {
-      "crawl": 73,
-      "dos": 14,
-      "brasse": 13
+      "crawl": 71,
+      "dos": 13,
+      "brasse": 16
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -29525,7 +29569,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "4000 à 4500 m",
-    "distance": 4200,
+    "distance": 4400,
     "notes": [
       "Niveau expert, thème « mixte »."
     ],
@@ -29588,7 +29632,7 @@
       },
       {
         "titre": "Série principale",
-        "volume": "4 × 500 m",
+        "volume": "4 × 550 m",
         "lignes": [
           {
             "niveau": 1,
@@ -29597,6 +29641,10 @@
           {
             "niveau": 1,
             "texte": "2 × 100 sprint puis souple puis sprint, le 1er en crawl, le 2e en brasse, 20 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 dos souple"
           }
         ]
       },
@@ -29641,10 +29689,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 63,
-      "dos": 14,
+      "crawl": 60,
+      "dos": 18,
       "brasse": 14,
-      "papillon": 9
+      "papillon": 8
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -31196,14 +31244,14 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3500 à 4000 m",
-    "distance": 3600,
+    "distance": 3650,
     "notes": [
       "Niveau expert, thème « seuil »."
     ],
     "blocs": [
       {
         "titre": "Échauffement",
-        "volume": "1200 m",
+        "volume": "1250 m",
         "lignes": [
           {
             "niveau": 1,
@@ -31244,6 +31292,10 @@
           {
             "niveau": 2,
             "texte": "50 jambes crawl fort"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 dos souple"
           }
         ]
       },
@@ -31310,9 +31362,9 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 60,
+      "crawl": 59,
       "brasse": 12,
-      "dos": 22,
+      "dos": 23,
       "papillon": 6
     },
     "nagePrincipale": "Crawl",
@@ -32649,7 +32701,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
-    "distance": 2800,
+    "distance": 2900,
     "notes": [
       "Niveau expert, thème « vitesse »."
     ],
@@ -32674,7 +32726,7 @@
       },
       {
         "titre": "Série principale",
-        "volume": "2 × 400 m",
+        "volume": "2 × 450 m",
         "lignes": [
           {
             "niveau": 1,
@@ -32695,6 +32747,10 @@
           {
             "niveau": 2,
             "texte": "25 crawl vite"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 crawl souple"
           }
         ]
       },
@@ -32749,10 +32805,10 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 36,
-      "dos": 32,
+      "crawl": 38,
+      "dos": 31,
       "brasse": 21,
-      "papillon": 11
+      "papillon": 10
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -37561,7 +37617,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "4000 à 4500 m",
-    "distance": 6600,
+    "distance": 6900,
     "notes": [
       "Niveau expert, thème « jambes »."
     ],
@@ -37604,7 +37660,7 @@
       },
       {
         "titre": "Série principale",
-        "volume": "6 × 250 m",
+        "volume": "6 × 300 m",
         "repetitions": 6,
         "lignes": [
           {
@@ -37614,6 +37670,10 @@
           {
             "niveau": 1,
             "texte": "3 × 50 à allure de course, 20 s de récup : tours impairs papillon, tours pairs dos"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 brasse souple"
           }
         ]
       },
@@ -37692,11 +37752,11 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 38,
+      "crawl": 36,
       "4 nages": 6,
-      "papillon": 10,
-      "dos": 28,
-      "brasse": 18
+      "papillon": 9,
+      "dos": 27,
+      "brasse": 22
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -39911,7 +39971,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
-    "distance": 2100,
+    "distance": 2150,
     "notes": [
       "Niveau intermédiaire, thème « mixte »."
     ],
@@ -39944,7 +40004,7 @@
       },
       {
         "titre": "Série principale",
-        "volume": "1000 m",
+        "volume": "1050 m",
         "lignes": [
           {
             "niveau": 1,
@@ -39961,6 +40021,10 @@
           {
             "niveau": 1,
             "texte": "8 × 50 brasse et dos en alternance (impairs 25 jambes 25 nage, pairs 25 nage 25 jambes), jambes très rapides, 20 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 crawl souple"
           }
         ]
       },
@@ -40021,10 +40085,10 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 29,
-      "dos": 25,
+      "crawl": 31,
+      "dos": 24,
       "brasse": 40,
-      "papillon": 6
+      "papillon": 5
     },
     "nagePrincipale": "Brasse",
     "source": {
@@ -45897,7 +45961,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3500 à 4000 m",
-    "distance": 3500,
+    "distance": 3550,
     "notes": [
       "Niveau expert, thème « vitesse ».",
       "Le test et les séries de 100 peuvent se faire dans sa nage de spécialité."
@@ -45905,7 +45969,7 @@
     "blocs": [
       {
         "titre": "Échauffement",
-        "volume": "800 m",
+        "volume": "850 m",
         "lignes": [
           {
             "niveau": 1,
@@ -45942,6 +46006,10 @@
           {
             "niveau": 1,
             "texte": "8 × 25 crawl, départ 0'30, impairs souple, pairs vite"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 dos souple"
           }
         ]
       },
@@ -46028,8 +46096,8 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 66,
-      "dos": 13,
+      "crawl": 65,
+      "dos": 14,
       "brasse": 7,
       "4 nages": 14
     },
@@ -46048,7 +46116,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
-    "distance": 2600,
+    "distance": 2650,
     "notes": [
       "Niveau intermédiaire, thème « vitesse ».",
       "Le test et les séries de 100 peuvent se faire dans sa nage de spécialité."
@@ -46056,7 +46124,7 @@
     "blocs": [
       {
         "titre": "Échauffement",
-        "volume": "800 m",
+        "volume": "850 m",
         "lignes": [
           {
             "niveau": 1,
@@ -46093,6 +46161,10 @@
           {
             "niveau": 1,
             "texte": "8 × 25 crawl, départ 0'40, impairs souple, pairs vite"
+          },
+          {
+            "niveau": 1,
+            "texte": "50 dos souple"
           }
         ]
       },
@@ -46171,9 +46243,9 @@
       "Palmes"
     ],
     "nages": {
-      "crawl": 63,
-      "dos": 17,
-      "brasse": 12,
+      "crawl": 62,
+      "dos": 19,
+      "brasse": 11,
       "4 nages": 8
     },
     "nagePrincipale": "Crawl",
@@ -57556,7 +57628,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "4000 à 4500 m",
-    "distance": 4450,
+    "distance": 4600,
     "notes": [
       "Niveau expert, thème « endurance »."
     ],
@@ -57613,11 +57685,11 @@
       },
       {
         "titre": "Série complémentaire",
-        "volume": "1050 m",
+        "volume": "1200 m",
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × 350 (1er tour papillon, 2e tour dos, 3e tour brasse) :"
+            "texte": "3 × 400 (1er tour papillon, 2e tour dos, 3e tour brasse) :"
           },
           {
             "niveau": 2,
@@ -57634,6 +57706,10 @@
           {
             "niveau": 2,
             "texte": "2 × 50 nage complète vite, départ 0'45"
+          },
+          {
+            "niveau": 2,
+            "texte": "50 crawl souple"
           }
         ]
       },
@@ -57668,8 +57744,8 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 69,
-      "dos": 17,
+      "crawl": 70,
+      "dos": 16,
       "brasse": 6,
       "4 nages": 5,
       "papillon": 3
@@ -67658,7 +67734,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
-    "distance": 3100,
+    "distance": 3200,
     "notes": [
       "Niveau intermédiaire, thème « endurance »."
     ],
@@ -67687,7 +67763,7 @@
       },
       {
         "titre": "Série principale",
-        "volume": "2300 m",
+        "volume": "2400 m",
         "lignes": [
           {
             "niveau": 1,
@@ -67708,6 +67784,10 @@
           {
             "niveau": 1,
             "texte": "4 × 100 crawl fort, départ 1'50"
+          },
+          {
+            "niveau": 1,
+            "texte": "100 dos souple"
           },
           {
             "niveau": 1,
@@ -67738,9 +67818,9 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 63,
-      "dos": 14,
-      "brasse": 10,
+      "crawl": 61,
+      "dos": 17,
+      "brasse": 9,
       "4 nages": 13
     },
     "nagePrincipale": "Crawl",

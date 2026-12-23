@@ -543,14 +543,24 @@ export class Evenements {
     return proche;
   }
 
-  private choisir(id: IdEntraineur, moment: Moment, c: Coach, n: Nageur): Phrase | null {
+  private choisir(id: IdEntraineur, moment: Moment, c: Coach, n: Nageur, sauf: readonly Phrase[] = []): Phrase | null {
     const convient = (p: Phrase) =>
-      !c.dites.has(p) && (!p.texte.includes("{prenom}") || !!n.champion) && (!p.pour || (p.pour === "champion") === !!n.champion);
+      !c.dites.has(p) &&
+      !sauf.includes(p) &&
+      (!p.texte.includes("{prenom}") || !!n.champion) &&
+      (!p.pour || (p.pour === "club" ? !n.champion : !!n.champion && (p.pour === "champion" || p.pour === n.champion.id)));
     const toutes = PHRASES[id].filter(convient);
     const bonnes = toutes.filter((p) => p.moment === moment);
     const sinon = toutes.filter((p) => !p.moment);
     const liste = bonnes.length && (moment !== "pendant" || Math.random() < 0.6 || !sinon.length) ? bonnes : sinon;
-    return liste.length ? pick(liste) : null;
+    // il ouvre toujours sur une vraie phrase à lui, s'il en a une : on ne le voit pas longtemps
+    const vraies = c.dites.size ? [] : liste.filter((p) => p.texte.includes("«"));
+    const p = vraies.length ? pick(vraies) : liste.length ? pick(liste) : null;
+    // dans une bulle très étroite, une longue phrase ferait une colonne : il en dit une autre
+    if (p && Entraineur.largeurBulle < 150 && !c.e.tient(p.texte.replace("{prenom}", n.champion?.prenom ?? ""), p.ton)) {
+      return this.choisir(id, moment, c, n, [...sauf, p]);
+    }
+    return p;
   }
 
   // ---------- Dessin ----------

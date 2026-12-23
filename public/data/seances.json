@@ -660,7 +660,7 @@
   "niveau": "Jeunes débutants et intermédiaires",
   "niveauIndex": 0,
   "tranche": "3000 à 3500 m",
-  "distance": 3250,
+  "distance": 3400,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -781,7 +781,7 @@
    },
    {
     "titre": "Vitesse",
-    "volume": "650 m",
+    "volume": "800 m",
     "lignes": [
      {
       "niveau": 1,
@@ -789,11 +789,23 @@
      },
      {
       "niveau": 1,
+      "texte": "50 brasse souple"
+     },
+     {
+      "niveau": 1,
       "texte": "2 × 100 dos rapide, 45 s de repos"
      },
      {
       "niveau": 1,
+      "texte": "50 crawl souple"
+     },
+     {
+      "niveau": 1,
       "texte": "3 × 50 br rapide, 30 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -820,10 +832,10 @@
    "Palmes"
   ],
   "nages": {
-   "crawl": 44,
+   "crawl": 43,
    "4 nages": 3,
-   "dos": 42,
-   "brasse": 11
+   "dos": 41,
+   "brasse": 13
   },
   "nagePrincipale": "Mixte",
   "id": "11",
@@ -958,14 +970,14 @@
   "niveau": "Jeunes débutants et intermédiaires",
   "niveauIndex": 0,
   "tranche": "3000 à 3500 m",
-  "distance": 3350,
+  "distance": 3400,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
     "titre": "Échauffement",
-    "volume": "900 m",
+    "volume": "950 m",
     "lignes": [
      {
       "niveau": 1,
@@ -974,6 +986,10 @@
      {
       "niveau": 1,
       "texte": "8 × 25 coulée ondulée rapide puis cr (1 à 4 avec palmes), 20 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 brasse souple"
      },
      {
       "niveau": 1,
@@ -1061,9 +1077,9 @@
   ],
   "nages": {
    "crawl": 42,
-   "dos": 31,
+   "dos": 30,
+   "brasse": 4,
    "4 nages": 9,
-   "brasse": 3,
    "papillon": 10,
    "spécialité": 5
   },
@@ -1223,15 +1239,15 @@
   "titre": "Jambes de sprint",
   "niveau": "Jeunes débutants et intermédiaires",
   "niveauIndex": 0,
-  "tranche": "3000 à 3500 m",
-  "distance": 3425,
+  "tranche": "3500 à 4000 m",
+  "distance": 3575,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
   "blocs": [
    {
     "titre": "Échauffement",
-    "volume": "850 m",
+    "volume": "900 m",
     "lignes": [
      {
       "niveau": 1,
@@ -1252,12 +1268,16 @@
      {
       "niveau": 1,
       "texte": "100 4n sprint, chronométré"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      }
     ]
    },
    {
     "titre": "Technique jambes de sprint",
-    "volume": "325 m",
+    "volume": "425 m",
     "lignes": [
      {
       "niveau": 1,
@@ -1278,6 +1298,10 @@
      {
       "niveau": 1,
       "texte": "50 cr sprint départ plongé, chronométré"
+     },
+     {
+      "niveau": 1,
+      "texte": "100 dos souple"
      }
     ]
    },
@@ -1347,10 +1371,10 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 52,
-   "dos": 20,
+   "crawl": 49,
+   "dos": 24,
    "papillon": 10,
-   "brasse": 15,
+   "brasse": 14,
    "4 nages": 3
   },
   "nagePrincipale": "4 nages",
@@ -1363,8 +1387,10 @@
   "niveau": "Jeunes débutants et intermédiaires",
   "niveauIndex": 0,
   "tranche": "3500 à 4000 m",
-  "distance": 3500,
-  "notes": [],
+  "distance": 3650,
+  "notes": [
+   "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
+  ],
   "blocs": [
    {
     "titre": "Échauffement",
@@ -1386,11 +1412,11 @@
    },
    {
     "titre": "Corps",
-    "volume": "3 × 700 m",
+    "volume": "3 × 750 m",
     "lignes": [
      {
       "niveau": 1,
-      "texte": "7 × 100 nl :"
+      "texte": "7 × 100 nl, 20 s de repos :"
      },
      {
       "niveau": 2,
@@ -1410,6 +1436,10 @@
      },
      {
       "niveau": 1,
+      "texte": "50 dos souple"
+     },
+     {
+      "niveau": 1,
       "texte": "(tours 1 : sans matériel, 2 : plaquettes, 3 : palmes)"
      }
     ]
@@ -1420,7 +1450,7 @@
     "lignes": [
      {
       "niveau": 1,
-      "texte": "12 × 50 :"
+      "texte": "12 × 50 (45 s de repos) :"
      },
      {
       "niveau": 2,
@@ -1451,8 +1481,8 @@
    "Plaquettes"
   ],
   "nages": {
-   "crawl": 66,
-   "dos": 20,
+   "crawl": 63,
+   "dos": 23,
    "4 nages": 14
   },
   "nagePrincipale": "Crawl",
@@ -2099,7 +2129,7 @@
   "niveau": "Jeunes débutants et intermédiaires",
   "niveauIndex": 0,
   "tranche": "3500 à 4000 m",
-  "distance": 3600,
+  "distance": 3700,
   "notes": [],
   "blocs": [
    {
@@ -2156,7 +2186,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "1500 m",
+    "volume": "1600 m",
     "lignes": [
      {
       "niveau": 1,
@@ -2165,6 +2195,10 @@
      {
       "niveau": 1,
       "texte": "2 × 200 cr rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -2181,6 +2215,10 @@
      {
       "niveau": 2,
       "texte": "100 cr rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -2205,10 +2243,10 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 38,
-   "dos": 12,
+   "crawl": 36,
+   "dos": 15,
    "brasse": 8,
-   "4 nages": 31,
+   "4 nages": 30,
    "spécialité": 11
   },
   "nagePrincipale": "4 nages",
@@ -3256,7 +3294,7 @@
   "niveau": "Jeunes débutants et intermédiaires",
   "niveauIndex": 0,
   "tranche": "3500 à 4000 m",
-  "distance": 3800,
+  "distance": 3850,
   "notes": [],
   "blocs": [
    {
@@ -3335,7 +3373,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "1250 m",
+    "volume": "1300 m",
     "lignes": [
      {
       "niveau": 1,
@@ -3348,6 +3386,10 @@
      {
       "niveau": 1,
       "texte": "5 × 50 nl rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -3374,8 +3416,8 @@
    "Palmes"
   ],
   "nages": {
-   "crawl": 66,
-   "dos": 12,
+   "crawl": 65,
+   "dos": 13,
    "brasse": 6,
    "4 nages": 13,
    "papillon": 3
@@ -4952,7 +4994,7 @@
   "niveau": "Jeunes débutants et intermédiaires",
   "niveauIndex": 0,
   "tranche": "4000 à 4500 m",
-  "distance": 4450,
+  "distance": 4650,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -4973,7 +5015,7 @@
    },
    {
     "titre": "Corps sprint",
-    "volume": "4 × 650 m",
+    "volume": "4 × 700 m",
     "lignes": [
      {
       "niveau": 1,
@@ -4994,6 +5036,10 @@
      {
       "niveau": 1,
       "texte": "10 × 25 jb rapide avec palmes : impairs ondulations pap, pairs cr, 20 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -5021,11 +5067,11 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 50,
-   "dos": 18,
+   "crawl": 48,
+   "dos": 21,
    "brasse": 12,
    "4 nages": 4,
-   "papillon": 16
+   "papillon": 15
   },
   "nagePrincipale": "Crawl",
   "id": "60",
@@ -7625,8 +7671,8 @@
   "titre": "4 nages technique et jambes",
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
-  "tranche": "3000 à 3500 m",
-  "distance": 3450,
+  "tranche": "3500 à 4000 m",
+  "distance": 3500,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -7659,7 +7705,7 @@
    },
    {
     "titre": "Corps 4 nages",
-    "volume": "1750 m",
+    "volume": "1800 m",
     "lignes": [
      {
       "niveau": 1,
@@ -7716,6 +7762,10 @@
      {
       "niveau": 1,
       "texte": "8 × 25 4n dans l'ordre : impairs educ, pairs sprint, 20 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 crawl souple"
      }
     ]
    },
@@ -7750,9 +7800,9 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 31,
+   "crawl": 32,
    "dos": 14,
-   "4 nages": 33,
+   "4 nages": 32,
    "spécialité": 6,
    "brasse": 8,
    "papillon": 8
@@ -8081,7 +8131,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
-  "distance": 3700,
+  "distance": 3750,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -8132,7 +8182,7 @@
    },
    {
     "titre": "Endurance",
-    "volume": "1500 m",
+    "volume": "1550 m",
     "lignes": [
      {
       "niveau": 1,
@@ -8181,6 +8231,10 @@
      {
       "niveau": 2,
       "texte": "300 rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -8213,8 +8267,8 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 61,
-   "dos": 19,
+   "crawl": 60,
+   "dos": 20,
    "papillon": 9,
    "brasse": 8,
    "4 nages": 3
@@ -8729,7 +8783,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
-  "distance": 3700,
+  "distance": 3750,
   "notes": [],
   "blocs": [
    {
@@ -8766,7 +8820,7 @@
    },
    {
     "titre": "4 nages",
-    "volume": "1400 m",
+    "volume": "1450 m",
     "lignes": [
      {
       "niveau": 1,
@@ -8795,6 +8849,10 @@
      {
       "niveau": 1,
       "texte": "12 × 25 dans l'ordre du 4n, rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -8835,8 +8893,8 @@
    "Palmes"
   ],
   "nages": {
-   "crawl": 34,
-   "dos": 20,
+   "crawl": 33,
+   "dos": 21,
    "papillon": 11,
    "4 nages": 35
   },
@@ -9206,7 +9264,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
-  "distance": 3700,
+  "distance": 3950,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -9297,11 +9355,11 @@
    },
    {
     "titre": "Sprint",
-    "volume": "1000 m",
+    "volume": "1250 m",
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 200 (30 s de repos après chaque distance) :"
+      "texte": "5 × 250 (30 s de repos après chaque distance) :"
      },
      {
       "niveau": 2,
@@ -9318,6 +9376,10 @@
      {
       "niveau": 2,
       "texte": "50 spé allure course"
+     },
+     {
+      "niveau": 2,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -9348,12 +9410,12 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 44,
-   "dos": 15,
+   "crawl": 40,
+   "dos": 21,
    "brasse": 6,
    "papillon": 6,
-   "4 nages": 13,
-   "spécialité": 16
+   "4 nages": 12,
+   "spécialité": 15
   },
   "nagePrincipale": "4 nages",
   "id": "106",
@@ -10767,8 +10829,8 @@
   "titre": "Endurance 4 nages et jambes",
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
-  "tranche": "3500 à 4000 m",
-  "distance": 3900,
+  "tranche": "4000 à 4500 m",
+  "distance": 4000,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -10803,7 +10865,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "2 × 1200 m",
+    "volume": "2 × 1250 m",
     "lignes": [
      {
       "niveau": 1,
@@ -10824,6 +10886,10 @@
      {
       "niveau": 1,
       "texte": "100 allure course (1er tour cr, 2e tour 4n)"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -10863,11 +10929,11 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 28,
-   "dos": 4,
+   "crawl": 27,
+   "dos": 7,
    "brasse": 3,
    "papillon": 2,
-   "4 nages": 63
+   "4 nages": 61
   },
   "nagePrincipale": "4 nages",
   "id": "125",
@@ -10988,7 +11054,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
-  "distance": 3900,
+  "distance": 3950,
   "notes": [],
   "blocs": [
    {
@@ -11022,7 +11088,7 @@
    },
    {
     "titre": "Travail du 200 4n",
-    "volume": "2300 m",
+    "volume": "2350 m",
     "lignes": [
      {
       "niveau": 1,
@@ -11066,6 +11132,10 @@
      },
      {
       "niveau": 1,
+      "texte": "50 dos souple"
+     },
+     {
+      "niveau": 1,
       "texte": "8 × 25 allure course, chronométré (total sous le record du 200)"
      }
     ]
@@ -11098,11 +11168,11 @@
   ],
   "nages": {
    "crawl": 36,
-   "dos": 11,
+   "dos": 12,
    "brasse": 5,
    "papillon": 11,
    "spécialité": 2,
-   "4 nages": 35
+   "4 nages": 34
   },
   "nagePrincipale": "4 nages",
   "id": "127",
@@ -11779,7 +11849,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
-  "distance": 4000,
+  "distance": 4050,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -11852,8 +11922,12 @@
    },
    {
     "titre": "Vitesse",
-    "volume": "350 m",
+    "volume": "400 m",
     "lignes": [
+     {
+      "niveau": 1,
+      "texte": "50 crawl souple"
+     },
      {
       "niveau": 1,
       "texte": "7 × 50 sprint : 2 pap, 2 dos, 2 br, 1 cr, 1'00 de repos"
@@ -11879,11 +11953,11 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 22,
+   "crawl": 23,
    "dos": 23,
    "brasse": 22,
    "papillon": 18,
-   "4 nages": 15
+   "4 nages": 14
   },
   "nagePrincipale": "4 nages",
   "id": "134",
@@ -12099,7 +12173,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "3500 à 4000 m",
-  "distance": 3800,
+  "distance": 3900,
   "notes": [],
   "blocs": [
    {
@@ -12122,7 +12196,7 @@
    },
    {
     "titre": "Préparation vitesse",
-    "volume": "2 × 300 m",
+    "volume": "2 × 350 m",
     "lignes": [
      {
       "niveau": 1,
@@ -12135,6 +12209,10 @@
      {
       "niveau": 1,
       "texte": "4 × 25 : 15 m à fond, 10 m souple (pap, dos, br, cr)"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -12225,8 +12303,8 @@
    "Plaquettes"
   ],
   "nages": {
-   "crawl": 33,
-   "dos": 28,
+   "crawl": 32,
+   "dos": 29,
    "brasse": 22,
    "4 nages": 8,
    "papillon": 9
@@ -12678,7 +12756,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
-  "distance": 4100,
+  "distance": 4200,
   "notes": [],
   "blocs": [
    {
@@ -12743,7 +12821,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "2 × 1100 m",
+    "volume": "2 × 1150 m",
     "lignes": [
      {
       "niveau": 1,
@@ -12764,6 +12842,10 @@
      {
       "niveau": 1,
       "texte": "8 × 25 sprint, meilleure moyenne possible, 20 s récup (tour 1 : cr, tour 2 : spé)"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 brasse souple"
      }
     ]
    },
@@ -12785,9 +12867,9 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 49,
-   "dos": 22,
-   "brasse": 19,
+   "crawl": 48,
+   "dos": 21,
+   "brasse": 21,
    "4 nages": 5,
    "spécialité": 5
   },
@@ -12920,7 +13002,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
-  "distance": 4100,
+  "distance": 4200,
   "notes": [],
   "blocs": [
    {
@@ -12969,7 +13051,7 @@
    },
    {
     "titre": "Endurance jambes",
-    "volume": "2000 m",
+    "volume": "2100 m",
     "lignes": [
      {
       "niveau": 1,
@@ -12986,6 +13068,10 @@
      {
       "niveau": 1,
       "texte": "500 cr : 100 jb en accélérant, 400 nage rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "100 brasse souple"
      }
     ]
    },
@@ -13022,10 +13108,10 @@
    "Palmes"
   ],
   "nages": {
-   "crawl": 57,
+   "crawl": 56,
    "dos": 30,
-   "brasse": 8,
-   "papillon": 4,
+   "brasse": 10,
+   "papillon": 3,
    "4 nages": 1
   },
   "nagePrincipale": "Crawl",
@@ -13162,7 +13248,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
-  "distance": 4100,
+  "distance": 4150,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -13210,7 +13296,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "1700 m",
+    "volume": "1750 m",
     "lignes": [
      {
       "niveau": 1,
@@ -13235,6 +13321,10 @@
      {
       "niveau": 2,
       "texte": "50 jb cr rapide avec planche"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -13280,8 +13370,8 @@
   ],
   "nages": {
    "4 nages": 18,
-   "crawl": 54,
-   "dos": 8,
+   "crawl": 53,
+   "dos": 9,
    "spécialité": 10,
    "papillon": 10
   },
@@ -14075,7 +14165,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
-  "distance": 4000,
+  "distance": 4150,
   "notes": [],
   "blocs": [
    {
@@ -14120,7 +14210,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "3 × 550 m",
+    "volume": "3 × 600 m",
     "lignes": [
      {
       "niveau": 1,
@@ -14133,6 +14223,10 @@
      {
       "niveau": 1,
       "texte": "100 rapide, même nage"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 crawl souple"
      },
      {
       "niveau": 1,
@@ -14189,9 +14283,9 @@
    "Palmes"
   ],
   "nages": {
-   "crawl": 42,
-   "dos": 26,
-   "brasse": 14,
+   "crawl": 44,
+   "dos": 25,
+   "brasse": 13,
    "4 nages": 6,
    "papillon": 12
   },
@@ -14871,7 +14965,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
-  "distance": 4150,
+  "distance": 4300,
   "notes": [
    "Transition 3 min"
   ],
@@ -14974,11 +15068,11 @@
    },
    {
     "titre": "Vitesse avec plaquettes",
-    "volume": "800 m",
+    "volume": "950 m",
     "lignes": [
      {
       "niveau": 1,
-      "texte": "3 × 200 :"
+      "texte": "3 × 250 :"
      },
      {
       "niveau": 2,
@@ -14987,6 +15081,10 @@
      {
       "niveau": 2,
       "texte": "2 × 50 cr VO2 max"
+     },
+     {
+      "niveau": 2,
+      "texte": "50 crawl souple"
      },
      {
       "niveau": 1,
@@ -15003,11 +15101,11 @@
    "Plaquettes"
   ],
   "nages": {
-   "crawl": 53,
+   "crawl": 55,
    "dos": 19,
    "brasse": 1,
-   "papillon": 10,
-   "spécialité": 10,
+   "papillon": 9,
+   "spécialité": 9,
    "4 nages": 7
   },
   "nagePrincipale": "Crawl",
@@ -15809,7 +15907,7 @@
   "niveau": "Jeunes confirmés",
   "niveauIndex": 1,
   "tranche": "4000 à 4500 m",
-  "distance": 4300,
+  "distance": 4400,
   "notes": [],
   "blocs": [
    {
@@ -15854,7 +15952,7 @@
    },
    {
     "titre": "Pré-série avec palmes",
-    "volume": "2 × 600 m",
+    "volume": "2 × 650 m",
     "lignes": [
      {
       "niveau": 1,
@@ -15875,6 +15973,10 @@
      {
       "niveau": 1,
       "texte": "8 × 25 rapide : impairs pap, pairs cr"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -15964,11 +16066,11 @@
    "Palmes"
   ],
   "nages": {
-   "crawl": 28,
-   "dos": 24,
+   "crawl": 27,
+   "dos": 27,
    "brasse": 9,
-   "4 nages": 22,
-   "papillon": 17
+   "4 nages": 21,
+   "papillon": 16
   },
   "nagePrincipale": "Mixte",
   "id": "170",
@@ -16533,7 +16635,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "2500 à 3000 m",
-  "distance": 2750,
+  "distance": 2800,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -16582,7 +16684,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "1350 m",
+    "volume": "1400 m",
     "lignes": [
      {
       "niveau": 1,
@@ -16599,6 +16701,10 @@
      {
       "niveau": 1,
       "texte": "4 × 25 br allure 100, 20 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 crawl souple"
      },
      {
       "niveau": 1,
@@ -16656,9 +16762,9 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 10,
+   "crawl": 12,
    "dos": 10,
-   "brasse": 80
+   "brasse": 78
   },
   "nagePrincipale": "Brasse",
   "id": "181",
@@ -17114,8 +17220,8 @@
   "titre": "Virages, arrivées, allure 200",
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
-  "tranche": "3000 à 3500 m",
-  "distance": 3250,
+  "tranche": "3500 à 4000 m",
+  "distance": 3600,
   "notes": [],
   "blocs": [
    {
@@ -17166,11 +17272,11 @@
    },
    {
     "titre": "Spécifique 200",
-    "volume": "1850 m",
+    "volume": "2200 m",
     "lignes": [
      {
       "niveau": 1,
-      "texte": "4 × 300 :"
+      "texte": "4 × 350 :"
      },
      {
       "niveau": 2,
@@ -17189,12 +17295,16 @@
       "texte": "75 spé à fond"
      },
      {
+      "niveau": 2,
+      "texte": "50 dos souple"
+     },
+     {
       "niveau": 1,
       "texte": "200 dos ample, souple"
      },
      {
       "niveau": 1,
-      "texte": "3 × 150 :"
+      "texte": "3 × 200 :"
      },
      {
       "niveau": 2,
@@ -17207,6 +17317,10 @@
      {
       "niveau": 2,
       "texte": "25 spé à fond"
+     },
+     {
+      "niveau": 2,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -17240,9 +17354,9 @@
   "materiel": [],
   "nages": {
    "crawl": 4,
-   "dos": 14,
-   "brasse": 6,
-   "spécialité": 73,
+   "dos": 22,
+   "brasse": 5,
+   "spécialité": 66,
    "4 nages": 3
   },
   "nagePrincipale": "Mixte",
@@ -17818,8 +17932,8 @@
   "titre": "Spé course, temps objectif",
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
-  "tranche": "3000 à 3500 m",
-  "distance": 3450,
+  "tranche": "3500 à 4000 m",
+  "distance": 3550,
   "notes": [],
   "blocs": [
    {
@@ -17844,11 +17958,15 @@
    },
    {
     "titre": "Pré-série",
-    "volume": "2 × 100 m",
+    "volume": "2 × 150 m",
     "lignes": [
      {
       "niveau": 1,
       "texte": "4 × 25 jb spé sprint allure compétition"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 crawl souple"
      }
     ]
    },
@@ -17910,11 +18028,11 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 11,
-   "dos": 26,
+   "crawl": 14,
+   "dos": 25,
    "brasse": 11,
-   "4 nages": 12,
-   "spécialité": 40
+   "4 nages": 11,
+   "spécialité": 39
   },
   "nagePrincipale": "Mixte",
   "id": "199",
@@ -18283,7 +18401,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "3500 à 4000 m",
-  "distance": 3700,
+  "distance": 3850,
   "notes": [],
   "blocs": [
    {
@@ -18346,7 +18464,7 @@
    },
    {
     "titre": "Seuil",
-    "volume": "3 × 500 m",
+    "volume": "3 × 550 m",
     "lignes": [
      {
       "niveau": 1,
@@ -18355,6 +18473,10 @@
      {
       "niveau": 1,
       "texte": "3 × 50 cr rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -18387,12 +18509,12 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 47,
-   "dos": 17,
+   "crawl": 45,
+   "dos": 20,
    "brasse": 9,
    "papillon": 2,
    "4 nages": 11,
-   "spécialité": 14
+   "spécialité": 13
   },
   "nagePrincipale": "Crawl",
   "id": "206",
@@ -18686,7 +18808,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "3500 à 4000 m",
-  "distance": 3750,
+  "distance": 3900,
   "notes": [],
   "blocs": [
    {
@@ -18714,7 +18836,7 @@
    },
    {
     "titre": "Coulées",
-    "volume": "3 × 150 m",
+    "volume": "3 × 200 m",
     "lignes": [
      {
       "niveau": 1,
@@ -18739,6 +18861,10 @@
      {
       "niveau": 1,
       "texte": "25 br rapide, ondulation pendant la coulée"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -18810,11 +18936,11 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 38,
+   "crawl": 37,
    "papillon": 15,
-   "brasse": 21,
-   "4 nages": 7,
-   "dos": 19
+   "brasse": 20,
+   "4 nages": 6,
+   "dos": 22
   },
   "nagePrincipale": "4 nages",
   "id": "209",
@@ -19064,7 +19190,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "3500 à 4000 m",
-  "distance": 3650,
+  "distance": 3850,
   "notes": [],
   "blocs": [
    {
@@ -19123,7 +19249,7 @@
    },
    {
     "titre": "Corps 1 (nl)",
-    "volume": "1200 m",
+    "volume": "1300 m",
     "lignes": [
      {
       "niveau": 1,
@@ -19135,7 +19261,15 @@
      },
      {
       "niveau": 1,
+      "texte": "50 dos souple"
+     },
+     {
+      "niveau": 1,
       "texte": "3 × 100 nl en accélérant, 5 s récup, temps total plus rapide qu'au-dessus"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -19149,7 +19283,7 @@
    },
    {
     "titre": "Corps 2 (dos ou br, la même nage sur tout le bloc)",
-    "volume": "1200 m",
+    "volume": "1300 m",
     "lignes": [
      {
       "niveau": 1,
@@ -19161,7 +19295,15 @@
      },
      {
       "niveau": 1,
+      "texte": "50 crawl souple"
+     },
+     {
+      "niveau": 1,
       "texte": "3 × 100 en accélérant, 5 s récup, temps total plus rapide qu'au-dessus"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 crawl souple"
      },
      {
       "niveau": 1,
@@ -19186,10 +19328,10 @@
   "materiel": [],
   "nages": {
    "crawl": 56,
-   "dos": 13,
-   "brasse": 13,
+   "dos": 15,
+   "brasse": 12,
    "4 nages": 7,
-   "papillon": 11
+   "papillon": 10
   },
   "nagePrincipale": "Papillon",
   "id": "216",
@@ -19364,7 +19506,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "3500 à 4000 m",
-  "distance": 3650,
+  "distance": 3700,
   "notes": [],
   "blocs": [
    {
@@ -19425,7 +19567,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "1350 m",
+    "volume": "1400 m",
     "lignes": [
      {
       "niveau": 1,
@@ -19450,6 +19592,10 @@
      {
       "niveau": 1,
       "texte": "4 × 25 spé rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -19479,8 +19625,8 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 45,
-   "dos": 24,
+   "crawl": 44,
+   "dos": 25,
    "4 nages": 9,
    "spécialité": 20,
    "brasse": 1,
@@ -20682,7 +20828,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
-  "distance": 4000,
+  "distance": 4300,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -20731,7 +20877,7 @@
    },
    {
     "titre": "Corps spé",
-    "volume": "3 × 700 m",
+    "volume": "3 × 800 m",
     "lignes": [
      {
       "niveau": 1,
@@ -20748,6 +20894,10 @@
      {
       "niveau": 2,
       "texte": "tour 3 : 1 bleu, 6 rouge"
+     },
+     {
+      "niveau": 1,
+      "texte": "100 souple : 50 dos, 50 crawl"
      }
     ]
    },
@@ -20771,10 +20921,10 @@
   ],
   "materiel": [],
   "nages": {
-   "crawl": 9,
-   "dos": 17,
-   "brasse": 10,
-   "spécialité": 64
+   "crawl": 12,
+   "dos": 19,
+   "brasse": 9,
+   "spécialité": 60
   },
   "nagePrincipale": "Dos",
   "id": "233",
@@ -21021,7 +21171,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
-  "distance": 4000,
+  "distance": 4050,
   "notes": [
    "En fin de séance : départs, virages, arrivées (sans distance)."
   ],
@@ -21114,11 +21264,15 @@
    },
    {
     "titre": "Allure course",
-    "volume": "500 m",
+    "volume": "550 m",
     "lignes": [
      {
       "niveau": 1,
       "texte": "100 spé (dos, brasse, pap ou crawl) allure course, fractionné en 4 × 25, 10 s récup"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -21158,10 +21312,10 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 47,
-   "dos": 19,
-   "brasse": 17,
-   "4 nages": 2,
+   "crawl": 46,
+   "dos": 20,
+   "brasse": 16,
+   "4 nages": 3,
    "papillon": 9,
    "spécialité": 6
   },
@@ -21175,7 +21329,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
-  "distance": 4050,
+  "distance": 4250,
   "notes": [],
   "blocs": [
    {
@@ -21194,7 +21348,7 @@
    },
    {
     "titre": "Pré-série",
-    "volume": "4 × 250 m",
+    "volume": "4 × 300 m",
     "lignes": [
      {
       "niveau": 1,
@@ -21211,6 +21365,10 @@
      {
       "niveau": 1,
       "texte": "50 br rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -21293,10 +21451,10 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 28,
-   "4 nages": 15,
-   "dos": 30,
-   "brasse": 27
+   "crawl": 27,
+   "4 nages": 14,
+   "dos": 33,
+   "brasse": 26
   },
   "nagePrincipale": "Mixte",
   "id": "239",
@@ -22395,7 +22553,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
-  "distance": 4200,
+  "distance": 4400,
   "notes": [
    "Championnats dans 14 jours : visualise tes courses, prépare ta stratégie."
   ],
@@ -22446,7 +22604,7 @@
    },
    {
     "titre": "Simulation de course",
-    "volume": "2 × 500 m",
+    "volume": "2 × 600 m",
     "lignes": [
      {
       "niveau": 1,
@@ -22455,6 +22613,10 @@
      {
       "niveau": 1,
       "texte": "4 × 50 spé allure course (même nage), 15 s récup"
+     },
+     {
+      "niveau": 1,
+      "texte": "100 souple : 50 dos, 50 crawl"
      },
      {
       "niveau": 1,
@@ -22493,11 +22655,11 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 31,
-   "dos": 24,
-   "brasse": 11,
-   "papillon": 8,
-   "spécialité": 17,
+   "crawl": 32,
+   "dos": 26,
+   "brasse": 10,
+   "papillon": 7,
+   "spécialité": 16,
    "4 nages": 9
   },
   "nagePrincipale": "Mixte",
@@ -23235,7 +23397,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
-  "distance": 4200,
+  "distance": 4400,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -23282,11 +23444,15 @@
    },
    {
     "titre": "Corps",
-    "volume": "4 × 650 m",
+    "volume": "4 × 700 m",
     "lignes": [
      {
       "niveau": 1,
       "texte": "4 × 25 sprint, un 25 par nage dans l'ordre du 4n, 30 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -23329,11 +23495,11 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 19,
-   "dos": 12,
+   "crawl": 18,
+   "dos": 16,
    "brasse": 9,
-   "4 nages": 24,
-   "spécialité": 36
+   "4 nages": 23,
+   "spécialité": 34
   },
   "nagePrincipale": "4 nages",
   "id": "260",
@@ -23442,7 +23608,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
-  "distance": 4225,
+  "distance": 4325,
   "notes": [],
   "blocs": [
    {
@@ -23499,7 +23665,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "1300 m",
+    "volume": "1400 m",
     "lignes": [
      {
       "niveau": 1,
@@ -23527,7 +23693,15 @@
      },
      {
       "niveau": 1,
+      "texte": "50 dos souple"
+     },
+     {
+      "niveau": 1,
       "texte": "3 × 100 nl avec plaquettes, soutenu"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 brasse souple"
      },
      {
       "niveau": 1,
@@ -23610,9 +23784,9 @@
    "Plaquettes"
   ],
   "nages": {
-   "crawl": 54,
-   "dos": 21,
-   "brasse": 14,
+   "crawl": 52,
+   "dos": 22,
+   "brasse": 15,
    "papillon": 4,
    "spécialité": 7
   },
@@ -23767,7 +23941,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
-  "distance": 4275,
+  "distance": 4475,
   "notes": [],
   "blocs": [
    {
@@ -23900,7 +24074,7 @@
    },
    {
     "titre": "Série 2",
-    "volume": "2 × 700 m",
+    "volume": "2 × 800 m",
     "lignes": [
      {
       "niveau": 1,
@@ -23908,7 +24082,15 @@
      },
      {
       "niveau": 1,
+      "texte": "50 dos souple"
+     },
+     {
+      "niveau": 1,
       "texte": "10 × 50 jb rapide, allure 400 : impairs cr, pairs dos (5 avec palmes, 5 sans)"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 brasse souple"
      }
     ]
    },
@@ -23932,10 +24114,10 @@
    "Plaquettes"
   ],
   "nages": {
-   "crawl": 46,
-   "dos": 33,
-   "4 nages": 12,
-   "brasse": 5,
+   "crawl": 44,
+   "dos": 34,
+   "4 nages": 11,
+   "brasse": 7,
    "papillon": 2,
    "spécialité": 2
   },
@@ -25220,7 +25402,7 @@
   "niveau": "Niveau national / universitaire",
   "niveauIndex": 3,
   "tranche": "3000 à 3500 m",
-  "distance": 3175,
+  "distance": 3225,
   "notes": [
    "2 min d'explication avant chaque série"
   ],
@@ -25245,11 +25427,15 @@
    },
    {
     "titre": "Respiration",
-    "volume": "500 m",
+    "volume": "550 m",
     "lignes": [
      {
       "niveau": 1,
       "texte": "10 × 50 crawl respiration réduite (on réduit à chaque paire de 50), rapide, 20 s récup"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 brasse souple"
      }
     ]
    },
@@ -25303,9 +25489,9 @@
   "materiel": [],
   "nages": {
    "crawl": 50,
-   "4 nages": 27,
-   "dos": 15,
-   "brasse": 8
+   "4 nages": 26,
+   "dos": 14,
+   "brasse": 10
   },
   "nagePrincipale": "Crawl",
   "id": "283",
@@ -26142,7 +26328,7 @@
   "niveau": "Niveau national / universitaire",
   "niveauIndex": 3,
   "tranche": "3500 à 4000 m",
-  "distance": 3500,
+  "distance": 3550,
   "notes": [],
   "blocs": [
    {
@@ -26207,7 +26393,7 @@
    },
    {
     "titre": "Corps (par vagues)",
-    "volume": "1200 m",
+    "volume": "1250 m",
     "lignes": [
      {
       "niveau": 1,
@@ -26232,6 +26418,10 @@
      {
       "niveau": 1,
       "texte": "100 spé allure course"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -26269,8 +26459,8 @@
    "Palmes"
   ],
   "nages": {
-   "crawl": 26,
-   "dos": 12,
+   "crawl": 25,
+   "dos": 13,
    "brasse": 11,
    "4 nages": 11,
    "spécialité": 40
@@ -26687,7 +26877,7 @@
   "niveau": "Niveau national / universitaire",
   "niveauIndex": 3,
   "tranche": "3500 à 4000 m",
-  "distance": 3600,
+  "distance": 3650,
   "notes": [],
   "blocs": [
    {
@@ -26752,11 +26942,15 @@
    },
    {
     "titre": "Corps",
-    "volume": "1000 m",
+    "volume": "1050 m",
     "lignes": [
      {
       "niveau": 1,
       "texte": "20 × 50 spé (dos, brasse, pap ou crawl), 4 fois : 1 en accélérant, 1 allure course, 1 en accélérant, 2 allure course"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -26794,10 +26988,10 @@
   ],
   "nages": {
    "crawl": 40,
-   "dos": 18,
+   "dos": 19,
    "brasse": 15,
    "4 nages": 8,
-   "papillon": 10,
+   "papillon": 9,
    "spécialité": 9
   },
   "nagePrincipale": "4 nages",
@@ -27474,8 +27668,8 @@
   "titre": "Changements de vitesse et coulées",
   "niveau": "Niveau national / universitaire",
   "niveauIndex": 3,
-  "tranche": "3500 à 4000 m",
-  "distance": 3800,
+  "tranche": "4000 à 4500 m",
+  "distance": 4000,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -27558,8 +27752,12 @@
    },
    {
     "titre": "Coulées et survitesse",
-    "volume": "4 × 75 m",
+    "volume": "4 × 125 m",
     "lignes": [
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
+     },
      {
       "niveau": 1,
       "texte": "3 × 25 crawl, départ plongé, 20 s de repos"
@@ -27619,12 +27817,12 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 39,
-   "4 nages": 16,
-   "spécialité": 21,
-   "dos": 11,
+   "crawl": 38,
+   "4 nages": 15,
+   "spécialité": 20,
+   "dos": 15,
    "brasse": 10,
-   "papillon": 3
+   "papillon": 2
   },
   "nagePrincipale": "Crawl",
   "id": "307",
@@ -27636,7 +27834,7 @@
   "niveau": "Niveau national / universitaire",
   "niveauIndex": 3,
   "tranche": "3500 à 4000 m",
-  "distance": 3825,
+  "distance": 3875,
   "notes": [
    "À 2 jours de la compétition : chaque répétition rapide nagée avec la précision de la course."
   ],
@@ -27711,7 +27909,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "975 m",
+    "volume": "1025 m",
     "lignes": [
      {
       "niveau": 1,
@@ -27724,6 +27922,10 @@
      {
       "niveau": 1,
       "texte": "6 × 50 : impairs brasse modéré, pairs allure course dans ta spé (dos, pap ou crawl)"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -27756,8 +27958,8 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 32,
-   "dos": 25,
+   "crawl": 31,
+   "dos": 26,
    "brasse": 9,
    "4 nages": 21,
    "papillon": 8,
@@ -27773,7 +27975,7 @@
   "niveau": "Niveau national / universitaire",
   "niveauIndex": 3,
   "tranche": "3500 à 4000 m",
-  "distance": 3900,
+  "distance": 3950,
   "notes": [],
   "blocs": [
    {
@@ -27862,8 +28064,12 @@
    },
    {
     "titre": "Corps",
-    "volume": "1600 m",
+    "volume": "1650 m",
     "lignes": [
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
+     },
      {
       "niveau": 1,
       "texte": "6 × 100 meilleur temps + 12 s : impairs crawl, pairs dos ou brasse"
@@ -27913,8 +28119,8 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 29,
-   "dos": 25,
+   "crawl": 28,
+   "dos": 26,
    "brasse": 20,
    "4 nages": 8,
    "papillon": 9,
@@ -28073,7 +28279,7 @@
   "niveau": "Niveau national / universitaire",
   "niveauIndex": 3,
   "tranche": "4000 à 4500 m",
-  "distance": 4000,
+  "distance": 4050,
   "notes": [],
   "blocs": [
    {
@@ -28146,8 +28352,12 @@
    },
    {
     "titre": "Vitesse",
-    "volume": "200 m",
+    "volume": "250 m",
     "lignes": [
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
+     },
      {
       "niveau": 1,
       "texte": "8 × 25 spé sprint vitesse max"
@@ -28183,9 +28393,9 @@
   "nages": {
    "crawl": 45,
    "4 nages": 7,
-   "dos": 12,
+   "dos": 13,
    "brasse": 12,
-   "spécialité": 24
+   "spécialité": 23
   },
   "nagePrincipale": "Crawl",
   "id": "311",
@@ -29612,7 +29822,7 @@
   "niveau": "Masters (adultes)",
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
-  "distance": 3200,
+  "distance": 3300,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -29669,7 +29879,7 @@
    },
    {
     "titre": "Vitesse jambes et nage",
-    "volume": "600 m",
+    "volume": "700 m",
     "lignes": [
      {
       "niveau": 1,
@@ -29681,11 +29891,19 @@
      },
      {
       "niveau": 1,
+      "texte": "50 dos souple"
+     },
+     {
+      "niveau": 1,
       "texte": "2 × 50 jb brasse rapide, 30 s de repos"
      },
      {
       "niveau": 1,
       "texte": "4 × 25 spé rapide, 20 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 crawl souple"
      },
      {
       "niveau": 1,
@@ -29730,8 +29948,8 @@
   ],
   "nages": {
    "crawl": 50,
-   "dos": 24,
-   "brasse": 21,
+   "dos": 25,
+   "brasse": 20,
    "spécialité": 5
   },
   "nagePrincipale": "Crawl",
@@ -29954,7 +30172,7 @@
   "niveau": "Masters (adultes)",
   "niveauIndex": 4,
   "tranche": "3000 à 3500 m",
-  "distance": 3200,
+  "distance": 3300,
   "notes": [
    "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
   ],
@@ -30007,7 +30225,7 @@
    },
    {
     "titre": "Vitesse",
-    "volume": "4 × 75 m",
+    "volume": "4 × 100 m",
     "lignes": [
      {
       "niveau": 1,
@@ -30016,6 +30234,10 @@
      {
       "niveau": 1,
       "texte": "2 × 25 crawl rapide, 20 s de repos"
+     },
+     {
+      "niveau": 1,
+      "texte": "25 dos souple"
      }
     ]
    },
@@ -30047,9 +30269,9 @@
    "Pull-buoy"
   ],
   "nages": {
-   "crawl": 60,
-   "dos": 20,
-   "brasse": 20
+   "crawl": 59,
+   "dos": 22,
+   "brasse": 19
   },
   "nagePrincipale": "Crawl",
   "id": "332",
@@ -34142,8 +34364,8 @@
   "titre": "Fractionnés rapides, sprints",
   "niveau": "Masters (adultes)",
   "niveauIndex": 4,
-  "tranche": "3500 à 4000 m",
-  "distance": 3900,
+  "tranche": "4000 à 4500 m",
+  "distance": 4000,
   "notes": [],
   "blocs": [
    {
@@ -34216,7 +34438,7 @@
    },
    {
     "titre": "Corps",
-    "volume": "1550 m",
+    "volume": "1650 m",
     "lignes": [
      {
       "niveau": 1,
@@ -34225,6 +34447,10 @@
      {
       "niveau": 1,
       "texte": "100 spé rapide"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 crawl souple"
      },
      {
       "niveau": 1,
@@ -34253,6 +34479,10 @@
      {
       "niveau": 1,
       "texte": "2 × 100 spé sprint"
+     },
+     {
+      "niveau": 1,
+      "texte": "50 dos souple"
      },
      {
       "niveau": 1,
@@ -34297,10 +34527,10 @@
   ],
   "nages": {
    "crawl": 22,
-   "dos": 18,
+   "dos": 19,
    "brasse": 4,
    "4 nages": 10,
-   "spécialité": 41,
+   "spécialité": 40,
    "papillon": 5
   },
   "nagePrincipale": "Mixte",

@@ -21728,7 +21728,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "4000 à 4500 m",
-  "distance": 4100,
+  "distance": 4350,
   "notes": [],
   "blocs": [
    {
@@ -21821,11 +21821,11 @@
    },
    {
     "titre": "Vitesse en fatigue",
-    "volume": "500 m",
+    "volume": "750 m",
     "lignes": [
      {
       "niveau": 1,
-      "texte": "5 × 100 (10 s récup entre les 25, nager joli malgré la fatigue) :"
+      "texte": "5 × 150 (10 s récup entre les 25, nager joli malgré la fatigue) :"
      },
      {
       "niveau": 2,
@@ -21842,6 +21842,10 @@
      {
       "niveau": 2,
       "texte": "25 cr rapide"
+     },
+     {
+      "niveau": 2,
+      "texte": "50 dos souple"
      }
     ]
    },
@@ -21866,11 +21870,11 @@
    "Planche"
   ],
   "nages": {
-   "crawl": 25,
-   "dos": 16,
-   "brasse": 19,
-   "papillon": 20,
-   "spécialité": 20
+   "crawl": 23,
+   "dos": 22,
+   "brasse": 17,
+   "papillon": 19,
+   "spécialité": 19
   },
   "nagePrincipale": "4 nages",
   "id": "243",

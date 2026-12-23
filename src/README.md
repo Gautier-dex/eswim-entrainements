@@ -257,6 +257,9 @@ Demandé par le responsable du club, vérifié par [`qualite.mts`](../scripts/qu
 4. **On ne s'ennuie pas.** Au-delà de 1 000 m dans une seule nage, quelque chose change : la respiration, l'allure, le matériel.
 5. **Le détail va dans des sous-lignes** dès qu'il a trois morceaux : « 600 souple », puis « 200 dos », « 200 brasse », « 200 crawl » en dessous.
    Elles sont comprises dans les 600, au mètre près.
+6. **On sait combien se reposer.** Une séance avec des séries dit ses repos ou ses départs. Quand l'auteur n'en donnait aucun, ESWIM en a ajouté,
+   selon la distance et l'allure (un 50 souple : 15 s ; normal : 20 s ; rapide : 30 s ; à fond : 1'00), avec une note « Repos conseillés par ESWIM ».
+7. **Le titre dit ce qu'on nage**, pas une date ni un numéro, et chaque séance a au moins une catégorie.
 
 ## Mettre en ligne
 

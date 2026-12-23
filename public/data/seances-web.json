@@ -9,7 +9,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1725,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -240,7 +240,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau tous niveaux, environ 1 h, thème « technique »."
+      "Tous niveaux, thème « technique »."
     ],
     "blocs": [
       {
@@ -340,7 +340,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1200,
     "notes": [
-      "Niveau tous niveaux, environ 45 min, thème « mixte »."
+      "Tous niveaux, thème « mixte »."
     ],
     "blocs": [
       {
@@ -439,7 +439,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -551,7 +551,8 @@
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau tous niveaux, environ 1 h 10, thème « jambes »."
+      "Tous niveaux, thème « jambes ».",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -560,7 +561,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × 100 :"
+            "texte": "6 × 100 (15 s de repos) :"
           },
           {
             "niveau": 2,
@@ -572,7 +573,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × 100 jambes de crawl sans planche"
+            "texte": "4 × 100 jambes de crawl sans planche, 20 s de repos"
           },
           {
             "niveau": 2,
@@ -598,7 +599,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × 50 jambes sans planche, progressif lent/moyen/vite dans chaque 50 : crawl, dos, brasse, deux fois"
+            "texte": "6 × 50 jambes sans planche, progressif lent/moyen/vite dans chaque 50 : crawl, dos, brasse, deux fois, 20 s de repos"
           },
           {
             "niveau": 1,
@@ -612,7 +613,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × 50 jambes avec planche, progressif lent/moyen/vite dans chaque 50 : crawl, brasse, ondulations de papillon, deux fois"
+            "texte": "6 × 50 jambes avec planche, progressif lent/moyen/vite dans chaque 50 : crawl, brasse, ondulations de papillon, deux fois, 20 s de repos"
           },
           {
             "niveau": 1,
@@ -626,7 +627,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × 50 jambes avec planche et palmes, progressif lent/moyen/vite dans chaque 50 : impairs crawl, pairs ondulations de papillon"
+            "texte": "6 × 50 jambes avec planche et palmes, progressif lent/moyen/vite dans chaque 50 : impairs crawl, pairs ondulations de papillon, 20 s de repos"
           },
           {
             "niveau": 1,
@@ -681,7 +682,7 @@
   {
     "id": "2008",
     "numero": 2008,
-    "titre": "Triathlon sem. 1-2, jour 1",
+    "titre": "Triathlon sem. 1-2, jour 1 : 50 crawl soutenus et rapides",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -811,7 +812,7 @@
   {
     "id": "2009",
     "numero": 2009,
-    "titre": "Triathlon sem. 1-2, jour 2",
+    "titre": "Triathlon sem. 1-2, jour 2 : 5 × 200 et 2 × 500",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -933,7 +934,7 @@
   {
     "id": "2010",
     "numero": 2010,
-    "titre": "Triathlon sem. 3-4, jour 1",
+    "titre": "Triathlon sem. 3-4, jour 1 : 3 × 500 et 5 × 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -1059,7 +1060,7 @@
   {
     "id": "2011",
     "numero": 2011,
-    "titre": "Triathlon sem. 3-4, jour 2",
+    "titre": "Triathlon sem. 3-4, jour 2 : 50 allure 400, puis vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -1157,7 +1158,7 @@
   {
     "id": "2012",
     "numero": 2012,
-    "titre": "Triathlon sem. 5, jour 1",
+    "titre": "Triathlon sem. 5, jour 1 : seuil 3 × 500 et 1500",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -1306,7 +1307,7 @@
   {
     "id": "2013",
     "numero": 2013,
-    "titre": "Triathlon sem. 5, jour 2",
+    "titre": "Triathlon sem. 5, jour 2 : 20 × 50 et 10 × 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -1400,7 +1401,7 @@
   {
     "id": "2014",
     "numero": 2014,
-    "titre": "Triathlon sem. 6, jour 1",
+    "titre": "Triathlon sem. 6, jour 1 : 15 × 100 crawl",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -1488,7 +1489,7 @@
   {
     "id": "2016",
     "numero": 2016,
-    "titre": "Eau libre, séance 1",
+    "titre": "Eau libre : 3 × 500 crawl, pull et palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -1586,7 +1587,7 @@
   {
     "id": "2017",
     "numero": 2017,
-    "titre": "Eau libre, séance 2",
+    "titre": "Eau libre : jambes avec palmes et 75 crawl",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -1693,7 +1694,7 @@
   {
     "id": "2018",
     "numero": 2018,
-    "titre": "Eau libre, séance 3",
+    "titre": "Eau libre : 50 crawl vite et 100 moitié jambes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -1812,7 +1813,7 @@
   {
     "id": "2019",
     "numero": 2019,
-    "titre": "Eau libre, séance 4",
+    "titre": "Eau libre : 12 × 200 crawl allure moyenne",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -1917,7 +1918,7 @@
   {
     "id": "2020",
     "numero": 2020,
-    "titre": "Eau libre, séance 5",
+    "titre": "Eau libre : 15 × 100 crawl, regard devant",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -2239,7 +2240,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3300,
     "notes": [
-      "Niveau tous niveaux, environ 1 h 15, thème « endurance »."
+      "Tous niveaux, thème « endurance »."
     ],
     "blocs": [
       {
@@ -2321,7 +2322,7 @@
   {
     "id": "2027",
     "numero": 2027,
-    "titre": "Aqua Challenge sem. 1 séance 1 (niv. 3)",
+    "titre": "Aqua Challenge S1 séance 1 (niv. 3) : 100 et 50 progressifs",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -2435,7 +2436,7 @@
   {
     "id": "2030",
     "numero": 2030,
-    "titre": "Aqua Challenge sem. 1 séance 2 (niv. 3)",
+    "titre": "Aqua Challenge S1 séance 2 (niv. 3) : 400 et 25 crawl vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -2543,7 +2544,7 @@
   {
     "id": "2032",
     "numero": 2032,
-    "titre": "Aqua Challenge sem. 1 séance 3 (niv. 3)",
+    "titre": "Aqua Challenge S1 séance 3 (niv. 3) : 20 × 25 réguliers",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -2643,7 +2644,7 @@
   {
     "id": "2035",
     "numero": 2035,
-    "titre": "Aqua Challenge sem. 1 séance 4 (niv. 3)",
+    "titre": "Aqua Challenge S1 séance 4 (niv. 3) : 2 × 400, le 2e plus vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -2722,7 +2723,7 @@
   {
     "id": "2036",
     "numero": 2036,
-    "titre": "Aqua Challenge sem. 2 séance 1 (niv. 3)",
+    "titre": "Aqua Challenge S2 séance 1 (niv. 3) : jambes et 16 × 25",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -2810,7 +2811,7 @@
   {
     "id": "2039",
     "numero": 2039,
-    "titre": "Aqua Challenge sem. 2 séance 2 (niv. 3)",
+    "titre": "Aqua Challenge S2 séance 2 (niv. 3) : de 400 à 100, plus vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -2895,7 +2896,7 @@
   {
     "id": "2042",
     "numero": 2042,
-    "titre": "Aqua Challenge sem. 2 séance 3 (niv. 3)",
+    "titre": "Aqua Challenge S2 séance 3 (niv. 3) : 50 moitié vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -2995,7 +2996,7 @@
   {
     "id": "2044",
     "numero": 2044,
-    "titre": "Aqua Challenge sem. 2 test (niv. 3)",
+    "titre": "Aqua Challenge S2 test (niv. 3)",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3097,7 +3098,7 @@
   {
     "id": "2047",
     "numero": 2047,
-    "titre": "Aqua Challenge sem. 3 séance 1 (niv. 3)",
+    "titre": "Aqua Challenge S3 séance 1 (niv. 3) : 5 × 100 et 25 rapides",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3191,7 +3192,7 @@
   {
     "id": "2050",
     "numero": 2050,
-    "titre": "Aqua Challenge sem. 3 séance 2 (niv. 3)",
+    "titre": "Aqua Challenge S3 séance 2 (niv. 3) : 16 × 50 jusqu'au maximum",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3273,7 +3274,7 @@
   {
     "id": "2051",
     "numero": 2051,
-    "titre": "Aqua Challenge sem. 3 séance 3 (niv. 1)",
+    "titre": "Aqua Challenge S3 séance 3 (niv. 1) : 8 × 50 en accélérant",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3356,7 +3357,7 @@
   {
     "id": "2053",
     "numero": 2053,
-    "titre": "Aqua Challenge sem. 3 séance 3 (niv. 3)",
+    "titre": "Aqua Challenge S3 séance 3 (niv. 3) : 8 × 100 en accélérant",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3456,7 +3457,7 @@
   {
     "id": "2057",
     "numero": 2057,
-    "titre": "Aqua Challenge sem. 4 séance 1 (niv. 3)",
+    "titre": "Aqua Challenge S4 séance 1 (niv. 3) : 400 et 100 finis vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3566,7 +3567,7 @@
   {
     "id": "2060",
     "numero": 2060,
-    "titre": "Aqua Challenge sem. 4 séance 2 (niv. 3)",
+    "titre": "Aqua Challenge S4 séance 2 (niv. 3) : 400, 400, 200, 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3663,7 +3664,7 @@
   {
     "id": "2063",
     "numero": 2063,
-    "titre": "Aqua Challenge sem. 4 séance 3 (niv. 3)",
+    "titre": "Aqua Challenge S4 séance 3 (niv. 3) : 400, jambes, 400",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3761,7 +3762,7 @@
   {
     "id": "2066",
     "numero": 2066,
-    "titre": "Aqua Challenge sem. 4 test (niv. 3)",
+    "titre": "Aqua Challenge S4 test (niv. 3)",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3859,7 +3860,7 @@
   {
     "id": "2068",
     "numero": 2068,
-    "titre": "Aqua Challenge sem. 5 séance 1 (niv. 2)",
+    "titre": "Aqua Challenge S5 séance 1 (niv. 2) : 2 × 200 et 25 à fond",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -3945,7 +3946,7 @@
   {
     "id": "2069",
     "numero": 2069,
-    "titre": "Aqua Challenge sem. 5 séance 1 (niv. 3)",
+    "titre": "Aqua Challenge S5 séance 1 (niv. 3) : 2 × 300 et 25 à fond",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4040,7 +4041,7 @@
   {
     "id": "2071",
     "numero": 2071,
-    "titre": "Aqua Challenge sem. 5 séance 2 (niv. 2)",
+    "titre": "Aqua Challenge S5 séance 2 (niv. 2) : 3 × 100 moitié vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4123,7 +4124,7 @@
   {
     "id": "2072",
     "numero": 2072,
-    "titre": "Aqua Challenge sem. 5 séance 2 (niv. 3)",
+    "titre": "Aqua Challenge S5 séance 2 (niv. 3) : 6 × 100 moitié vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4224,7 +4225,7 @@
   {
     "id": "2074",
     "numero": 2074,
-    "titre": "Aqua Challenge sem. 5 séance 3 (niv. 2)",
+    "titre": "Aqua Challenge S5 séance 3 (niv. 2) : 8 × 50 réguliers",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4305,7 +4306,7 @@
   {
     "id": "2075",
     "numero": 2075,
-    "titre": "Aqua Challenge sem. 5 séance 3 (niv. 3)",
+    "titre": "Aqua Challenge S5 séance 3 (niv. 3) : 50 et 100 réguliers",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4389,7 +4390,7 @@
   {
     "id": "2077",
     "numero": 2077,
-    "titre": "Aqua Challenge sem. 5 test (niv. 3)",
+    "titre": "Aqua Challenge S5 test (niv. 3)",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4483,7 +4484,7 @@
   {
     "id": "2079",
     "numero": 2079,
-    "titre": "Aqua Challenge sem. 6 séance 1 (niv. 2)",
+    "titre": "Aqua Challenge S6 séance 1 (niv. 2) : 25 et 50 techniques",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4602,7 +4603,7 @@
   {
     "id": "2080",
     "numero": 2080,
-    "titre": "Aqua Challenge sem. 6 séance 1 (niv. 3)",
+    "titre": "Aqua Challenge S6 séance 1 (niv. 3) : jambes et technique",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4718,7 +4719,7 @@
   {
     "id": "2082",
     "numero": 2082,
-    "titre": "Aqua Challenge sem. 6 séance 2 (niv. 2)",
+    "titre": "Aqua Challenge S6 séance 2 (niv. 2) : 4 × 100 progressifs",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4796,7 +4797,7 @@
   {
     "id": "2083",
     "numero": 2083,
-    "titre": "Aqua Challenge sem. 6 séance 2 (niv. 3)",
+    "titre": "Aqua Challenge S6 séance 2 (niv. 3) : 8 × 100 progressifs",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4874,7 +4875,7 @@
   {
     "id": "2085",
     "numero": 2085,
-    "titre": "Aqua Challenge sem. 6 séance 3 (niv. 2)",
+    "titre": "Aqua Challenge S6 séance 3 (niv. 2) : 25 allure course",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -4982,7 +4983,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -5179,7 +5180,7 @@
   {
     "id": "2091",
     "numero": 2091,
-    "titre": "Endurance, entraînement 1",
+    "titre": "Endurance, entraînement 1 : 300 sans s'arrêter",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -5298,7 +5299,7 @@
   {
     "id": "2092",
     "numero": 2092,
-    "titre": "Endurance, entraînement 2",
+    "titre": "Endurance, entraînement 2 : 25 alternés et 300 pull",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -5381,14 +5382,14 @@
   {
     "id": "2103",
     "numero": 2103,
-    "titre": "Sauvetage, entraînement 12",
+    "titre": "Sauvetage, entraînement 12 : 4 × 200",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Niveau débutant, environ 35 min, thème « endurance »."
+      "Niveau débutant, thème « endurance »."
     ],
     "blocs": [
       {
@@ -5464,14 +5465,14 @@
   {
     "id": "2104",
     "numero": 2104,
-    "titre": "Sauvetage, entraînement 13",
+    "titre": "Sauvetage, entraînement 13 : 2 × 300, plaquettes et pull",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Niveau débutant, environ 35 min, thème « technique »."
+      "Niveau débutant, thème « technique »."
     ],
     "blocs": [
       {
@@ -5545,14 +5546,14 @@
   {
     "id": "2105",
     "numero": 2105,
-    "titre": "Sauvetage, entraînement 14",
+    "titre": "Sauvetage, entraînement 14 : 4 × 200, jambes et pull",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1200,
     "notes": [
-      "Niveau débutant, environ 35 min, thème « mixte »."
+      "Niveau débutant, thème « mixte »."
     ],
     "blocs": [
       {
@@ -5629,14 +5630,14 @@
   {
     "id": "2106",
     "numero": 2106,
-    "titre": "Sauvetage, entraînement 15",
+    "titre": "Sauvetage, entraînement 15 : 100 nage, 50 jambes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1200,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -5745,14 +5746,14 @@
   {
     "id": "2107",
     "numero": 2107,
-    "titre": "Sauvetage, entraînement 16",
+    "titre": "Sauvetage, entraînement 16 : 4 × 250 dont 100 vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1450,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -6638,6 +6639,7 @@
       }
     ],
     "objectifs": [
+      "Endurance",
       "Internet"
     ],
     "materiel": [],
@@ -8233,7 +8235,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -8336,7 +8338,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -8441,7 +8443,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2350,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -8563,7 +8565,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -8669,7 +8671,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -8777,7 +8779,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1050,
     "notes": [
-      "Niveau tous niveaux, environ 30 min, thème « technique »."
+      "Tous niveaux, thème « technique »."
     ],
     "blocs": [
       {
@@ -8892,7 +8894,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1050,
     "notes": [
-      "Niveau tous niveaux, environ 30 min, thème « technique »."
+      "Tous niveaux, thème « technique »."
     ],
     "blocs": [
       {
@@ -8983,7 +8985,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Niveau tous niveaux, environ 30 min, thème « vitesse »."
+      "Tous niveaux, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -9085,7 +9087,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Niveau tous niveaux, environ 30 min, thème « 4 nages »."
+      "Tous niveaux, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -9172,7 +9174,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3050,
     "notes": [
-      "Niveau expert, environ 1 h 05, thème « jambes »."
+      "Niveau expert, thème « jambes »."
     ],
     "blocs": [
       {
@@ -9307,7 +9309,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau expert, environ 57 min, thème « technique ».",
+      "Niveau expert, thème « technique ».",
       "Spécialité = ta meilleure nage hors crawl : dos, brasse ou papillon."
     ],
     "blocs": [
@@ -9434,7 +9436,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau expert, environ 53 min, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -9520,7 +9522,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau expert, environ 54 min, thème « mixte »."
+      "Niveau expert, thème « mixte »."
     ],
     "blocs": [
       {
@@ -9633,7 +9635,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2950,
     "notes": [
-      "Niveau expert, environ 1 h, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -10800,7 +10802,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2250,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « vitesse ».",
+      "Niveau intermédiaire, thème « vitesse ».",
       "Sur la pyramide, 20 à 30 s de récup après chaque 25 sprint."
     ],
     "blocs": [
@@ -10946,7 +10948,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -11054,7 +11056,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2350,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -11184,7 +11186,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau expert, environ 1 h, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -11295,7 +11297,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2100,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -11394,7 +11396,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2350,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -11502,7 +11504,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « jambes »."
+      "Niveau intermédiaire, thème « jambes »."
     ],
     "blocs": [
       {
@@ -11624,7 +11626,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2200,
     "notes": [
-      "Niveau expert, environ 1 h, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -11720,7 +11722,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau expert, environ 1 h, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -11819,7 +11821,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau expert, environ 1 h, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -11912,7 +11914,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau expert, environ 1 h, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -14161,7 +14163,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -14263,7 +14265,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -14380,7 +14382,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -14503,7 +14505,7 @@
     "tranche": "3500 à 4000 m",
     "distance": 3700,
     "notes": [
-      "Niveau expert, environ 1 h, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -14618,7 +14620,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -14734,7 +14736,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -14868,7 +14870,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau expert, environ 1 h, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -14988,7 +14990,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1750,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -15128,7 +15130,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -15254,7 +15256,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2650,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -18320,7 +18322,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -18536,7 +18538,7 @@
   {
     "id": "2262",
     "numero": 2262,
-    "titre": "TU Munich : préparation test chrono n° 1",
+    "titre": "Test chrono TU Munich n° 1 : 50 progressifs",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -18681,7 +18683,7 @@
   {
     "id": "2264",
     "numero": 2264,
-    "titre": "TU Munich : préparation test chrono n° 4",
+    "titre": "Test chrono TU Munich n° 4 : départs plongés",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -18798,7 +18800,7 @@
   {
     "id": "2265",
     "numero": 2265,
-    "titre": "TU Munich : préparation test chrono n° 6",
+    "titre": "Test chrono TU Munich n° 6 : 15 m à fond",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -18924,7 +18926,7 @@
   {
     "id": "2269",
     "numero": 2269,
-    "titre": "TU Munich : préparation test chrono n° 10",
+    "titre": "Test chrono TU Munich n° 10 : 25 vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -19074,14 +19076,14 @@
   {
     "id": "2270",
     "numero": 2270,
-    "titre": "TuS Neuenhaus maîtres : séance du 03/08/2017",
+    "titre": "Éducatifs, pull et jambes en 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2100,
     "notes": [
-      "Niveau intermédiaire, environ 57 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -19199,14 +19201,14 @@
   {
     "id": "2271",
     "numero": 2271,
-    "titre": "TuS Neuenhaus maîtres : séance du 09/08/2017",
+    "titre": "8 × 100 4 nages et 50 de plus en plus vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -19287,14 +19289,14 @@
   {
     "id": "2272",
     "numero": 2272,
-    "titre": "TuS Neuenhaus maîtres : séance du 14/08/2017",
+    "titre": "100 crawl avec palmes et 50 en deux nages",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 58 min, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -19382,14 +19384,14 @@
   {
     "id": "2273",
     "numero": 2273,
-    "titre": "TuS Neuenhaus maîtres : séance du 17/08/2017",
+    "titre": "4 × 225 en changeant de nage, jambes palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 05, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -19530,14 +19532,14 @@
   {
     "id": "2274",
     "numero": 2274,
-    "titre": "TuS Neuenhaus maîtres : séance du 21/08/2017",
+    "titre": "200 techniques et 8 × 100 4 nages",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 05, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -19629,14 +19631,14 @@
   {
     "id": "2275",
     "numero": 2275,
-    "titre": "TuS Neuenhaus maîtres : séance du 23/08/2017",
+    "titre": "3 blocs de 400 : pull, 50 descendants, jambes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2200,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -19748,14 +19750,14 @@
   {
     "id": "2276",
     "numero": 2276,
-    "titre": "TuS Neuenhaus maîtres : séance du 24/08/2017",
+    "titre": "50 vite-souple et 75 jambes-éducatif-nage",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 10, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -19908,14 +19910,14 @@
   {
     "id": "2277",
     "numero": 2277,
-    "titre": "TuS Neuenhaus maîtres : séance du 28/08/2017",
+    "titre": "3 blocs de 600 : 50 progressifs et pull",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 59 min, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -20019,14 +20021,14 @@
   {
     "id": "2278",
     "numero": 2278,
-    "titre": "TuS Neuenhaus maîtres : séance du 30/08/2017",
+    "titre": "200 pull, respiration et 50 par nage",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 49 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -20132,14 +20134,14 @@
   {
     "id": "2279",
     "numero": 2279,
-    "titre": "TuS Neuenhaus maîtres : séance du 31/08/2017",
+    "titre": "Séries de 8 et 300 avec départs plongés",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 12, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -20258,14 +20260,14 @@
   {
     "id": "2280",
     "numero": 2280,
-    "titre": "TuS Neuenhaus maîtres : séance du 04/09/2017",
+    "titre": "3 séries de 150 et 25 techniques",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3100,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 13, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -20406,14 +20408,14 @@
   {
     "id": "2281",
     "numero": 2281,
-    "titre": "TuS Neuenhaus maîtres : séance du 07/09/2017",
+    "titre": "30 × 75 : technique, pull, vite et souple",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 13, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -20558,14 +20560,14 @@
   {
     "id": "2282",
     "numero": 2282,
-    "titre": "TuS Neuenhaus maîtres : séance du 11/09/2017",
+    "titre": "Bras d'une nage, jambes d'une autre",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 02, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -20657,14 +20659,14 @@
   {
     "id": "2283",
     "numero": 2283,
-    "titre": "TuS Neuenhaus maîtres : séance du 13/09/2017",
+    "titre": "Vite puis souple : 200 pull, 150 et jambes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2150,
     "notes": [
-      "Niveau intermédiaire, environ 46 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -20778,14 +20780,14 @@
   {
     "id": "2284",
     "numero": 2284,
-    "titre": "TuS Neuenhaus maîtres : séance du 14/09/2017",
+    "titre": "25 rapides, 400 régulier et 100 éducatifs",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 11, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -20907,14 +20909,14 @@
   {
     "id": "2285",
     "numero": 2285,
-    "titre": "TuS Neuenhaus maîtres : séance du 18/09/2017",
+    "titre": "8 × 100 crawl et 200 en nage préférée",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -21020,14 +21022,14 @@
   {
     "id": "2286",
     "numero": 2286,
-    "titre": "TuS Neuenhaus maîtres : séance du 20/09/2017",
+    "titre": "2 blocs de 600 en 150 et respiration",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2100,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -21138,14 +21140,14 @@
   {
     "id": "2287",
     "numero": 2287,
-    "titre": "TuS Neuenhaus maîtres : séance du 21/09/2017",
+    "titre": "12 × 150 : pull, vite, plaquettes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3200,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 04, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -21267,14 +21269,14 @@
   {
     "id": "2289",
     "numero": 2289,
-    "titre": "TuS Neuenhaus maîtres : séance du 28/09/2017",
+    "titre": "200 variés : respiration, plaquettes, palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 05, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -21418,14 +21420,14 @@
   {
     "id": "2290",
     "numero": 2290,
-    "titre": "TuS Neuenhaus maîtres : séance du 02/10/2017",
+    "titre": "18 × 75 et 3 × 300 : bras et water-polo",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -21538,14 +21540,14 @@
   {
     "id": "2291",
     "numero": 2291,
-    "titre": "TuS Neuenhaus maîtres : séance du 05/10/2017",
+    "titre": "12 × 150 et 16 × 25 en changeant de nage",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3100,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 09, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -21689,14 +21691,14 @@
   {
     "id": "2292",
     "numero": 2292,
-    "titre": "TuS Neuenhaus maîtres : séance du 09/10/2017",
+    "titre": "Enchaînements : 50 en deux nages et 75",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 03, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -21826,14 +21828,14 @@
   {
     "id": "2293",
     "numero": 2293,
-    "titre": "TuS Neuenhaus maîtres : séance du 12/10/2017",
+    "titre": "Sprints de 50 entre des 200",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 02, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -21938,14 +21940,15 @@
   {
     "id": "2294",
     "numero": 2294,
-    "titre": "TuS Neuenhaus maîtres : séance du 16/10/2017",
+    "titre": "50 de toutes les façons, jusqu'au sprint",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2200,
     "notes": [
-      "Niveau intermédiaire, environ 54 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse ».",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -21980,19 +21983,19 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × 50 jambes : 2 dos, 2 brasse, 2 crawl"
+            "texte": "6 × 50 jambes : 2 dos, 2 brasse, 2 crawl, 20 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "6 × 50 crawl (25 vite, 25 souple)"
+            "texte": "6 × 50 crawl (25 vite, 25 souple), 20 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "4 × 50 dos progressif de 1 à 4"
+            "texte": "4 × 50 dos progressif de 1 à 4, 20 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "2 × 50 crawl sprint"
+            "texte": "2 × 50 crawl sprint, 1'00 de repos"
           },
           {
             "niveau": 1,
@@ -22000,15 +22003,15 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × 50 4 nages (papillon-dos, brasse-crawl)"
+            "texte": "2 × 50 4 nages (papillon-dos, brasse-crawl), 20 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "4 × 50 (papillon, dos, brasse, crawl)"
+            "texte": "4 × 50 (papillon, dos, brasse, crawl), 20 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "6 × 50 (25 sprint en 4 nages, 25 crawl souple)"
+            "texte": "6 × 50 (25 sprint en 4 nages, 25 crawl souple), 30 s de repos"
           }
         ]
       },
@@ -22053,14 +22056,14 @@
   {
     "id": "2295",
     "numero": 2295,
-    "titre": "TuS Neuenhaus maîtres : séance du 23/10/2017",
+    "titre": "50 progressifs, 2 × 300 et 6 × 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 05, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -22168,14 +22171,14 @@
   {
     "id": "2296",
     "numero": 2296,
-    "titre": "TuS Neuenhaus maîtres : séance du 26/10/2017",
+    "titre": "200 entrecoupés de 50 : 5, 4, 3, 2, 1",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2650,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 03, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -22295,14 +22298,14 @@
   {
     "id": "2298",
     "numero": 2298,
-    "titre": "TuS Neuenhaus maîtres : séance du 02/11/2017",
+    "titre": "Descente et remontée : 100, 75, 50, 25",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 03, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -22424,14 +22427,14 @@
   {
     "id": "2299",
     "numero": 2299,
-    "titre": "TuS Neuenhaus maîtres : séance du 09/11/2017",
+    "titre": "125 en nage parfaite, pull et ondulations",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 04, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -22541,14 +22544,14 @@
   {
     "id": "2301",
     "numero": 2301,
-    "titre": "TuS Neuenhaus maîtres : séance du 16/11/2017",
+    "titre": "12 × 50 jambes et 3 × 300 variés",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -22661,14 +22664,14 @@
   {
     "id": "2302",
     "numero": 2302,
-    "titre": "TuS Neuenhaus maîtres : séance du 20/11/2017",
+    "titre": "Toujours par 4 : du 50 au 150",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 58 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -22775,14 +22778,14 @@
   {
     "id": "2305",
     "numero": 2305,
-    "titre": "TuS Neuenhaus maîtres : séance du 30/11/2017",
+    "titre": "3 × 550 : 4 nages techniques",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2850,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 03, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -22886,14 +22889,14 @@
   {
     "id": "2306",
     "numero": 2306,
-    "titre": "TuS Neuenhaus maîtres : séance du 04/12/2017",
+    "titre": "3 blocs de 600 : jambes et 100 vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 03, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -22990,14 +22993,14 @@
   {
     "id": "2307",
     "numero": 2307,
-    "titre": "TuS Neuenhaus maîtres : séance du 07/12/2017",
+    "titre": "8 × 100 moitié brasse, moitié crawl",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 10, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -23092,14 +23095,14 @@
   {
     "id": "2308",
     "numero": 2308,
-    "titre": "TuS Neuenhaus maîtres : séance du 11/12/2017",
+    "titre": "Nage ample et moins de coups de bras",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -23206,14 +23209,14 @@
   {
     "id": "2309",
     "numero": 2309,
-    "titre": "TuS Neuenhaus maîtres : séance du 14/12/2017",
+    "titre": "100 et 200 réguliers, 50 en deux nages",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3100,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 08, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -23309,14 +23312,14 @@
   {
     "id": "2310",
     "numero": 2310,
-    "titre": "TuS Neuenhaus maîtres : séance du 18/12/2017",
+    "titre": "100 4 nages, puis 75 et 50 enchaînés",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 57 min, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -23412,14 +23415,14 @@
   {
     "id": "2311",
     "numero": 2311,
-    "titre": "TuS Neuenhaus maîtres : les 12 jours de Noël",
+    "titre": "Les 12 jours de Noël",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2775,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 12, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -23510,14 +23513,14 @@
   {
     "id": "2312",
     "numero": 2312,
-    "titre": "TuS Neuenhaus maîtres : séance du 04/01/2018",
+    "titre": "6 × 200 dos-crawl-brasse et jambes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2550,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 03, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -23612,14 +23615,14 @@
   {
     "id": "2313",
     "numero": 2313,
-    "titre": "TuS Neuenhaus maîtres : séance du 08/01/2018",
+    "titre": "3 blocs de 500 en 4 nages",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 03, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -23708,14 +23711,14 @@
   {
     "id": "2314",
     "numero": 2314,
-    "titre": "TuS Neuenhaus maîtres : séance du 11/01/2018",
+    "titre": "3 blocs de 650 : éducatifs et longues coulées",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2750,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 11, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -23795,14 +23798,14 @@
   {
     "id": "2315",
     "numero": 2315,
-    "titre": "TuS Neuenhaus maîtres : séance du 15/01/2018",
+    "titre": "Éducatifs, 100 progressifs et 25 sprint",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 08, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -23918,14 +23921,14 @@
   {
     "id": "2316",
     "numero": 2316,
-    "titre": "TuS Neuenhaus maîtres : séance du 18/01/2018",
+    "titre": "Ondulations, 50 progressifs et allure course",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, environ 58 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -24044,14 +24047,14 @@
   {
     "id": "2317",
     "numero": 2317,
-    "titre": "TuS Neuenhaus maîtres : séance du 22/01/2018",
+    "titre": "2 × 300, 3 × 200 et 4 × 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 03, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -24163,14 +24166,14 @@
   {
     "id": "2318",
     "numero": 2318,
-    "titre": "TuS Neuenhaus maîtres : séance du 25/01/2018",
+    "titre": "4 blocs de 4 × 50 crawl vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 11, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -24269,14 +24272,14 @@
   {
     "id": "2319",
     "numero": 2319,
-    "titre": "TuS Neuenhaus maîtres : séance du 29/01/2018",
+    "titre": "4 nages à l'envers et 400 par enchaînements",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 09, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -24408,14 +24411,14 @@
   {
     "id": "2320",
     "numero": 2320,
-    "titre": "TuS Neuenhaus maîtres : séance du 05/02/2018",
+    "titre": "Seuil crawl : 3 fois 4 × 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 07, thème « seuil »."
+      "Niveau intermédiaire, thème « seuil »."
     ],
     "blocs": [
       {
@@ -24507,14 +24510,14 @@
   {
     "id": "2321",
     "numero": 2321,
-    "titre": "TuS Neuenhaus maîtres : séance du 08/02/2018",
+    "titre": "Dos et papillon : jambes, éducatifs, nage",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 11, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -24618,14 +24621,14 @@
   {
     "id": "2323",
     "numero": 2323,
-    "titre": "TuS Neuenhaus maîtres : séance du 15/02/2018",
+    "titre": "Éducatifs et 50 vite : 1, 2, 3, 4 d'affilée",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 08, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -24732,14 +24735,14 @@
   {
     "id": "2324",
     "numero": 2324,
-    "titre": "TuS Neuenhaus maîtres : séance du 19/02/2018",
+    "titre": "400 crawl : progressif, vite, souple",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 03, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -24830,14 +24833,14 @@
   {
     "id": "2325",
     "numero": 2325,
-    "titre": "TuS Neuenhaus maîtres : séance du 22/02/2018",
+    "titre": "10 × 100 4 nages et virages rapides",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 12, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -24924,14 +24927,14 @@
   {
     "id": "2326",
     "numero": 2326,
-    "titre": "TuS Neuenhaus maîtres : séance du 26/02/2018",
+    "titre": "6 × 125 crawl, dernier 25 à fond",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2350,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 01, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -25023,14 +25026,14 @@
   {
     "id": "2327",
     "numero": 2327,
-    "titre": "TuS Neuenhaus maîtres : séance du 01/03/2018",
+    "titre": "4 × 200 crawl, 7e longueur à fond",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2200,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -25109,14 +25112,14 @@
   {
     "id": "2328",
     "numero": 2328,
-    "titre": "TuS Neuenhaus maîtres : séance du 05/03/2018",
+    "titre": "Départs plongés et 100 allure course",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1800,
     "notes": [
-      "Niveau intermédiaire, environ 56 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -25219,14 +25222,14 @@
   {
     "id": "2329",
     "numero": 2329,
-    "titre": "TuS Neuenhaus maîtres : séance du 08/03/2018",
+    "titre": "Ondulations, virages rapides et plongeons",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -25327,14 +25330,14 @@
   {
     "id": "2330",
     "numero": 2330,
-    "titre": "TuS Neuenhaus maîtres : séance du 12/03/2018",
+    "titre": "4 × 200 crawl en amplitude, puis 100 et 50",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 02, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -25414,14 +25417,14 @@
   {
     "id": "2331",
     "numero": 2331,
-    "titre": "TuS Neuenhaus maîtres : séance du 15/03/2018",
+    "titre": "Godille et 4 nages technique",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 01, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -25531,14 +25534,14 @@
   {
     "id": "2332",
     "numero": 2332,
-    "titre": "TuS Neuenhaus maîtres : séance du 05/04/2018",
+    "titre": "Amplitude et coulées : 2 blocs de 500",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 53 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -25640,14 +25643,14 @@
   {
     "id": "2333",
     "numero": 2333,
-    "titre": "TuS Neuenhaus maîtres : séance du 09/04/2018",
+    "titre": "200 progressifs, 100 en deux nages et 50",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 02, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -25737,14 +25740,14 @@
   {
     "id": "2334",
     "numero": 2334,
-    "titre": "TuS Neuenhaus maîtres : séance du 16/04/2018",
+    "titre": "Sprint court, bras et 100 4 nages",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 59 min, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -25868,14 +25871,14 @@
   {
     "id": "2335",
     "numero": 2335,
-    "titre": "TuS Neuenhaus maîtres : séance du 19/04/2018",
+    "titre": "4 × 400 crawl et dos, jambes avec palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 01, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -25953,14 +25956,15 @@
   {
     "id": "2336",
     "numero": 2336,
-    "titre": "TuS Neuenhaus maîtres : séance du 14/05/2018",
+    "titre": "500 vite-souple et 3 blocs de 4 nages",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 06, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages ».",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -26017,11 +26021,11 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × 150 4 nages en 25-50-50-25"
+            "texte": "2 × 150 4 nages en 25-50-50-25, 30 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "4 × 50 4 nages par 50 (papillon, dos, brasse, crawl)"
+            "texte": "4 × 50 4 nages par 50 (papillon, dos, brasse, crawl), 20 s de repos"
           }
         ]
       },
@@ -26058,14 +26062,14 @@
   {
     "id": "2337",
     "numero": 2337,
-    "titre": "TuS Neuenhaus maîtres : séance du 17/05/2018",
+    "titre": "2 fois 5 × 100 crawl et jambes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 04, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -26154,14 +26158,14 @@
   {
     "id": "2338",
     "numero": 2338,
-    "titre": "TuS Neuenhaus maîtres : séance du 24/05/2018",
+    "titre": "400, 300, 200, 100 en 4 nages",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 01, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -26287,14 +26291,14 @@
   {
     "id": "2339",
     "numero": 2339,
-    "titre": "TuS Neuenhaus maîtres : séance du 28/05/2018",
+    "titre": "4 nages à l'envers et 600 de jambes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 01, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -26432,7 +26436,7 @@
   {
     "id": "2340",
     "numero": 2340,
-    "titre": "Huarte niveau avancé : puissance, sem. 1 n° 1",
+    "titre": "Huarte avancé S1 n° 1, puissance : 25 intenses",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -26518,7 +26522,7 @@
   {
     "id": "2341",
     "numero": 2341,
-    "titre": "Huarte niveau avancé : puissance, sem. 1 n° 2",
+    "titre": "Huarte avancé S1 n° 2, puissance : 25 à fond et 200",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -26602,7 +26606,7 @@
   {
     "id": "2342",
     "numero": 2342,
-    "titre": "Huarte niveau avancé : résistance, sem. 2 n° 1",
+    "titre": "Huarte avancé S2 n° 1, résistance : 3 × 400",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -26672,7 +26676,7 @@
   {
     "id": "2343",
     "numero": 2343,
-    "titre": "Huarte niveau avancé : résistance, sem. 2 n° 2",
+    "titre": "Huarte avancé S2 n° 2, résistance : 4 × 200",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -26754,7 +26758,7 @@
   {
     "id": "2344",
     "numero": 2344,
-    "titre": "Huarte avancé : puissance-résistance, sem. 3 n° 1",
+    "titre": "Huarte avancé S3 n° 1 : 100 chronométrés",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -26841,7 +26845,7 @@
   {
     "id": "2345",
     "numero": 2345,
-    "titre": "Huarte avancé : puissance-résistance, sem. 3 n° 2",
+    "titre": "Huarte avancé S3 n° 2 : 2 × 400 et 5 × 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -26929,7 +26933,7 @@
   {
     "id": "2346",
     "numero": 2346,
-    "titre": "Huarte niveau avancé : puissance, sem. 4 n° 1",
+    "titre": "Huarte avancé S4 n° 1, puissance : 25 et 5 × 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -27009,7 +27013,7 @@
   {
     "id": "2347",
     "numero": 2347,
-    "titre": "Huarte niveau avancé : puissance, sem. 4 n° 2",
+    "titre": "Huarte avancé S4 n° 2, puissance : 50 rapides",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -33236,7 +33240,8 @@
     "tranche": "4000 à 4500 m",
     "distance": 5000,
     "notes": [
-      "Niveau expert, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages ».",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -33245,7 +33250,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "3 × 300"
+            "texte": "3 × 300, 30 s de repos"
           },
           {
             "niveau": 2,
@@ -33279,7 +33284,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "5 × 200 avec palmes"
+            "texte": "5 × 200 avec palmes, 20 s de repos"
           },
           {
             "niveau": 2,
@@ -33319,7 +33324,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × 200 crawl avec palmes"
+            "texte": "2 × 200 crawl avec palmes, 30 s de repos"
           },
           {
             "niveau": 1,
@@ -33327,7 +33332,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × 200 dos avec palmes"
+            "texte": "2 × 200 dos avec palmes, 30 s de repos"
           },
           {
             "niveau": 1,
@@ -33335,7 +33340,7 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × 200 jambes crawl avec planche"
+            "texte": "2 × 200 jambes crawl avec planche, 30 s de repos"
           },
           {
             "niveau": 1,
@@ -33349,7 +33354,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 150 souple : crawl respiration variée, crawl rattrapé, dos deux bras, brasse ample"
+            "texte": "4 × 150 souple : crawl respiration variée, crawl rattrapé, dos deux bras, brasse ample, 20 s de repos"
           }
         ]
       }
@@ -35010,7 +35015,8 @@
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance ».",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -35029,15 +35035,15 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 50 crawl rattrapé, mains écartées largeur d'épaules"
+            "texte": "4 × 50 crawl rattrapé, mains écartées largeur d'épaules, 15 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "4 × 50 crawl doigts qui traînent"
+            "texte": "4 × 50 crawl doigts qui traînent, 15 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "4 × 50 éducatif rotation, 6 mouvements dos et 3 mouvements crawl"
+            "texte": "4 × 50 éducatif rotation, 6 mouvements dos et 3 mouvements crawl, 15 s de repos"
           }
         ]
       },
@@ -35978,7 +35984,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -36062,7 +36068,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3100,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -36183,7 +36189,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -36311,7 +36317,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4600,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « mixte »."
+      "Niveau expert, thème « mixte »."
     ],
     "blocs": [
       {
@@ -36448,7 +36454,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 5750,
     "notes": [
-      "Niveau expert, environ 2 h, thème « seuil »."
+      "Niveau expert, thème « seuil »."
     ],
     "blocs": [
       {
@@ -36553,7 +36559,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 5600,
     "notes": [
-      "Niveau expert, environ 2 h, thème « mixte »."
+      "Niveau expert, thème « mixte »."
     ],
     "blocs": [
       {
@@ -36700,7 +36706,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 7300,
     "notes": [
-      "Niveau expert, environ 2 h, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -36851,7 +36857,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4000,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -36967,7 +36973,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4200,
     "notes": [
-      "Niveau expert, environ 2 h, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -37117,7 +37123,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 5350,
     "notes": [
-      "Niveau expert, environ 2 h, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -37289,7 +37295,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 5500,
     "notes": [
-      "Niveau expert, environ 2 h, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -37407,7 +37413,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 6700,
     "notes": [
-      "Niveau expert, environ 2 h, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -37557,7 +37563,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 6600,
     "notes": [
-      "Niveau expert, environ 2 h, thème « jambes »."
+      "Niveau expert, thème « jambes »."
     ],
     "blocs": [
       {
@@ -37709,7 +37715,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 8800,
     "notes": [
-      "Niveau expert, environ 2 h 30, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -37859,7 +37865,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 6200,
     "notes": [
-      "Niveau expert, environ 2 h, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -37992,7 +37998,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1800,
     "notes": [
-      "Niveau tous niveaux, environ 40 min, thème « vitesse »."
+      "Tous niveaux, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -38092,7 +38098,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -38192,7 +38198,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 5000,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -38287,7 +38293,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « seuil »."
+      "Niveau intermédiaire, thème « seuil »."
     ],
     "blocs": [
       {
@@ -38377,7 +38383,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « récupération »."
+      "Niveau intermédiaire, thème « récupération »."
     ],
     "blocs": [
       {
@@ -38461,7 +38467,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 5000,
     "notes": [
-      "Niveau expert, environ 1 h 45, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -38556,7 +38562,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -38650,7 +38656,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1600,
     "notes": [
-      "Niveau intermédiaire, environ 35 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -38757,7 +38763,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Niveau débutant, environ 30 min, thème « mixte »."
+      "Niveau débutant, thème « mixte »."
     ],
     "blocs": [
       {
@@ -38852,7 +38858,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Niveau débutant, environ 30 min, thème « technique »."
+      "Niveau débutant, thème « technique »."
     ],
     "blocs": [
       {
@@ -38927,7 +38933,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Niveau tous niveaux, environ 40 min, thème « récupération »."
+      "Tous niveaux, thème « récupération »."
     ],
     "blocs": [
       {
@@ -39022,7 +39028,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1050,
     "notes": [
-      "Niveau tous niveaux, environ 30 min, thème « récupération »."
+      "Tous niveaux, thème « récupération »."
     ],
     "blocs": [
       {
@@ -39095,7 +39101,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Niveau débutant, environ 30 min, thème « endurance »."
+      "Niveau débutant, thème « endurance »."
     ],
     "blocs": [
       {
@@ -39174,7 +39180,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Niveau débutant, environ 30 min, thème « vitesse »."
+      "Niveau débutant, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -39249,7 +39255,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1500,
     "notes": [
-      "Niveau intermédiaire, environ 30 min, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -39323,7 +39329,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1500,
     "notes": [
-      "Niveau intermédiaire, environ 40 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -39398,7 +39404,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1750,
     "notes": [
-      "Niveau intermédiaire, environ 40 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -39498,7 +39504,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1700,
     "notes": [
-      "Niveau intermédiaire, environ 40 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -39571,7 +39577,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -39710,7 +39716,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1400,
     "notes": [
-      "Niveau débutant, environ 35 min, thème « endurance »."
+      "Niveau débutant, thème « endurance »."
     ],
     "blocs": [
       {
@@ -39804,7 +39810,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -39907,7 +39913,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2100,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -40037,7 +40043,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1800,
     "notes": [
-      "Niveau intermédiaire, environ 40 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -40153,7 +40159,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1800,
     "notes": [
-      "Niveau intermédiaire, environ 40 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -40260,7 +40266,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -40372,7 +40378,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -40484,7 +40490,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -40600,7 +40606,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « jambes »."
+      "Niveau intermédiaire, thème « jambes »."
     ],
     "blocs": [
       {
@@ -40728,7 +40734,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -40827,7 +40833,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -40950,7 +40956,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -41075,7 +41081,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3200,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -41201,7 +41207,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -41322,7 +41328,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3200,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -41449,7 +41455,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -41551,7 +41557,7 @@
     "tranche": "3500 à 4000 m",
     "distance": 3600,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 10, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -41700,7 +41706,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1900,
     "notes": [
-      "Niveau intermédiaire, environ 40 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -41812,7 +41818,7 @@
     "tranche": "3500 à 4000 m",
     "distance": 3800,
     "notes": [
-      "Niveau expert, environ 1 h 15, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -41946,7 +41952,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4100,
     "notes": [
-      "Niveau expert, environ 1 h 20, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -42068,7 +42074,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4100,
     "notes": [
-      "Niveau expert, environ 1 h 20, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -42191,7 +42197,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « seuil »."
+      "Niveau intermédiaire, thème « seuil »."
     ],
     "blocs": [
       {
@@ -42297,7 +42303,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -42416,7 +42422,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -42556,7 +42562,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2800,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -42695,7 +42701,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -42850,7 +42856,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -42968,7 +42974,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -43052,7 +43058,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Niveau débutant, environ 30 min, thème « technique »."
+      "Niveau débutant, thème « technique »."
     ],
     "blocs": [
       {
@@ -43165,7 +43171,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau expert, environ 50 min, thème « technique »."
+      "Niveau expert, thème « technique »."
     ],
     "blocs": [
       {
@@ -43279,7 +43285,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -43391,7 +43397,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4500,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « technique »."
+      "Niveau expert, thème « technique »."
     ],
     "blocs": [
       {
@@ -43515,7 +43521,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4000,
     "notes": [
-      "Niveau expert, environ 1 h 20, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -43611,7 +43617,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -43711,7 +43717,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1500,
     "notes": [
-      "Niveau intermédiaire, environ 30 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -43820,7 +43826,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1700,
     "notes": [
-      "Niveau débutant, environ 40 min, thème « endurance »."
+      "Niveau débutant, thème « endurance »."
     ],
     "blocs": [
       {
@@ -43910,7 +43916,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -44023,7 +44029,8 @@
     "tranche": "4000 à 4500 m",
     "distance": 4000,
     "notes": [
-      "Niveau expert, environ 1 h 20, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages ».",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -44036,7 +44043,7 @@
           },
           {
             "niveau": 1,
-            "texte": "8 × 75 en 4 nages, 2 par nage"
+            "texte": "8 × 75 en 4 nages, 2 par nage, 15 s de repos"
           },
           {
             "niveau": 2,
@@ -44052,7 +44059,7 @@
           },
           {
             "niveau": 1,
-            "texte": "8 × 50 éducatif 4 nages dans l'ordre"
+            "texte": "8 × 50 éducatif 4 nages dans l'ordre, 15 s de repos"
           }
         ]
       },
@@ -44066,15 +44073,15 @@
           },
           {
             "niveau": 2,
-            "texte": "300 4 nages par 75 (25 nage du 4 nages, 25 crawl, 25 nage du 4 nages), virages appuyés"
+            "texte": "300 4 nages par 75 (25 nage du 4 nages, 25 crawl, 25 nage du 4 nages), virages appuyés, 45 s de repos"
           },
           {
             "niveau": 2,
-            "texte": "4 × 150 crawl pull-buoy aérobie"
+            "texte": "4 × 150 crawl pull-buoy aérobie, 30 s de repos"
           },
           {
             "niveau": 2,
-            "texte": "4 × 75 4 nages dans l'ordre à allure régulière"
+            "texte": "4 × 75 4 nages dans l'ordre à allure régulière, 20 s de repos"
           }
         ]
       },
@@ -44084,7 +44091,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 50 crawl souple"
+            "texte": "4 × 50 crawl souple, 15 s de repos"
           }
         ]
       }
@@ -44117,7 +44124,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4400,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 15, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -44229,7 +44236,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -44331,7 +44338,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Niveau débutant, environ 35 min, thème « technique »."
+      "Niveau débutant, thème « technique »."
     ],
     "blocs": [
       {
@@ -44424,7 +44431,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2500,
     "notes": [
-      "Niveau intermédiaire, environ 50 min, thème « 4 nages »."
+      "Niveau intermédiaire, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -44543,7 +44550,7 @@
     "tranche": "Moins de 1500 m",
     "distance": 1350,
     "notes": [
-      "Niveau intermédiaire, environ 35 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -44634,7 +44641,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2100,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « technique »."
+      "Niveau intermédiaire, thème « technique »."
     ],
     "blocs": [
       {
@@ -44735,7 +44742,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1500,
     "notes": [
-      "Niveau intermédiaire, environ 35 min, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -44815,7 +44822,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Niveau intermédiaire, environ 45 min, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -44895,7 +44902,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau expert, environ 1 h, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -45142,6 +45149,7 @@
       }
     ],
     "objectifs": [
+      "Vitesse / sprint",
       "Internet"
     ],
     "materiel": [],
@@ -52194,6 +52202,8 @@
       }
     ],
     "objectifs": [
+      "Départs, virages, coulées",
+      "Endurance",
       "Internet"
     ],
     "materiel": [],
@@ -52606,7 +52616,7 @@
   {
     "id": "2622",
     "numero": 2622,
-    "titre": "Reprise après une pause : séance 1",
+    "titre": "Reprise après une pause : 2 blocs de 500",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -54466,6 +54476,7 @@
       }
     ],
     "objectifs": [
+      "Endurance",
       "Internet"
     ],
     "materiel": [
@@ -54569,6 +54580,7 @@
       }
     ],
     "objectifs": [
+      "Endurance",
       "Internet"
     ],
     "materiel": [
@@ -61223,7 +61235,8 @@
     "tranche": "4000 à 4500 m",
     "distance": 4400,
     "notes": [
-      "Niveau expert, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages ».",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -61254,11 +61267,11 @@
           },
           {
             "niveau": 1,
-            "texte": "2 × 200 (25 jambes, 25 éducatif) : le 1er en crawl, le 2e en brasse"
+            "texte": "2 × 200 (25 jambes, 25 éducatif) : le 1er en crawl, le 2e en brasse, 20 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "3 × 100 (25 papillon, 25 crawl) en jambes, éducatif puis nage"
+            "texte": "3 × 100 (25 papillon, 25 crawl) en jambes, éducatif puis nage, 15 s de repos"
           }
         ]
       },
@@ -61268,7 +61281,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 500 (100 crawl modéré, 6 × 50 rythmés en alternant crawl et autre nage, 100 crawl modéré)"
+            "texte": "4 × 500 (100 crawl modéré, 6 × 50 rythmés en alternant crawl et autre nage, 100 crawl modéré), 1'00 de repos"
           },
           {
             "niveau": 2,
@@ -61282,7 +61295,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × 100 souple (impairs 50 jambes/50 éducatif, pairs 50 jambes/50 nage) : 1-4 dos, 5-8 brasse"
+            "texte": "8 × 100 souple (impairs 50 jambes/50 éducatif, pairs 50 jambes/50 nage) : 1-4 dos, 5-8 brasse, 15 s de repos"
           }
         ]
       }
@@ -62305,11 +62318,21 @@
       },
       {
         "titre": "Pull-buoy",
-        "volume": "600 m",
+        "volume": "500 m",
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × 100 crawl pull-buoy, départ croisière + 15 s (respiration gauche, droite, 3 temps, 5 temps par 25)"
+            "texte": "5 × 100 crawl pull-buoy, départ croisière + 15 s (respiration gauche, droite, 3 temps, 5 temps par 25)"
+          }
+        ]
+      },
+      {
+        "titre": "Retour au calme",
+        "volume": "100 m",
+        "lignes": [
+          {
+            "texte": "100 crawl souple",
+            "niveau": 0
           }
         ]
       }
@@ -64232,12 +64255,12 @@
         ]
       },
       {
-        "titre": "Pull-buoy",
+        "titre": "Pull-buoy souple",
         "volume": "600 m",
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 150 pull-buoy, 15 s de récup"
+            "texte": "4 × 150 pull-buoy souple, 15 s de récup"
           },
           {
             "niveau": 2,
@@ -70338,7 +70361,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4500,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -70462,7 +70485,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Niveau débutant, environ 1 h 30, thème « endurance »."
+      "Niveau débutant, thème « endurance »."
     ],
     "blocs": [
       {
@@ -70577,7 +70600,7 @@
     "tranche": "2500 à 3000 m",
     "distance": 2600,
     "notes": [
-      "Niveau intermédiaire, environ 1 h, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -70710,7 +70733,7 @@
     "tranche": "3500 à 4000 m",
     "distance": 3900,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 30, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -70845,7 +70868,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3100,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -70962,7 +70985,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Niveau intermédiaire, environ 1 h 30, thème « mixte »."
+      "Niveau intermédiaire, thème « mixte »."
     ],
     "blocs": [
       {
@@ -71070,7 +71093,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Niveau expert, environ 1 h, thème « 4 nages »."
+      "Niveau expert, thème « 4 nages »."
     ],
     "blocs": [
       {
@@ -71246,7 +71269,7 @@
     "tranche": "3500 à 4000 m",
     "distance": 3900,
     "notes": [
-      "Niveau expert, environ 1 h, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -71332,7 +71355,7 @@
     "tranche": "1500 à 2000 m",
     "distance": 1700,
     "notes": [
-      "Niveau débutant, environ 1 h, thème « mixte »."
+      "Niveau débutant, thème « mixte »."
     ],
     "blocs": [
       {
@@ -71442,7 +71465,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4600,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « seuil ».",
+      "Niveau expert, thème « seuil ».",
       "Intensité sur une échelle de 1 à 7 : 1 = très facile, 2 = endurance, 3 = tempo, 4 = seuil … 7 = sprint."
     ],
     "blocs": [
@@ -71706,6 +71729,7 @@
       }
     ],
     "objectifs": [
+      "Endurance",
       "Internet"
     ],
     "materiel": [],
@@ -71724,7 +71748,7 @@
   {
     "id": "2848",
     "numero": 2848,
-    "titre": "bv Sport : bootcamp, séance 2",
+    "titre": "bv Sport bootcamp n° 2 : jambes puis nage",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -71825,7 +71849,7 @@
   {
     "id": "2849",
     "numero": 2849,
-    "titre": "bv Sport : bootcamp, séance 3",
+    "titre": "bv Sport bootcamp n° 3 : bras, jambes et 25",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -71957,7 +71981,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3300,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -72053,7 +72077,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4100,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -72138,7 +72162,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4000,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -72273,7 +72297,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 5000,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « seuil »."
+      "Niveau expert, thème « seuil »."
     ],
     "blocs": [
       {
@@ -72393,7 +72417,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3400,
     "notes": [
-      "Niveau expert, environ 1 h, thème « seuil ».",
+      "Niveau expert, thème « seuil ».",
       "Allures : 1 = endurance facile, 2 = endurance soutenue, 3 = tempo, 4 = seuil."
     ],
     "blocs": [
@@ -72492,7 +72516,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4600,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « seuil ».",
+      "Niveau expert, thème « seuil ».",
       "Allures : 1 = endurance facile, 2 = endurance soutenue, 3 = tempo, 4 = seuil."
     ],
     "blocs": [
@@ -72607,7 +72631,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3200,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -72736,7 +72760,7 @@
     "tranche": "3500 à 4000 m",
     "distance": 3500,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « seuil ».",
+      "Niveau expert, thème « seuil ».",
       "Allures : 1 = endurance facile, 2 = endurance soutenue, 3 = tempo, 4 = seuil."
     ],
     "blocs": [
@@ -72841,7 +72865,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4700,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « seuil ».",
+      "Niveau expert, thème « seuil ».",
       "Allures : 1 = endurance facile, 2 = endurance soutenue, 3 = tempo, 4 = seuil."
     ],
     "blocs": [
@@ -72978,7 +73002,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3300,
     "notes": [
-      "Niveau expert, environ 1 h, thème « vitesse ».",
+      "Niveau expert, thème « vitesse ».",
       "Allures : 1 = endurance facile, 2 = endurance soutenue, 3 = tempo, 4 = seuil."
     ],
     "blocs": [
@@ -73079,7 +73103,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 5000,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -73187,7 +73211,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 4100,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « seuil ».",
+      "Niveau expert, thème « seuil ».",
       "Allures : 1 = endurance facile, 2 = endurance soutenue, 3 = tempo, 4 = seuil."
     ],
     "blocs": [
@@ -73298,7 +73322,7 @@
     "tranche": "3500 à 4000 m",
     "distance": 3500,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -73410,7 +73434,7 @@
     "tranche": "3500 à 4000 m",
     "distance": 3500,
     "notes": [
-      "Niveau expert, environ 1 h, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -73526,7 +73550,7 @@
     "tranche": "4000 à 4500 m",
     "distance": 5100,
     "notes": [
-      "Niveau expert, environ 1 h 30, thème « seuil »."
+      "Niveau expert, thème « seuil »."
     ],
     "blocs": [
       {
@@ -73614,7 +73638,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3300,
     "notes": [
-      "Niveau expert, environ 1 h, thème « seuil ».",
+      "Niveau expert, thème « seuil ».",
       "Allures : 1 = endurance facile, 2 = endurance soutenue, 3 = tempo, 4 = seuil."
     ],
     "blocs": [
@@ -73715,7 +73739,7 @@
     "tranche": "3500 à 4000 m",
     "distance": 3900,
     "notes": [
-      "Niveau expert, environ 1 h, thème « endurance ».",
+      "Niveau expert, thème « endurance ».",
       "Allures : 1 = endurance facile, 2 = endurance soutenue, 3 = tempo, 4 = seuil."
     ],
     "blocs": [
@@ -73817,7 +73841,7 @@
   {
     "id": "2885",
     "numero": 2885,
-    "titre": "Natation pour tous : endurance niveau 1, n° 1",
+    "titre": "Natation pour tous niveau 1 : 12 × 50 et 300 pull",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
@@ -74906,7 +74930,8 @@
     "tranche": "1500 à 2000 m",
     "distance": 1600,
     "notes": [
-      "Niveau intermédiaire, thème « technique »."
+      "Niveau intermédiaire, thème « technique ».",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -74929,11 +74954,11 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 75 (50 papillon un bras (25 bras gauche, 25 bras droit), 25 dos)"
+            "texte": "4 × 75 (50 papillon un bras (25 bras gauche, 25 bras droit), 25 dos), 15 s de repos"
           },
           {
             "niveau": 1,
-            "texte": "4 × 75 (25 papillon, 50 crawl)"
+            "texte": "4 × 75 (25 papillon, 50 crawl), 20 s de repos"
           },
           {
             "niveau": 1,
@@ -74947,7 +74972,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × 50 sans palmes en alternant 50 papillon un bras et 50 papillon le plus longtemps possible puis crawl"
+            "texte": "8 × 50 sans palmes en alternant 50 papillon un bras et 50 papillon le plus longtemps possible puis crawl, 15 s de repos"
           }
         ]
       },

@@ -9,7 +9,8 @@
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Distances, récupérations et intensité à adapter à ton niveau."
+      "Distances, récupérations et intensité à adapter à ton niveau.",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -48,7 +49,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "6 × 50 crawl : 15 à fond, 35 lent"
+            "texte": "6 × 50 crawl : 15 à fond, 35 lent, 30 s de repos"
           },
           {
             "niveau": 1,
@@ -56,7 +57,7 @@
           },
           {
             "niveau": 1,
-            "texte": "3 × 100 avec palmes, crawl puis dos : 2 × (25 vite, 25 lent)"
+            "texte": "3 × 100 avec palmes, crawl puis dos : 2 × (25 vite, 25 lent), 20 s de repos"
           },
           {
             "niveau": 1,
@@ -109,7 +110,8 @@
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Distances, récupérations et intensité à adapter à ton niveau."
+      "Distances, récupérations et intensité à adapter à ton niveau.",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -118,7 +120,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 150 :"
+            "texte": "4 × 150 (20 s de repos) :"
           },
           {
             "niveau": 2,
@@ -130,7 +132,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × 100 avec palmes en alternant 25 crawl en respirant le moins possible et 25 jambes dos"
+            "texte": "4 × 100 avec palmes en alternant 25 crawl en respirant le moins possible et 25 jambes dos, 15 s de repos"
           }
         ]
       },
@@ -141,7 +143,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "4 × 50 crawl :"
+            "texte": "4 × 50 crawl, 20 s de repos :"
           },
           {
             "niveau": 2,
@@ -157,7 +159,7 @@
           },
           {
             "niveau": 1,
-            "texte": "4 × 50 avec palmes :"
+            "texte": "4 × 50 avec palmes, 20 s de repos :"
           },
           {
             "niveau": 2,
@@ -212,9 +214,7 @@
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2800,
-    "notes": [
-      "Annoncée à 3 000 m par l'auteur ; le détail ci-dessous fait 2 800 m."
-    ],
+    "notes": [],
     "blocs": [
       {
         "titre": "Échauffement",
@@ -588,7 +588,6 @@
     "tranche": "3500 à 4000 m",
     "distance": 3600,
     "notes": [
-      "Annoncée à 3 000 m par l'auteur ; le détail ci-dessous fait 3 600 m.",
       "Zones d'intensité : de 1 (très facile) à 5 (sprint)."
     ],
     "blocs": [
@@ -1060,9 +1059,7 @@
     "niveauSlug": "masters-adultes",
     "tranche": "3500 à 4000 m",
     "distance": 3500,
-    "notes": [
-      "Séance publiée en image."
-    ],
+    "notes": [],
     "blocs": [
       {
         "titre": "Échauffement",
@@ -1181,9 +1178,7 @@
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3200,
-    "notes": [
-      "Séance publiée en image."
-    ],
+    "notes": [],
     "blocs": [
       {
         "titre": "Échauffement",
@@ -1283,9 +1278,7 @@
     "niveauSlug": "masters-adultes",
     "tranche": "3500 à 4000 m",
     "distance": 3500,
-    "notes": [
-      "Séance publiée en image."
-    ],
+    "notes": [],
     "blocs": [
       {
         "titre": "Échauffement",
@@ -1430,9 +1423,7 @@
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
-    "notes": [
-      "Séance publiée en vidéo."
-    ],
+    "notes": [],
     "blocs": [
       {
         "titre": "Série de 100",
@@ -1563,7 +1554,7 @@
     "tranche": "2000 à 2500 m",
     "distance": 2450,
     "notes": [
-      "Séance de 2 h publiée en images, en version normale et difficile. Bassin de 25 m.",
+      "Bassin de 25 m.",
       "Récup : environ 30 s entre chaque exercice, 1'30 avant le bloc suivant.",
       "RPE : effort ressenti, de 1 (très léger) à 10 (maximal). Les exercices à sec ne comptent pas dans la distance."
     ],
@@ -1710,7 +1701,7 @@
     "tranche": "3000 à 3500 m",
     "distance": 3250,
     "notes": [
-      "Séance de 2 h publiée en images, en version normale et difficile. Bassin de 25 m.",
+      "Bassin de 25 m.",
       "Récup : environ 30 s entre chaque exercice, 1'30 avant le bloc suivant.",
       "RPE : effort ressenti, de 1 (très léger) à 10 (maximal). Les exercices à sec ne comptent pas dans la distance."
     ],
@@ -1866,14 +1857,14 @@
   {
     "id": "1020",
     "numero": 1020,
-    "titre": "Programme intermédiaire, séance 1",
+    "titre": "Vitesse progressive : 25, 75 et 150 crawl",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1600,
     "notes": [
-      "Séance publiée en image : environ 50 minutes, niveau facile."
+      "Niveau facile."
     ],
     "blocs": [
       {
@@ -2015,15 +2006,14 @@
   {
     "id": "1021",
     "numero": 1021,
-    "titre": "Expert n°1 : facile",
+    "titre": "Séance facile : pull, 400 crawl et 25 sprint",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2550,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h, thème « facile ».",
-      "Annoncée à 2 500 m ; le détail ci-dessous fait 2 550 m."
+      "Niveau expert, thème « facile »."
     ],
     "blocs": [
       {
@@ -2131,14 +2121,14 @@
   {
     "id": "1022",
     "numero": 1022,
-    "titre": "Débutant n°1 : facile",
+    "titre": "Séance facile : jambes, crawl et brasse",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 45 min, thème « facile »."
+      "Niveau débutant, thème « facile »."
     ],
     "blocs": [
       {
@@ -2268,15 +2258,14 @@
   {
     "id": "1023",
     "numero": 1023,
-    "titre": "Expert n°2 : endurance",
+    "titre": "6 × 150 pull et 3 × 300 crawl palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2900,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h 15, thème « endurance ».",
-      "Annoncée à 2 500 m ; le détail ci-dessous fait 2 900 m."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -2373,14 +2362,14 @@
   {
     "id": "1024",
     "numero": 1024,
-    "titre": "Intermédiaire n°2 : endurance",
+    "titre": "Crawl palmes de 50 à 200 et nage longue",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1900,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -2487,14 +2476,14 @@
   {
     "id": "1025",
     "numero": 1025,
-    "titre": "Débutant n°2 : endurance",
+    "titre": "300 sans s'arrêter avec palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 45 min, thème « endurance »."
+      "Niveau débutant, thème « endurance »."
     ],
     "blocs": [
       {
@@ -2606,14 +2595,14 @@
   {
     "id": "1026",
     "numero": 1026,
-    "titre": "Expert n°3 : endurance et vitesse",
+    "titre": "4 × 200 crawl pull, puis sprints de 25",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h 10, thème « endurance et vitesse »."
+      "Niveau expert, thème « endurance et vitesse »."
     ],
     "blocs": [
       {
@@ -2751,14 +2740,14 @@
   {
     "id": "1027",
     "numero": 1027,
-    "titre": "Intermédiaire n°3 : endurance et vitesse",
+    "titre": "Jambes palmes, 100 pull et 25 crawl sprint",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2100,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h 10, thème « endurance et vitesse »."
+      "Niveau intermédiaire, thème « endurance et vitesse »."
     ],
     "blocs": [
       {
@@ -2887,14 +2876,14 @@
   {
     "id": "1028",
     "numero": 1028,
-    "titre": "Débutant n°3 : endurance et vitesse",
+    "titre": "Jambes palmes, 50 pull et 25 crawl progressifs",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 50 min, thème « endurance et vitesse »."
+      "Niveau débutant, thème « endurance et vitesse »."
     ],
     "blocs": [
       {
@@ -2999,14 +2988,14 @@
   {
     "id": "1029",
     "numero": 1029,
-    "titre": "Expert n°4 : brasse",
+    "titre": "Brasse : glisse, pull et 10 × 50",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
     "distance": 2700,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h 15, thème « brasse »."
+      "Niveau expert, thème « brasse »."
     ],
     "blocs": [
       {
@@ -3120,14 +3109,14 @@
   {
     "id": "1030",
     "numero": 1030,
-    "titre": "Intermédiaire n°4 : brasse",
+    "titre": "Brasse : bras, ciseaux et 200 d'affilée",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1900,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h, thème « brasse »."
+      "Niveau intermédiaire, thème « brasse »."
     ],
     "blocs": [
       {
@@ -3233,15 +3222,14 @@
   {
     "id": "1031",
     "numero": 1031,
-    "titre": "Débutant n°4 : brasse",
+    "titre": "Brasse : dissocier, puis nager vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 45 min, thème « brasse ».",
-      "Annoncée à 900 m ; le détail ci-dessous fait 1 100 m."
+      "Niveau débutant, thème « brasse »."
     ],
     "blocs": [
       {
@@ -3346,14 +3334,14 @@
   {
     "id": "1032",
     "numero": 1032,
-    "titre": "Expert n°5 : vitesse",
+    "titre": "Sprints : 25 en toutes nages et 50 à fond",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2200,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h 30, thème « vitesse »."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -3481,14 +3469,14 @@
   {
     "id": "1033",
     "numero": 1033,
-    "titre": "Intermédiaire n°5 : vitesse",
+    "titre": "50 crawl progressifs et jambes avec palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1700,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -3602,14 +3590,14 @@
   {
     "id": "1035",
     "numero": 1035,
-    "titre": "Expert n°6 : récupération",
+    "titre": "Récupération : pull, jambes et 50 souples",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2200,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h, thème « récupération »."
+      "Niveau expert, thème « récupération »."
     ],
     "blocs": [
       {
@@ -3743,15 +3731,14 @@
   {
     "id": "1036",
     "numero": 1036,
-    "titre": "Intermédiaire n°6 : récupération",
+    "titre": "Récupération : 100 pull et 150 en deux nages",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h, thème « récupération ».",
-      "Annoncée à 1 900 m ; le détail ci-dessous fait 2 000 m."
+      "Niveau intermédiaire, thème « récupération »."
     ],
     "blocs": [
       {
@@ -3845,14 +3832,14 @@
   {
     "id": "1037",
     "numero": 1037,
-    "titre": "Débutant n°6 : récupération",
+    "titre": "Récupération : pyramide pull de 25 à 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 1 h, thème « récupération »."
+      "Niveau débutant, thème « récupération »."
     ],
     "blocs": [
       {
@@ -3940,15 +3927,14 @@
   {
     "id": "1038",
     "numero": 1038,
-    "titre": "Expert n°7 : crawl technique",
+    "titre": "Crawl technique : godille et mini-cycles",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h, thème « crawl technique ».",
-      "Annoncée à 2 500 m ; le détail ci-dessous fait 2 400 m."
+      "Niveau expert, thème « crawl technique »."
     ],
     "blocs": [
       {
@@ -4081,14 +4067,14 @@
   {
     "id": "1039",
     "numero": 1039,
-    "titre": "Intermédiaire n°7 : crawl technique",
+    "titre": "Crawl technique : peu de coups de bras",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1550,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 50 min, thème « crawl technique »."
+      "Niveau intermédiaire, thème « crawl technique »."
     ],
     "blocs": [
       {
@@ -4198,14 +4184,14 @@
   {
     "id": "1041",
     "numero": 1041,
-    "titre": "Expert n°8 : endurance",
+    "titre": "10 × 100 crawl plaquettes et 10 × 50",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3400,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h 15, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -4348,14 +4334,14 @@
   {
     "id": "1042",
     "numero": 1042,
-    "titre": "Intermédiaire n°8 : endurance",
+    "titre": "Pyramide pull de 50 à 150 et 4 × 100",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1900,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h 10, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -4439,14 +4425,14 @@
   {
     "id": "1043",
     "numero": 1043,
-    "titre": "Débutant n°8 : endurance",
+    "titre": "Pyramide pull et 3 × 100 sans arrêt",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1200,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 1 h, thème « endurance »."
+      "Niveau débutant, thème « endurance »."
     ],
     "blocs": [
       {
@@ -4522,14 +4508,14 @@
   {
     "id": "1044",
     "numero": 1044,
-    "titre": "Expert n°9 : dos",
+    "titre": "Dos : 50 progressifs, pull et 75",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3100,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h 15, thème « dos »."
+      "Niveau expert, thème « dos »."
     ],
     "blocs": [
       {
@@ -4653,14 +4639,14 @@
   {
     "id": "1045",
     "numero": 1045,
-    "titre": "Intermédiaire n°9 : dos",
+    "titre": "Dos : un bras, rotation et 50 en accélérant",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1500,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h, thème « dos »."
+      "Niveau intermédiaire, thème « dos »."
     ],
     "blocs": [
       {
@@ -4763,14 +4749,14 @@
   {
     "id": "1046",
     "numero": 1046,
-    "titre": "Débutant n°9 : dos",
+    "titre": "Dos : battements, un bras et rotation",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 55 min, thème « dos »."
+      "Niveau débutant, thème « dos »."
     ],
     "blocs": [
       {
@@ -4881,15 +4867,14 @@
   {
     "id": "1047",
     "numero": 1047,
-    "titre": "Expert n°10 : vitesse",
+    "titre": "25 sprint, 25 souple, avec et sans plaquettes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2400,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h, thème « vitesse ».",
-      "Annoncée à 2 500 m ; le détail ci-dessous fait 2 400 m."
+      "Niveau expert, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -5017,14 +5002,14 @@
   {
     "id": "1048",
     "numero": 1048,
-    "titre": "Intermédiaire n°10 : vitesse",
+    "titre": "25 sprint puis 75 souple, jambes rapides",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1700,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 50 min, thème « vitesse »."
+      "Niveau intermédiaire, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -5162,15 +5147,14 @@
   {
     "id": "1049",
     "numero": 1049,
-    "titre": "Débutant n°10 : vitesse",
+    "titre": "Moins de coups de bras et 25 sprint",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 45 min, thème « vitesse ».",
-      "Annoncée à 900 m ; le détail ci-dessous fait 1 000 m."
+      "Niveau débutant, thème « vitesse »."
     ],
     "blocs": [
       {
@@ -5277,14 +5261,14 @@
   {
     "id": "1050",
     "numero": 1050,
-    "titre": "Expert n°11 : brasse",
+    "titre": "Brasse : 50 progressifs, pull et plaquettes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2200,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h, thème « brasse »."
+      "Niveau expert, thème « brasse »."
     ],
     "blocs": [
       {
@@ -5401,14 +5385,14 @@
   {
     "id": "1051",
     "numero": 1051,
-    "titre": "Intermédiaire n°11 : brasse",
+    "titre": "Brasse : dissocier, accélérer, glisser",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1700,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 50 min, thème « brasse »."
+      "Niveau intermédiaire, thème « brasse »."
     ],
     "blocs": [
       {
@@ -5498,14 +5482,14 @@
   {
     "id": "1052",
     "numero": 1052,
-    "titre": "Débutant n°11 : brasse",
+    "titre": "Brasse : lent, moyen, vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 50 min, thème « brasse »."
+      "Niveau débutant, thème « brasse »."
     ],
     "blocs": [
       {
@@ -5602,14 +5586,14 @@
   {
     "id": "1053",
     "numero": 1053,
-    "titre": "Expert n°12 : endurance",
+    "titre": "Pull et plaquettes : 400, 300, 200, 100 crawl",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3400,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h 15, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -5748,14 +5732,14 @@
   {
     "id": "1054",
     "numero": 1054,
-    "titre": "Intermédiaire n°12 : endurance",
+    "titre": "400 crawl sans arrêt avec palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1800,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -5845,14 +5829,14 @@
   {
     "id": "1055",
     "numero": 1055,
-    "titre": "Débutant n°12 : endurance",
+    "titre": "Pull de 25 à 100 et 3 × 100 crawl palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1250,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 1 h, thème « endurance »."
+      "Niveau débutant, thème « endurance »."
     ],
     "blocs": [
       {
@@ -5941,14 +5925,14 @@
   {
     "id": "1056",
     "numero": 1056,
-    "titre": "Expert n°13 : vitesse crawl",
+    "titre": "Sprint crawl avec palmes et 100 cassé",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2200,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h, thème « vitesse crawl »."
+      "Niveau expert, thème « vitesse crawl »."
     ],
     "blocs": [
       {
@@ -6107,15 +6091,14 @@
   {
     "id": "1057",
     "numero": 1057,
-    "titre": "Intermédiaire n°13 : vitesse crawl",
+    "titre": "25 crawl sprint, avec puis sans palmes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1600,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h 10, thème « vitesse crawl ».",
-      "Annoncée à 1 500 m ; le détail ci-dessous fait 1 600 m."
+      "Niveau intermédiaire, thème « vitesse crawl »."
     ],
     "blocs": [
       {
@@ -6238,14 +6221,14 @@
   {
     "id": "1058",
     "numero": 1058,
-    "titre": "Débutant n°13 : vitesse crawl",
+    "titre": "Premiers sprints en crawl : 10, 15, 25 m",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1000,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 55 min, thème « vitesse crawl »."
+      "Niveau débutant, thème « vitesse crawl »."
     ],
     "blocs": [
       {
@@ -6352,14 +6335,14 @@
   {
     "id": "1059",
     "numero": 1059,
-    "titre": "Expert n°14 : récupération",
+    "titre": "Récupération : 150 pull et respiration",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2300,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h, thème « récupération »."
+      "Niveau expert, thème « récupération »."
     ],
     "blocs": [
       {
@@ -6457,14 +6440,14 @@
   {
     "id": "1060",
     "numero": 1060,
-    "titre": "Intermédiaire n°14 : récupération",
+    "titre": "Récupération : 100 pull et 300 de jambes",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1600,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 50 min, thème « récupération »."
+      "Niveau intermédiaire, thème « récupération »."
     ],
     "blocs": [
       {
@@ -6560,14 +6543,14 @@
   {
     "id": "1061",
     "numero": 1061,
-    "titre": "Débutant n°14 : récupération",
+    "titre": "Récupération : 75 pull et 200 d'affilée",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 50 min, thème « récupération »."
+      "Niveau débutant, thème « récupération »."
     ],
     "blocs": [
       {
@@ -6664,15 +6647,14 @@
   {
     "id": "1062",
     "numero": 1062,
-    "titre": "Expert n°15 : crawl technique",
+    "titre": "Crawl technique : un vite, un en force",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2100,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h, thème « crawl technique ».",
-      "Annoncée à 2 200 m ; le détail ci-dessous fait 2 100 m."
+      "Niveau expert, thème « crawl technique »."
     ],
     "blocs": [
       {
@@ -6770,14 +6752,15 @@
   {
     "id": "1063",
     "numero": 1063,
-    "titre": "Intermédiaire n°15 : crawl technique",
+    "titre": "Crawl technique : corps à plat, nage longue",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "1500 à 2000 m",
     "distance": 1500,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h, thème « crawl technique »."
+      "Niveau intermédiaire, thème « crawl technique ».",
+      "Repos conseillés par ESWIM, à adapter à ton niveau. Entre deux lignes, compte 20 à 30 s."
     ],
     "blocs": [
       {
@@ -6830,7 +6813,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × 25 crawl pull-buoy, avec le moins de mouvements de bras possible à chaque longueur"
+            "texte": "8 × 25 crawl pull-buoy, avec le moins de mouvements de bras possible à chaque longueur, 10 s de repos"
           }
         ]
       },
@@ -6840,7 +6823,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × 25 crawl, un sprint un lent"
+            "texte": "8 × 25 crawl, un sprint un lent, 20 s de repos"
           }
         ]
       },
@@ -6850,7 +6833,7 @@
         "lignes": [
           {
             "niveau": 1,
-            "texte": "8 × 25 pull-buoy et plaquettes, avec le moins de mouvements de bras possible : un crawl, un dos"
+            "texte": "8 × 25 pull-buoy et plaquettes, avec le moins de mouvements de bras possible : un crawl, un dos, 10 s de repos"
           }
         ]
       },
@@ -6888,14 +6871,14 @@
   {
     "id": "1065",
     "numero": 1065,
-    "titre": "Expert n°16 : endurance",
+    "titre": "1000 crawl en quatre fois et 100 pull",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
     "distance": 3000,
     "notes": [
-      "Séance publiée en image : niveau expert, environ 1 h 30, thème « endurance »."
+      "Niveau expert, thème « endurance »."
     ],
     "blocs": [
       {
@@ -7000,14 +6983,14 @@
   {
     "id": "1066",
     "numero": 1066,
-    "titre": "Intermédiaire n°16 : endurance",
+    "titre": "100 pull et 12 × 50 crawl lent-vite",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2000 à 2500 m",
     "distance": 2000,
     "notes": [
-      "Séance publiée en image : niveau intermédiaire, environ 1 h, thème « endurance »."
+      "Niveau intermédiaire, thème « endurance »."
     ],
     "blocs": [
       {
@@ -7106,14 +7089,14 @@
   {
     "id": "1067",
     "numero": 1067,
-    "titre": "Débutant n°16 : endurance",
+    "titre": "200 crawl pull sans arrêt, puis 50 à 200",
     "niveau": "Masters (adultes)",
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "Moins de 1500 m",
     "distance": 1100,
     "notes": [
-      "Séance publiée en image : niveau débutant, environ 1 h, thème « endurance »."
+      "Niveau débutant, thème « endurance »."
     ],
     "blocs": [
       {

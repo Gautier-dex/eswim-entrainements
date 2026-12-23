@@ -23,6 +23,7 @@ pour ça : on filtre, on ouvre, on nage. Pas de compte à créer, rien à instal
 - [Une piscine qui vit](#une-piscine-qui-vit)
 - [L'espace entraîneurs](#lespace-entraîneurs)
 - [D'où viennent les séances](#doù-viennent-les-séances)
+- [Un problème avec le site ?](#un-problème-avec-le-site-)
 
 ## Trouver sa séance
 
@@ -150,6 +151,22 @@ Côté vie privée, un visiteur n'a ni compte ni cookie. Le site compte seulemen
 | comment le code marche, comment le lancer et le mettre en ligne | [**Le README technique**](src/README.md) |
 | pourquoi le site a cette tête-là, et tout ce qui se passe dans la piscine | [DESIGN.md](DESIGN.md) |
 | à qui il s'adresse et les choix qui le guident | [PRODUCT.md](PRODUCT.md) |
-| que faire si la page reste blanche sur un ordinateur | [Dépannage](src/README.md#dépannage--page-blanche-ou-séances-manquantes-sur-un-seul-pc) |
 
 Icônes des catégories : [Hugeicons](https://hugeicons.com) (licence MIT), sauf « Départs, virages » et « Seuil », dessinées pour le club.
+
+## Un problème avec le site ?
+
+La page reste blanche, ou il manque des séances ? **C'est peut-être ton antivirus.** Certains, comme Bitdefender, surveillent
+les pages que tu ouvres et bloquent parfois une partie du site.
+
+**Pour en avoir le cœur net**, ouvre le site sur ton téléphone, en 4G. S'il y marche normalement, le problème vient sans doute de ton ordinateur, pas du site.
+
+**Pour régler ça**, ajoute `eswim.pages.dev` aux exceptions de ton antivirus. Avec Bitdefender :
+
+1. Ouvre **Protection → Protection Web (Online Threat Prevention) → Paramètres**.
+2. Dans **Gérer les exceptions**, ajoute `eswim.pages.dev`.
+3. Ferme et rouvre ton navigateur, puis recharge le site avec `Ctrl + F5`.
+
+Avec un autre antivirus, cherche « exceptions » ou « sites autorisés » dans les réglages de la protection web. Pas besoin de le désactiver.
+
+L'explication technique est [par ici](src/README.md#dépannage--page-blanche-ou-séances-manquantes-sur-un-seul-pc).

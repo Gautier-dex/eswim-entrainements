@@ -10032,7 +10032,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
-    "distance": 3000,
+    "distance": 3100,
     "notes": [
       "Niveau expert, thème « seuil »."
     ],
@@ -10067,11 +10067,15 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "300 m",
+        "volume": "400 m",
         "lignes": [
           {
             "niveau": 1,
             "texte": "6 × 50 au choix descendant, 10 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 50 souple : 1 dos, 1 crawl"
           }
         ]
       }
@@ -10083,8 +10087,9 @@
     ],
     "materiel": [],
     "nages": {
-      "4 nages": 57,
-      "crawl": 43
+      "4 nages": 54,
+      "crawl": 44,
+      "dos": 2
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -23460,7 +23465,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "2500 à 3000 m",
-    "distance": 2775,
+    "distance": 2875,
     "notes": [
       "Niveau intermédiaire, thème « mixte »."
     ],
@@ -23519,7 +23524,7 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "150 m",
+        "volume": "250 m",
         "lignes": [
           {
             "niveau": 1,
@@ -23528,6 +23533,10 @@
           {
             "niveau": 1,
             "texte": "50 papillon"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 50 souple : 1 dos, 1 brasse"
           }
         ]
       }
@@ -23538,10 +23547,10 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 44,
-      "dos": 22,
-      "brasse": 21,
-      "papillon": 13
+      "crawl": 43,
+      "dos": 23,
+      "brasse": 22,
+      "papillon": 12
     },
     "nagePrincipale": "4 nages",
     "source": {
@@ -32555,7 +32564,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "4000 à 4500 m",
-    "distance": 4100,
+    "distance": 4200,
     "notes": [
       "Niveau expert, thème « endurance »."
     ],
@@ -32590,11 +32599,15 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "800 m",
+        "volume": "900 m",
         "lignes": [
           {
             "niveau": 1,
             "texte": "8 × 100 avec palmes en alternant 100 nage et 100 jambes (papillon en ondulations, dos, crawl), départ 2'00 à 2'15"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 50 souple sans palmes : 1 dos, 1 brasse"
           }
         ]
       }
@@ -32607,10 +32620,11 @@
       "Palmes"
     ],
     "nages": {
-      "4 nages": 20,
-      "crawl": 41,
-      "dos": 33,
-      "papillon": 6
+      "4 nages": 19,
+      "crawl": 40,
+      "dos": 34,
+      "papillon": 6,
+      "brasse": 1
     },
     "nagePrincipale": "Mixte",
     "source": {
@@ -32627,7 +32641,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3000 à 3500 m",
-    "distance": 3400,
+    "distance": 3500,
     "notes": [
       "Niveau expert, thème « vitesse »."
     ],
@@ -32666,11 +32680,15 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "600 m",
+        "volume": "700 m",
         "lignes": [
           {
             "niveau": 1,
             "texte": "12 × 50 nages mêlées (papillon, dos, brasse, crawl) depuis le milieu du bassin pour travailler les virages, départ 1'15"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 50 souple : 1 dos, 1 crawl"
           }
         ]
       }
@@ -32681,8 +32699,8 @@
     ],
     "materiel": [],
     "nages": {
-      "crawl": 52,
-      "dos": 28,
+      "crawl": 51,
+      "dos": 29,
       "brasse": 13,
       "papillon": 7
     },
@@ -43583,7 +43601,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "4000 à 4500 m",
-    "distance": 4000,
+    "distance": 4100,
     "notes": [
       "Niveau expert, thème « 4 nages »."
     ],
@@ -43640,11 +43658,15 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "300 m",
+        "volume": "400 m",
         "lignes": [
           {
             "niveau": 1,
             "texte": "3 × 100 crawl, départ 1'40"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 50 souple : 1 dos, 1 brasse"
           }
         ]
       }
@@ -43658,10 +43680,10 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 40,
-      "dos": 8,
-      "brasse": 7,
-      "4 nages": 40,
+      "crawl": 39,
+      "dos": 9,
+      "brasse": 8,
+      "4 nages": 39,
       "papillon": 5
     },
     "nagePrincipale": "4 nages",
@@ -62016,7 +62038,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "3500 à 4000 m",
-    "distance": 3850,
+    "distance": 3950,
     "notes": [
       "Niveau intermédiaire, thème « technique »."
     ],
@@ -62129,7 +62151,7 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "500 m",
+        "volume": "600 m",
         "lignes": [
           {
             "niveau": 1,
@@ -62138,6 +62160,10 @@
           {
             "niveau": 1,
             "texte": "10 × 25 jambes progressif (dos, brasse, crawl en alternance), 15 s de récup"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 50 souple : 1 dos, 1 crawl"
           }
         ]
       }
@@ -62149,8 +62175,8 @@
     "materiel": [],
     "nages": {
       "crawl": 36,
-      "dos": 25,
-      "brasse": 26,
+      "dos": 26,
+      "brasse": 25,
       "papillon": 3,
       "4 nages": 10
     },
@@ -62564,7 +62590,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "4000 à 4500 m",
-    "distance": 4000,
+    "distance": 4100,
     "notes": [
       "Niveau intermédiaire, thème « endurance »."
     ],
@@ -62615,7 +62641,7 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "600 m",
+        "volume": "700 m",
         "lignes": [
           {
             "niveau": 1,
@@ -62624,6 +62650,10 @@
           {
             "niveau": 1,
             "texte": "8 × 50 en ordre 4 nages, départ croisière + 30 s"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 50 souple : 1 dos, 1 crawl"
           }
         ]
       }
@@ -62635,9 +62665,9 @@
     "materiel": [],
     "nages": {
       "crawl": 55,
-      "dos": 15,
+      "dos": 16,
       "brasse": 5,
-      "4 nages": 25
+      "4 nages": 24
     },
     "nagePrincipale": "Crawl",
     "source": {
@@ -63225,7 +63255,7 @@
     "niveauIndex": 4,
     "niveauSlug": "masters-adultes",
     "tranche": "4000 à 4500 m",
-    "distance": 4000,
+    "distance": 4100,
     "notes": [
       "Niveau intermédiaire, thème « 4 nages »."
     ],
@@ -63318,11 +63348,15 @@
       },
       {
         "titre": "Retour au calme",
-        "volume": "400 m",
+        "volume": "500 m",
         "lignes": [
           {
             "niveau": 1,
             "texte": "4 × 100 crawl ou pull-buoy, départ croisière + 15 s (respiration gauche, droite, puis 3 ou 5 temps)"
+          },
+          {
+            "niveau": 1,
+            "texte": "2 × 50 souple : 1 dos, 1 brasse"
           }
         ]
       }
@@ -63335,11 +63369,11 @@
       "Pull-buoy"
     ],
     "nages": {
-      "crawl": 36,
-      "dos": 28,
-      "brasse": 20,
+      "crawl": 35,
+      "dos": 29,
+      "brasse": 21,
       "4 nages": 10,
-      "papillon": 6
+      "papillon": 5
     },
     "nagePrincipale": "Mixte",
     "source": {

@@ -17634,7 +17634,7 @@
   "niveau": "Seniors, niveau régional",
   "niveauIndex": 2,
   "tranche": "3000 à 3500 m",
-  "distance": 3400,
+  "distance": 3500,
   "notes": [],
   "blocs": [
    {
@@ -17759,11 +17759,15 @@
    },
    {
     "titre": "Fin",
-    "volume": "200 m",
+    "volume": "300 m",
     "lignes": [
      {
       "niveau": 1,
       "texte": "4 × 50 spé « devine ton temps » (dos, brasse, pap ou crawl)"
+     },
+     {
+      "niveau": 1,
+      "texte": "2 × 50 souple : 1 dos, 1 crawl"
      }
     ]
    }

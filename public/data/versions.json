@@ -70384,7 +70384,7 @@
  },
  "2165": {
   "1000": {
-   "distance": 1000,
+   "distance": 1100,
    "notes": [
     "Niveau expert, thème « seuil »."
    ],
@@ -70419,23 +70419,28 @@
     },
     {
      "titre": "Retour au calme",
-     "volume": "100 m",
+     "volume": "200 m",
      "lignes": [
       {
        "niveau": 1,
        "texte": "2 × 50 au choix descendant, 10 s de récup"
+      },
+      {
+       "niveau": 1,
+       "texte": "2 × 50 souple : 1 dos, 1 crawl"
       }
      ]
     }
    ],
    "materiel": [],
    "nages": {
-    "4 nages": 50,
-    "crawl": 50
+    "4 nages": 44,
+    "crawl": 50,
+    "dos": 6
    }
   },
   "2000": {
-   "distance": 2000,
+   "distance": 2100,
    "notes": [
     "Niveau expert, thème « seuil »."
    ],
@@ -70470,19 +70475,24 @@
     },
     {
      "titre": "Retour au calme",
-     "volume": "200 m",
+     "volume": "300 m",
      "lignes": [
       {
        "niveau": 1,
        "texte": "4 × 50 au choix descendant, 10 s de récup"
+      },
+      {
+       "niveau": 1,
+       "texte": "2 × 50 souple : 1 dos, 1 crawl"
       }
      ]
     }
    ],
    "materiel": [],
    "nages": {
-    "4 nages": 53,
-    "crawl": 47
+    "4 nages": 50,
+    "crawl": 47,
+    "dos": 3
    }
   }
  },
@@ -87324,7 +87334,7 @@
  },
  "2311": {
   "1000": {
-   "distance": 1050,
+   "distance": 1150,
    "notes": [
     "Niveau intermédiaire, thème « mixte ».",
     "Version courte : compte à rebours de 6 à 1, tout en 50 m."
@@ -87360,7 +87370,7 @@
     },
     {
      "titre": "Retour au calme",
-     "volume": "150 m",
+     "volume": "250 m",
      "lignes": [
       {
        "niveau": 1,
@@ -87369,20 +87379,24 @@
       {
        "niveau": 1,
        "texte": "50 papillon"
+      },
+      {
+       "niveau": 1,
+       "texte": "2 × 50 souple : 1 dos, 1 brasse"
       }
      ]
     }
    ],
    "materiel": [],
    "nages": {
-    "crawl": 32,
-    "dos": 23,
-    "brasse": 27,
-    "papillon": 18
+    "crawl": 30,
+    "dos": 25,
+    "brasse": 29,
+    "papillon": 16
    }
   },
   "2000": {
-   "distance": 1950,
+   "distance": 2050,
    "notes": [
     "Niveau intermédiaire, thème « mixte ».",
     "Version courte : le compte à rebours de 12 à 1 est gardé, tout en 25 m."
@@ -87444,7 +87458,7 @@
     },
     {
      "titre": "Retour au calme",
-     "volume": "150 m",
+     "volume": "250 m",
      "lignes": [
       {
        "niveau": 1,
@@ -87457,16 +87471,20 @@
       {
        "niveau": 1,
        "texte": "25 papillon"
+      },
+      {
+       "niveau": 1,
+       "texte": "2 × 50 souple : 1 dos, 1 brasse"
       }
      ]
     }
    ],
    "materiel": [],
    "nages": {
-    "crawl": 34,
-    "dos": 26,
-    "brasse": 24,
-    "papillon": 16
+    "crawl": 32,
+    "dos": 27,
+    "brasse": 26,
+    "papillon": 15
    }
   }
  },
@@ -99812,7 +99830,7 @@
  },
  "2399": {
   "1000": {
-   "distance": 1000,
+   "distance": 1100,
    "notes": [
     "Niveau expert, thème « vitesse »."
    ],
@@ -99851,25 +99869,29 @@
     },
     {
      "titre": "Retour au calme",
-     "volume": "200 m",
+     "volume": "300 m",
      "lignes": [
       {
        "niveau": 1,
        "texte": "4 × 50 nages mêlées (papillon, dos, brasse, crawl) depuis le milieu du bassin pour travailler les virages, départ 1'15"
+      },
+      {
+       "niveau": 1,
+       "texte": "2 × 50 souple : 1 dos, 1 crawl"
       }
      ]
     }
    ],
    "materiel": [],
    "nages": {
-    "crawl": 53,
-    "dos": 28,
-    "brasse": 12,
+    "crawl": 52,
+    "dos": 30,
+    "brasse": 11,
     "papillon": 7
    }
   },
   "2000": {
-   "distance": 2000,
+   "distance": 2100,
    "notes": [
     "Niveau expert, thème « vitesse »."
    ],
@@ -99908,19 +99930,23 @@
     },
     {
      "titre": "Retour au calme",
-     "volume": "400 m",
+     "volume": "500 m",
      "lignes": [
       {
        "niveau": 1,
        "texte": "8 × 50 nages mêlées (papillon, dos, brasse, crawl) depuis le milieu du bassin pour travailler les virages, départ 1'15"
+      },
+      {
+       "niveau": 1,
+       "texte": "2 × 50 souple : 1 dos, 1 crawl"
       }
      ]
     }
    ],
    "materiel": [],
    "nages": {
-    "crawl": 57,
-    "dos": 26,
+    "crawl": 56,
+    "dos": 27,
     "brasse": 11,
     "papillon": 6
    }
@@ -113807,7 +113833,7 @@
    }
   },
   "2000": {
-   "distance": 2000,
+   "distance": 2100,
    "notes": [
     "Niveau expert, thème « 4 nages »."
    ],
@@ -113860,11 +113886,15 @@
     },
     {
      "titre": "Retour au calme",
-     "volume": "200 m",
+     "volume": "300 m",
      "lignes": [
       {
        "niveau": 1,
        "texte": "2 × 100 crawl, départ 1'40"
+      },
+      {
+       "niveau": 1,
+       "texte": "2 × 50 souple : 1 dos, 1 brasse"
       }
      ]
     }
@@ -113874,10 +113904,10 @@
     "Pull-buoy"
    ],
    "nages": {
-    "crawl": 35,
-    "4 nages": 50,
-    "dos": 5,
-    "brasse": 5,
+    "crawl": 33,
+    "4 nages": 48,
+    "dos": 7,
+    "brasse": 7,
     "papillon": 5
    }
   }
@@ -137525,7 +137555,7 @@
      "lignes": [
       {
        "niveau": 1,
-       "texte": "2 × 50 dos et brasse alternés, modéré"
+       "texte": "2 × 50 dos et brasse alternés, souple"
       }
      ]
     }
@@ -137621,7 +137651,7 @@
      "lignes": [
       {
        "niveau": 1,
-       "texte": "4 × 50 dos et brasse alternés, modéré"
+       "texte": "4 × 50 dos et brasse alternés, souple"
       }
      ]
     }

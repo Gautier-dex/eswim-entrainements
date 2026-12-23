@@ -35,6 +35,7 @@ connecte avec `admin` / `admin-local` : la base est un simple fichier, `.local/e
 | `npm run build` | vérifie les types, puis génère le site dans `dist/` |
 | `npm run preview` | sert `dist/` sur http://localhost:4173, copie hors ligne et API locale comprises |
 | `npm run verifier` | vérifie que chaque séance tombe juste, au mètre près |
+| `npm run qualite` | relit les séances comme un entraîneur : nage pas dite, trop de papillon d'affilée… (`-- --liste`, `-- --id 190`) |
 | `npm run objectifs` | recalibre les catégories « Jambes » et « Technique » (`-- --essai` pour voir sans écrire) |
 
 Pour essayer le site sans réseau : l'ouvrir une fois avec `npm run preview`, arrêter la commande, recharger la page.
@@ -94,7 +95,8 @@ le reste du code : elle arrive quand elle arrive, sans retarder la liste.
 | `seances-instagram.json` | 61 séances de coachs sur Instagram, avec leur source |
 | `versions.json` | les versions courtes, 2 000 m et 1 000 m |
 
-Une séance contient des blocs, un bloc contient des lignes, et une ligne est du texte (« 8 × 75 : 25 jb, 50 educ »). Les types sont dans
+Une séance contient des blocs, un bloc contient des lignes, et une ligne est du texte (« 8 × 75 dos »). Une ligne peut avoir des
+sous-lignes (`niveau: 2`) : elles la détaillent (« 25 jb », « 50 educ »), ou sont les lignes d'un tour (« 5 × : »). Les types sont dans
 [`types.ts`](types.ts).
 
 **Ces fichiers ne sont jamais modifiés par le site.** Les corrections des entraîneurs vivent dans la base et s'appliquent par-dessus,
@@ -231,8 +233,30 @@ Titre 2 : tranche de distance, Titre 3 : « n : titre »).
    npm run verifier
    ```
 
-La dernière commande est aussi à lancer avant toute mise en ligne qui touche à `public/data/` ou à `calcul.ts`. En cas d'écart, elle s'arrête en
-erreur et en donne la liste.
+4. Relire les séances comme un entraîneur, avec les règles ci-dessous.
+
+   ```
+   npm run qualite -- --liste
+   ```
+
+Les deux dernières commandes sont aussi à lancer avant toute mise en ligne qui touche à `public/data/` ou à `calcul.ts`. En cas de problème, elles
+s'arrêtent en erreur et en donnent la liste.
+
+> **Attention** : les séances du Word ont été relues et réécrites dans `seances.json` (nages précisées, séries alternées, sous-lignes).
+> Réimporter le Word efface ce travail. Pour ajouter des séances, mieux vaut les importer à part, puis les ajouter au fichier.
+
+### Une bonne séance
+
+Demandé par le responsable du club, vérifié par [`qualite.mts`](../scripts/qualite.mts) :
+
+1. **On sait toujours quoi nager.** « 25 jb, 50 nage » ne suffit pas : jambes de quoi, et quelle nage ? On écrit « 25 jb crawl, 50 crawl », ou
+   la nage est dite par la ligne du dessus ou le titre du bloc. « Nage au choix » est un choix, donc c'est clair.
+2. **Jamais trop d'affilée dans une nage dure.** Papillon : 200 m au plus, éducatifs et ondulations compris. Brasse 500, dos 600,
+   4 nages 1 200, jambes 800 (500 dans une même nage). Au-delà, une autre nage ou un 50 souple vient couper.
+3. **On alterne.** « 6 × 100 pap », puis « 6 × 100 dos », puis « 6 × 100 br » devient « 5 × : » avec un 100 pap, un 100 dos, un 100 br et un 50 souple.
+4. **On ne s'ennuie pas.** Au-delà de 1 000 m dans une seule nage, quelque chose change : la respiration, l'allure, le matériel.
+5. **Le détail va dans des sous-lignes** dès qu'il a trois morceaux : « 600 souple », puis « 200 dos », « 200 brasse », « 200 crawl » en dessous.
+   Elles sont comprises dans les 600, au mètre près.
 
 ## Mettre en ligne
 

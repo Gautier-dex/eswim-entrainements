@@ -15,7 +15,7 @@
  * À relancer après un import de séances.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { calculerBloc, JAMBES, repetitionsBloc, TECHNIQUE_LIGNE } from "../src/calcul.ts";
+import { calculerBloc, detailLigne, JAMBES, repetitionsBloc, TECHNIQUE_LIGNE } from "../src/calcul.ts";
 import type { Bloc, Seance } from "../src/types.ts";
 
 const FICHIERS = ["seances.json", "seances-web.json", "seances-instagram.json"];
@@ -50,6 +50,16 @@ function parts(blocs: Bloc[]) {
         }
       }
       const texte = contexte.join(" ");
+      // sous-lignes qui détaillent toute la distance (« 25 jb », « 50 crawl ») : au mètre près
+      const detail = detailLigne(b, i, nage);
+      if (detail) {
+        for (const d of detail) {
+          const t = `${texte} ${b.lignes[d.j].texte}`;
+          if (JAMBES.test(t)) m.Jambes += d.m;
+          if (TECHNIQUE_LIGNE.test(t)) m.Technique += d.m;
+        }
+        return;
+      }
       // sous-lignes incluses (« 4 × 100 : » puis « 50 jb / 50 nage ») : la moitié
       const sous: string[] = [];
       for (let j = i + 1; j < b.lignes.length && b.lignes[j].niveau > l.niveau; j++) sous.push(b.lignes[j].texte);

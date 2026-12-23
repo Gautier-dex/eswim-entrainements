@@ -30,6 +30,8 @@ interface LigneBassin {
   niveau: number;
   /** mètres comptés quand la ligne est faite (0 pour une ligne de récup ou de consigne) */
   m: number;
+  /** ses sous-lignes qui la détaillent (« 25 jb crawl », « 50 crawl ») : elles se nagent avec elle, pas après */
+  detail: { texte: string; niveau: number }[];
 }
 
 /** Les lignes de la séance, avec leurs mètres : la somme d'un bloc retombe sur son volume écrit. */
@@ -50,7 +52,10 @@ function lignesDe(blocs: Bloc[]): LigneBassin[] {
     // si le calcul ne lit aucune ligne du bloc, son volume est partagé entre elles
     const echelle = somme > 0 ? (ecrit > 0 ? ecrit / somme : 1) * rep : 0;
     const parLigne = somme === 0 && ecrit > 0 && b.lignes.length ? ecrit / b.lignes.length : 0;
-    b.lignes.forEach((l, i) => res.push({ bloc: ib, texte: l.texte, niveau: l.niveau, m: brut[i] * echelle || parLigne }));
+    b.lignes.forEach((l, i) => {
+      if (c.lignes[i].incluse && res.at(-1)?.bloc === ib) res.at(-1)!.detail.push({ texte: l.texte, niveau: l.niveau - res.at(-1)!.niveau });
+      else res.push({ bloc: ib, texte: l.texte, niveau: l.niveau, m: brut[i] * echelle || parLigne, detail: [] });
+    });
   });
   return res;
 }
@@ -112,7 +117,7 @@ export function ouvrirBassin(o: OptionsBassin) {
           <li>
             <button type="button" class="bs-ligne" data-i="${i}" style="--d:${l.niveau}" aria-pressed="false">
               <span class="bs-case" aria-hidden="true">${ICONE_FAIT}</span>
-              <span class="bs-texte">${esc(l.texte)}</span>
+              <span class="bs-texte">${esc(l.texte)}${l.detail.map((d) => `<span class="bs-detail" style="--d:${d.niveau}">${esc(d.texte)}</span>`).join("")}</span>
             </button>
           </li>`,
         )

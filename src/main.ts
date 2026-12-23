@@ -455,7 +455,7 @@ function ouvrirEdition(o: Seance | undefined, version: Version) {
     : undefined;
   ouvrirEditeur({
     dlg,
-    entete: v ? `Modifier la version vers ${version === "2000" ? "2 000" : "1 000"} m` : "Modifier la séance",
+    entete: v ? `Modifier la version ${version === "2000" ? "2 000" : "1 000"} m` : "Modifier la séance",
     brouillon: brouillonDepuis(o, v),
     version: !!v,
     objectifsChoix: OBJECTIFS_CHOIX(),
@@ -926,8 +926,8 @@ function cartesVersions(o: Seance, active: Version) {
   const absente = (seuil: number) => (o.distance < seuil ? "Déjà proche de l'originale" : "Pas encore écrite");
   return `<ul class="versions" aria-label="Versions de la séance">
     ${carteV("originale", "Originale", o.distance, "")}
-    ${carteV("2000", "Vers 2 000 m", v["2000"]?.distance, o.distance < 2000 ? "Plus courte que 2 000 m" : absente(2400))}
-    ${carteV("1000", "Vers 1 000 m", v["1000"]?.distance, absente(1250))}
+    ${carteV("2000", "Version 2\u00a0000\u00a0m", v["2000"]?.distance, o.distance < 2000 ? "Plus courte que 2 000 m" : absente(2400))}
+    ${carteV("1000", "Version 1\u00a0000\u00a0m", v["1000"]?.distance, absente(1250))}
   </ul>`;
 }
 
@@ -1134,7 +1134,7 @@ function rendreImpression(s: Seance, o: Seance, version: Version) {
     <header class="imp-head">
       <div class="imp-head-txt">
         <p class="imp-kicker"><img src="${import.meta.env.BASE_URL}logo-eswim.webp" alt="" width="28" height="28">ESWIM · Entraînement${
-          version === "originale" ? "" : ` · version vers ${version === "2000" ? "2 000" : "1 000"} m (originale : ${metres(o.distance)})`
+          version === "originale" ? "" : ` · version ${version === "2000" ? "2 000" : "1 000"} m (originale : ${metres(o.distance)})`
         }</p>
         <h1>${esc(s.titre)}</h1>
       </div>

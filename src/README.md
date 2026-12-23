@@ -1,0 +1,282 @@
+# ESWIM : comment c'est fait
+
+La partie technique. Pour découvrir le site en images, c'est [la page d'accueil du dépôt](../README.md).
+
+Le site est statique, écrit en **TypeScript sans framework** et construit avec **Vite**. Le catalogue est du HTML et du CSS, la
+piscine du fond est en WebGL et en canvas 2D. L'espace entraîneurs ajoute une petite API et une base **Cloudflare D1**.
+Rien d'autre : pas de dépendance à l'exécution, et l'hébergement est gratuit.
+
+**Sommaire**
+
+- [Lancer le site chez soi](#lancer-le-site-chez-soi)
+- [Où est quoi](#où-est-quoi)
+- [Comment ça marche](#comment-ça-marche) : [les données](#les-données) · [le calcul](#le-calcul-dune-séance) · [la recherche et l'ordre](#la-recherche-et-lordre-des-séances) · [les adresses](#les-adresses) · [la piscine](#la-piscine) · [hors ligne](#hors-ligne) · [l'API](#lapi-et-les-comptes)
+- [Voir une scène de la piscine](#voir-une-scène-de-la-piscine)
+- [Mettre à jour les séances](#mettre-à-jour-les-séances)
+- [Mettre en ligne](#mettre-en-ligne)
+- [Installer l'espace entraîneurs](#installer-lespace-entraîneurs)
+- [Dépannage : page blanche](#dépannage--page-blanche-ou-séances-manquantes-sur-un-seul-pc)
+
+## Lancer le site chez soi
+
+Il faut Node 22.18 ou plus récent : l'API locale se sert de son SQLite intégré, et les scripts de sa lecture directe du TypeScript.
+
+```
+npm install
+npm run dev
+```
+
+Le site s'ouvre sur http://localhost:5173, et l'espace entraîneurs sur http://localhost:5173/admin/. En local, on s'y
+connecte avec `admin` / `admin-local` : la base est un simple fichier, `.local/eswim.sqlite`, sans lien avec le vrai site.
+
+| Commande | Ce qu'elle fait |
+| --- | --- |
+| `npm run dev` | le site en développement, avec l'API locale |
+| `npm run build` | vérifie les types, puis génère le site dans `dist/` |
+| `npm run preview` | sert `dist/` sur http://localhost:4173, copie hors ligne et API locale comprises |
+| `npm run verifier` | vérifie que chaque séance tombe juste, au mètre près |
+| `npm run objectifs` | recalibre les catégories « Jambes » et « Technique » (`-- --essai` pour voir sans écrire) |
+
+Pour essayer le site sans réseau : l'ouvrir une fois avec `npm run preview`, arrêter la commande, recharger la page.
+`Ctrl + F5` recharge sans passer par la copie hors ligne.
+
+## Où est quoi
+
+```
+index.html              la page publique
+admin/index.html        la même page, en mode entraîneur
+src/                    le site (ce dossier)
+  main.ts               catalogue, filtres, fiche, impression, démarrage
+  calcul.ts             lit le texte d'une séance : mètres, nages, matériel, durée
+  selection.ts          l'ordre « Recommandées »
+  bassin.ts             le mode bassin
+  lexique.ts            le jargon et ses définitions
+  editeur.ts            l'éditeur des entraîneurs
+  compte.ts             connexion, profil, gestion des comptes
+  commun.ts, icones.ts  ce que le catalogue et l'éditeur partagent
+  ambiance.ts           jour ou nuit
+  sw.js                 la copie hors ligne (service worker)
+  secours.js            recharge une page restée vide pendant une mise en ligne
+  pool/                 la piscine animée
+functions/              l'API, exécutée par Cloudflare
+public/data/            les séances, en JSON
+scripts/                import du Word, vérifications, icônes
+docs/captures/          les images de la page d'accueil du dépôt
+vite.config.ts          le build, l'API locale, la fabrication de sw.js
+```
+
+Le code est commenté en français, et chaque fichier commence par dire à quoi il sert.
+
+## Comment ça marche
+
+```mermaid
+flowchart LR
+  json["public/data/*.json<br>les séances publiées"] --> page
+  modifs["GET /api/modifs<br>les corrections"] --> page
+  vues["GET /api/vues<br>le compteur anonyme"] --> page
+  page["main.ts<br>le catalogue"] --> liste["la liste, les fiches,<br>le mode bassin"]
+  page -. "chargée à part" .-> piscine["pool/<br>la piscine"]
+  coach["un entraîneur<br>dans /admin/"] --> api["functions/<br>l'API"] --> d1[("base D1")]
+  d1 --> modifs
+  d1 --> vues
+```
+
+Au démarrage, la page demande tout en même temps et affiche la liste dès que les séances et les corrections sont là. Si l'API ne répond
+pas, le site marche quand même, avec les dernières corrections gardées sur l'appareil. La piscine est un fichier à part, plus lourd que
+le reste du code : elle arrive quand elle arrive, sans retarder la liste.
+
+### Les données
+
+| Fichier de `public/data/` | Contenu |
+| --- | --- |
+| `seances.json` | 270 séances du Word du club |
+| `seances-web.json` | 701 séances traduites de sites de clubs et de fédérations, avec leur source |
+| `seances-instagram.json` | 61 séances de coachs sur Instagram, avec leur source |
+| `versions.json` | les versions courtes, 2 000 m et 1 000 m |
+
+Une séance contient des blocs, un bloc contient des lignes, et une ligne est du texte (« 8 × 75 : 25 jb, 50 educ »). Les types sont dans
+[`types.ts`](types.ts).
+
+**Ces fichiers ne sont jamais modifiés par le site.** Les corrections des entraîneurs vivent dans la base et s'appliquent par-dessus,
+dans le navigateur. Revenir au texte d'origine, c'est donc simplement effacer la correction.
+
+### Le calcul d'une séance
+
+[`calcul.ts`](calcul.ts) lit le texte comme le ferait un nageur : « 4 × 50 », « 3 × (50 + 25) », « 400 en 100 crawl, 100 dos »… Il en tire les mètres de
+chaque ligne, le volume des blocs, le total, la part de chaque nage et le matériel. L'éditeur, le mode bassin et les
+scripts utilisent tous ce même fichier, donc les mêmes chiffres.
+
+Il estime aussi la durée. Chaque ligne a son allure (nage, jambes, éducatifs, palmes, sprint), puis s'ajoutent les
+récupérations et 4 minutes par bloc. Le réglage vient du club : une séance de 2 400 m dure environ 1 h 40.
+
+Quand une ligne est illisible (« puis redescendre de 175 à 25 »), on écrit ses mètres à la main, dans son champ `metres`
+ou dans la case prévue de l'éditeur.
+
+### La recherche et l'ordre des séances
+
+La recherche ignore les accents et connaît les abréviations : « jambes » trouve « jb ». Un nombre se cherche entier, donc « 100 » ne trouve pas « 1000 ».
+
+L'ordre « Recommandées » ([`selection.ts`](selection.ts)) se fait en deux temps :
+
+1. **Une note par séance.** Un tirage qui change chaque jour, plus un coup de pouce aux séances complètes, aux nouveautés et aux plus
+   vues. Les séances déjà ouvertes sur l'appareil passent derrière.
+2. **Un choix carte par carte**, qui évite de répéter l'objectif, le niveau, la distance, la nage ou l'origine des cartes précédentes.
+
+L'historique qui sert à ce classement reste sur l'appareil.
+
+### Les adresses
+
+Tout ce qu'on voit est dans l'adresse, donc tout se partage par un lien.
+
+| Adresse | Ce qu'elle ouvre |
+| --- | --- |
+| `/?objectif=Technique&duree=90-120&niveau=intermediaire` | un catalogue filtré (aussi `q`, `distance`, `nage`, `materiel`, `tri`, `page`) |
+| `/#/seance/67` | une séance |
+| `/#/seance/67/2000` | sa version 2 000 m (ou `/1000`) |
+| `/#/seance/67/bassin` | le mode bassin |
+| `/admin/#/seance/67/modifier` | l'éditeur |
+| `/admin/#/nouvelle` | une nouvelle séance |
+
+### La piscine
+
+Tout est dans [`pool/`](pool), sur deux calques :
+
+- **l'eau** ([`water.ts`](pool/water.ts)), en WebGL : carrelage, lignes noires, reflets, ondulation, projecteurs la nuit ;
+- **la vie** ([`swimmers.ts`](pool/swimmers.ts) et les autres), en canvas 2D : nageurs, lignes d'eau, décor, visiteurs.
+
+Un nageur est un petit squelette en 3D regardé d'en haut. À chaque image, ses articulations se placent selon sa nage : c'est ce qui
+permet une vraie culbute au mur.
+
+| Fichier | Son rôle |
+| --- | --- |
+| `index.ts` | monte la piscine et fait tourner l'animation |
+| `evenements.ts` | le chef d'orchestre : qui vient, et quand |
+| `champions.ts`, `entraineurs.ts`, `phrases.ts` | les vedettes, les coachs et ce qu'ils disent |
+| `creneaux.ts`, `clubs.ts` | les lignes réservées et les couleurs des clubs |
+| `requin.ts`, `poissons.ts`, `passages.ts` | le requin, les poissons, les surprises de saison |
+| `saison.ts`, `decor.ts`, `decor-dessins.ts`, `plage.ts` | la saison, son décor et le bord du bassin |
+| `cadence.ts` | dessine moins finement si l'appareil n'arrive pas à suivre |
+
+Pour rester léger, ce qui revient à chaque image est peint une fois puis réutilisé. L'animation s'arrête quand on ne la voit pas : onglet
+caché, mode bassin, fiche en plein écran sur téléphone.
+
+> [!IMPORTANT]
+> Les champions et deux des entraîneurs sont de vraies personnes. Dans `phrases.ts`, une phrase entre guillemets est une vraie citation, avec sa
+> source en commentaire. Sans guillemets, c'est une réplique écrite pour le site.
+
+### Hors ligne
+
+Au build, `vite.config.ts` publie [`sw.js`](sw.js) avec la liste des fichiers à garder et un numéro de version tiré de leur contenu. Un seul fichier
+change, et le navigateur prend la nouvelle version à la visite suivante.
+
+| Ce qu'on demande | D'où ça vient |
+| --- | --- |
+| la page | le réseau, 3 s au plus, sinon la copie |
+| les séances | la copie tout de suite, puis une mise à jour en arrière-plan |
+| le code, les polices, les icônes | la copie |
+| `/admin/` et l'API | toujours le réseau, jamais de copie |
+
+Il n'y a pas de copie hors ligne avec `npm run dev`.
+
+### L'API et les comptes
+
+Toute l'API est dans [`functions/_lib/api.ts`](../functions/_lib/api.ts), avec la liste des adresses en tête de fichier. Le même code tourne sur Cloudflare et en
+local.
+
+- `modifs.ts` : les séances corrigées ou ajoutées. Chaque enregistrement est aussi recopié dans un historique. Les tables se créent toutes seules.
+- `comptes.ts` : les comptes et les sessions. Les mots de passe ne sont gardés que sous forme d'empreinte (PBKDF2 salé), le cookie de
+  session dure 30 jours, et 5 essais ratés en 15 minutes bloquent la connexion 15 minutes.
+- `vues.ts` : combien de fois chaque séance est ouverte. Un nombre par séance, ni cookie ni adresse IP. Une vue vieille de
+  30 jours compte moitié moins.
+
+Une page ouverte ne change pas sous les yeux : elle redemande les corrections quand on y revient, au plus une fois toutes les 30 secondes.
+
+## Voir une scène de la piscine
+
+Pas besoin d'attendre Noël ni le requin. Ces paramètres marchent aussi sur le vrai site :
+
+| À ajouter à l'adresse | Effet |
+| --- | --- |
+| `?ambiance=nuit` ou `jour` | force la nuit ou le jour |
+| `?saison=noel` | une saison : `noel`, `hiver`, `printemps`, `ete`, `automne`, `halloween` |
+| `?requin` | le requin arrive vite, et revient souvent |
+| `?evenement=finale` | une scène : `champion`, `marchand`, `finale`, `lucas`, `bowman`, `eswim`, `tortue`, `raie`… |
+| `?evenement=club` | une ligne réservée : `club`, `ecole`, `aquagym`, `invites`, `relais` |
+| `?evenements` | tout s'enchaîne sans attendre |
+
+Ils se combinent : `?saison=halloween&ambiance=nuit`. Le détail de chaque scène est dans [DESIGN.md](../DESIGN.md).
+
+## Mettre à jour les séances
+
+Les séances du club viennent du fichier `Entrainements SwimSwam - moins de 4500.docx`. Le script lit les titres du Word (Titre 1 : niveau,
+Titre 2 : tranche de distance, Titre 3 : « n : titre »).
+
+1. Importer le Word dans `public/data/seances.json`. Les mètres saisis à la main sont repris de l'ancien fichier.
+
+   ```
+   py -m pip install python-docx
+   py scripts/import_docx.py "chemin/vers/Entrainements SwimSwam - moins de 4500.docx"
+   ```
+
+2. Recalibrer les catégories. « Jambes » et « Technique » ne restent que si le titre les annonce, ou si elles font au
+   moins 25 % (jambes) ou 20 % (technique) des mètres.
+
+   ```
+   npm run objectifs
+   ```
+
+3. Vérifier que tout tombe juste : chaque bloc égale la somme de ses lignes, et le total la somme des blocs.
+
+   ```
+   npm run verifier
+   ```
+
+La dernière commande est aussi à lancer avant toute mise en ligne qui touche à `public/data/` ou à `calcul.ts`. En cas d'écart, elle s'arrête en
+erreur et en donne la liste.
+
+## Mettre en ligne
+
+Le site est sur Cloudflare Pages (projet `eswim`), à l'adresse https://eswim.pages.dev. **Chaque push sur `main` le republie.**
+
+| Réglage du projet | Valeur |
+| --- | --- |
+| Framework preset | `Vite` (ou aucun) |
+| Commande de build | `npm run build` |
+| Dossier de sortie | `dist` |
+| Version de Node | lue dans `.node-version` |
+
+Le catalogue pourrait être hébergé ailleurs (Azure Static Web Apps, par exemple). L'espace entraîneurs, lui, dépend de Cloudflare.
+
+## Installer l'espace entraîneurs
+
+À faire une seule fois, dans Cloudflare. Environ 5 minutes, sans carte bancaire.
+
+1. **Créer la base** : Storage & databases → D1 SQL Database → *Create database*, nom `eswim`.
+2. **La relier au site** : Workers & Pages → projet `eswim` → Settings → Bindings → *Add* → *D1 database*, variable `DB`, base `eswim`.
+3. **Choisir le compte administrateur** : même projet → Settings → Variables and secrets → *Add* :
+   - `ADMIN_IDENTIFIANT` (type *Text*) ;
+   - `ADMIN_MOT_DE_PASSE` (type *Secret*) : un mot de passe long, connu de toi seul.
+4. **Redéployer** : Deployments → *Retry deployment*, ou un nouveau push.
+5. **Créer les comptes** : ouvrir https://eswim.pages.dev/admin/, se connecter, puis « Mon profil » → « Comptes des entraîneurs ». Le bouton
+   « Générer » propose un mot de passe facile à dicter.
+
+L'administrateur peut donner un nouveau mot de passe ou supprimer un compte (10 entraîneurs au maximum). Chaque entraîneur change son nom, sa photo et son mot
+de passe dans « Mon profil ».
+
+Sans la base, le site public marche normalement et l'espace entraîneurs répond par une erreur 503.
+
+## Dépannage : page blanche, ou séances manquantes, sur un seul PC
+
+**Ce qu'on voit.** Sur un ordinateur, le site s'affiche une fois sur deux : page blanche, ou séances manquantes. Dans les outils du navigateur
+(F12, onglet Réseau), des fichiers échouent avec `net::ERR_HTTP2_PROTOCOL_ERROR`, et ce ne sont pas toujours les mêmes.
+
+**Pourquoi.** L'antivirus **Bitdefender** analyse le trafic chiffré du navigateur et coupe certaines connexions vers Cloudflare. Le site n'y est
+pour rien : il marche au même moment sur un téléphone en 4G.
+
+**Que faire**, dans Bitdefender :
+
+1. Ouvrir **Protection → Protection Web (Online Threat Prevention) → Paramètres**.
+2. Dans **Gérer les exceptions**, ajouter `eswim.pages.dev`.
+3. Fermer et rouvrir le navigateur, puis recharger avec `Ctrl + F5`.
+
+Cette exception suffit : inutile de désactiver toute la protection web.

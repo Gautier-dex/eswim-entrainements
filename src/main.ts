@@ -455,7 +455,7 @@ function ouvrirEdition(o: Seance | undefined, version: Version) {
     : undefined;
   ouvrirEditeur({
     dlg,
-    entete: v ? `Modifier la version vers ${version === "2000" ? "2 000" : "1 000"} m` : "Modifier la séance",
+    entete: v ? `Modifier la version ${version === "2000" ? "2 000" : "1 000"} m` : "Modifier la séance",
     brouillon: brouillonDepuis(o, v),
     version: !!v,
     objectifsChoix: OBJECTIFS_CHOIX(),
@@ -663,20 +663,6 @@ function rendreSquelette() {
         </div>
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
-        <p class="footnote" id="footnote">
-          Les séances du Word du club sont traduites de la série « Daily Swim Coach Workout » de SwimSwam, souvent écrite
-          pour un bassin de 25 yards : en bassin de 25 m, on nage le même nombre de longueurs, soit environ 10 % de distance
-          en plus. Les autres viennent d'Instagram et de sites de natation, avec le lien vers chaque source.
-          Les objectifs, la nage principale, le matériel et la durée sont calculés automatiquement : ce sont des repères,
-          qui peuvent se tromper. La durée est celle d'un nageur amateur de club qui prend son temps, quel que soit le niveau de la séance : environ
-          2'50 aux 100 m en crawl, plus lent en dos, en brasse, en jambes et en éducatifs, avec les récupérations écrites
-          (ou 30 à 50 s entre deux répétitions) et 4 min entre deux blocs, sans la préparation hors de l'eau. Une séance
-          de 2 400 m dure ainsi environ 1 h 40.
-          « Recommandées » mêle chaque jour des séances variées (objectifs, niveaux, distances, nages), un peu plus souvent
-          les plus vues ; celles déjà ouvertes sur cet appareil passent derrière (cette liste reste sur l'appareil). Pour
-          « Les plus vues », le site compte combien de fois chaque séance est ouverte : un simple compteur par séance, sans
-          cookie ni adresse IP, rien qui dise qui l'a ouverte.
-        </p>
       </div>
     </main>
 
@@ -926,8 +912,8 @@ function cartesVersions(o: Seance, active: Version) {
   const absente = (seuil: number) => (o.distance < seuil ? "Déjà proche de l'originale" : "Pas encore écrite");
   return `<ul class="versions" aria-label="Versions de la séance">
     ${carteV("originale", "Originale", o.distance, "")}
-    ${carteV("2000", "Vers 2 000 m", v["2000"]?.distance, o.distance < 2000 ? "Plus courte que 2 000 m" : absente(2400))}
-    ${carteV("1000", "Vers 1 000 m", v["1000"]?.distance, absente(1250))}
+    ${carteV("2000", "Version 2\u00a0000\u00a0m", v["2000"]?.distance, o.distance < 2000 ? "Plus courte que 2 000 m" : absente(2400))}
+    ${carteV("1000", "Version 1\u00a0000\u00a0m", v["1000"]?.distance, absente(1250))}
   </ul>`;
 }
 
@@ -1134,7 +1120,7 @@ function rendreImpression(s: Seance, o: Seance, version: Version) {
     <header class="imp-head">
       <div class="imp-head-txt">
         <p class="imp-kicker"><img src="${import.meta.env.BASE_URL}logo-eswim.webp" alt="" width="28" height="28">ESWIM · Entraînement${
-          version === "originale" ? "" : ` · version vers ${version === "2000" ? "2 000" : "1 000"} m (originale : ${metres(o.distance)})`
+          version === "originale" ? "" : ` · version ${version === "2000" ? "2 000" : "1 000"} m (originale : ${metres(o.distance)})`
         }</p>
         <h1>${esc(s.titre)}</h1>
       </div>

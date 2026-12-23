@@ -559,12 +559,6 @@ svg { flex: none; }
 .empty .empty-title { font-weight: 600; font-size: 1.15rem; color: var(--ink); }
 .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
 
-.footnote {
-  margin: 2rem 0 0; padding: 1rem 1.2rem; max-width: 80ch;
-  font-size: max(0.8rem, 11px); line-height: 1.55; color: var(--ink-2);
-  background: var(--panel); border-radius: var(--r-m);
-}
-
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
   min-height: 2.875rem; padding: 0 1.3rem; cursor: pointer; font-weight: 600; font-size: 0.95rem;
@@ -655,7 +649,7 @@ dialog[open]::backdrop { animation: voile 0.3s ease-out; }
 .sheet-fact .dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
 .sheet-fact .n-4n { background: radial-gradient(circle, var(--navy) 0 30%, #fff 36%); }
 
-/* Les trois versions d'une séance : l'originale, vers 2 000 m, vers 1 000 m */
+/* Les trois versions d'une séance : l'originale, version 2 000 m, version 1 000 m */
 .versions { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 1.4rem 0 0; padding: 0; }
 .version {
   display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 0.7rem 0.9rem 0.75rem;
@@ -678,9 +672,13 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .version-off { background: none; border-style: dashed; border-color: rgba(255, 255, 255, 0.2); }
 @media (max-width: 640px) {
   .versions { gap: 0.4rem; }
-  .version { padding: 0.6rem 0.6rem 0.65rem; }
+  .version { padding: 0.6rem 0.5rem 0.65rem; }
   .version-nom { font-size: 0.72rem; }
   .version-dist { font-size: 1.45rem; }
+}
+/* petits téléphones : « Version » puis « 2 000 m » dessous ; « Originale » garde la même hauteur, les distances restent alignées */
+@media (max-width: 389px) {
+  .version-nom { white-space: normal; line-height: 1.3; min-height: 2.6em; }
 }
 .version-absente { font-family: var(--f-text); font-size: 0.78rem; font-weight: 500; line-height: 1.3; color: #9cc6d6; }
 .version-time { font-size: var(--t-xs); font-weight: 600; color: #bfe2ec; font-variant-numeric: tabular-nums; }

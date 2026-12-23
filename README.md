@@ -1,154 +1,172 @@
-# ESWIM – Entraînements
+<div align="center">
 
-Catalogue des séances de natation d'ESWIM, avec recherche et filtres (distance, niveau, objectif, nage principale, matériel).
+<img src="public/logo-eswim.webp" alt="Le requin d'ESWIM" width="130">
 
-## Lancer en local
+# ESWIM · Entraînements
 
-```
-npm install
-npm run dev
-```
+**Plus de 1 000 séances de natation, à choisir en quelques secondes et à suivre au bord du bassin.**
 
-Puis ouvrir http://localhost:5173.
+Le site du pôle natation de l'Efrei.
 
-## Mettre à jour les séances depuis le Word
+### [Ouvrir le site](https://eswim.pages.dev) &nbsp;·&nbsp; [Comment c'est fait](src/README.md)
 
-Les séances viennent de `Entrainements SwimSwam - moins de 4500.docx`. Le script lit les titres du Word
-(Titre 1 = niveau, Titre 2 = tranche, Titre 3 = « n : titre ») et calcule les tags automatiquement.
+</div>
 
-```
-py -m pip install python-docx
-py scripts/import_docx.py "chemin/vers/Entrainements SwimSwam - moins de 4500.docx"
-```
+<a href="https://eswim.pages.dev"><img src="docs/captures/accueil.webp" alt="La page d'accueil : le catalogue des séances posé sur une piscine vue de dessus, avec des nageurs et le coach d'ESWIM qui crie « Le dernier à l'eau range les planches ! »" width="100%"></a>
 
-Le résultat est écrit dans `public/data/seances.json`. Les mètres saisis à la main sur une ligne (champ
-`metres`, absent du Word) sont repris de l'ancien fichier.
+Un entraîneur cherche une séance pour ce soir, souvent sur son téléphone, parfois déjà au bord de l'eau. Le site est fait
+pour ça : on filtre, on ouvre, on nage. Pas de compte à créer, rien à installer.
 
-Après un import, recalibrer les catégories « Jambes » et « Technique » (elles ne restent que si le titre
-les annonce, ou si elles font au moins 25 % / 20 % des mètres de la séance) :
+- [Trouver sa séance](#trouver-sa-séance)
+- [La lire](#la-lire)
+- [La suivre au bord du bassin](#la-suivre-au-bord-du-bassin)
+- [Une piscine qui vit](#une-piscine-qui-vit)
+- [L'espace entraîneurs](#lespace-entraîneurs)
+- [D'où viennent les séances](#doù-viennent-les-séances)
+- [Un problème avec le site ?](#un-problème-avec-le-site-)
 
-```
-npm run objectifs
-```
+## Trouver sa séance
 
-`npm run objectifs -- --essai` montre ce qui changerait sans rien écrire.
+<img src="docs/captures/filtres.webp" alt="La fenêtre Filtres : distance, durée estimée, niveau, nage principale et matériel, avec le nombre de séances à côté de chaque choix" width="100%">
 
-Puis vérifier que chaque séance tombe juste (les mètres lus dans les lignes de chaque bloc égalent son volume
-écrit, et le total la somme des blocs, versions courtes comprises) :
+- **Par objectif** : endurance, vitesse, technique, jambes, départs et virages, allure course, seuil, affûtage, récupération.
+- **Par critère** : distance, durée, niveau, nage principale, matériel. Chaque choix affiche combien de séances il reste.
+- **Par la recherche**, qui comprend le jargon : « jambes » trouve aussi « jb », et « 4x100 » ne ramène pas les « 14x100 ».
+- **Au hasard des recommandations** : la première page change tous les jours et mélange les objectifs, les niveaux et les distances.
 
-```
-npm run verifier
-```
+## La lire
 
-À lancer aussi avant chaque mise en ligne qui touche à `public/data/` ou à `src/calcul.ts` : la commande sort en
-erreur avec la liste des écarts. Une ligne que le site ne sait pas lire (« puis redescendre de 175 à 25 ») reçoit
-ses mètres à la main, dans le champ `metres` de la ligne (ou la case des mètres de l'éditeur).
+<img src="docs/captures/fiche.webp" alt="La fiche d'une séance de 3 050 m : ses trois versions, le déroulé, la répartition des nages et le détail de chaque bloc" width="100%">
 
-## Construire
+- **Trois longueurs pour la même séance** : l'originale, une version 2 000 m et une version 1 000 m, quand la séance est assez longue pour ça.
+- **Une durée réaliste**, calculée ligne par ligne pour un nageur de club qui prend son temps.
+- **Le jargon expliqué** : un mot souligné en pointillé, on touche, on comprend.
+- **Une fiche à imprimer**, qui tient toujours sur une page A4.
 
-```
-npm run build
-```
+<p align="center"><img src="docs/captures/papier.webp" alt="La même séance imprimée : une page A4 claire, avec le niveau, le matériel, les nages et les séries" width="42%"></p>
 
-Le site statique est généré dans `dist/`.
+## La suivre au bord du bassin
 
-Pour essayer le site construit, avec le service worker qui le garde hors ligne et l'espace entraîneurs local :
+<table>
+  <tr>
+    <td width="25%"><img src="docs/captures/telephone-catalogue.webp" alt="Le catalogue sur téléphone"></td>
+    <td width="25%"><img src="docs/captures/telephone-fiche.webp" alt="Une fiche sur téléphone, avec le mot « rattrapé » expliqué dans une bulle"></td>
+    <td width="25%"><img src="docs/captures/telephone-ce-soir.webp" alt="La séance gardée pour ce soir, en haut du catalogue"></td>
+    <td width="25%"><img src="docs/captures/telephone-bassin.webp" alt="Le mode bassin : les lignes déjà faites sont barrées, 2 300 m nagés sur 3 050"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Choisir</b><br>tout tient dans la main</td>
+    <td align="center"><b>Comprendre</b><br>chaque mot a sa bulle</td>
+    <td align="center"><b>Garder pour ce soir</b><br>elle attend en haut de la page</td>
+    <td align="center"><b>Nager</b><br>le mode bassin</td>
+  </tr>
+</table>
 
-```
-npm run preview
-```
+En **mode bassin**, la séance passe en plein écran et en gros caractères. On touche « Ligne faite » à chaque série, et une
+ligne d'eau se remplit avec les mètres nagés. L'écran reste allumé quand le téléphone le permet, et l'avancement est gardé.
 
-Il s'ouvre sur http://localhost:4173. Pour vérifier qu'il marche sans réseau : l'ouvrir une fois, arrêter
-`npm run preview`, puis recharger la page. `Ctrl + F5` recharge sans passer par la copie hors ligne.
+**Et sans réseau ?** Après une première visite, le catalogue, les fiches et le mode bassin s'ouvrent aussi hors ligne.
+Le site peut s'ajouter à l'écran d'accueil et s'ouvrir comme une application.
 
-## Mise en ligne (Cloudflare Pages, gratuit)
+## Une piscine qui vit
 
-Le site est hébergé sur Cloudflare Pages, projet `eswim`, à l'adresse https://eswim.pages.dev. Il est relié au dépôt
-GitHub : chaque push sur `main` republie le site.
+Derrière le catalogue, il y a un vrai bassin vu de dessus. Les nageurs enchaînent les quatre nages, se doublent, font leurs
+culbutes, sortent de l'eau, et de temps en temps il se passe quelque chose.
 
-Réglages du projet Cloudflare Pages :
+<table>
+  <tr>
+    <td width="50%"><a href="https://eswim.pages.dev/?requin"><img src="docs/captures/requin.webp" alt="Animation : le requin d'ESWIM arrive derrière un nageur, le croque et repart ; il ne reste que son bonnet" width="100%"></a></td>
+    <td width="50%"><a href="https://eswim.pages.dev/?evenement=finale"><img src="docs/captures/piscine-finale.webp" alt="Une finale : Katie Ledecky, Florent Manaudou et Laure Manaudou sur les plots, le coach dit « À vos marques… »" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Le requin du club</b> a parfois un petit creux</td>
+    <td align="center"><b>Des champions olympiques</b> viennent nager</td>
+  </tr>
+  <tr>
+    <td><a href="https://eswim.pages.dev/?evenement=club"><img src="docs/captures/piscine-club.webp" alt="L'entraînement d'ESWIM : une ligne réservée, les nageurs du club en file et le coach au bord" width="100%"></a></td>
+    <td><a href="https://eswim.pages.dev/?evenement=ecole"><img src="docs/captures/piscine-ecole.webp" alt="Les Petits Requins, l'école de natation : des enfants avec leur planche, au mur" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>L'entraînement d'ESWIM</b> réserve sa ligne</td>
+    <td align="center"><b>Les Petits Requins</b> apprennent à nager</td>
+  </tr>
+</table>
 
-- Framework preset : `Vite` (ou aucun)
-- Commande de build : `npm run build`
-- Dossier de sortie : `dist`
-- Version de Node : lue dans `.node-version` (22)
+Le bassin suit aussi le calendrier. **Clique sur une image** pour voir le site dans cette saison.
 
-## Espace entraîneurs
+<table>
+  <tr>
+    <td width="33%"><a href="https://eswim.pages.dev/?saison=noel&amp;ambiance=jour"><img src="docs/captures/saison-noel.webp" alt="Noël : neige, sapins, bonhomme de neige et bonnets rouges" width="100%"></a></td>
+    <td width="33%"><a href="https://eswim.pages.dev/?saison=hiver&amp;ambiance=jour"><img src="docs/captures/saison-hiver.webp" alt="L'hiver : plage enneigée, luge, skis et glaçons sur l'eau" width="100%"></a></td>
+    <td width="33%"><a href="https://eswim.pages.dev/?saison=printemps&amp;ambiance=jour"><img src="docs/captures/saison-printemps.webp" alt="Le printemps : cerisiers en fleurs et pétales sur l'eau" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center">Noël</td>
+    <td align="center">Hiver</td>
+    <td align="center">Printemps</td>
+  </tr>
+  <tr>
+    <td><a href="https://eswim.pages.dev/?saison=ete&amp;ambiance=jour"><img src="docs/captures/saison-ete.webp" alt="L'été : sable, parasols et palmiers" width="100%"></a></td>
+    <td><a href="https://eswim.pages.dev/?saison=automne&amp;ambiance=jour"><img src="docs/captures/saison-automne.webp" alt="L'automne : feuilles mortes et champignons" width="100%"></a></td>
+    <td><a href="https://eswim.pages.dev/?saison=halloween&amp;ambiance=nuit"><img src="docs/captures/saison-halloween.webp" alt="Halloween, la nuit : citrouilles allumées et projecteurs orange et violets" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center">Été</td>
+    <td align="center">Automne</td>
+    <td align="center">Halloween</td>
+  </tr>
+</table>
 
-`/admin/` est le catalogue en mode entraîneur : chaque entraîneur peut **modifier** une séance (ou une de ses
-versions vers 2 000 m / 1 000 m) et **ajouter** des séances. En écrivant, le total, le volume de chaque bloc,
-les % des nages, la nage principale et le matériel se recalculent tout seuls (`src/calcul.ts`).
+**À 18 h, la nuit tombe.** Le site passe tout seul en sombre jusqu'à 7 h, et le bassin n'est plus éclairé que par ses projecteurs.
 
-Les fichiers `public/data/*.json` ne changent pas : les modifications sont rangées dans une base Cloudflare D1
-(table `modifs`, une ligne par séance modifiée, plus une table `historique` qui garde chaque enregistrement) et
-le site les applique par-dessus au chargement. « Revenir au texte d'origine » efface la modification.
+<a href="https://eswim.pages.dev/?ambiance=nuit"><img src="docs/captures/nuit.webp" alt="Le site la nuit, à Noël : catalogue bleu nuit et bassin éclairé par des projecteurs rouges et verts" width="100%"></a>
 
-### Comptes des entraîneurs
+Tout ce mouvement gêne ? Le bouton pause, en haut à gauche, fige le bassin, et le site s'en souvient.
 
-Chaque entraîneur a son propre identifiant et son mot de passe, créés par l'administrateur :
+## L'espace entraîneurs
 
-- l'**administrateur** se connecte avec les deux réglages `ADMIN_IDENTIFIANT` et `ADMIN_MOT_DE_PASSE` du projet
-  Cloudflare (voir plus bas). Dans le bandeau du haut, « Comptes des entraîneurs » permet d'ajouter un entraîneur
-  (le bouton « Générer » propose un mot de passe facile à dicter), de lui donner un nouveau mot de passe s'il l'a
-  oublié, ou de supprimer son compte ;
-- un **entraîneur** se connecte avec ce qu'on lui a donné, et peut changer son mot de passe (« Mon mot de passe »).
-  Il reste connecté 30 jours sur son appareil ;
-- chaque modification porte le nom de la personne (« Modifiée par Léa Martin le … ») ;
-- les mots de passe ne sont jamais gardés en clair (empreinte PBKDF2 salée), et 5 essais ratés en 15 minutes
-  bloquent la connexion pendant 15 minutes.
+<img src="docs/captures/editeur.webp" alt="L'éditeur : titre, niveau et objectifs en haut, puis le total et la part de chaque nage, puis les blocs et leurs lignes" width="100%">
 
-Le code :
+Chaque entraîneur du club a son compte. Il peut corriger une séance, reprendre une de ses versions courtes ou en écrire une nouvelle.
+On tape « 8 × 75 » comme sur une feuille, et le reste se calcule tout seul : les mètres de chaque ligne, le total, la part de
+chaque nage, le matériel.
 
-- `functions/_lib/api.ts` : toute l'API (`GET /api/modifs` et `/api/vues` pour tout le monde, `/admin/api/…` pour les entraîneurs) ;
-- `functions/_lib/comptes.ts` : comptes, mots de passe, sessions ;
-- `functions/_lib/modifs.ts` : la base (tables créées toutes seules) ;
-- `functions/_lib/vues.ts` : le compteur anonyme des séances ouvertes, pour « Les plus vues » (une ligne par séance,
-  ni cookie ni adresse IP ; le navigateur ne compte une séance qu'une fois par jour, et jamais depuis l'espace entraîneurs) ;
-- `src/compte.ts` : les fenêtres de connexion et de gestion des comptes ; `src/editeur.ts` : l'éditeur.
-- En local (`npm run dev`), `vite.config.ts` fait tourner la même API sur une base SQLite `.local/eswim.sqlite` ;
-  ouvrir http://localhost:5173/admin/ et se connecter avec `admin` / `admin-local`.
+La séance corrigée est tout de suite en ligne, les entraîneurs voient qui l'a modifiée, et on peut toujours revenir au texte d'origine.
 
-### Mise en place dans Cloudflare (une seule fois, environ 5 minutes, sans carte bancaire)
+## D'où viennent les séances
 
-1. **Base de données** : Storage & databases → D1 SQL Database → *Create database*, nom `eswim`.
-   Les tables se créent toutes seules.
-2. **Relier la base au site** : Workers & Pages → projet `eswim` → Settings → Bindings → *Add* →
-   *D1 database* : nom de variable `DB`, base `eswim`.
-3. **Compte administrateur** : même projet → Settings → Variables and secrets → *Add* :
-   - `ADMIN_IDENTIFIANT` (type *Text*) : par exemple `gautier` ;
-   - `ADMIN_MOT_DE_PASSE` (type *Secret*) : un mot de passe long, connu de vous seul.
-4. **Redéployer** (Deployments → *Retry deployment*, ou un nouveau push) pour que la base et les réglages soient pris.
-5. Ouvrir `https://eswim.pages.dev/admin/`, se connecter en administrateur, puis
-   « Comptes des entraîneurs » pour créer les comptes.
+- **Du club** : les séances de son document Word, traduites de la série « Daily Swim Coach Workout » de SwimSwam.
+- **De sites de clubs et de fédérations**, traduites elles aussi.
+- **De coachs sur Instagram.**
 
-Sans la base, le site public marche comme avant et l'espace entraîneurs refuse tout (erreur 503).
-Cloudflare Zero Trust n'est pas utilisé.
+Celles des sites et d'Instagram ont sur leur fiche le lien vers leur source. Les objectifs, la nage principale, le matériel
+et la durée sont calculés automatiquement : ce sont de bons repères, qui peuvent parfois se tromper.
 
-Le site reste déployable plus tard sur Azure Static Web Apps (offre gratuite) avec les mêmes réglages, sauf
-l'espace entraîneurs, qui dépend de Cloudflare.
+Côté vie privée, un visiteur n'a ni compte ni cookie. Le site compte seulement combien de fois chaque séance est ouverte, sans savoir par qui.
 
-## Dépannage
+## Et sous l'eau ?
 
-### Page blanche, ou une partie des séances manquantes, sur un seul PC
+| Pour savoir… | C'est ici |
+| --- | --- |
+| comment le code marche, comment le lancer et le mettre en ligne | [**Le README technique**](src/README.md) |
+| pourquoi le site a cette tête-là, et tout ce qui se passe dans la piscine | [DESIGN.md](DESIGN.md) |
+| à qui il s'adresse et les choix qui le guident | [PRODUCT.md](PRODUCT.md) |
 
-**Symptôme** : sur un ordinateur, le site s'affiche une fois sur deux. Selon le rechargement, la page
-reste blanche, ou elle s'affiche avec moins de séances que prévu (par exemple sans les séances
-Instagram). Dans les outils de développement du navigateur (F12, onglet Réseau), des fichiers
-échouent avec l'erreur `net::ERR_HTTP2_PROTOCOL_ERROR`, et ce ne sont pas toujours les mêmes.
+Icônes des catégories : [Hugeicons](https://hugeicons.com) (licence MIT), sauf « Départs, virages » et « Seuil », dessinées pour le club.
 
-**Cause** : l'antivirus **Bitdefender** analyse le trafic chiffré des navigateurs (Chrome, Brave…)
-et coupe certaines connexions HTTP/2 vers Cloudflare. Le site lui-même n'y est pour rien : les
-mêmes fichiers se téléchargent normalement hors du navigateur, ou depuis un autre appareil.
+## Un problème avec le site ?
 
-**Solution**, dans Bitdefender :
+La page reste blanche, ou il manque des séances ? **C'est peut-être ton antivirus.** Certains, comme Bitdefender, surveillent
+les pages que tu ouvres et bloquent parfois une partie du site.
 
-1. Aller dans **Protection → Protection Web (Online Threat Prevention) → Paramètres**.
-2. Dans **Gérer les exceptions**, ajouter `eswim.pages.dev`.
-3. Fermer et rouvrir le navigateur, puis recharger le site avec `Ctrl + F5`.
+**Pour en avoir le cœur net**, ouvre le site sur ton téléphone, en 4G. S'il y marche normalement, le problème vient sans doute de ton ordinateur, pas du site.
 
-Une exception pour le seul site suffit : inutile de désactiver toute la protection web. Pour
-confirmer la cause, on peut ouvrir le site sur un téléphone en 4G : il y fonctionne normalement.
+**Pour régler ça**, ajoute `eswim.pages.dev` aux exceptions de ton antivirus. Avec Bitdefender :
 
-## Crédits
+1. Ouvre **Protection → Protection Web (Online Threat Prevention) → Paramètres**.
+2. Dans **Gérer les exceptions**, ajoute `eswim.pages.dev`.
+3. Ferme et rouvre ton navigateur, puis recharge le site avec `Ctrl + F5`.
 
-Icônes des catégories : [Hugeicons](https://hugeicons.com) (licence MIT), sauf « Départs, virages » et « Seuil », dessinées pour le club (`src/icones.ts`).
+Avec un autre antivirus, cherche « exceptions » ou « sites autorisés » dans les réglages de la protection web. Pas besoin de le désactiver.
+
+L'explication technique est [par ici](src/README.md#dépannage--page-blanche-ou-séances-manquantes-sur-un-seul-pc).

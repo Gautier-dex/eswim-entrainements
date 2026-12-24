@@ -369,7 +369,7 @@ svg { flex: none; }
 
 /* ---------- Catalogue ---------- */
 .catalogue { min-height: 100vh; }
-.catalogue-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) 4rem; }
+.catalogue-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) 2rem; }
 
 .toolbar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
@@ -534,6 +534,16 @@ svg { flex: none; }
   border-top: 1px solid var(--line); font-size: var(--t-xs); color: var(--ink-2);
 }
 .card-kit svg { flex: none; color: var(--ink-3); }
+
+/* Tout en bas : le lien vers le code du site, dans la même capsule que les pages */
+.pied-page { display: flex; justify-content: center; padding: 0 var(--gutter) 2.5rem; }
+.pied-lien {
+  display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0 1.1rem;
+  background: var(--panel); border-radius: 999px; box-shadow: var(--lift);
+  -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur);
+  color: var(--ink); font-size: 0.88rem; font-weight: 600; text-decoration: none;
+}
+.pied-lien:hover { color: var(--blue); }
 
 /* Pages : une capsule sous les cartes, la page en cours remplie comme un filtre choisi */
 .pager {

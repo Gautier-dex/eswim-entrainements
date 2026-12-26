@@ -37,7 +37,7 @@ function apiLocale(): Plugin {
 
     middlewares.use(async (req, res, next) => {
       const chemin = (req.url ?? "").split("?")[0];
-      if (!/^\/api\/(modifs|vues)(\/|$)/.test(chemin) && !chemin.startsWith("/admin/api/")) return next();
+      if (!/^\/api\/(modifs|vues|montre)(\/|$)/.test(chemin) && !chemin.startsWith("/admin/api/")) return next();
       let texte = "";
       for await (const c of req) texte += c;
       const headers = new Headers();

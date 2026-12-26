@@ -54,6 +54,12 @@ export async function tables(db: D1) {
     db.prepare("CREATE TABLE IF NOT EXISTS photos (identifiant TEXT PRIMARY KEY, image TEXT NOT NULL)"),
     // combien de fois chaque séance est ouverte (functions/_lib/vues.ts) : un compteur par séance, rien sur qui l'ouvre
     db.prepare("CREATE TABLE IF NOT EXISTS vues (id TEXT PRIMARY KEY, poids REAL NOT NULL, total INTEGER NOT NULL)"),
+    // les montres reliées (functions/_lib/montres.ts) : des empreintes de secrets et des séances, rien sur la personne
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS montres (jeton TEXT PRIMARY KEY, code TEXT, expire INTEGER NOT NULL, cle TEXT, seances TEXT, version INTEGER NOT NULL, vue INTEGER NOT NULL)",
+    ),
+    db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS montres_code ON montres (code)"),
+    db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS montres_cle ON montres (cle)"),
   ]);
   tablesPretes = true;
 }

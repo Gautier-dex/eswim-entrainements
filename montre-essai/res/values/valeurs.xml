@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom">ESWIM</string>
+    <!-- les listes se ferment en glissant vers la droite, comme partout sur la montre -->
+    <style name="Liste" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+    <!-- pas la séance : une goutte qui glisse sur l'écran ne doit pas la fermer -->
+    <style name="DansLEau" parent="Liste">
+        <item name="android:windowSwipeToDismiss">false</item>
+    </style>
+</resources>

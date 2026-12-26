@@ -14,6 +14,7 @@ import {
   ICONE_AFFUTAGE, ICONE_ALLURE, ICONE_DEPARTS, ICONE_ENDURANCE, ICONE_JAMBES, ICONE_RECUPERATION,
   ICONE_SEUIL, ICONE_TECHNIQUE, ICONE_TOUTES, ICONE_VITESSE,
 } from "./icones";
+import { ADRESSE } from "./adresse";
 import { ambianceActuelle, suivreAmbiance } from "./ambiance";
 import { ordreRecommande } from "./selection";
 
@@ -670,6 +671,7 @@ function rendreSquelette() {
               </select>
             </label>
           </div>
+          <div class="montre" id="montre" hidden></div>
         </div>
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
@@ -893,6 +895,7 @@ function synchroniserControles() {
   pastille.toggleAttribute("data-actif", etat.favoris);
   const nb = favorisPresents().length;
   pastille.querySelector(".pill-label")!.textContent = nb ? `Favoris · ${nb}` : "Favoris";
+  void majMontre();
 }
 
 /** Après un changement de filtre, de recherche ou de tri : on repart de la première page. */
@@ -1361,6 +1364,7 @@ function majFavoris() {
   }
   rendreFavori();
   synchroniserControles();
+  void majMontre(true);
   if (!etat.favoris) return;
   // la carte retirée disparaît, et le bouton avec : le focus va à la liste
   rendreListe();
@@ -1386,6 +1390,41 @@ function rendreFavori() {
     <a class="btn favori-suivre" href="${chemin}/bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
     <button type="button" class="favori-retirer" data-favori="${esc(o.id)}" aria-label="Retirer des favoris" title="Retirer des favoris">${ICONE_CROIX}</button>`;
 }
+
+/** Vrai quand tout le catalogue est là, versions courtes comprises : pas avant, sinon des favoris disparaîtraient de la montre. */
+let montrePossible = false;
+
+/**
+ * Le bandeau « Envoyer sur ma montre » de la vue Favoris ; `changes` : renvoyer les favoris à la montre reliée.
+ * À l'essai : les nageurs n'ont pas encore l'appli, alors il ne se montre qu'après une visite par `/?montre`, que
+ * l'appareil retient. Pour l'ouvrir à tous, retirer `proposee`.
+ */
+async function majMontre(changes = false) {
+  const place = document.getElementById("montre")!;
+  let reliee = false, proposee = import.meta.env.DEV || ADRESSE.has("montre");
+  try {
+    if (proposee) localStorage.setItem("eswim-montre-essai", "1");
+    else proposee = !!localStorage.getItem("eswim-montre-essai");
+    reliee = !!localStorage.getItem("eswim-montre");
+  } catch {
+    // stockage refusé : pas de favoris non plus
+  }
+  if (!montrePossible || !proposee || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
+  try {
+    const m = await import("./montre");
+    m.montrer({ place, favoris: favorisComplets, annoncer }, etat.favoris);
+    if (reliee && changes) m.envoyer();
+  } catch {
+    place.hidden = true; // le fichier n'a pas pu se charger : le site marche sans
+  }
+}
+
+/** Les favoris avec leur séance, dans la version choisie. */
+const favorisComplets = () =>
+  favorisPresents().map((f) => {
+    const o = seances.find((x) => x.id === f.id)!, v = f.version === "originale" ? undefined : versions[o.id]?.[f.version];
+    return { id: v ? `${o.id}:${f.version}` : String(o.id), seance: v ? ({ ...o, ...v, titre: v.titre ?? o.titre } as Seance) : o };
+  });
 
 // ---------- Menus des pastilles (ordinateur) ----------
 
@@ -1784,6 +1823,8 @@ async function demarrer() {
   route();
   versionsOriginales = (await chargementVersions) as Versions;
   appliquerModifs();
+  montrePossible = !incomplet && Object.keys(versionsOriginales).length > 0;
+  void majMontre(true);
   // une fiche déjà ouverte (lien direct vers une version) se redessine avec ses versions
   if ((document.getElementById("detail") as HTMLDialogElement).open) route();
   garderHorsLigne();
@@ -1832,6 +1873,7 @@ async function rafraichirModifs() {
   appliquerModifs();
   majSousTitre();
   maj(false, true);
+  void majMontre(true);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const fiche = location.hash.match(/^#\/seance\/(\d+)(?:\/(?:2000|1000))?$/);
   if (!dlg.open) annoncer("Les séances viennent d'être mises à jour.");

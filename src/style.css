@@ -416,6 +416,31 @@ svg { flex: none; }
 }
 .sort select:hover { border-color: var(--ink-3); }
 
+/* « Envoyer sur ma montre », dans la vue Favoris : même bandeau que le dernier favori */
+.montre {
+  flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem;
+  padding: 0.75rem 0.9rem; background: var(--water-pale); border-radius: var(--r-l);
+}
+.montre[hidden] { display: none; }
+.montre:focus { outline: none; }
+.montre-form { display: contents; }
+.montre-icone { display: grid; flex: none; align-self: flex-start; margin-top: 0.1rem; color: var(--blue); }
+.montre-texte { flex: 1 1 15rem; min-width: 0; }
+.montre-titre { display: block; margin: 0; font-weight: 600; color: var(--heading); }
+.montre-infos { margin: 0.1rem 0 0; max-width: 75ch; text-wrap: pretty; font-size: var(--t-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.montre-saisie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; }
+.montre-saisie input {
+  width: 9.5rem; min-height: 2.875rem; padding: 0 0.8rem; text-align: center;
+  font-family: var(--f-display); font-size: 1.7rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; color: var(--heading);
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-m);
+}
+.montre-saisie input::placeholder { color: var(--ink-3); }
+.montre-saisie input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
+.montre-saisie input[aria-invalid="true"] { border-color: var(--red); }
+/* le rouge du site, assez foncé le jour et assez clair la nuit pour se lire sur le fond bleu */
+.montre-erreur { flex-basis: 100%; margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--red); color: color-mix(in srgb, var(--red) 55%, var(--heading)); }
+.montre-erreur:empty { display: none; }
+
 /* Menus des pastilles */
 .pop {
   position: absolute; z-index: 25; width: 22.5rem; max-width: calc(100vw - 1.5rem);
@@ -1240,6 +1265,8 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   /* 2,75 rem (44 px, assez pour le doigt) : avec « Mettre en favori », « Suivre la séance » tient sur une ligne */
   .sheet-actions .btn-ghost { flex: none; width: 2.75rem; padding: 0; }
   .sheet-actions .btn-suivre { padding: 0 0.6rem; }
+  .montre > .btn, .montre-saisie { flex: 1 0 100%; }
+  .montre-saisie input { flex: 1 1 8rem; width: auto; min-width: 0; }
   /* le dernier favori : le titre en entier, et « Suivre la séance » dessous, en grand pour les doigts mouillés */
   .favori { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.6rem 0.4rem 0.6rem 0.8rem; }
   .favori-titre { white-space: normal; }

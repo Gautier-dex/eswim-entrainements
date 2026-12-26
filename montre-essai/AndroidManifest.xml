@@ -18,6 +18,5 @@
         <activity android:name=".Relier" />
         <service android:name=".MiseAJour" android:permission="android.permission.BIND_JOB_SERVICE" />
         <activity android:name=".Nage" android:theme="@style/DansLEau" android:launchMode="singleTop" />
-        <activity android:name=".Eau" android:theme="@style/DansLEau" android:launchMode="singleTop" />
     </application>
 </manifest>

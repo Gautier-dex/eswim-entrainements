@@ -146,12 +146,13 @@ Tout ce qu'on voit est dans l'adresse, donc tout se partage par un lien.
 Le bouton « Montre Garmin » d'une fiche fabrique, dans le navigateur, un fichier d'entraînement au format FIT de Garmin. Le nageur le copie
 sur sa montre avec le câble USB, dans `GARMIN/NewFiles`, et la montre le guide. Pas de serveur, pas de compte.
 
-**Pourquoi un câble ?** C'est la seule voie ouverte à tous (vérifié en décembre 2026) :
+**Pourquoi un câble ?** C'est la seule voie qui ne demande rien de plus que ce site (vérifié en décembre 2026) :
 
 | Voie | Ce qu'il en est |
 | --- | --- |
 | Importer le fichier dans Garmin Connect, sur le web ou au téléphone | impossible : Connect n'importe que des activités et des parcours |
 | L'API officielle de Garmin (« Training API ») | possible, même depuis un téléphone, mais l'association doit déposer un dossier, il faut un serveur, et chaque nageur doit relier son compte Garmin |
+| Une petite appli ESWIM sur la montre (Connect IQ) | possible depuis un téléphone, sans câble : l'appli télécharge le même fichier FIT à travers Garmin Connect. [Workout Planner](https://workoutplanner.io/) annonce le faire, piscine comprise. Reste à écrire et à publier ; la Swim 2 n'est pas dans la liste de Garmin |
 | Copier le fichier par USB | marche depuis un ordinateur, sans rien demander à personne |
 
 [`derouler.ts`](derouler.ts) met la séance en étapes, puis [`garmin.ts`](garmin.ts), chargé seulement au clic, les adapte et écrit le fichier.

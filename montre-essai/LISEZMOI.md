@@ -28,7 +28,6 @@ La vraie montre parle au site en ligne, `eswim.pages.dev`.
 - **Le repos** : le cadran se vide avec le chrono, trois petites vibrations avant la fin, une longue au départ, qui se fait tout seul.
 - **Le menu** : toucher l'écran hors du bouton, ou garder le bouton Retour appuyé.
 - **Un appui sur le bouton Retour** fait la même chose que « Fait » : pas besoin de l'écran.
-- **Essai dans l'eau** (tout en bas de la liste) : il compte les gestes qui passent encore avec le mode anti-eau. Pour en sortir : « Quitter » deux fois, ou garder Retour appuyé une seconde.
 
 ## La fabriquer
 
@@ -58,11 +57,3 @@ La montre et le PC sont sur le même Wi-Fi (pas celui de l'école, qui sépare s
 6. `C:\Android\sdk\platform-tools\adb.exe install -r montre-essai\sortie\eswim-essai.apk`
 
 Après l'installation : couper « Débogage sans fil » et « Débogage ADB » sur la montre.
-
-## L'essai au lavabo
-
-On ne sait pas encore quel geste passe quand le mode anti-eau coupe l'écran. Pour le savoir :
-
-1. Ouvrir « Essai dans l'eau » et vérifier que chaque bouton, la lunette, le toucher et une double tape sur le boîtier sont comptés.
-2. Activer le mode anti-eau, mettre la montre sous l'eau et refaire les mêmes gestes. Attendre aussi deux minutes sans rien toucher.
-3. Couper le mode anti-eau et lire les nombres.

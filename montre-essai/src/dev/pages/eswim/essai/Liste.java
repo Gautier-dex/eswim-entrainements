@@ -58,9 +58,6 @@ public class Liste extends Activity {
         }
         if (toutes.isEmpty()) poser(ecran, new Carte(this, "Aucun favori", "ajoutes-en sur le site", null, null));
         if (reliee) poser(ecran, lien);
-        Carte essai = new Carte(this, "Essai dans l'eau", "avec la vraie montre", null, null);
-        essai.setOnClickListener(v -> startActivity(new Intent(this, Eau.class)));
-        poser(ecran, essai);
         setContentView(ecran);
         ecran.requestFocus();
     }

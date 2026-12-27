@@ -3,14 +3,16 @@
 La montre affiche les favoris du nageur. Il en choisit un, l'appli télécharge l'entraînement à travers le téléphone, sans câble, et le donne à
 **Natation en piscine**, la fonction de Garmin : c'est elle qui guide et qui compte les longueurs.
 
-**Où on en est (27 décembre 2026) : tout marche dans la montre simulée, sauf un point que seule une vraie montre peut trancher** (voir plus bas).
-Rien n'est publié, et le site en ligne n'a pas encore les adresses que l'appli demande.
+**Où on en est (27 décembre 2026) : la montre simulée et le vrai site, lancé sur ce PC, marchent ensemble, sauf un point que seule une vraie montre peut
+trancher** (voir plus bas). Rien n'est publié. Sur le site en ligne, « Envoyer sur ma montre » ne se montre qu'après une visite par `/?montre`.
 
 ## Ce que voit le nageur
 
 1. La première fois, la montre affiche un code à 6 chiffres. Il le tape sur le site, dans ses favoris. Pas de compte, pas de mot de passe.
 2. La montre montre ses favoris, et « Bassin » (25 ou 50 m).
 3. Il choisit une séance, la montre demande s'il faut lancer l'entraînement, il confirme.
+
+Ensuite les favoris suivent tout seuls : la montre redemande la liste à chaque ouverture de l'appli.
 
 Une séance de plus de 50 étapes est en deux parties. Les cinq dernières séances ouvertes marchent sans le téléphone.
 
@@ -21,37 +23,45 @@ et un compte Garmin), Java dans `C:\Android\jdk`, et la clé qui signe l'appli d
 il faut en garder une copie : sans elle, on ne peut plus mettre à jour une appli publiée.**
 
 ```powershell
-node montre-garmin/serveur.mts
+npm run dev
+```
+
+```powershell
+node montre-garmin/passerelle.mts
 ```
 
 ```powershell
 montre-garmin\essayer.cmd fenix7
 ```
 
-La première ligne lance le site d'essai (http://localhost:8787, où l'on tape le code), la seconde fabrique l'appli et l'ouvre dans la montre simulée.
-Dans le simulateur, décocher une fois « Settings > Use Device HTTPS Requirements » : le site d'essai n'est pas en HTTPS.
+Une fenêtre pour chacune : le site (http://localhost:5173, où l'on tape le code dans la vue « Favoris »), la passerelle par laquelle la montre simulée lui
+parle, puis l'appli, fabriquée et ouverte dans la montre simulée. Dans le simulateur, décocher une fois « Settings > Use Device HTTPS Requirements » : la
+passerelle n'est pas en HTTPS.
 Une seule fabrication à la fois dans ce dossier : deux en même temps se gênent.
 
 ## Le point à vérifier sur une vraie montre
 
 Le simulateur (SDK 9.3.1) jette sans rien dire les entraînements de **natation**. Il ne garde que quatre sports : général, course, vélo et multisport. C'est
-pareil sur la fēnix 7, la fēnix 8 et la vívoactive 5, même avec le fichier le plus simple. Le site d'essai change donc le sport, et rien d'autre, pour que
+pareil sur la fēnix 7, la fēnix 8 et la vívoactive 5, même avec le fichier le plus simple. La passerelle change donc le sport, et rien d'autre, pour que
 l'essai aille jusqu'au bout (`--natation` envoie les vrais fichiers).
 
 Une vraie montre accepte-t-elle la natation par cette voie ? Garmin ne le dit nulle part. [Workout Planner](https://workoutplanner.io/) annonce le faire sur
-Forerunner 255, 265, 955, 965, fēnix 7, 8 et epix, mais c'est son auteur qui le dit. **À essayer avant de publier quoi que ce soit.**
+Forerunner 255, 265, 955, 965, fēnix 7, 8 et epix, mais c'est son auteur qui le dit. **À essayer avant de publier quoi que ce soit.** Le plus simple : une
+personne qui a une de ces montres installe leur appli, gratuite, et s'envoie une séance de piscine. Si elle s'ouvre, notre voie est la bonne.
 Si la réponse est non, la montre affiche « Cette montre ne prend pas les séances de piscine », et il faudra que l'appli guide elle-même.
 
-## Ce que le site devra répondre
+## Ce que le site répond
 
-`serveur.mts` montre l'exemple. Le code et le jeton sont ceux de la montre Samsung (`POST /api/montre`, `/api/montre/lien`). Il manque deux adresses :
+Le code et le jeton sont ceux de la montre Samsung (`POST /api/montre`, `/api/montre/lien`). Deux adresses sont à la Garmin, dans
+[`functions/_lib/garmin.ts`](../functions/_lib/garmin.ts) :
 
 | Adresse | Réponse |
 | --- | --- |
 | `GET /api/montre/garmin?version=` | `{ reliee, attend, version, seances? }` ; une séance : `{ id, titre, m, parties: { "25": 1, "50": 1 } }` |
-| `GET /api/montre/garmin/seance.fit?id=&bassin=&partie=` | le fichier de `src/garmin.ts`, en `application/vnd.ant.fit` |
+| `GET /api/montre/garmin/seance.fit?id=&bassin=&partie=` | le fichier de `src/fit.ts`, en `application/vnd.ant.fit` |
 
-La liste est légère exprès : une montre a trop peu de mémoire pour recevoir les séances entières.
+La liste est légère exprès : une montre a trop peu de mémoire pour recevoir les séances entières. Le nombre de parties est compté dans le navigateur du
+nageur ([`src/montre.ts`](../src/montre.ts)) : pour trente favoris, le serveur gratuit de Cloudflare n'en aurait pas le temps.
 
 ## Les fichiers
 
@@ -64,6 +74,7 @@ La liste est légère exprès : une montre a trop peu de mémoire pour recevoir 
 | `source/Seances.mc` | ce que la montre garde |
 | `source/Site.mc`, `source/Adresse.mc` | les demandes au site, et son adresse (en ligne, ou ce PC pour l'essai) |
 | `monkey.jungle`, `essai.jungle` | l'appli pour les vraies montres, et celle pour le simulateur |
+| `passerelle.mts`, `essayer.cmd` | pour l'essayer sur ce PC |
 
 `manifest.xml` liste les montres : quatre pour l'instant, celles qui sont essayées ou fabriquées ici. Il faut une montre qui a à la fois les entraînements de
 piscine et `PersistedContent.Workout` : Forerunner 245, 255, 265, 745 et 9xx, fēnix, epix, Enduro, Instinct. Pas les Venu 3, vívoactive, Forerunner 55 et

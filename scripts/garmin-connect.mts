@@ -9,7 +9,8 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { ETAPES_MAX, metresDe, partiesDe, type Bassin, type Etape, type Noeud } from "../src/garmin.ts";
+import { ETAPES_MAX, metresDe, partiesDe, type Bassin, type Etape, type Noeud } from "../src/fit.ts";
+import { derouler } from "../src/derouler.ts";
 import type { Seance, Versions } from "../src/types.ts";
 
 /** Une référence de Garmin : son numéro, son nom, et sa place dans la liste. */
@@ -21,7 +22,7 @@ const SANS_CIBLE = ref("workoutTargetType", 1, "no.target");
 const DISTANCE = ref("conditionType", 3, "distance"), FOIS = ref("conditionType", 7, "iterations");
 const REPOS_FIXE = ref("conditionType", 8, "fixed.rest"), BOUTON_LAP = ref("conditionType", 1, "lap.button");
 const REPOS = ref("stepType", 5, "rest"), REPETER = ref("stepType", 6, "repeat");
-// dans l'ordre des numéros de src/garmin.ts, qui sont ceux du format FIT
+// dans l'ordre des numéros de src/fit.ts, qui sont ceux du format FIT
 const ALLURES = [ref("stepType", 3, "interval"), REPOS, ref("stepType", 1, "warmup"), ref("stepType", 2, "cooldown")];
 const NAGES = ([[6, "free"], [2, "backstroke"], [3, "breaststroke"], [5, "fly"], [4, "drill"], [8, "mixed"], [7, "individual_medley"]] as const).map(([id, cle]) => ref("strokeType", id, cle));
 const NAGE_LIBRE = ref("strokeType", 1, "any_stroke");
@@ -64,7 +65,7 @@ function connectDe(noeuds: Noeud[], nom: string, bassin: Bassin) {
 }
 
 function fichiersConnect(s: Seance, version: string, bassin: Bassin) {
-  const parties = partiesDe(s, bassin), v = version === "originale" ? "" : version;
+  const parties = partiesDe(derouler(s), bassin), v = version === "originale" ? "" : version;
   return parties.map((noeuds, i) => {
     const partie = parties.length > 1 ? i + 1 : 0;
     const titre = `${partie ? `${partie}/${parties.length} ` : ""}${s.titre}${v && ` ${v} m`}`;

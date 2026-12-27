@@ -1,5 +1,5 @@
 /**
- * Vérifie les fichiers pour montres Garmin (src/garmin.ts) : écrit ceux de toutes les séances et de leurs versions courtes,
+ * Vérifie les fichiers pour montres Garmin (src/fit.ts) : écrit ceux de toutes les séances et de leurs versions courtes,
  * pour un bassin de 25 m et de 50 m, puis les relit octet par octet et contrôle que
  * - le fichier est entier (taille, contrôles CRC, type « entraînement », natation en bassin) ;
  * - ses mètres, répétitions comprises, égalent ceux de la séance ;
@@ -17,7 +17,7 @@ import { availableParallelism } from "node:os";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
-import { ETAPES_MAX, crc, fichiersDe, type Bassin } from "../src/garmin.ts";
+import { ETAPES_MAX, crc, fichiersDe, type Bassin } from "../src/fit.ts";
 import type { Seance, Versions } from "../src/types.ts";
 
 const option = (nom: string) => (process.argv.includes(nom) ? resolve(process.argv[process.argv.indexOf(nom) + 1]) : "");

@@ -51,7 +51,8 @@ src/                    le site (ce dossier)
   calcul.ts             lit le texte d'une séance : mètres, nages, matériel, durée
   selection.ts          l'ordre « Recommandées »
   bassin.ts             le mode bassin
-  garmin.ts             « Montre Garmin » : le fichier d'entraînement et son mode d'emploi
+  fit.ts                une séance en fichier d'entraînement pour montre Garmin
+  garmin.ts             « Montre Garmin » : la fenêtre qui donne ce fichier et son mode d'emploi
   lexique.ts            le jargon et ses définitions
   derouler.ts           déroule une séance en étapes, une par série, pour la montre
   montre.ts             « Envoyer sur ma montre », dans les favoris
@@ -155,11 +156,11 @@ sur sa montre avec le câble USB, dans `GARMIN/NewFiles`, et la montre le guide.
 | --- | --- |
 | Importer le fichier dans Garmin Connect, sur le web ou au téléphone | impossible : Connect n'importe que des activités et des parcours |
 | L'API officielle de Garmin (« Training API ») | possible, même depuis un téléphone, mais l'association doit déposer un dossier, il faut un serveur, et chaque nageur doit relier son compte Garmin |
-| Une petite appli ESWIM sur la montre (Connect IQ) | possible depuis un téléphone, sans câble : l'appli télécharge le même fichier FIT à travers Garmin Connect. [Workout Planner](https://workoutplanner.io/) annonce le faire, piscine comprise. Écrite dans [`montre-garmin/`](../montre-garmin/LISEZMOI.md) et essayée en simulation ; reste à l'essayer sur une vraie montre, à brancher sur le site et à publier. La Swim 2 n'accepte pas cette appli |
+| Une petite appli ESWIM sur la montre (Connect IQ) | possible depuis un téléphone, sans câble : l'appli télécharge le même fichier FIT à travers Garmin Connect. [Workout Planner](https://workoutplanner.io/) annonce le faire, piscine comprise. Écrite dans [`montre-garmin/`](../montre-garmin/LISEZMOI.md), branchée sur le site et essayée en simulation ; reste à l'essayer sur une vraie montre et à publier. La Swim 2 n'accepte pas cette appli |
 | Importer un fichier `.json` dans Garmin Connect, avec [une extension Chrome](https://github.com/fulippo/share-your-garmin-workout) | à l'essai : [`garmin-connect.mts`](../scripts/garmin-connect.mts) écrit ce fichier. Il faut un ordinateur, et Garmin ne documente pas ce format : il peut changer sans prévenir |
 | Copier le fichier par USB | marche depuis un ordinateur, sans rien demander à personne |
 
-[`derouler.ts`](derouler.ts) met la séance en étapes, puis [`garmin.ts`](garmin.ts), chargé seulement au clic, les adapte et écrit le fichier.
+[`derouler.ts`](derouler.ts) met la séance en étapes, puis [`fit.ts`](fit.ts), chargé seulement quand il sert, les adapte et écrit le fichier.
 Il respecte ce que les montres savent suivre :
 
 - **50 étapes au plus**, répétitions et repos compris (la limite de Garmin Connect). Presque toutes les séances y tiennent. Les autres sont coupées en deux
@@ -228,6 +229,7 @@ local.
   30 jours compte moitié moins.
 - `montres.ts` : les montres reliées par un code à six chiffres, valable dix minutes et une seule fois. Une ligne par montre, avec les séances à y
   mettre, déjà déroulées par le navigateur ([`derouler.ts`](derouler.ts)). Les secrets de la montre et du téléphone ne sont gardés que sous forme d'empreinte.
+- `garmin.ts` : la même liaison pour l'appli Garmin, qui reçoit une liste légère, puis un entraînement FIT à la fois ([`fit.ts`](fit.ts)).
 
 Une page ouverte ne change pas sous les yeux : elle redemande les corrections quand on y revient, au plus une fois toutes les 30 secondes.
 

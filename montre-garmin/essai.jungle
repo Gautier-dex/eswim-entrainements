@@ -1,4 +1,4 @@
-# L'appli pour la montre simulée : elle parle au site d'essai, sur ce PC (serveur.mts).
+# L'appli pour la montre simulée : elle parle au site lancé sur ce PC (passerelle.mts).
 project.manifest = manifest.xml
 base.sourcePath = source
 base.resourcePath = resources

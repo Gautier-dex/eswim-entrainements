@@ -50,7 +50,7 @@ function apiLocale(): Plugin {
       const r: Response = await traiter(requete, env);
       res.statusCode = r.status;
       r.headers.forEach((v, k) => res.setHeader(k, k === "set-cookie" ? r.headers.getSetCookie() : v));
-      res.end(await r.text());
+      res.end(new Uint8Array(await r.arrayBuffer()));
     });
   }
 

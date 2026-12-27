@@ -1,0 +1,5 @@
+# L'appli pour la montre simulée : elle parle au site d'essai, sur ce PC (serveur.mts).
+project.manifest = manifest.xml
+base.sourcePath = source
+base.resourcePath = resources
+base.excludeAnnotations = enligne

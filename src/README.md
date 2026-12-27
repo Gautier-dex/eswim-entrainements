@@ -64,6 +64,7 @@ src/                    le site (ce dossier)
 functions/              l'API, exécutée par Cloudflare
 public/data/            les séances, en JSON
 scripts/                import du Word, vérifications, icônes
+montre-garmin/          l'appli pour montres Garmin, en essai (rien n'en part avec le site)
 docs/captures/          les images de la page d'accueil du dépôt
 vite.config.ts          le build, l'API locale, la fabrication de sw.js
 ```
@@ -152,7 +153,7 @@ sur sa montre avec le câble USB, dans `GARMIN/NewFiles`, et la montre le guide.
 | --- | --- |
 | Importer le fichier dans Garmin Connect, sur le web ou au téléphone | impossible : Connect n'importe que des activités et des parcours |
 | L'API officielle de Garmin (« Training API ») | possible, même depuis un téléphone, mais l'association doit déposer un dossier, il faut un serveur, et chaque nageur doit relier son compte Garmin |
-| Une petite appli ESWIM sur la montre (Connect IQ) | possible depuis un téléphone, sans câble : l'appli télécharge le même fichier FIT à travers Garmin Connect. [Workout Planner](https://workoutplanner.io/) annonce le faire, piscine comprise. Reste à écrire et à publier ; la Swim 2 n'est pas dans la liste de Garmin |
+| Une petite appli ESWIM sur la montre (Connect IQ) | possible depuis un téléphone, sans câble : l'appli télécharge le même fichier FIT à travers Garmin Connect. [Workout Planner](https://workoutplanner.io/) annonce le faire, piscine comprise. Écrite dans [`montre-garmin/`](../montre-garmin/LISEZMOI.md) et essayée en simulation ; reste à l'essayer sur une vraie montre, à brancher sur le site et à publier. La Swim 2 n'accepte pas cette appli |
 | Importer un fichier `.json` dans Garmin Connect, avec [une extension Chrome](https://github.com/fulippo/share-your-garmin-workout) | à l'essai : [`garmin-connect.mts`](../scripts/garmin-connect.mts) écrit ce fichier. Il faut un ordinateur, et Garmin ne documente pas ce format : il peut changer sans prévenir |
 | Copier le fichier par USB | marche depuis un ordinateur, sans rien demander à personne |
 

@@ -397,7 +397,7 @@ export function ouvrirGarmin(s: Seance, version: string) {
       }
       <details>
         <summary>Est-ce que ma montre peut le faire ?</summary>
-        <p>Il faut une montre qui suit les <b>entraînements de natation en piscine</b>. C'est le cas des Swim 2, Forerunner 245, 255, 265, 570, 745, 945, 955, 965 et 970, fēnix 5 à 8, epix 2, Enduro, Instinct 1 et 2, Venu 4 et Venu X1.</p>
+        <p>Il faut une montre qui suit les <b>entraînements de natation en piscine</b>. C'est le cas des Swim 2, Forerunner 245, 255, 265, 570, 745, 945, 955, 965 et 970, fēnix 5 à 8, epix 2, Enduro, Instinct 1 et 2.</p>
         <p>Ce n'est pas le cas des Forerunner 55, Venu 2 Plus et Venu Sq 2. Pour une autre montre, regarde <a href="${LISTE_GARMIN}" target="_blank" rel="noopener">la liste de Garmin</a>.</p>
       </details>
 

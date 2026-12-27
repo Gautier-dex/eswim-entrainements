@@ -14,6 +14,7 @@ import {
   ICONE_AFFUTAGE, ICONE_ALLURE, ICONE_DEPARTS, ICONE_ENDURANCE, ICONE_JAMBES, ICONE_RECUPERATION,
   ICONE_SEUIL, ICONE_TECHNIQUE, ICONE_TOUTES, ICONE_VITESSE,
 } from "./icones";
+import { ADRESSE } from "./adresse";
 import { ambianceActuelle, suivreAmbiance } from "./ambiance";
 import { ordreRecommande } from "./selection";
 
@@ -23,7 +24,7 @@ const ICONE_LOUPE = svg(`<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.
 const ICONE_FILTRES = svg(`<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>`, 18);
 /** Le logo de GitHub, plein (il ne se dessine pas au trait comme les autres). */
 const ICONE_GITHUB = `<svg viewBox="0 0 16 16" width="1.25rem" height="1.25rem" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>`;
-const DEPOT = "https://github.com/Gautier-dex/eswim-entrainements";
+const DEPOT = "https://github.com/Gautier-dex/swimming-workouts";
 const ICONE_COMPTE = svg(`<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/>`, 20);
 const ICONE_CHEVRON = svg(`<path d="M6 9l6 6 6-6"/>`, 16);
 const ICONE_PRECEDENT = svg(`<path d="M15 6l-6 6 6 6"/>`, 18);
@@ -671,6 +672,7 @@ function rendreSquelette() {
               </select>
             </label>
           </div>
+          <div class="montre" id="montre" hidden></div>
         </div>
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
@@ -894,6 +896,7 @@ function synchroniserControles() {
   pastille.toggleAttribute("data-actif", etat.favoris);
   const nb = favorisPresents().length;
   pastille.querySelector(".pill-label")!.textContent = nb ? `Favoris · ${nb}` : "Favoris";
+  void majMontre();
 }
 
 /** Après un changement de filtre, de recherche ou de tri : on repart de la première page. */
@@ -1367,6 +1370,7 @@ function majFavoris() {
   }
   rendreFavori();
   synchroniserControles();
+  void majMontre(true);
   if (!etat.favoris) return;
   // la carte retirée disparaît, et le bouton avec : le focus va à la liste
   rendreListe();
@@ -1392,6 +1396,41 @@ function rendreFavori() {
     <a class="btn favori-suivre" href="${chemin}/bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
     <button type="button" class="favori-retirer" data-favori="${esc(o.id)}" aria-label="Retirer des favoris" title="Retirer des favoris">${ICONE_CROIX}</button>`;
 }
+
+/** Vrai quand tout le catalogue est là, versions courtes comprises : pas avant, sinon des favoris disparaîtraient de la montre. */
+let montrePossible = false;
+
+/**
+ * Le bandeau « Envoyer sur ma montre » de la vue Favoris ; `changes` : renvoyer les favoris à la montre reliée.
+ * À l'essai : les nageurs n'ont pas encore l'appli, alors il ne se montre qu'après une visite par `/?montre`, que
+ * l'appareil retient. Pour l'ouvrir à tous, retirer `proposee`.
+ */
+async function majMontre(changes = false) {
+  const place = document.getElementById("montre")!;
+  let reliee = false, proposee = import.meta.env.DEV || ADRESSE.has("montre");
+  try {
+    if (proposee) localStorage.setItem("eswim-montre-essai", "1");
+    else proposee = !!localStorage.getItem("eswim-montre-essai");
+    reliee = !!localStorage.getItem("eswim-montre");
+  } catch {
+    // stockage refusé : pas de favoris non plus
+  }
+  if (!montrePossible || !proposee || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
+  try {
+    const m = await import("./montre");
+    m.montrer({ place, favoris: favorisComplets, annoncer }, etat.favoris);
+    if (reliee && changes) m.envoyer();
+  } catch {
+    place.hidden = true; // le fichier n'a pas pu se charger : le site marche sans
+  }
+}
+
+/** Les favoris avec leur séance, dans la version choisie. */
+const favorisComplets = () =>
+  favorisPresents().map((f) => {
+    const o = seances.find((x) => x.id === f.id)!, v = f.version === "originale" ? undefined : versions[o.id]?.[f.version];
+    return { id: v ? `${o.id}:${f.version}` : String(o.id), seance: v ? ({ ...o, ...v, titre: v.titre ?? o.titre } as Seance) : o };
+  });
 
 // ---------- Menus des pastilles (ordinateur) ----------
 
@@ -1797,6 +1836,8 @@ async function demarrer() {
   route();
   versionsOriginales = (await chargementVersions) as Versions;
   appliquerModifs();
+  montrePossible = !incomplet && Object.keys(versionsOriginales).length > 0;
+  void majMontre(true);
   // une fiche déjà ouverte (lien direct vers une version) se redessine avec ses versions
   if ((document.getElementById("detail") as HTMLDialogElement).open) route();
   garderHorsLigne();
@@ -1845,6 +1886,7 @@ async function rafraichirModifs() {
   appliquerModifs();
   majSousTitre();
   maj(false, true);
+  void majMontre(true);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const fiche = location.hash.match(/^#\/seance\/(\d+)(?:\/(?:2000|1000))?$/);
   if (!dlg.open) annoncer("Les séances viennent d'être mises à jour.");

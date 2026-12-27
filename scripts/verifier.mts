@@ -2,6 +2,7 @@
  * Vérifie que chaque séance tombe juste : pour chaque bloc, les mètres que le site lit dans ses lignes
  * (src/calcul.ts, ceux du mode bassin, de l'éditeur et des pourcentages par nage) égalent le volume écrit
  * du bloc ; et le total affiché de la séance égale la somme de ses blocs. Pareil pour les versions courtes.
+ * Une fois déroulée pour la montre (src/derouler.ts), chaque séance doit faire les mêmes mètres.
  *
  *   npm run verifier
  *
@@ -12,7 +13,8 @@
  */
 import { readFileSync } from "node:fs";
 import { calculerBloc, repetitionsBloc, volumeBloc } from "../src/calcul.ts";
-import type { Bloc } from "../src/types.ts";
+import { derouler } from "../src/derouler.ts";
+import type { Bloc, Seance } from "../src/types.ts";
 
 const lire = (f: string) => JSON.parse(readFileSync(new URL(`../public/data/${f}`, import.meta.url), "utf8"));
 
@@ -20,15 +22,21 @@ interface AVerifier {
   nom: string;
   distance: number;
   blocs: Bloc[];
+  /** la séance entière : une version courte remplace des champs de l'originale */
+  seance: Seance;
 }
 
+const originales: Record<string, Seance> = {};
 const aVerifier: AVerifier[] = [];
 for (const f of ["seances.json", "seances-web.json", "seances-instagram.json"]) {
-  for (const s of lire(f)) aVerifier.push({ nom: `${s.id} « ${s.titre} »`, distance: s.distance, blocs: s.blocs });
+  for (const s of lire(f)) {
+    originales[s.id] = s;
+    aVerifier.push({ nom: `${s.id} « ${s.titre} »`, distance: s.distance, blocs: s.blocs, seance: s });
+  }
 }
 const versions = lire("versions.json") as Record<string, Record<string, { distance: number; blocs: Bloc[] }>>;
 for (const [id, vs] of Object.entries(versions)) {
-  for (const [v, s] of Object.entries(vs)) if (s) aVerifier.push({ nom: `${id}, version vers ${v} m`, distance: s.distance, blocs: s.blocs });
+  for (const [v, s] of Object.entries(vs)) if (s) aVerifier.push({ nom: `${id}, version vers ${v} m`, distance: s.distance, blocs: s.blocs, seance: { ...originales[id], ...s } });
 }
 
 const ecarts: string[] = [];
@@ -48,6 +56,8 @@ for (const s of aVerifier) {
   if (ecarts.length === avant && Math.round(total) !== Math.round(s.distance)) {
     ecarts.push(`${s.nom} : total affiché ${s.distance} m, somme des blocs ${Math.round(total)} m`);
   }
+  const montre = derouler(s.seance).etapes.reduce((m, e) => m + e.fois * e.m, 0);
+  if (Math.round(montre) !== Math.round(s.distance)) ecarts.push(`${s.nom} : ${Math.round(montre)} m une fois déroulée pour la montre, au lieu de ${s.distance} m`);
 }
 
 if (ecarts.length) {

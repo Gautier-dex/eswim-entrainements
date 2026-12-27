@@ -5,6 +5,11 @@
  *   GET    /api/modifs                    les séances modifiées ou ajoutées (lu par tout le monde)
  *   GET    /api/vues                      la popularité de chaque séance (lu par tout le monde)
  *   POST   /api/vues/<numéro>             compte une vue de la séance (anonyme, voir vues.ts)
+ *   POST   /api/montre                    (montre) un code à taper sur le site, voir montres.ts
+ *   GET    /api/montre?version=<n>        (montre) ses séances, si elles ont changé
+ *   POST   /api/montre/lien               (site) { code, seances } → le secret de l'appareil
+ *   PUT    /api/montre/lien               (site) { seances } : remplace les séances de la montre
+ *   DELETE /api/montre/lien               (site) détache l'appareil
  *   POST   /admin/api/connexion           { identifiant, motDePasse } → cookie de session
  *   POST   /admin/api/deconnexion
  *   GET    /admin/api/moi                 le compte connecté
@@ -20,7 +25,8 @@
  *   PUT    /admin/api/comptes/<id>        (administrateur) { motDePasse } : nouveau mot de passe
  *   DELETE /admin/api/comptes/<id>        (administrateur)
  */
-import { CLE, ecrire, effacer, json, lireTout, nouvelId, type Env } from "./modifs";
+import { CLE, ecrire, effacer, json, lireTout, nouvelId, type D1, type Env } from "./modifs";
+import { detacher, donnerCode, envoyer, lireMontre, relier, secretDe } from "./montres";
 import { compterVue, ID_VUE, lirePopularite } from "./vues";
 import {
   avecPhoto,
@@ -39,6 +45,9 @@ import {
   supprimerCompte,
 } from "./comptes";
 
+/** Trente grosses séances font moins de 400 Ko. */
+const POIDS_MAX = 600_000;
+
 const corps = async (request: Request): Promise<Record<string, unknown>> => {
   try {
     const d = await request.json();
@@ -47,6 +56,36 @@ const corps = async (request: Request): Promise<Record<string, unknown>> => {
     return {};
   }
 };
+
+async function montre(request: Request, url: URL, db: D1 | undefined): Promise<Response> {
+  if (!db) return json({ erreur: "La liaison avec la montre n'est pas encore configurée." }, 503);
+  const origine = request.headers.get("origin");
+  if (origine && origine !== url.origin) return json({ erreur: "Origine refusée." }, 403);
+  const secret = secretDe(request), ip = request.headers.get("cf-connecting-ip") ?? "local";
+  const rien = () => new Response(null, { status: 204 });
+  const lien = url.pathname.endsWith("/lien");
+  if (Number(request.headers.get("content-length") ?? 0) > POIDS_MAX) return json({ erreur: "Trop de séances d'un coup." }, 413);
+
+  if (!lien && request.method === "POST") {
+    const r = await donnerCode(db, secret, ip);
+    return "erreur" in r ? json({ erreur: r.erreur }, r.status) : json(r);
+  }
+  if (!lien && request.method === "GET") {
+    const r = await lireMontre(db, secret, Number(url.searchParams.get("version") ?? 0));
+    return r ? json(r) : json({ erreur: "Montre inconnue." }, 404);
+  }
+  if (lien && request.method === "POST") {
+    const d = await corps(request);
+    const r = await relier(db, String(d.code ?? "").replace(/\s/g, ""), d.seances, ip);
+    return "erreur" in r ? json({ erreur: r.erreur }, r.status) : json(r);
+  }
+  if (lien && request.method === "PUT") {
+    const r = await envoyer(db, secret, (await corps(request)).seances);
+    return r ? json({ erreur: r.erreur }, r.status) : rien();
+  }
+  if (lien && request.method === "DELETE") return await detacher(db, secret), rien();
+  return json({ erreur: "Demande inconnue." }, 405);
+}
 
 export async function traiter(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
@@ -72,6 +111,7 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
     if (!ID_VUE.test(vue[1]) || (db && !(await compterVue(db, vue[1])))) return json({ erreur: "Séance inconnue." }, 404);
     return new Response(null, { status: 204 });
   }
+  if (url.pathname === "/api/montre" || url.pathname === "/api/montre/lien") return montre(request, url, db);
   if (!url.pathname.startsWith("/admin/api/")) return json({ erreur: "Demande inconnue." }, 404);
   if (!db) return json({ erreur: "L'espace entraîneurs n'est pas encore configuré (base D1 « DB » manquante)." }, 503);
 

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.pages.eswim.essai">
+    <uses-feature android:name="android.hardware.type.watch" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- recevoir ses favoris du site, aussi quand l'appli est fermée -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <application android:label="@string/nom" android:icon="@mipmap/icone" android:theme="@style/Liste" android:allowBackup="false">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <activity android:name=".Liste" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".Fiche" />
+        <activity android:name=".Relier" />
+        <service android:name=".MiseAJour" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <activity android:name=".Nage" android:theme="@style/DansLEau" android:launchMode="singleTop" />
+    </application>
+</manifest>

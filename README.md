@@ -145,6 +145,7 @@ d'Instagram ont sur leur fiche le lien vers leur source. Les objectifs, la nage 
 et la durée sont calculés automatiquement : ce sont de bons repères, qui peuvent parfois se tromper.
 
 Côté vie privée, un visiteur n'a ni compte ni cookie. Le site compte seulement combien de fois chaque séance est ouverte, sans savoir par qui.
+Si tu relies une montre, il garde pour elle tes séances favorites, sans nom ni e-mail ; « Détacher la montre » l'efface.
 
 ## Et sous l'eau ?
 

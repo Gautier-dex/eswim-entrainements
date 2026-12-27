@@ -51,9 +51,10 @@ src/                    le site (ce dossier)
   calcul.ts             lit le texte d'une séance : mètres, nages, matériel, durée
   selection.ts          l'ordre « Recommandées »
   bassin.ts             le mode bassin
-  derouler.ts           la séance en étapes, dans l'ordre où elles se nagent
   garmin.ts             « Montre Garmin » : le fichier d'entraînement et son mode d'emploi
   lexique.ts            le jargon et ses définitions
+  derouler.ts           déroule une séance en étapes, une par série, pour la montre
+  montre.ts             « Envoyer sur ma montre », dans les favoris
   editeur.ts            l'éditeur des entraîneurs
   compte.ts             connexion, profil, gestion des comptes
   commun.ts, icones.ts  ce que le catalogue et l'éditeur partagent
@@ -64,6 +65,7 @@ src/                    le site (ce dossier)
 functions/              l'API, exécutée par Cloudflare
 public/data/            les séances, en JSON
 scripts/                import du Word, vérifications, icônes
+montre-essai/           l'appli pour Galaxy Watch, avec son mode d'emploi
 montre-garmin/          l'appli pour montres Garmin, en essai (rien n'en part avec le site)
 docs/captures/          les images de la page d'accueil du dépôt
 vite.config.ts          le build, l'API locale, la fabrication de sw.js
@@ -224,6 +226,8 @@ local.
   session dure 30 jours, et 5 essais ratés en 15 minutes bloquent la connexion 15 minutes.
 - `vues.ts` : combien de fois chaque séance est ouverte. Un nombre par séance, ni cookie ni adresse IP. Une vue vieille de
   30 jours compte moitié moins.
+- `montres.ts` : les montres reliées par un code à six chiffres, valable dix minutes et une seule fois. Une ligne par montre, avec les séances à y
+  mettre, déjà déroulées par le navigateur ([`derouler.ts`](derouler.ts)). Les secrets de la montre et du téléphone ne sont gardés que sous forme d'empreinte.
 
 Une page ouverte ne change pas sous les yeux : elle redemande les corrections quand on y revient, au plus une fois toutes les 30 secondes.
 

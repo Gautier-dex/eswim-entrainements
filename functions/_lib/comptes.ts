@@ -39,7 +39,7 @@ export async function changerNom(db: D1, compte: Compte, nom: string) {
 
 const enc = new TextEncoder();
 const hex = (b: ArrayBuffer | Uint8Array) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
-const aleatoire = (n: number) => hex(crypto.getRandomValues(new Uint8Array(n)));
+export const aleatoire = (n: number) => hex(crypto.getRandomValues(new Uint8Array(n)));
 
 /** Comparaison qui prend toujours le même temps, pour ne rien révéler sur le mot de passe. */
 function egaux(a: string, b: string) {
@@ -55,7 +55,7 @@ async function empreinte(motDePasse: string, sel: string) {
   return hex(bits);
 }
 
-const sha256 = async (t: string) => hex(await crypto.subtle.digest("SHA-256", enc.encode(t)));
+export const sha256 = async (t: string) => hex(await crypto.subtle.digest("SHA-256", enc.encode(t)));
 
 export const IDENTIFIANT = /^[a-z0-9._-]{2,40}$/;
 /** Nombre maximal de comptes d'entraîneurs (l'administrateur n'est pas compté). */
@@ -73,16 +73,17 @@ export function verifierMotDePasse(m: unknown): string | null {
 const FENETRE = 15 * 60_000;
 const ESSAIS = 5;
 
-async function bloque(db: D1, cles: string[]) {
+/** Minutes à attendre quand une de ces clés a déjà trop d'essais ratés, sinon 0. */
+export async function bloque(db: D1, cles: string[], essais = ESSAIS) {
   const now = Date.now();
   for (const cle of cles) {
     const t = await db.prepare("SELECT n, debut FROM tentatives WHERE cle = ?1").bind(cle).first<{ n: number; debut: number }>();
-    if (t && now - t.debut < FENETRE && t.n >= ESSAIS) return Math.ceil((t.debut + FENETRE - now) / 60_000);
+    if (t && now - t.debut < FENETRE && t.n >= essais) return Math.ceil((t.debut + FENETRE - now) / 60_000);
   }
   return 0;
 }
 
-async function rate(db: D1, cles: string[]) {
+export async function rate(db: D1, cles: string[]) {
   const now = Date.now();
   for (const cle of cles)
     await db

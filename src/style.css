@@ -806,8 +806,8 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 /* Tout reste sur une ligne : si la place manque, « Copier le lien » et « Imprimer » gardent seulement leur icône.
    « Montre Garmin » aussi, sur téléphone et côté entraîneurs, où « Modifier » s'ajoute. */
 @container pied (max-width: 54rem) {
-  .sheet-actions:not(.ed-actions) .btn-ghost:not(.btn-modifier, .btn-favori, .btn-garmin), .sheet-actions:has(.btn-modifier) .btn-garmin { width: 2.875rem; padding: 0; }
-  .sheet-actions:not(.ed-actions) .btn-ghost:not(.btn-modifier, .btn-favori, .btn-garmin) span, .sheet-actions:has(.btn-modifier) .btn-garmin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sheet-actions:has(.btn-modifier, .btn-garmin) .btn-ghost:not(.btn-modifier, .btn-favori, .btn-garmin), .sheet-actions:has(.btn-modifier) .btn-garmin { width: 2.875rem; padding: 0; }
+  .sheet-actions:has(.btn-modifier, .btn-garmin) .btn-ghost:not(.btn-modifier, .btn-favori, .btn-garmin) span, .sheet-actions:has(.btn-modifier) .btn-garmin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @container pied (max-width: 46rem) {
   .sheet-actions .btn-garmin { width: 2.875rem; padding: 0; }

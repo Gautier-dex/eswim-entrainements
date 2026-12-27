@@ -970,6 +970,21 @@ function lexiqueHtml(s: Seance) {
 /** Partager (téléphone) ou copier le lien (ordinateur). */
 const peutPartager = () => typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches;
 
+/**
+ * Les montres (« Envoyer sur ma montre » dans les favoris, « Montre Garmin » sur une fiche) sont à l'essai : les nageurs
+ * n'ont pas encore les applis. Rien ne s'en voit avant une visite par `/?montre`, que l'appareil retient.
+ * Pour les ouvrir à tous, retirer cette fonction.
+ */
+function montreProposee(): boolean {
+  const oui = import.meta.env.DEV || ADRESSE.has("montre");
+  try {
+    if (oui) localStorage.setItem("eswim-montre-essai", "1");
+    return oui || !!localStorage.getItem("eswim-montre-essai");
+  } catch {
+    return oui; // stockage refusé
+  }
+}
+
 /** La séance de la fiche ouverte, dans la version affichée : pour « Montre Garmin ». */
 let affichee: { seance: Seance; version: Version } | undefined;
 
@@ -1061,7 +1076,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
       <footer class="sheet-actions">
         <button type="button" class="btn btn-ghost" data-action="lien" title="${peutPartager() ? "Partager" : "Copier le lien"}">${peutPartager() ? `${ICONE_PARTAGER}<span>Partager</span>` : `${ICONE_LIEN}<span>Copier le lien</span>`}</button>
         <button type="button" class="btn btn-ghost" data-action="imprimer" title="Imprimer">${ICONE_IMPRIMER}<span>Imprimer</span></button>
-        <button type="button" class="btn btn-ghost btn-garmin" data-action="garmin" title="Montre Garmin" aria-haspopup="dialog">${ICONE_MONTRE}<span>Montre Garmin</span></button>
+        ${montreProposee() ? `<button type="button" class="btn btn-ghost btn-garmin" data-action="garmin" title="Montre Garmin" aria-haspopup="dialog">${ICONE_MONTRE}<span>Montre Garmin</span></button>` : ""}
         ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
         ${boutonFavori(o.id, v ? version : "originale")}
         <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
@@ -1402,20 +1417,16 @@ let montrePossible = false;
 
 /**
  * Le bandeau « Envoyer sur ma montre » de la vue Favoris ; `changes` : renvoyer les favoris à la montre reliée.
- * À l'essai : les nageurs n'ont pas encore l'appli, alors il ne se montre qu'après une visite par `/?montre`, que
- * l'appareil retient. Pour l'ouvrir à tous, retirer `proposee`.
  */
 async function majMontre(changes = false) {
   const place = document.getElementById("montre")!;
-  let reliee = false, proposee = import.meta.env.DEV || ADRESSE.has("montre");
+  let reliee = false;
   try {
-    if (proposee) localStorage.setItem("eswim-montre-essai", "1");
-    else proposee = !!localStorage.getItem("eswim-montre-essai");
     reliee = !!localStorage.getItem("eswim-montre");
   } catch {
     // stockage refusé : pas de favoris non plus
   }
-  if (!montrePossible || !proposee || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
+  if (!montrePossible || !montreProposee() || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
   try {
     const m = await import("./montre");
     m.montrer({ place, favoris: favorisComplets, annoncer }, etat.favoris);

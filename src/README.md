@@ -150,6 +150,8 @@ Tout ce qu'on voit est dans l'adresse, donc tout se partage par un lien.
 Le bouton « Montre Garmin » d'une fiche fabrique, dans le navigateur, un fichier d'entraînement au format FIT de Garmin. Le nageur le copie
 sur sa montre avec le câble USB, dans `GARMIN/NewFiles`, et la montre le guide. Pas de serveur, pas de compte.
 
+**À l'essai** : en ligne, ce bouton et « Envoyer sur ma montre » (dans les favoris) ne se montrent qu'après une visite par `/?montre`, que l'appareil retient.
+
 **Pourquoi un câble ?** C'est la seule voie qui ne demande rien de plus que ce site (vérifié en décembre 2026) :
 
 | Voie | Ce qu'il en est |

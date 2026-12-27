@@ -153,6 +153,7 @@ sur sa montre avec le câble USB, dans `GARMIN/NewFiles`, et la montre le guide.
 | Importer le fichier dans Garmin Connect, sur le web ou au téléphone | impossible : Connect n'importe que des activités et des parcours |
 | L'API officielle de Garmin (« Training API ») | possible, même depuis un téléphone, mais l'association doit déposer un dossier, il faut un serveur, et chaque nageur doit relier son compte Garmin |
 | Une petite appli ESWIM sur la montre (Connect IQ) | possible depuis un téléphone, sans câble : l'appli télécharge le même fichier FIT à travers Garmin Connect. [Workout Planner](https://workoutplanner.io/) annonce le faire, piscine comprise. Reste à écrire et à publier ; la Swim 2 n'est pas dans la liste de Garmin |
+| Importer un fichier `.json` dans Garmin Connect, avec [une extension Chrome](https://github.com/fulippo/share-your-garmin-workout) | à l'essai : [`garmin-connect.mts`](../scripts/garmin-connect.mts) écrit ce fichier. Il faut un ordinateur, et Garmin ne documente pas ce format : il peut changer sans prévenir |
 | Copier le fichier par USB | marche depuis un ordinateur, sans rien demander à personne |
 
 [`derouler.ts`](derouler.ts) met la séance en étapes, puis [`garmin.ts`](garmin.ts), chargé seulement au clic, les adapte et écrit le fichier.

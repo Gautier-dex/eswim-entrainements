@@ -10,6 +10,8 @@
  *   POST   /api/montre/lien               (site) { code, seances } → le secret de l'appareil
  *   PUT    /api/montre/lien               (site) { seances } : remplace les séances de la montre
  *   DELETE /api/montre/lien               (site) détache l'appareil
+ *   GET    /api/montre/garmin?version=<n> (montre Garmin) la liste légère de ses séances, voir garmin.ts
+ *   GET    /api/montre/garmin/seance.fit  (montre Garmin) ?id=&bassin=&partie= : un entraînement
  *   POST   /admin/api/connexion           { identifiant, motDePasse } → cookie de session
  *   POST   /admin/api/deconnexion
  *   GET    /admin/api/moi                 le compte connecté
@@ -25,6 +27,7 @@
  *   PUT    /admin/api/comptes/<id>        (administrateur) { motDePasse } : nouveau mot de passe
  *   DELETE /admin/api/comptes/<id>        (administrateur)
  */
+import { fichierGarmin, listeGarmin } from "./garmin";
 import { CLE, ecrire, effacer, json, lireTout, nouvelId, type D1, type Env } from "./modifs";
 import { detacher, donnerCode, envoyer, lireMontre, relier, secretDe } from "./montres";
 import { compterVue, ID_VUE, lirePopularite } from "./vues";
@@ -66,6 +69,16 @@ async function montre(request: Request, url: URL, db: D1 | undefined): Promise<R
   const lien = url.pathname.endsWith("/lien");
   if (Number(request.headers.get("content-length") ?? 0) > POIDS_MAX) return json({ erreur: "Trop de séances d'un coup." }, 413);
 
+  if (url.pathname.startsWith("/api/montre/garmin")) {
+    if (request.method !== "GET") return json({ erreur: "Demande inconnue." }, 405);
+    if (url.pathname.endsWith("/seance.fit")) {
+      const f = await fichierGarmin(db, secret, url.searchParams);
+      if (typeof f === "number") return json({ erreur: f === 401 ? "Montre inconnue." : "Séance inconnue." }, f);
+      return new Response(f.octets, { headers: { "content-type": "application/vnd.ant.fit", "content-disposition": `attachment; filename="${f.nom}"`, "cache-control": "no-store" } });
+    }
+    const r = await listeGarmin(db, secret, Number(url.searchParams.get("version") ?? 0));
+    return r ? json(r) : json({ erreur: "Montre inconnue." }, 401);
+  }
   if (!lien && request.method === "POST") {
     const r = await donnerCode(db, secret, ip);
     return "erreur" in r ? json({ erreur: r.erreur }, r.status) : json(r);
@@ -111,7 +124,7 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
     if (!ID_VUE.test(vue[1]) || (db && !(await compterVue(db, vue[1])))) return json({ erreur: "Séance inconnue." }, 404);
     return new Response(null, { status: 204 });
   }
-  if (url.pathname === "/api/montre" || url.pathname === "/api/montre/lien") return montre(request, url, db);
+  if (/^\/api\/montre(\/lien|\/garmin(\/seance\.fit)?)?$/.test(url.pathname)) return montre(request, url, db);
   if (!url.pathname.startsWith("/admin/api/")) return json({ erreur: "Demande inconnue." }, 404);
   if (!db) return json({ erreur: "L'espace entraîneurs n'est pas encore configuré (base D1 « DB » manquante)." }, 503);
 

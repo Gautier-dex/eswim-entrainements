@@ -181,6 +181,8 @@ function relire(recu: unknown): unknown[] | null {
         nages: liste(s.nages, 8, (y) => (Array.isArray(y) ? [nage(y[0]), nombre(y[1], 100)] : mauvais())),
         blocs,
         etapes,
+        // pour les montres Garmin (garmin.ts) ; une page ouverte avant leur arrivée ne l'envoie pas
+        ...(s.parties === undefined ? {} : { parties: { 25: entier(objet(s.parties)[25], 99), 50: entier(objet(s.parties)[50], 99) } }),
       };
     });
   } catch {

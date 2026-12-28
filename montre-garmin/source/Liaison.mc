@@ -35,7 +35,7 @@ class LiaisonView extends MessageView {
             return;
         }
         Storage.setValue("jeton", recu["jeton"] as String);
-        dire("Ton code", "Tape-le sur le site ESWIM, dans tes favoris.", recu["code"] as String);
+        dire("Ton code", "Tape-le dans tes favoris ESWIM.", recu["code"] as String);
         _enCours = false;
         _minuteur.start(method(:regarder), 4000, true);
     }

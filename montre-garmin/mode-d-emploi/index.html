@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<!-- Le mode d'emploi donné avec l'appli d'essai. paquet.mts en fait un PDF de deux pages. -->
+<meta charset="utf-8">
+<title>Essayer ESWIM sur ta montre Garmin</title>
+<style>
+  @font-face { font-family: "Lexend"; src: url(../../src/polices/lexend.woff2); font-weight: 100 900; }
+  @font-face { font-family: "Barlow Condensed"; src: url(../../src/polices/barlow-condensed-700.woff2); font-weight: 700; }
+  @page { size: A4; margin: 13mm 15mm 11mm; }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { padding-right: .4mm; font: 400 9.6pt/1.48 "Lexend", sans-serif; color: #0b2a3d; }
+  h1, h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: #063049; line-height: 1.05; }
+  h1 { font-size: 27pt; }
+  h2 { font-size: 16.5pt; margin-bottom: 1.6mm; }
+  b { font-weight: 600; }
+  a { color: #1d5fd0; }
+  p + p, p + ul, ol + p, ul + p { margin-top: 1.4mm; }
+  ol, ul { padding-left: 5mm; }
+  li + li { margin-top: 1mm; }
+  code { font: 600 9.4pt Consolas, monospace; background: #e3f4f8; padding: 0 1.2mm; border-radius: 1mm; white-space: nowrap; }
+  header p { margin-top: 2mm; max-width: 160mm; }
+  .question { background: #063049; color: #fff; border-radius: 3mm; padding: 3mm 5mm; margin: 4mm 0; font-size: 10.6pt; }
+  .question b { color: #ffd23f; }
+  .faut { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-bottom: 5mm; }
+  .faut p { border: .3mm solid #cfe0e6; border-radius: 2.5mm; padding: 2.4mm 3mm; margin: 0; font-size: 8.9pt; line-height: 1.4; }
+  section { display: grid; grid-template-columns: 10mm 1fr; break-inside: avoid; }
+  section + section { margin-top: 4.5mm; }
+  .n { font: 700 24pt/.8 "Barlow Condensed", sans-serif; color: #1d5fd0; }
+  .cote { display: grid; grid-template-columns: 1fr 36mm; gap: 6mm; align-items: start; }
+  .montre { width: 36mm; border-radius: 50%; border: 1.6mm solid #26333b; display: block; }
+  .site { display: block; border-radius: 2mm; border: .3mm solid #cfe0e6; }
+  .images { display: flex; gap: 4mm; align-items: center; margin-top: 2.4mm; }
+  .note { color: #3d5e70; font-size: 8.8pt; }
+  table { border-collapse: collapse; width: 100%; }
+  td { vertical-align: top; padding: 1.8mm 0; border-top: .3mm solid #cfe0e6; }
+  td:first-child { width: 56mm; padding-right: 5mm; font-weight: 600; }
+  .bas { margin-top: 6mm; break-inside: avoid; }
+</style>
+
+<header>
+  <h1>Essayer ESWIM sur ta montre Garmin</h1>
+  <p>L'appli ESWIM envoie une séance de natation sur la montre, pour la suivre dans l'eau. Elle marche sur une montre simulée, sauf un point que seule une
+    vraie montre peut vérifier. Tu es la première personne à l'essayer. Compte un quart d'heure, <b>au sec</b>.</p>
+</header>
+
+<p class="question">Ce qu'on veut savoir : <b>est-ce que la séance s'ouvre dans « Natation en piscine » ?</b> Même un « non » nous aide beaucoup.</p>
+
+<div class="faut">
+  <p><b>Ta montre et son câble de charge.</b> Son modèle doit avoir un dossier dans <b>Applis</b>. Sinon, l'essai n'est pas possible : dis-le-nous.</p>
+  <p><b>Un PC sous Windows.</b> Sur un Mac, lis d'abord « En cas de pépin », page 2.</p>
+  <p><b>Ton téléphone</b>, avec l'appli Garmin Connect déjà reliée à ta montre, et Internet.</p>
+</div>
+
+<section>
+  <p class="n">1</p>
+  <div>
+    <h2>Copie l'appli sur la montre</h2>
+    <ol>
+      <li>Sur le PC, fais un clic droit sur le zip, puis <b>Extraire tout</b>.</li>
+      <li>Ferme Garmin Express s'il est ouvert, et branche la montre au PC.</li>
+      <li>Dans le dossier extrait, ouvre <b>Applis</b>, puis la famille de ta montre, puis ton modèle exact. Copie le fichier <code>ESWIM.prg</code>.</li>
+      <li>Dans <b>Ce PC</b>, ouvre ta montre, puis le dossier <code>GARMIN</code>, puis <code>Apps</code>. Colle le fichier, sans toucher aux autres.</li>
+      <li>Débranche la montre et attends une minute.</li>
+    </ol>
+    <p class="note">Le nom exact du modèle est dans les réglages de la montre : Système, puis À propos. Si le fichier a disparu quand tu rebranches la montre,
+      c'est normal : les modèles récents le cachent.</p>
+  </div>
+</section>
+
+<section>
+  <p class="n">2</p>
+  <div class="cote">
+    <div>
+      <h2>Ouvre ESWIM sur la montre</h2>
+      <p>Garde ton téléphone à côté, Bluetooth allumé et Garmin Connect ouvert.</p>
+      <p>Sur la montre, appuie sur <b>START</b> (en haut à droite) et cherche <b>ESWIM</b> dans la liste des activités et des applis. Elle est peut-être tout en bas.</p>
+      <p>Un <b>code à six chiffres</b> s'affiche. Il marche dix minutes ; pour en avoir un autre, appuie sur START.</p>
+    </div>
+    <img class="montre" src="montre-code.jpg" alt="La montre affiche « Ton code » et six chiffres">
+  </div>
+</section>
+
+<section>
+  <p class="n">3</p>
+  <div>
+    <h2>Choisis une séance sur ton téléphone</h2>
+    <ol>
+      <li>Ouvre <a href="https://eswim.pages.dev/?montre">eswim.pages.dev/?montre</a>. Tape bien <code>?montre</code> à la fin : sans lui, le bouton « Envoyer sur ma montre » reste caché.</li>
+      <li>Ouvre une séance et choisis sa <b>version la plus courte</b>. Touche le <b>signet</b>, en bas : il devient plein, la séance est en favori. Ferme-la.</li>
+      <li>Fais glisser la ligne de filtres jusqu'à <b>Favoris</b> et touche-le. Touche <b>Envoyer sur ma montre</b>, tape le code de la montre, puis <b>Envoyer</b>.</li>
+    </ol>
+    <div class="images">
+      <div><img class="site" src="site-versions.jpg" style="width: 62mm" alt="Les trois versions d'une séance"><img class="site" src="site-signet.jpg" style="width: 62mm; margin-top: 2mm" alt="Le signet, en bas de la séance"></div>
+      <img class="site" src="site-favoris.jpg" style="width: 41mm" alt="Le filtre Favoris et le bouton Envoyer sur ma montre">
+      <img class="site" src="site-code.jpg" style="width: 47mm" alt="La case où taper le code">
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="n">4</p>
+  <div class="cote">
+    <div>
+      <h2>Ouvre la séance sur la montre</h2>
+      <p>En quelques secondes, ta séance apparaît sur la montre. Choisis-la, et dis oui si la montre demande confirmation. Puis regarde ce qui se passe :</p>
+      <ul>
+        <li><b>A.</b> La montre passe dans « Natation en piscine » avec la séance : c'est gagné !</li>
+        <li><b>B.</b> Elle affiche « Cette montre ne prend pas les séances de piscine ».</li>
+        <li><b>C.</b> Autre chose : un message, un retour à l'heure, un écran « IQ ! »…</li>
+      </ul>
+      <p>Si c'est A, lance l'activité au sec pour voir la première étape, puis arrête et choisis de ne pas enregistrer.</p>
+    </div>
+    <img class="montre" src="montre-liste.jpg" alt="La montre affiche les séances favorites">
+  </div>
+</section>
+
+<section>
+  <p class="n">5</p>
+  <div>
+    <h2>Raconte-nous</h2>
+    <p>À la personne qui t'a donné ce zip, envoie : <b>ton modèle de montre</b>, <b>A, B ou C</b>, et <b>une photo de l'écran</b>. Si tu es bloqué avant l'étape 4, dis à quelle étape.</p>
+  </div>
+</section>
+
+<div class="bas">
+  <h2>En cas de pépin</h2>
+  <table>
+    <tr><td>La montre n'est pas dans « Ce PC »</td><td>Débranche, rebranche, essaie une autre prise USB. Si rien ne vient, arrête là et dis-le-nous.</td></tr>
+    <tr><td>ESWIM n'est pas sur la montre</td><td>C'est souvent le fichier d'un autre modèle. Vérifie le dossier choisi, copie à nouveau, puis éteins et rallume la montre.</td></tr>
+    <tr><td>« Le téléphone n'est pas relié »</td><td>Ouvre Garmin Connect sur le téléphone, attends qu'il trouve la montre, puis appuie sur START.</td></tr>
+    <tr><td>Tu es sur un Mac</td><td>Le Mac ne montre pas les fichiers de beaucoup de montres Garmin. Il faut une appli gratuite, OpenMTP, avec Garmin Express bien fermé. Un PC est plus simple.</td></tr>
+    <tr><td>Enlever l'appli</td><td>Branche la montre au PC et passe par Garmin Express. Efface aussi la séance d'essai dans les entraînements de la montre.</td></tr>
+  </table>
+  <p class="note" style="margin-top: 2.4mm">L'appli n'est pas dans la boutique de Garmin, qui ne l'a donc pas vérifiée. Elle ne lit ni tes activités, ni ta santé, ni ta position : elle demande tes séances favorites
+    au site ESWIM, et c'est tout. Pas de compte, pas de mot de passe.</p>
+</div>
+</html>

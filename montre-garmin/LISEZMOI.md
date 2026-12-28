@@ -3,8 +3,8 @@
 La montre affiche les favoris du nageur. Il en choisit un, l'appli télécharge l'entraînement à travers le téléphone, sans câble, et le donne à
 **Natation en piscine**, la fonction de Garmin : c'est elle qui guide et qui compte les longueurs.
 
-**Où on en est (27 décembre 2026) : la montre simulée et le vrai site, lancé sur ce PC, marchent ensemble, sauf un point que seule une vraie montre peut
-trancher** (voir plus bas). Rien n'est publié. Sur le site en ligne, « Envoyer sur ma montre » ne se montre qu'après une visite par `/?montre`.
+**Où on en est (28 décembre 2026) : la montre simulée et le vrai site, lancé sur ce PC, marchent ensemble, sauf un point que seule une vraie montre peut
+trancher** (voir plus bas). Un zip est prêt pour cet essai. Rien n'est publié. Sur le site en ligne, « Envoyer sur ma montre » ne se montre qu'après une visite par `/?montre`.
 
 ## Ce que voit le nageur
 
@@ -38,6 +38,19 @@ Une fenêtre pour chacune : le site (http://localhost:5173, où l'on tape le cod
 parle, puis l'appli, fabriquée et ouverte dans la montre simulée. Dans le simulateur, décocher une fois « Settings > Use Device HTTPS Requirements » : la
 passerelle n'est pas en HTTPS.
 Une seule fabrication à la fois dans ce dossier : deux en même temps se gênent.
+
+## Le zip à donner pour l'essayer sur une vraie montre
+
+```powershell
+node montre-garmin/paquet.mts
+```
+
+Il fabrique l'appli pour chaque montre de `manifest.xml` et range tout dans `montre-garmin/sortie/ESWIM-essai-Garmin.zip` : un dossier par modèle, et un mode
+d'emploi de deux pages, en PDF, dont la source est dans [`mode-d-emploi/`](mode-d-emploi/index.html). La personne copie `ESWIM.prg` dans `GARMIN/Apps` avec son câble de charge,
+et raconte ce qui se passe. La première fois, la fabrication prend plusieurs minutes ; ensuite, seulement si l'appli a changé.
+La clé qui signe n'est jamais dans le zip.
+
+**Si le site change** (les favoris, le bouton « Envoyer sur ma montre »), refaire les images du mode d'emploi, sur un écran de téléphone.
 
 ## Le point à vérifier sur une vraie montre
 
@@ -75,7 +88,9 @@ nageur ([`src/montre.ts`](../src/montre.ts)) : pour trente favoris, le serveur g
 | `source/Site.mc`, `source/Adresse.mc` | les demandes au site, et son adresse (en ligne, ou ce PC pour l'essai) |
 | `monkey.jungle`, `essai.jungle` | l'appli pour les vraies montres, et celle pour le simulateur |
 | `passerelle.mts`, `essayer.cmd` | pour l'essayer sur ce PC |
+| `paquet.mts`, `mode-d-emploi/` | le zip à donner à une personne qui a une vraie montre |
 
-`manifest.xml` liste les montres : quatre pour l'instant, celles qui sont essayées ou fabriquées ici. Il faut une montre qui a à la fois les entraînements de
-piscine et `PersistedContent.Workout` : Forerunner 245, 255, 265, 745 et 9xx, fēnix, epix, Enduro, Instinct. Pas les Venu 3, vívoactive, Forerunner 55 et
-165, ni la Swim 2, qui n'accepte pas d'appli de ce genre.
+`manifest.xml` liste les montres : 78 modèles, ceux qui ont à la fois les entraînements de piscine et `PersistedContent.Workout` : Forerunner 245, 255, 265, 570,
+745 et 9xx, fēnix 5 Plus à 9, epix, Enduro, Instinct, MARQ, et leurs cousines quatix, tactix, D2 et Descent. Toutes sont fabriquées ; neuf ont été
+regardées en simulation. Pas les Venu 3, vívoactive, Forerunner 55 et 165, ni la Swim 2, qui n'accepte pas d'appli de ce genre. Pas non plus les Instinct
+Crossover : leurs aiguilles passent devant le code.

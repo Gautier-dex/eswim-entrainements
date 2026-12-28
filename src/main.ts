@@ -2,10 +2,11 @@ import "./style.css";
 import type { Bloc, Seance, VersionSeance, Versions } from "./types";
 import { dureeEstimee, lireLigne, repetitionsBloc, texteDuree, volumeBloc, type SeanceCalculee } from "./calcul";
 import { TERMES, termesDe, texteAvecTermes } from "./lexique";
+import { ANGLAIS, bi, brancherTraducteur, titreEn, tx } from "./langue";
 import { bassinOuvert, fermerBassin, ouvrirBassin } from "./bassin";
 import {
   DIFFICULTES, DIFFICULTES_SLUG, ICONE_CROIX, NAGE_CLASSE, NAGE_INFO, NIVEAUX,
-  barreNages, barresDifficulte, difficulteParDefaut, esc, escTexte, legendeNages, metres, nombre, quand, slugNiveau, svg, typo,
+  barreNages, barresDifficulte, difficulteParDefaut, esc, escTexte, legendeNages, metres, nombre, nomme, pour100, quand, slugNiveau, svg, typo,
 } from "./commun";
 import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
 import { api, brancherCompte, htmlFenetres } from "./compte";
@@ -52,35 +53,35 @@ const LOGO = `<img class="logo-mark" src="${import.meta.env.BASE_URL}logo-eswim.
 
 /** Barre de catégories : on choisit d'abord ce qu'on veut travailler. */
 const CATEGORIES: { val: string; label: string; icone: string }[] = [
-  { val: "", label: "Toutes", icone: ICONE_TOUTES },
+  { val: "", label: bi("Toutes", "All"), icone: ICONE_TOUTES },
   { val: "Endurance", label: "Endurance", icone: ICONE_ENDURANCE },
-  { val: "Vitesse / sprint", label: "Vitesse", icone: ICONE_VITESSE },
+  { val: "Vitesse / sprint", label: bi("Vitesse", "Speed"), icone: ICONE_VITESSE },
   { val: "Technique", label: "Technique", icone: ICONE_TECHNIQUE },
-  { val: "Jambes", label: "Jambes", icone: ICONE_JAMBES },
-  { val: "Départs, virages, coulées", label: "Départs, virages", icone: ICONE_DEPARTS },
-  { val: "Allure course", label: "Allure course", icone: ICONE_ALLURE },
-  { val: "Seuil / lactique", label: "Seuil", icone: ICONE_SEUIL },
-  { val: "Affûtage", label: "Affûtage", icone: ICONE_AFFUTAGE },
-  { val: "Récupération", label: "Récupération", icone: ICONE_RECUPERATION },
+  { val: "Jambes", label: bi("Jambes", "Kick"), icone: ICONE_JAMBES },
+  { val: "Départs, virages, coulées", label: bi("Départs, virages", "Starts, turns"), icone: ICONE_DEPARTS },
+  { val: "Allure course", label: bi("Allure course", "Race pace"), icone: ICONE_ALLURE },
+  { val: "Seuil / lactique", label: bi("Seuil", "Threshold"), icone: ICONE_SEUIL },
+  { val: "Affûtage", label: bi("Affûtage", "Taper"), icone: ICONE_AFFUTAGE },
+  { val: "Récupération", label: bi("Récupération", "Recovery"), icone: ICONE_RECUPERATION },
 ];
 
 /** Tranches de distance : celles du club font surtout 3 000 à 4 500 m, celles d'Internet souvent moins de 3 000 m. */
 const TRANCHES = [
-  { val: "moins-2000", label: "Moins de 2 000 m", tuile: "Moins de 2 000", a: 0, b: 2000 },
-  { val: "2000-3000", label: "2 000 à 3 000 m", tuile: "2 000 – 3 000", a: 2000, b: 3000 },
-  { val: "3000-3500", label: "3 000 à 3 500 m", tuile: "3 000 – 3 500", a: 3000, b: 3500 },
-  { val: "3500-4000", label: "3 500 à 4 000 m", tuile: "3 500 – 4 000", a: 3500, b: 4000 },
-  { val: "4000-plus", label: "4 000 m et plus", tuile: "4 000 et plus", a: 4000, b: Infinity },
+  { val: "moins-2000", label: bi("Moins de 2 000 m", "Under 2,000 m"), tuile: bi("Moins de 2 000", "Under 2,000"), a: 0, b: 2000 },
+  { val: "2000-3000", label: bi("2 000 à 3 000 m", "2,000 to 3,000 m"), tuile: bi("2 000 – 3 000", "2,000 – 3,000"), a: 2000, b: 3000 },
+  { val: "3000-3500", label: bi("3 000 à 3 500 m", "3,000 to 3,500 m"), tuile: bi("3 000 – 3 500", "3,000 – 3,500"), a: 3000, b: 3500 },
+  { val: "3500-4000", label: bi("3 500 à 4 000 m", "3,500 to 4,000 m"), tuile: bi("3 500 – 4 000", "3,500 – 4,000"), a: 3500, b: 4000 },
+  { val: "4000-plus", label: bi("4 000 m et plus", "4,000 m and up"), tuile: bi("4 000 et plus", "4,000 and up"), a: 4000, b: Infinity },
 ];
 const tranche = (d: number) => TRANCHES.find((t) => d >= t.a && d < t.b)!.val;
 
 /** Durée estimée, en minutes arrondies à 5 (comme affichée) : un entraîneur cherche souvent une séance pour son créneau. */
 const CRENEAUX = [
-  { val: "moins-90", label: "Moins d'1 h 30", tuile: "Moins d'1 h 30", a: 0, b: 90 },
-  { val: "90-120", label: "1 h 30 à 2 h", tuile: "1 h 30 – 2 h", a: 90, b: 120 },
-  { val: "120-150", label: "2 h à 2 h 30", tuile: "2 h – 2 h 30", a: 120, b: 150 },
-  { val: "150-180", label: "2 h 30 à 3 h", tuile: "2 h 30 – 3 h", a: 150, b: 180 },
-  { val: "180-plus", label: "3 h et plus", tuile: "3 h et plus", a: 180, b: Infinity },
+  { val: "moins-90", label: bi("Moins d'1 h 30", "Under 1h 30m"), tuile: bi("Moins d'1 h 30", "Under 1h 30m"), a: 0, b: 90 },
+  { val: "90-120", label: bi("1 h 30 à 2 h", "1h 30m to 2h"), tuile: bi("1 h 30 – 2 h", "1h 30m – 2h"), a: 90, b: 120 },
+  { val: "120-150", label: bi("2 h à 2 h 30", "2h to 2h 30m"), tuile: bi("2 h – 2 h 30", "2h – 2h 30m"), a: 120, b: 150 },
+  { val: "150-180", label: bi("2 h 30 à 3 h", "2h 30m to 3h"), tuile: bi("2 h 30 – 3 h", "2h 30m – 3h"), a: 150, b: 180 },
+  { val: "180-plus", label: bi("3 h et plus", "3h and up"), tuile: bi("3 h et plus", "3h and up"), a: 180, b: Infinity },
 ];
 const arrondi5 = (min: number) => Math.max(5, Math.round(min / 5) * 5);
 const creneau = (min: number) => CRENEAUX.find((t) => arrondi5(min) >= t.a && arrondi5(min) < t.b)!.val;
@@ -91,13 +92,16 @@ const SANS_MATERIEL = "Sans matériel";
 
 type Groupe = "distances" | "durees" | "niveaux" | "nages" | "materiel";
 const GROUPES: Groupe[] = ["distances", "durees", "niveaux", "nages", "materiel"];
-const NOM_GROUPE: Record<Groupe, string> = { distances: "Distance", durees: "Durée", niveaux: "Niveau", nages: "Nage", materiel: "Matériel" };
+const NOM_GROUPE: Record<Groupe, string> = bi(
+  { distances: "Distance", durees: "Durée", niveaux: "Niveau", nages: "Nage", materiel: "Matériel" },
+  { distances: "Distance", durees: "Duration", niveaux: "Level", nages: "Stroke", materiel: "Gear" },
+);
 const TITRE_GROUPE: Record<Groupe, string> = {
   distances: "Distance",
-  durees: "Durée estimée",
-  niveaux: "Niveau",
-  nages: "Nage principale",
-  materiel: "Matériel",
+  durees: bi("Durée estimée", "Estimated duration"),
+  niveaux: NOM_GROUPE.niveaux,
+  nages: bi("Nage principale", "Main stroke"),
+  materiel: NOM_GROUPE.materiel,
 };
 /** Le paramètre d'adresse de chaque critère. */
 const PARAM: Record<Groupe, string> = { distances: "distance", durees: "duree", niveaux: "niveau", nages: "nage", materiel: "materiel" };
@@ -166,7 +170,7 @@ const norm = (s: string) =>
     .replace(/(\d)\s*[×x*]\s*(?=\d)/g, "$1x");
 
 /** Les mots qu'on écrit en entier dans la recherche, et leurs abréviations dans les séances (« jambes » trouve « jb »). */
-const ABREVIATIONS: Record<string, string[]> = {
+const ABREVIATIONS: Record<string, string[]> = bi<Record<string, string[]>>({
   crawl: ["cr", "nl"],
   "nage libre": ["nl", "crawl"],
   brasse: ["br"],
@@ -178,7 +182,22 @@ const ABREVIATIONS: Record<string, string[]> = {
   educatifs: ["educ"],
   recuperation: ["recup"],
   specialite: ["spe"],
-};
+}, {
+  // en anglais, les séances écrivent la forme courte : « free », « back », « fly », « kick »
+  freestyle: ["free"],
+  "front crawl": ["free", "freestyle"],
+  crawl: ["free", "freestyle"],
+  backstroke: ["back"],
+  breaststroke: ["breast"],
+  butterfly: ["fly"],
+  kicking: ["kick"],
+  legs: ["kick"],
+  drills: ["drill"],
+  medley: ["im"],
+  "individual medley": ["im"],
+  flippers: ["fins"],
+  recovery: ["easy"],
+});
 
 const echapper = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -217,8 +236,8 @@ const dureeDe = (s: Seance) => {
 
 /** Les blocs d'une séance qui ont une distance, pour le résumé « Déroulé » de la fiche. */
 function blocsMesures(s: Seance) {
-  const blocs = s.blocs.map((b, i) => ({ i, titre: b.titre, m: volumeBloc(b.volume) })).filter((b) => b.titre && b.m > 0);
-  return blocs.length ? blocs : [{ i: 0, titre: "Séance", m: s.distance }];
+  const blocs = s.blocs.map((b, i) => ({ i, titre: titreEn(b.titre), m: volumeBloc(b.volume) })).filter((b) => b.titre && b.m > 0);
+  return blocs.length ? blocs : [{ i: 0, titre: bi("Séance", "Workout"), m: s.distance }];
 }
 
 /** Ce que la séance travaille, avec l'icône de sa catégorie. */
@@ -230,14 +249,16 @@ const objectifsHtml = (s: Seance, cls: string) =>
     .join("");
 
 /** « Palmes, tuba » : le premier en majuscule, les suivants en minuscules. */
-const listeMateriel = (m: string[]) => m.map((x, i) => (i ? x.toLowerCase() : x)).join(", ");
+const listeMateriel = (m: string[]) => m.map((x, i) => (i ? nomme(x).toLowerCase() : nomme(x))).join(", ");
+/** Le matériel de la fiche : ce qu'un entraîneur a écrit, sinon la liste calculée. */
+const materielEcrit = (s: Seance) => (s.materielTexte ? tx(s.materielTexte) : s.materiel.map(nomme).join(", ").toLowerCase());
 
 /** Difficulté de la séance : celle choisie par un entraîneur, sinon celle calculée au chargement. */
 const difficulte = (s: Seance) => s.difficulte ?? difficulteParDefaut(s);
 const slugDifficulte = (s: Seance) => DIFFICULTES_SLUG[difficulte(s)];
 
 /** « Intermédiaire », et pour les séances du Word le groupe SwimSwam pour lequel elles ont été écrites. */
-const libelleNiveau = (s: Seance) => DIFFICULTES[difficulte(s)] + (s.niveauIndex < 4 ? ` · ${s.niveau}` : "");
+const libelleNiveau = (s: Seance) => DIFFICULTES[difficulte(s)] + (s.niveauIndex < 4 ? ` · ${nomme(s.niveau)}` : "");
 
 // ---------- Données et filtres ----------
 
@@ -308,7 +329,7 @@ function compterVue(id: string) {
 function proposerLesPlusVues() {
   if (Object.keys(popularite).length >= POPULAIRES_MIN) {
     if (!document.querySelector('#tri option[value="populaires"]'))
-      document.querySelector('#tri option[value="recommandees"]')!.insertAdjacentHTML("afterend", `<option value="populaires">Les plus vues</option>`);
+      document.querySelector('#tri option[value="recommandees"]')!.insertAdjacentHTML("afterend", `<option value="populaires">${bi("Les plus vues", "Most viewed")}</option>`);
   } else if (etat.tri === "populaires") etat.tri = "recommandees";
 }
 const jourLocal = () => {
@@ -488,14 +509,15 @@ function ouvrirEdition(o: Seance | undefined, version: Version) {
   document.title = `Modifier · ${o.titre} · ESWIM`;
 }
 
+/** Le texte où l'on cherche, dans la langue de la page. */
 function construireIndex() {
   for (const s of seances) {
     const texte = [
-      s.titre,
-      s.notes.join(" "),
-      s.materielTexte ?? "",
+      titreEn(s.titre),
+      s.notes.map(tx).join(" "),
+      tx(s.materielTexte ?? ""),
       s.source ? `${s.source.site ?? "instagram"} ${s.source.compte}` : "",
-      ...s.blocs.map((b) => b.titre + " " + b.lignes.map((l) => l.texte).join(" ")),
+      ...s.blocs.map((b) => titreEn(b.titre) + " " + b.lignes.map((l) => tx(l.texte)).join(" ")),
     ].join(" ");
     index.set(s.id, norm(texte));
   }
@@ -523,7 +545,7 @@ function correspond(s: Seance, sauf?: Groupe | "objectif"): boolean {
 
 /** Avec une recherche, les séances dont le titre contient tous les mots passent devant. */
 const titreTrouve = (s: Seance) => {
-  const t = norm(s.titre);
+  const t = norm(titreEn(s.titre));
   return motsDe(etat.q).every((alternatives) => alternatives.some((re) => re.test(t)));
 };
 
@@ -584,29 +606,55 @@ function existe(g: Groupe, v: string) {
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
+const ARRETER_ANIMATION = bi("Arrêter l'animation du fond", "Stop the background animation");
+const FAVORIS_TEXTE = bi("Favoris", "Favorites");
+const SUIVRE = bi("Suivre la séance", "Follow the workout");
+const AUCUNE_SEANCE = bi("Aucune séance", "No workouts");
+const motSeance = (n: number) => bi(n > 1 ? "séances" : "séance", n === 1 ? "workout" : "workouts");
+
+/** Les deux langues, côte à côte dans la barre du haut : chacune est une vraie page, avec son adresse. */
+const LANGUES = [
+  { code: "fr", href: "/", nom: "Version française" },
+  { code: "en", href: "/en/", nom: "English version" },
+];
+const choixLangue = () =>
+  `<nav class="langues" aria-label="${bi("Langue", "Language")}">${LANGUES.map(
+    (l) =>
+      `<a href="${l.href}" lang="${l.code}" hreflang="${l.code}" title="${l.nom}"${(l.code === "en") === ANGLAIS ? ' aria-current="true"' : ""}>${l.code.toUpperCase()}<span class="visually-hidden">, ${l.nom}</span></a>`,
+  ).join("")}</nav>`;
+
+/** Changer de langue garde la séance ouverte et les filtres ; pas la recherche, tapée dans l'autre langue. */
+function garderSaPlace(e: Event) {
+  const lien = (e.target as HTMLElement).closest<HTMLAnchorElement>(".langues a");
+  if (!lien) return;
+  const p = new URLSearchParams(location.search);
+  p.delete("q");
+  lien.href = new URL(lien.href).pathname + (p.size ? `?${p}` : "") + location.hash;
+}
+
 function rendreSquelette() {
   app.innerHTML = `
-    <a class="evitement" href="#resultats">Aller aux séances</a>
+    <a class="evitement" href="#resultats">${bi("Aller aux séances", "Skip to the workouts")}</a>
     <div class="pool" id="piscine" aria-hidden="true"></div>
 
     <header class="topbar">
       <div class="bar-gauche">
         <button type="button" class="anim-btn" id="anim-btn" aria-pressed="false">
-          ${ICONE_PAUSE}${ICONE_LECTURE}<span class="visually-hidden">Arrêter l'animation du fond</span>
+          ${ICONE_PAUSE}${ICONE_LECTURE}<span class="visually-hidden">${ARRETER_ANIMATION}</span>
         </button>
-        <a class="logo" href="./" aria-label="ESWIM, retour à l'accueil">
+        <a class="logo" href="./" aria-label="${bi("ESWIM, retour à l'accueil", "ESWIM, back to home")}">
           ${LOGO}
           <span class="logo-text">
             <span class="logo-name">ESWIM</span>
-            <span class="logo-sub">Pôle natation Efrei</span>
+            <span class="logo-sub">${bi("Pôle natation Efrei", "Efrei swim club")}</span>
           </span>
         </a>
       </div>
       <div class="recherche" role="search">
         <label class="search">
-          <span class="visually-hidden">Rechercher une séance</span>
+          <span class="visually-hidden">${bi("Rechercher une séance", "Search workouts")}</span>
           ${ICONE_LOUPE}
-          <input type="search" id="q" placeholder="Rechercher une séance" autocomplete="off" enterkeyhint="search" />
+          <input type="search" id="q" placeholder="${bi("Rechercher une séance", "Search workouts")}" autocomplete="off" enterkeyhint="search" />
           <kbd class="search-key" aria-hidden="true">/</kbd>
         </label>
       </div>
@@ -616,14 +664,17 @@ function rendreSquelette() {
                <a class="login" href="#/nouvelle" id="nouvelle">${ICONE_PLUS}<span class="login-text">Nouvelle séance</span></a>
                <button type="button" class="profil-bouton" id="profil-bouton" data-ouvrir="profil" aria-haspopup="dialog" hidden></button>
              </div>`
-          : `<a class="login" href="/admin/" rel="nofollow">${ICONE_COMPTE}<span class="login-text">Espace entraîneurs</span></a>`
+          : `<div class="topbar-actions">
+               ${choixLangue()}
+               <a class="login" href="/admin/" rel="nofollow">${ICONE_COMPTE}<span class="login-text">${bi("Espace entraîneurs", "Coaches")}</span></a>
+             </div>`
       }
     </header>
 
     <section class="hero" aria-labelledby="titre-page">
       <div class="hero-card">
-        <h1 class="hero-title" id="titre-page">Entraînements</h1>
-        <p class="hero-sub" id="hero-sub">Les séances du club, à choisir par objectif, distance, niveau et nage.</p>
+        <h1 class="hero-title" id="titre-page">${bi("Entraînements", "Workouts")}</h1>
+        <p class="hero-sub" id="hero-sub">${bi("Les séances du club, à choisir par objectif, distance, niveau et nage.", "The club's swim workouts, by goal, distance, level and stroke.")}</p>
         ${
           ENTRAINEUR
             ? `<p class="hero-coach" id="hero-coach">Espace entraîneurs : ouvre une séance puis « Modifier », ou ajoute une séance.
@@ -634,7 +685,7 @@ function rendreSquelette() {
       </div>
     </section>
 
-    <nav class="cats" aria-label="Objectif de la séance">
+    <nav class="cats" aria-label="${bi("Objectif de la séance", "Workout goal")}">
       <div class="cats-inner">
         <div class="cats-scroll" id="categories">
           ${CATEGORIES.map(
@@ -643,7 +694,7 @@ function rendreSquelette() {
           ).join("")}
         </div>
         <button type="button" class="filters-btn" id="ouvrir-filtres" aria-haspopup="dialog">
-          ${ICONE_FILTRES}<span class="filters-btn-text">Filtres</span><span class="badge" id="nb-filtres"></span>
+          ${ICONE_FILTRES}<span class="filters-btn-text">${bi("Filtres", "Filters")}</span><span class="badge" id="nb-filtres"></span>
         </button>
       </div>
     </nav>
@@ -651,35 +702,35 @@ function rendreSquelette() {
     <main class="catalogue" id="resultats">
       <div class="catalogue-inner">
         <div class="toolbar">
-          <div class="pills" role="group" aria-label="Filtres rapides">
+          <div class="pills" role="group" aria-label="${bi("Filtres rapides", "Quick filters")}">
             ${GROUPES.map(
               (g) =>
                 `<button type="button" class="pill" data-groupe="${g}" aria-expanded="false" aria-controls="pop"><span class="pill-label">${NOM_GROUPE[g]}</span>${ICONE_CHEVRON}</button>`,
             ).join("")}
-            <button type="button" class="pill pill-favoris" id="voir-favoris" aria-pressed="false">${ICONE_FAVORI}<span class="pill-label">Favoris</span></button>
-            <button type="button" class="link" id="effacer" hidden>Tout effacer</button>
+            <button type="button" class="pill pill-favoris" id="voir-favoris" aria-pressed="false">${ICONE_FAVORI}<span class="pill-label">${FAVORIS_TEXTE}</span></button>
+            <button type="button" class="link" id="effacer" hidden>${bi("Tout effacer", "Clear all")}</button>
           </div>
           <div class="toolbar-end">
             <h2 class="count" id="compte" aria-live="polite"></h2>
             <label class="sort">
-              <span class="visually-hidden">Trier les séances</span>
+              <span class="visually-hidden">${bi("Trier les séances", "Sort the workouts")}</span>
               <select id="tri">
-                <option value="recommandees">Recommandées</option>
-                <option value="distance">Plus courtes d'abord</option>
-                <option value="distance-desc">Plus longues d'abord</option>
-                <option value="niveau">Par niveau</option>
+                <option value="recommandees">${bi("Recommandées", "Recommended")}</option>
+                <option value="distance">${bi("Plus courtes d'abord", "Shortest first")}</option>
+                <option value="distance-desc">${bi("Plus longues d'abord", "Longest first")}</option>
+                <option value="niveau">${bi("Par niveau", "By level")}</option>
               </select>
             </label>
           </div>
           <div class="montre" id="montre" hidden></div>
         </div>
         <ul class="cards" id="liste" tabindex="-1"></ul>
-        <nav class="pager" id="pages" aria-label="Pages des séances" hidden></nav>
+        <nav class="pager" id="pages" aria-label="${bi("Pages des séances", "Workout pages")}" hidden></nav>
       </div>
     </main>
 
     <footer class="pied-page">
-      <a class="pied-lien" href="${DEPOT}" target="_blank" rel="noopener">${ICONE_GITHUB}<span>Le code du site sur GitHub</span><span class="visually-hidden"> (nouvel onglet)</span></a>
+      <a class="pied-lien" href="${DEPOT}" target="_blank" rel="noopener">${ICONE_GITHUB}<span>${bi("Le code du site sur GitHub", "The site's code on GitHub")}</span><span class="visually-hidden"> ${bi("(nouvel onglet)", "(new tab)")}</span></a>
     </footer>
 
     <div class="pop" id="pop" hidden></div>
@@ -687,15 +738,15 @@ function rendreSquelette() {
     <dialog id="filtres" class="filters-dialog" aria-labelledby="filtres-titre">
       <div class="fd">
         <header class="fd-head">
-          <button type="button" class="fd-close" data-action="fermer-filtres" aria-label="Fermer les filtres">${ICONE_CROIX}</button>
-          <h2 id="filtres-titre">Filtres</h2>
+          <button type="button" class="fd-close" data-action="fermer-filtres" aria-label="${bi("Fermer les filtres", "Close the filters")}">${ICONE_CROIX}</button>
+          <h2 id="filtres-titre">${bi("Filtres", "Filters")}</h2>
         </header>
         <div class="fd-body">
           ${GROUPES.map((g) => `<section class="fd-section" id="fs-${g}" aria-labelledby="fst-${g}"><h3 id="fst-${g}">${TITRE_GROUPE[g]}</h3>${options(g)}</section>`).join("")}
         </div>
         <footer class="fd-foot">
-          <button type="button" class="link" data-action="effacer-filtres">Tout effacer</button>
-          <button type="button" class="btn" data-action="fermer-filtres" id="voir-n">Afficher les séances</button>
+          <button type="button" class="link" data-action="effacer-filtres">${bi("Tout effacer", "Clear all")}</button>
+          <button type="button" class="btn" data-action="fermer-filtres" id="voir-n">${bi("Afficher les séances", "Show the workouts")}</button>
         </footer>
       </div>
     </dialog>
@@ -703,6 +754,7 @@ function rendreSquelette() {
     <dialog id="detail" class="sheet-dialog" aria-labelledby="detail-titre"></dialog>
     ${ENTRAINEUR ? htmlFenetres() : ""}
   `;
+  for (const quand of ["pointerdown", "click"]) app.querySelector(".langues")?.addEventListener(quand, garderSaPlace);
   // la fiche papier, hors de #app : à l'impression, elle est seule sur la page
   const imp = document.createElement("div");
   imp.id = "impression";
@@ -722,15 +774,16 @@ function options(g: Groupe) {
   if (g === "niveaux")
     return `<div class="opts-col">${DIFFICULTES_SLUG.map((v, i) => opt(v, `${barresDifficulte(i)}<span class="opt-text">${DIFFICULTES[i]}</span>`, " opt-row")).join("")}</div>`;
   if (g === "nages")
-    return `<div class="opts">${NAGES.map((n) => opt(n, `<i class="dot ${NAGE_CLASSE[n]}"></i>${esc(n)}`)).join("")}</div>`;
-  return `<div class="opts">${[SANS_MATERIEL, ...MATERIEL].map((m) => opt(m, esc(m))).join("")}</div>`;
+    return `<div class="opts">${NAGES.map((n) => opt(n, `<i class="dot ${NAGE_CLASSE[n]}"></i>${esc(nomme(n))}`)).join("")}</div>`;
+  return `<div class="opts">${[SANS_MATERIEL, ...MATERIEL].map((m) => opt(m, esc(nomme(m)))).join("")}</div>`;
 }
 
 // ---------- Cartes ----------
 
 /** Une carte : en haut ce que la séance travaille, en bas ce qu'il faut apporter. */
 function carte(s: Seance) {
-  const materiel = s.materiel.length ? esc(listeMateriel(s.materiel)) : SANS_MATERIEL;
+  const materiel = s.materiel.length ? esc(listeMateriel(s.materiel)) : nomme(SANS_MATERIEL);
+  const titre = titreEn(s.titre);
   const duree = texteDuree(dureeDe(s));
   const objectifs = s.objectifs
     .map((o) => CATEGORIES.find((c) => c.val === o)?.label)
@@ -738,12 +791,12 @@ function carte(s: Seance) {
     .join(", ");
   // le lecteur d'écran entend d'abord le titre, puis l'essentiel (la carte reste un seul lien)
   const nom = [
-    s.titre,
-    `${nombre(s.distance)} mètres, environ ${duree}`,
-    `niveau ${DIFFICULTES[difficulte(s)].toLowerCase()}`,
-    s.nagePrincipale,
+    titre,
+    `${nombre(s.distance)} ${bi("mètres, environ", "meters, about")} ${duree}`,
+    `${bi("niveau", "level:")} ${DIFFICULTES[difficulte(s)].toLowerCase()}`,
+    nomme(s.nagePrincipale),
     objectifs,
-    s.materiel.length ? `matériel : ${listeMateriel(s.materiel)}` : SANS_MATERIEL,
+    s.materiel.length ? `${bi("matériel :", "gear:")} ${listeMateriel(s.materiel)}` : nomme(SANS_MATERIEL),
   ]
     .filter(Boolean)
     .join(". ");
@@ -753,15 +806,15 @@ function carte(s: Seance) {
         <span class="card-top">${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
           <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
-          <span class="card-title">${escTexte(s.titre)}</span>
+          <span class="card-title">${escTexte(titre)}</span>
           <span class="card-foot">
             <span class="card-dist-wrap"><span class="card-dist">${nombre(s.distance)}<small>m</small></span><span class="card-time">${ICONE_CHRONO}${duree}</span></span>
-            <span class="card-stroke"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(s.nagePrincipale)}</span>
+            <span class="card-stroke"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(nomme(s.nagePrincipale))}</span>
           </span>
-          <span class="card-kit">${ICONE_SAC}<span class="visually-hidden">Matériel : </span>${materiel}</span>
+          <span class="card-kit">${ICONE_SAC}<span class="visually-hidden">${bi("Matériel :", "Gear:")} </span>${materiel}</span>
         </span>
       </a>
-      <button type="button" class="card-favori" data-favori="${esc(s.id)}" aria-pressed="${!!favori(s.id)}" aria-label="Mettre en favori : ${esc(s.titre)}" title="${titreFavori(!!favori(s.id))}">${ICONE_FAVORI}</button>
+      <button type="button" class="card-favori" data-favori="${esc(s.id)}" aria-pressed="${!!favori(s.id)}" aria-label="${bi("Mettre en favori :", "Add to favorites:")} ${esc(titre)}" title="${titreFavori(!!favori(s.id))}">${ICONE_FAVORI}</button>
     </li>`;
 }
 
@@ -788,10 +841,10 @@ function barrePages(n: number, c: number) {
     )
     .join("");
   nav.innerHTML = `
-    <button type="button" class="pager-step" data-page="${c - 1}"${c === 1 ? " disabled" : ""} aria-label="Page précédente">${ICONE_PRECEDENT}<span class="pager-word">Précédente</span></button>
+    <button type="button" class="pager-step" data-page="${c - 1}"${c === 1 ? " disabled" : ""} aria-label="${bi("Page précédente", "Previous page")}">${ICONE_PRECEDENT}<span class="pager-word">${bi("Précédente", "Previous")}</span></button>
     <ol class="pager-nums">${numeros}</ol>
-    <span class="pager-where">Page ${c} sur ${n}</span>
-    <button type="button" class="pager-step" data-page="${c + 1}"${c === n ? " disabled" : ""} aria-label="Page suivante"><span class="pager-word">Suivante</span>${ICONE_SUIVANT}</button>`;
+    <span class="pager-where">Page ${c} ${bi("sur", "of")} ${n}</span>
+    <button type="button" class="pager-step" data-page="${c + 1}"${c === n ? " disabled" : ""} aria-label="${bi("Page suivante", "Next page")}"><span class="pager-word">${bi("Suivante", "Next")}</span>${ICONE_SUIVANT}</button>`;
 }
 
 function rendreListe() {
@@ -803,14 +856,16 @@ function rendreListe() {
   // réécrit seulement s'il change : sinon le lecteur d'écran réannonce le même nombre à chaque frappe
   const compte = document.getElementById("compte")!;
   const texteCompte = res.length
-    ? `<span class="count-n">${nombre(res.length)}</span> séance${res.length > 1 ? "s" : ""}`
-    : "Aucune séance";
+    ? `<span class="count-n">${nombre(res.length)}</span> ${motSeance(res.length)}`
+    : AUCUNE_SEANCE;
   if (compte.dataset.texte !== texteCompte) {
     compte.innerHTML = texteCompte;
     compte.dataset.texte = texteCompte;
   }
   document.getElementById("voir-n")!.textContent =
-    res.length === 0 ? "Aucune séance" : res.length === 1 ? "Afficher la séance" : `Afficher les ${nombre(res.length)} séances`;
+    res.length === 0 ? AUCUNE_SEANCE
+    : res.length === 1 ? bi("Afficher la séance", "Show the workout")
+    : bi(`Afficher les ${nombre(res.length)} séances`, `Show ${nombre(res.length)} workouts`);
   barrePages(nbPages, etat.page);
   document.getElementById("liste")!.innerHTML = res.length ? page.map(carte).join("") : etatVideHtml();
 }
@@ -819,27 +874,27 @@ function rendreListe() {
 function etatVideHtml() {
   if (etat.favoris && !favorisPresents().length)
     return `<li class="empty">
-      <p class="empty-title">Tu n'as pas encore de favori.</p>
-      <p>Appuie sur le marque-page d'une séance : elle t'attendra ici, sur cet appareil.</p>
-      <div class="empty-actions"><button type="button" class="btn" data-action="tout-effacer">Voir toutes les séances</button></div>
+      <p class="empty-title">${bi("Tu n'as pas encore de favori.", "You don't have any favorites yet.")}</p>
+      <p>${bi("Appuie sur le marque-page d'une séance : elle t'attendra ici, sur cet appareil.", "Tap the bookmark on a workout: it will be waiting for you here, on this device.")}</p>
+      <div class="empty-actions"><button type="button" class="btn" data-action="tout-effacer">${bi("Voir toutes les séances", "See all the workouts")}</button></div>
     </li>`;
   const filtres = nbFiltres();
   const categorie = CATEGORIES.find((c) => c.val === etat.objectif && c.val);
   const raisons: string[] = [];
-  if (etat.q) raisons.push(`la recherche « ${esc(etat.q)} »`);
-  if (filtres) raisons.push(filtres > 1 ? `${filtres} filtres` : "un filtre");
-  if (categorie) raisons.push(`la catégorie « ${esc(categorie.label)} »`);
-  if (etat.favoris) raisons.push("tes favoris seulement");
+  if (etat.q) raisons.push(bi(`la recherche « ${esc(etat.q)} »`, `the search “${esc(etat.q)}”`));
+  if (filtres) raisons.push(filtres > 1 ? `${filtres} ${bi("filtres", "filters")}` : bi("un filtre", "one filter"));
+  if (categorie) raisons.push(bi(`la catégorie « ${esc(categorie.label)} »`, `the category “${esc(categorie.label)}”`));
+  if (etat.favoris) raisons.push(bi("tes favoris seulement", "your favorites only"));
   const actions = [
-    etat.q ? `<button type="button" class="btn btn-ghost" data-action="effacer-recherche">Effacer la recherche</button>` : "",
-    filtres ? `<button type="button" class="btn btn-ghost" data-action="effacer-filtres">Retirer les filtres</button>` : "",
-    raisons.length > 1 || categorie || etat.favoris ? `<button type="button" class="btn" data-action="tout-effacer">Tout effacer</button>` : "",
+    etat.q ? `<button type="button" class="btn btn-ghost" data-action="effacer-recherche">${bi("Effacer la recherche", "Clear the search")}</button>` : "",
+    filtres ? `<button type="button" class="btn btn-ghost" data-action="effacer-filtres">${bi("Retirer les filtres", "Remove the filters")}</button>` : "",
+    raisons.length > 1 || categorie || etat.favoris ? `<button type="button" class="btn" data-action="tout-effacer">${bi("Tout effacer", "Clear all")}</button>` : "",
   ].join("");
   const conseil = etat.q
-    ? "Essaie un autre mot : « jambes », « pyramide », « 10x100 », « palmes »…"
-    : "Retire un critère pour voir plus de séances.";
+    ? bi("Essaie un autre mot : « jambes », « pyramide », « 10x100 », « palmes »…", "Try another word: “kick”, “pyramid”, “10x100”, “fins”…")
+    : bi("Retire un critère pour voir plus de séances.", "Remove a filter to see more workouts.");
   return `<li class="empty">
-      <p class="empty-title">Aucune séance avec ${raisons.join(", ").replace(/, ([^,]*)$/, " et $1") || "ces critères"}.</p>
+      <p class="empty-title">${bi("Aucune séance avec", "No workouts with")} ${raisons.join(", ").replace(/, ([^,]*)$/, bi(" et $1", " and $1")) || bi("ces critères", "these filters")}.</p>
       <p>${conseil}</p>
       <div class="empty-actions">${actions}</div>
     </li>`;
@@ -852,7 +907,7 @@ function resumePastille(g: Groupe) {
   if (g === "distances") return TRANCHES.find((t) => t.val === v[0])!.label;
   if (g === "durees") return CRENEAUX.find((t) => t.val === v[0])!.label;
   if (g === "niveaux") return DIFFICULTES[DIFFICULTES_SLUG.indexOf(v[0])] ?? v[0];
-  return v[0];
+  return nomme(v[0]);
 }
 
 /** Met à jour, sans les reconstruire, tous les contrôles : catégories, pastilles, options et leurs nombres. */
@@ -867,7 +922,7 @@ function synchroniserControles() {
     b.setAttribute("aria-pressed", String(v === etat.objectif));
     const vide = v !== "" && !parObjectif.get(v);
     b.toggleAttribute("data-vide", vide);
-    if (vide) b.setAttribute("aria-description", "aucune séance avec ces filtres");
+    if (vide) b.setAttribute("aria-description", bi("aucune séance avec ces filtres", "no workouts with these filters"));
     else b.removeAttribute("aria-description");
   });
 
@@ -876,7 +931,7 @@ function synchroniserControles() {
     document.querySelectorAll<HTMLButtonElement>(`.opt[data-cle="${g}"]`).forEach((b) => {
       const n = c.get(b.dataset.val!) ?? 0;
       const actif = etat[g].includes(b.dataset.val!);
-      b.querySelector(".opt-n")!.textContent = b.classList.contains("tile") ? `${nombre(n)} séance${n > 1 ? "s" : ""}` : nombre(n);
+      b.querySelector(".opt-n")!.textContent = b.classList.contains("tile") ? `${nombre(n)} ${motSeance(n)}` : nombre(n);
       b.setAttribute("aria-pressed", String(actif));
       b.disabled = n === 0 && !actif;
       // une option qu'aucune séance du catalogue n'a (« Spécialité ») n'est pas proposée
@@ -894,7 +949,7 @@ function synchroniserControles() {
   pastille.setAttribute("aria-pressed", String(etat.favoris));
   pastille.toggleAttribute("data-actif", etat.favoris);
   const nb = favorisPresents().length;
-  pastille.querySelector(".pill-label")!.textContent = nb ? `Favoris · ${nb}` : "Favoris";
+  pastille.querySelector(".pill-label")!.textContent = nb ? `${FAVORIS_TEXTE} · ${nb}` : FAVORIS_TEXTE;
   void majMontre();
 }
 
@@ -939,29 +994,29 @@ function cartesVersions(o: Seance, active: Version) {
       <span class="version-nom">${nom}</span><span class="version-dist">${nombre(dist)}<small>m</small></span><span class="version-time">≈ ${duree}</span></a></li>`;
   };
   // pas de version 2 000 m quand l'originale en est déjà proche, ni de version 1 000 m pour une séance déjà courte
-  const absente = (seuil: number) => (o.distance < seuil ? "Déjà proche de l'originale" : "Pas encore écrite");
-  return `<ul class="versions" aria-label="Versions de la séance">
-    ${carteV("originale", "Originale", o.distance, "")}
-    ${carteV("2000", "Version 2\u00a0000\u00a0m", v["2000"]?.distance, o.distance < 2000 ? "Plus courte que 2 000 m" : absente(2400))}
-    ${carteV("1000", "Version 1\u00a0000\u00a0m", v["1000"]?.distance, absente(1250))}
+  const absente = (seuil: number) => (o.distance < seuil ? bi("Déjà proche de l'originale", "Already close to the original") : bi("Pas encore écrite", "Not written yet"));
+  return `<ul class="versions" aria-label="${bi("Versions de la séance", "Workout versions")}">
+    ${carteV("originale", bi("Originale", "Original"), o.distance, "")}
+    ${carteV("2000", bi("Version 2\u00a0000\u00a0m", "2,000\u00a0m version"), v["2000"]?.distance, o.distance < 2000 ? bi("Plus courte que 2 000 m", "Shorter than 2,000 m") : absente(2400))}
+    ${carteV("1000", bi("Version 1\u00a0000\u00a0m", "1,000\u00a0m version"), v["1000"]?.distance, absente(1250))}
   </ul>`;
 }
 
 /** Une ligne de série : les mots expliqués, et la quantité du début (« 4 × 150 », « 400 », « 5 × ») en gras. */
 function ligneHtml(texte: string) {
-  const html = typo(texteAvecTermes(texte));
+  const html = typo(texteAvecTermes(tx(texte)));
   const lu = lireLigne(texte).type;
-  if (lu === "groupe") return html.replace(/^(\d+\s*(?:[×x]|tours?|fois|séries?))/, `<b class="serie">$1</b>`);
+  if (lu === "groupe") return html.replace(/^(\d+\s*(?:[×x]|tours?|fois|séries?|rounds?|times|sets?))/, `<b class="serie">$1</b>`);
   return lu === "distance" ? html.replace(/^(\d+(?:\s*[×x]\s*\d+)?)/, `<b class="serie">$1</b>`) : html;
 }
 
 /** Les mots du lexique présents dans la séance, rappelés sous le total. */
 function lexiqueHtml(s: Seance) {
-  const termes = termesDe([...s.notes, ...s.blocs.flatMap((b) => [b.volume, ...b.lignes.map((l) => l.texte)])]);
+  const termes = termesDe([...s.notes, ...s.blocs.flatMap((b) => [b.volume, ...b.lignes.map((l) => l.texte)])].map(tx));
   if (!termes.length) return "";
   return `
     <details class="lexique">
-      <summary>${ICONE_LIVRE}<span>Les mots de cette séance (${termes.length})</span>${ICONE_CHEVRON}</summary>
+      <summary>${ICONE_LIVRE}<span>${bi("Les mots de cette séance", "Swim terms in this workout")} (${termes.length})</span>${ICONE_CHEVRON}</summary>
       <dl>${termes.map((t) => `<dt>${esc(t.mot)}</dt><dd>${esc(t.definition)}</dd>`).join("")}</dl>
     </details>`;
 }
@@ -980,18 +1035,19 @@ function rendreDetail(o: Seance, version: Version = "originale") {
   const modif = ENTRAINEUR ? modifs[v ? `v:${o.id}:${version}` : `s:${o.id}`] : undefined;
   const ajoutee = !seancesOriginales.some((x) => x.id === o.id);
   const chemin = `#/seance/${o.id}${v ? "/" + version : ""}`;
+  const lien = peutPartager() ? bi("Partager", "Share") : bi("Copier le lien", "Copy link");
   dlg.innerHTML = `
     <article class="sheet">
       <header class="sheet-head">
         <div class="sheet-head-top">
           <span class="sheet-level">${barresDifficulte(difficulte(s))}${esc(libelleNiveau(s))}</span>
-          <button type="button" class="sheet-close" data-action="fermer" aria-label="Fermer la séance">${ICONE_CROIX}</button>
+          <button type="button" class="sheet-close" data-action="fermer" aria-label="${bi("Fermer la séance", "Close the workout")}">${ICONE_CROIX}</button>
         </div>
-        <h2 id="detail-titre" tabindex="-1">${escTexte(s.titre)}</h2>
+        <h2 id="detail-titre" tabindex="-1">${escTexte(titreEn(s.titre))}</h2>
         <div class="sheet-facts">
           <span class="sheet-dist">${nombre(s.distance)}<small>m</small></span>
-          <span class="sheet-fact" title="Durée estimée">${ICONE_CHRONO}<span class="visually-hidden">Durée estimée : </span>≈ ${texteDuree(dureeEstimee(s))}</span>
-          <span class="sheet-fact"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(s.nagePrincipale)}</span>
+          <span class="sheet-fact" title="${TITRE_GROUPE.durees}">${ICONE_CHRONO}<span class="visually-hidden">${bi("Durée estimée :", "Estimated duration:")} </span>≈ ${texteDuree(dureeEstimee(s))}</span>
+          <span class="sheet-fact"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(nomme(s.nagePrincipale))}</span>
           ${objectifsHtml(s, "sheet-fact")}
         </div>
         ${cartesVersions(o, v ? version : "originale")}
@@ -1005,7 +1061,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
         }
         <div class="sheet-overview">
           <div>
-            <h3 class="sheet-h">Déroulé</h3>
+            <h3 class="sheet-h">${bi("Déroulé", "Outline")}</h3>
             <ol class="legend legend-plan">
               ${blocs
                 .map(
@@ -1016,22 +1072,22 @@ function rendreDetail(o: Seance, version: Version = "originale") {
             </ol>
           </div>
           <div>
-            <h3 class="sheet-h">Nages</h3>
+            <h3 class="sheet-h">${bi("Nages", "Strokes")}</h3>
             ${barreNages(s.nages)}
-            ${legende ? `<ul class="legend">${legende}</ul>` : `<p class="legend-empty">Nage au choix ou non précisée.</p>`}
+            ${legende ? `<ul class="legend">${legende}</ul>` : `<p class="legend-empty">${bi("Nage au choix ou non précisée.", "Choice of stroke, or not specified.")}</p>`}
           </div>
         </div>
 
         ${
           s.materiel.length || s.materielTexte
-            ? `<p class="sheet-note"><b>Matériel :</b> ${esc(s.materielTexte ?? s.materiel.join(", ").toLowerCase())}</p>`
+            ? `<p class="sheet-note"><b>${bi("Matériel :", "Gear:")}</b> ${esc(materielEcrit(s))}</p>`
             : ""
         }
-        ${s.notes.map((n) => `<p class="sheet-note">${typo(texteAvecTermes(n))}</p>`).join("")}
+        ${s.notes.map((n) => `<p class="sheet-note">${typo(texteAvecTermes(tx(n)))}</p>`).join("")}
         ${
           s.source
-            ? `<p class="sheet-note"><b>Source :</b> d'après une séance de <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${
-              s.source.site ? `${esc(s.source.compte)} (${esc(s.source.site)})` : `@${esc(s.source.compte)} sur Instagram`
+            ? `<p class="sheet-note"><b>${bi("Source :", "Source:")}</b> ${bi("d'après une séance de", "adapted from a workout by")} <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${
+              s.source.site ? `${esc(s.source.compte)} (${esc(s.source.site)})` : `@${esc(s.source.compte)} ${bi("sur", "on")} Instagram`
             }</a>.</p>`
             : ""
         }
@@ -1041,8 +1097,8 @@ function rendreDetail(o: Seance, version: Version = "originale") {
             .map(
               (b, i) => `
             <section class="bloc" id="bloc-${i}">
-              ${b.titre ? `<h3><span class="bloc-name">${esc(b.titre)}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(b.volume)}</span>` : ""}</h3>` : ""}
-              ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${texteAvecTermes(b.volume)}</p>` : ""}
+              ${b.titre ? `<h3><span class="bloc-name">${esc(titreEn(b.titre))}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(tx(b.volume))}</span>` : ""}</h3>` : ""}
+              ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${texteAvecTermes(tx(b.volume))}</p>` : ""}
               ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${ligneHtml(l.texte)}</li>`).join("")}</ul>` : ""}
             </section>`,
             )
@@ -1054,11 +1110,11 @@ function rendreDetail(o: Seance, version: Version = "originale") {
       </div>
 
       <footer class="sheet-actions">
-        <button type="button" class="btn btn-ghost" data-action="lien" title="${peutPartager() ? "Partager" : "Copier le lien"}">${peutPartager() ? `${ICONE_PARTAGER}<span>Partager</span>` : `${ICONE_LIEN}<span>Copier le lien</span>`}</button>
-        <button type="button" class="btn btn-ghost" data-action="imprimer" title="Imprimer">${ICONE_IMPRIMER}<span>Imprimer</span></button>
+        <button type="button" class="btn btn-ghost" data-action="lien" title="${lien}">${peutPartager() ? ICONE_PARTAGER : ICONE_LIEN}<span>${lien}</span></button>
+        <button type="button" class="btn btn-ghost" data-action="imprimer" title="${bi("Imprimer", "Print")}">${ICONE_IMPRIMER}<span>${bi("Imprimer", "Print")}</span></button>
         ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
         ${boutonFavori(o.id, v ? version : "originale")}
-        <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
+        <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>
       </footer>
     </article>`;
   if (!dlg.open) {
@@ -1083,7 +1139,7 @@ function ouvrirSuivi(o: Seance, version: Version) {
   ouvrirBassin({
     dlg,
     cle: `eswim-bassin:${o.id}:${v ? version : "originale"}`,
-    titre: s.titre,
+    titre: titreEn(s.titre),
     distance: s.distance,
     duree: texteDuree(dureeEstimee(s)),
     blocs: s.blocs,
@@ -1097,7 +1153,7 @@ function ouvrirSuivi(o: Seance, version: Version) {
       }
     },
   });
-  document.title = `${s.titre} · au bassin · ESWIM`;
+  document.title = `${titreEn(s.titre)} · ${bi("au bassin", "at the pool")} · ESWIM`;
 }
 
 /** La piscine du fond ne tourne pas pour rien derrière une fenêtre (mode bassin, et toutes les fenêtres sur téléphone). */
@@ -1141,40 +1197,40 @@ function rendreImpression(s: Seance, o: Seance, version: Version) {
   const nages = Object.entries(s.nages)
     .filter(([, p]) => p > 0)
     .sort((a, b) => b[1] - a[1])
-    .map(([k, p]) => `<span class="imp-nage"><i class="dot ${NAGE_INFO[k]?.cls ?? ""}"></i>${esc(NAGE_INFO[k]?.label ?? k)} ${p} %</span>`)
+    .map(([k, p]) => `<span class="imp-nage"><i class="dot ${NAGE_INFO[k]?.cls ?? ""}"></i>${esc(NAGE_INFO[k]?.label ?? k)} ${pour100(p)}</span>`)
     .join("");
   const types = s.objectifs
     .map((x) => CATEGORIES.find((c) => c.val === x))
     .filter((c) => c !== undefined)
-    .map((c) => `<span class="imp-type">${c.icone}${esc(c.val)}</span>`)
+    .map((c) => `<span class="imp-type">${c.icone}${esc(nomme(c.val))}</span>`)
     .join("");
-  const materiel = s.materielTexte ?? (s.materiel.length ? listeMateriel(s.materiel) : "");
+  const materiel = materielEcrit(s);
   const info = (label: string, contenu: string) => `<div class="imp-info"><dt>${label}</dt><dd>${contenu}</dd></div>`;
   el.innerHTML = `
     <header class="imp-head">
       <div class="imp-head-txt">
-        <p class="imp-kicker"><img src="${import.meta.env.BASE_URL}logo-eswim.webp" alt="" width="28" height="28">ESWIM · Entraînement${
-          version === "originale" ? "" : ` · version ${version === "2000" ? "2 000" : "1 000"} m (originale : ${metres(o.distance)})`
+        <p class="imp-kicker"><img src="${import.meta.env.BASE_URL}logo-eswim.webp" alt="" width="28" height="28">ESWIM · ${bi("Entraînement", "Workout")}${
+          version === "originale" ? "" : ` · version ${metres(Number(version))} (${bi("originale :", "original:")} ${metres(o.distance)})`
         }</p>
-        <h1>${escTexte(s.titre)}</h1>
+        <h1>${escTexte(titreEn(s.titre))}</h1>
       </div>
       <p class="imp-dist">${nombre(s.distance)}<small>m</small></p>
     </header>
     <dl class="imp-infos">
-      ${info("Niveau", `${barresDifficulte(difficulte(s))}${esc(libelleNiveau(s))}`)}
-      ${info("Type d'entraînement", types || "Non précisé")}
-      ${info("Matériel", materiel ? esc(materiel[0].toUpperCase() + materiel.slice(1)) : "Aucun")}
-      ${info("Nages", nages || esc(s.nagePrincipale))}
+      ${info(NOM_GROUPE.niveaux, `${barresDifficulte(difficulte(s))}${esc(libelleNiveau(s))}`)}
+      ${info(bi("Type d'entraînement", "Workout type"), types || bi("Non précisé", "Not specified"))}
+      ${info(NOM_GROUPE.materiel, materiel ? esc(materiel[0].toUpperCase() + materiel.slice(1)) : bi("Aucun", "None"))}
+      ${info(bi("Nages", "Strokes"), nages || esc(nomme(s.nagePrincipale)))}
     </dl>
-    ${s.notes.length ? `<div class="imp-notes">${s.notes.map((n) => `<p>${escTexte(n)}</p>`).join("")}</div>` : ""}
+    ${s.notes.length ? `<div class="imp-notes">${s.notes.map((n) => `<p>${escTexte(tx(n))}</p>`).join("")}</div>` : ""}
     <div class="imp-blocs">
       ${s.blocs
         .map(
           (b) => `
         <section class="imp-bloc">
-          ${b.titre ? `<h2><span>${esc(b.titre)}</span>${/\d/.test(b.volume) ? `<b>${esc(b.volume)}</b>` : ""}</h2>` : ""}
-          ${b.volume && !/\d/.test(b.volume) ? `<p class="imp-bloc-note">${esc(b.volume)}</p>` : ""}
-          ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${escTexte(l.texte)}</li>`).join("")}</ul>` : ""}
+          ${b.titre ? `<h2><span>${esc(titreEn(b.titre))}</span>${/\d/.test(b.volume) ? `<b>${esc(tx(b.volume))}</b>` : ""}</h2>` : ""}
+          ${b.volume && !/\d/.test(b.volume) ? `<p class="imp-bloc-note">${esc(tx(b.volume))}</p>` : ""}
+          ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${escTexte(tx(l.texte))}</li>`).join("")}</ul>` : ""}
         </section>`,
         )
         .join("")}
@@ -1270,9 +1326,9 @@ function route() {
     if (m && !s && seances.length) {
       history.replaceState(null, "", location.pathname + location.search);
       hashCourant = location.hash;
-      annoncer("Cette séance n'existe pas, ou plus. Voici le catalogue.");
+      annoncer(bi("Cette séance n'existe pas, ou plus. Voici le catalogue.", "This workout doesn't exist, or no longer does. Here's the catalog."));
     }
-    document.title = ENTRAINEUR ? "Espace entraîneurs · ESWIM" : "ESWIM · Entraînements";
+    document.title = ENTRAINEUR ? "Espace entraîneurs · ESWIM" : bi("ESWIM · Entraînements", "ESWIM · Swim workouts");
   }
   majFond();
 }
@@ -1336,22 +1392,27 @@ function garderFavoris(liste: Favori[]): boolean {
   return true;
 }
 
-const titreFavori = (oui: boolean) => (oui ? "Retirer des favoris" : "Mettre en favori");
+const titreFavori = (oui: boolean) => (oui ? bi("Retirer des favoris", "Remove from favorites") : bi("Mettre en favori", "Add to favorites"));
+const etatFavori = (oui: boolean) => (oui ? bi("En favori", "In favorites") : titreFavori(false));
 
 function boutonFavori(id: string, version: Version) {
   const oui = favori(id)?.version === version;
-  return `<button type="button" class="btn btn-ghost btn-favori" data-favori="${esc(id)}" data-version="${version}" aria-pressed="${oui}">${ICONE_FAVORI}<span>${oui ? "En favori" : "Mettre en favori"}</span></button>`;
+  return `<button type="button" class="btn btn-ghost btn-favori" data-favori="${esc(id)}" data-version="${version}" aria-pressed="${oui}">${ICONE_FAVORI}<span>${etatFavori(oui)}</span></button>`;
 }
 
 /** Ajoute ou retire une séance. `version` : celle de la fiche ; sans elle (carte, bandeau), la séance entière. */
 function basculerFavori(id: string, version?: Version) {
   const avant = favori(id), autres = favoris.filter((f) => f.id !== id);
   const retirer = !!avant && (!version || avant.version === version);
-  if (!garderFavoris(retirer ? autres : [{ id, version: version ?? "originale" }, ...autres])) return annoncer("Cet appareil refuse de garder tes favoris.");
+  if (!garderFavoris(retirer ? autres : [{ id, version: version ?? "originale" }, ...autres])) return annoncer(bi("Cet appareil refuse de garder tes favoris.", "This device won't let us keep your favorites."));
   // que le navigateur n'efface pas la copie hors ligne s'il manque de place
   if (!retirer) navigator.storage?.persist?.().catch(() => {});
   majFavoris();
-  annoncer(retirer ? "Retirée de tes favoris." : avant ? "En favori, dans cette version." : "Ajoutée à tes favoris.");
+  annoncer(
+    retirer ? bi("Retirée de tes favoris.", "Removed from your favorites.")
+    : avant ? bi("En favori, dans cette version.", "In your favorites, in this version.")
+    : bi("Ajoutée à tes favoris.", "Added to your favorites."),
+  );
 }
 
 /** Remet à jour tout ce qui montre les favoris : marque-pages, pastille, bandeau, et la liste si elle ne montre qu'eux. */
@@ -1360,7 +1421,7 @@ function majFavoris() {
     const f = favori(b.dataset.favori!), oui = !!f && (!b.dataset.version || f.version === b.dataset.version);
     b.setAttribute("aria-pressed", String(oui));
     if (b.classList.contains("card-favori")) b.title = titreFavori(oui);
-    else if (b.classList.contains("btn-favori")) b.querySelector("span")!.textContent = oui ? "En favori" : "Mettre en favori";
+    else if (b.classList.contains("btn-favori")) b.querySelector("span")!.textContent = etatFavori(oui);
   }
   rendreFavori();
   synchroniserControles();
@@ -1383,12 +1444,12 @@ function rendreFavori() {
   place.innerHTML = `
     <span class="favori-icone">${ICONE_FAVORI}</span>
     <a class="favori-lien" href="${chemin}">
-      <span class="favori-label">${favorisPresents().length > 1 ? "Dernier favori" : "Ton favori"}</span>
-      <span class="favori-titre">${escTexte(s.titre)}</span>
+      <span class="favori-label">${favorisPresents().length > 1 ? bi("Dernier favori", "Latest favorite") : bi("Ton favori", "Your favorite")}</span>
+      <span class="favori-titre">${escTexte(titreEn(s.titre))}</span>
       <span class="favori-infos">${metres(s.distance)} · ≈ ${texteDuree(dureeEstimee(s))}</span>
     </a>
-    <a class="btn favori-suivre" href="${chemin}/bassin">${ICONE_SUIVRE}<span>Suivre la séance</span></a>
-    <button type="button" class="favori-retirer" data-favori="${esc(o.id)}" aria-label="Retirer des favoris" title="Retirer des favoris">${ICONE_CROIX}</button>`;
+    <a class="btn favori-suivre" href="${chemin}/bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>
+    <button type="button" class="favori-retirer" data-favori="${esc(o.id)}" aria-label="${titreFavori(true)}" title="${titreFavori(true)}">${ICONE_CROIX}</button>`;
 }
 
 /** Vrai quand tout le catalogue est là, versions courtes comprises : pas avant, sinon des favoris disparaîtraient de la montre. */
@@ -1438,7 +1499,7 @@ function ouvrirPop(pill: HTMLButtonElement) {
   const pop = document.getElementById("pop")!;
   pop.innerHTML = `
     <div class="pop-body" role="group" aria-label="${TITRE_GROUPE[g]}">${options(g)}</div>
-    <div class="pop-foot"><button type="button" class="link" data-action="effacer-groupe" data-groupe="${g}">Effacer</button></div>`;
+    <div class="pop-foot"><button type="button" class="link" data-action="effacer-groupe" data-groupe="${g}">${bi("Effacer", "Clear")}</button></div>`;
   pop.hidden = false;
   popGroupe = g;
   pill.setAttribute("aria-expanded", "true");
@@ -1677,15 +1738,15 @@ function brancher() {
     else if (el.closest("[data-action=lien]")) {
       if (peutPartager()) {
         // téléphone : la feuille de partage du système (messagerie du groupe, mail…)
-        navigator.share({ title: document.getElementById("detail-titre")?.textContent ?? "Séance ESWIM", url: location.href }).catch(() => {});
+        navigator.share({ title: document.getElementById("detail-titre")?.textContent ?? bi("Séance ESWIM", "ESWIM workout"), url: location.href }).catch(() => {});
         return;
       }
       try {
         await navigator.clipboard.writeText(location.href);
-        annoncer("Lien copié");
+        annoncer(bi("Lien copié", "Link copied"));
       } catch {
         // pas d'accès au presse-papiers : on dit où le prendre
-        annoncer("Copie impossible : copiez l'adresse dans la barre du navigateur.");
+        annoncer(bi("Copie impossible : copie l'adresse dans la barre du navigateur.", "Couldn't copy: copy the address from the browser bar."));
       }
     }
   });
@@ -1744,6 +1805,9 @@ async function demarrer() {
   const chargementVersions = fetch(`${import.meta.env.BASE_URL}data/versions.json`)
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}));
+  // sur /en/, les dictionnaires des séances : celui du catalogue avant la liste, celui des versions courtes avec elles
+  const chargementAnglais = apprendreAnglais(charger("en.json"));
+  const chargementAnglaisVersions = apprendreAnglais(charger("en-versions.json"));
   // la bande d'eau qu'on voit en haut de la page, entre la barre et le panneau du catalogue
   const bandeClaire = () => {
     const barre = document.querySelector(".topbar"), panneau = document.querySelector(".hero-card");
@@ -1763,7 +1827,7 @@ async function demarrer() {
     const boutonAnim = document.getElementById("anim-btn")!;
     const majBoutonAnim = () => {
       boutonAnim.setAttribute("aria-pressed", String(p.enPause));
-      const texte = p.enPause ? "Relancer l'animation du fond" : "Arrêter l'animation du fond";
+      const texte = p.enPause ? bi("Relancer l'animation du fond", "Resume the background animation") : ARRETER_ANIMATION;
       boutonAnim.querySelector(".visually-hidden")!.textContent = texte;
       boutonAnim.title = texte;
     };
@@ -1776,7 +1840,7 @@ async function demarrer() {
     document.getElementById("piscine")!.classList.add("pool-fallback");
     document.getElementById("anim-btn")!.style.visibility = "hidden"; // rien à arrêter
   });
-  let incomplet = false;
+  let incomplet = false, sansAnglais = false;
   try {
     const [club, ...autres] = await chargementCatalogue;
     if (!club?.ok) throw new Error(String(club?.status));
@@ -1791,11 +1855,12 @@ async function demarrer() {
     }
     modifs = await chargementModifs;
     popularite = await chargementVues;
+    sansAnglais = !(await chargementAnglais);
   } catch {
     document.getElementById("liste")!.innerHTML = `<li class="empty">
-        <p class="empty-title">Les séances n'ont pas pu être chargées.</p>
-        <p>La connexion a peut-être coupé. Si ça recommence sur un seul ordinateur, voir « Page blanche » dans le guide du site.</p>
-        <div class="empty-actions"><button type="button" class="btn" onclick="location.reload()">Réessayer</button></div>
+        <p class="empty-title">${bi("Les séances n'ont pas pu être chargées.", "The workouts couldn't be loaded.")}</p>
+        <p>${bi("La connexion a peut-être coupé. Si ça recommence sur un seul ordinateur, voir « Page blanche » dans le guide du site.", "The connection may have dropped. If it keeps happening on one computer only, see “A problem with the site?” in the site's guide on GitHub.")}</p>
+        <div class="empty-actions"><button type="button" class="btn" onclick="location.reload()">${bi("Réessayer", "Try again")}</button></div>
       </li>`;
     return;
   }
@@ -1803,12 +1868,14 @@ async function demarrer() {
   // sans session, la fenêtre de connexion s'ouvre par-dessus le catalogue
   if (ENTRAINEUR) brancherCompte(() => {});
   majSousTitre();
-  if (incomplet) {
+  if (incomplet || sansAnglais) {
     const alerte = document.createElement("p");
     alerte.className = "hero-alerte";
     alerte.setAttribute("role", "status");
-    alerte.innerHTML = `Une partie des séances n'a pas pu être chargée.
-      <button type="button" class="hero-alerte-btn">Réessayer</button>`;
+    alerte.innerHTML = `${
+      incomplet ? bi("Une partie des séances n'a pas pu être chargée.", "Some of the workouts couldn't be loaded.") : "The English translation couldn't be loaded: the workouts are in French for now."
+    }
+      <button type="button" class="hero-alerte-btn">${bi("Réessayer", "Try again")}</button>`;
     alerte.querySelector("button")!.addEventListener("click", () => location.reload());
     document.getElementById("hero-sub")!.after(alerte);
   }
@@ -1822,12 +1889,27 @@ async function demarrer() {
   if (active) montrerCategorie(active);
   route();
   versionsOriginales = (await chargementVersions) as Versions;
+  await chargementAnglaisVersions;
   appliquerModifs();
   montrePossible = !incomplet && Object.keys(versionsOriginales).length > 0;
   void majMontre(true);
   // une fiche déjà ouverte (lien direct vers une version) se redessine avec ses versions
   if ((document.getElementById("detail") as HTMLDialogElement).open) route();
   garderHorsLigne();
+}
+
+/** Ajoute un dictionnaire français → anglais au traducteur (anglais.ts, chargé seulement sur /en/) ; faux s'il manque. */
+async function apprendreAnglais(fichier: Promise<Response | null>): Promise<boolean> {
+  if (!ANGLAIS) return true;
+  try {
+    const [{ apprendre, traduire }, r] = await Promise.all([import("./anglais"), fichier]);
+    if (!r?.ok) return false;
+    apprendre(await r.json());
+    brancherTraducteur(traduire);
+    return true;
+  } catch {
+    return false; // les séances s'affichent en français
+  }
 }
 
 /** La dernière copie des modifications des entraîneurs, pour afficher les mêmes séances sans réseau. */
@@ -1876,19 +1958,22 @@ async function rafraichirModifs() {
   void majMontre(true);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const fiche = location.hash.match(/^#\/seance\/(\d+)(?:\/(?:2000|1000))?$/);
-  if (!dlg.open) annoncer("Les séances viennent d'être mises à jour.");
+  if (!dlg.open) annoncer(bi("Les séances viennent d'être mises à jour.", "The workouts have just been updated."));
   else if (fiche && !bassinOuvert() && changees.some((cle) => cle.split(":")[1] === fiche[1])) {
     // la fiche ouverte a changé : on la redessine (si la séance a été supprimée, route() revient au catalogue)
     route();
-    if (seances.some((s) => s.id === fiche[1])) annoncer("Cette séance vient d'être mise à jour par un entraîneur.");
+    if (seances.some((s) => s.id === fiche[1])) annoncer(bi("Cette séance vient d'être mise à jour par un entraîneur.", "A coach has just updated this workout."));
   }
 }
 
 /** « 1 032 séances, de 1 000 m à 8 800 m… » : refait quand une séance est ajoutée ou supprimée. */
 function majSousTitre() {
   const dists = seances.map((s) => s.distance);
-  document.getElementById("hero-sub")!.textContent =
-    `${nombre(seances.length)} séances, de ${metres(Math.min(...dists))} à ${metres(Math.max(...dists))}, à choisir par objectif, durée et niveau.`;
+  const de = metres(Math.min(...dists)), a = metres(Math.max(...dists));
+  document.getElementById("hero-sub")!.textContent = bi(
+    `${nombre(seances.length)} séances, de ${de} à ${a}, à choisir par objectif, durée et niveau.`,
+    `${nombre(seances.length)} swim workouts, from ${de} to ${a}, by goal, duration and level.`,
+  );
 }
 
 /**

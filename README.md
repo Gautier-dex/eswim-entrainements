@@ -1,5 +1,7 @@
 <div align="center">
 
+**Français** &nbsp;·&nbsp; [English](README.en.md)
+
 <img src="public/logo-eswim.webp" alt="Le requin d'ESWIM" width="130">
 
 # ESWIM · Entraînements
@@ -24,6 +26,9 @@ pour ça : on filtre, on ouvre, on nage. Pas de compte à créer, rien à instal
 - [L'espace entraîneurs](#lespace-entraîneurs)
 - [D'où viennent les séances](#doù-viennent-les-séances)
 - [Un problème avec le site ?](#un-problème-avec-le-site-)
+
+Le site existe en français et [en anglais](https://eswim.pages.dev/en/) : le bouton **FR / EN**, en haut, passe de l'un à l'autre en gardant la
+séance ouverte et les filtres. Les séances sont traduites elles aussi, ligne par ligne.
 
 ## Trouver sa séance
 

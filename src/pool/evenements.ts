@@ -552,7 +552,7 @@ export class Evenements {
     const sinon = toutes.filter((p) => !p.moment);
     const liste = bonnes.length && (moment !== "pendant" || Math.random() < 0.6 || !sinon.length) ? bonnes : sinon;
     // il ouvre toujours sur une vraie phrase à lui, s'il en a une : on ne le voit pas longtemps
-    const vraies = c.dites.size ? [] : liste.filter((p) => p.texte.includes("«"));
+    const vraies = c.dites.size ? [] : liste.filter((p) => /[«“]/.test(p.texte));
     const p = vraies.length ? pick(vraies) : liste.length ? pick(liste) : null;
     // dans une bulle très étroite, une longue phrase ferait une colonne : il en dit une autre
     if (p && Entraineur.largeurBulle < 150 && !c.e.tient(p.texte.replace("{prenom}", n.champion?.prenom ?? ""), p.ton)) {

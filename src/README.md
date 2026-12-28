@@ -1,5 +1,7 @@
 # ESWIM : comment c'est fait
 
+**Français** · [English](README.en.md)
+
 La partie technique. Pour découvrir le site en images, c'est [la page d'accueil du dépôt](../README.md).
 
 Le site est statique, écrit en **TypeScript sans framework** et construit avec **Vite**. Le catalogue est du HTML et du CSS, la
@@ -10,7 +12,7 @@ Rien d'autre : pas de dépendance à l'exécution, et l'hébergement est gratuit
 
 - [Lancer le site chez soi](#lancer-le-site-chez-soi)
 - [Où est quoi](#où-est-quoi)
-- [Comment ça marche](#comment-ça-marche) : [les données](#les-données) · [le calcul](#le-calcul-dune-séance) · [la recherche et l'ordre](#la-recherche-et-lordre-des-séances) · [les adresses](#les-adresses) · [la piscine](#la-piscine) · [hors ligne](#hors-ligne) · [l'API](#lapi-et-les-comptes)
+- [Comment ça marche](#comment-ça-marche) : [les données](#les-données) · [le calcul](#le-calcul-dune-séance) · [les deux langues](#les-deux-langues) · [la recherche et l'ordre](#la-recherche-et-lordre-des-séances) · [les adresses](#les-adresses) · [la piscine](#la-piscine) · [hors ligne](#hors-ligne) · [l'API](#lapi-et-les-comptes)
 - [Voir une scène de la piscine](#voir-une-scène-de-la-piscine)
 - [Mettre à jour les séances](#mettre-à-jour-les-séances)
 - [Mettre en ligne](#mettre-en-ligne)
@@ -26,8 +28,8 @@ npm install
 npm run dev
 ```
 
-Le site s'ouvre sur http://localhost:5173, et l'espace entraîneurs sur http://localhost:5173/admin/. En local, on s'y
-connecte avec `admin` / `admin-local` : la base est un simple fichier, `.local/eswim.sqlite`, sans lien avec le vrai site.
+Le site s'ouvre sur http://localhost:5173, la page anglaise sur http://localhost:5173/en/, et l'espace entraîneurs sur
+http://localhost:5173/admin/. En local, on s'y connecte avec `admin` / `admin-local` : la base est un simple fichier, `.local/eswim.sqlite`, sans lien avec le vrai site.
 
 | Commande | Ce qu'elle fait |
 | --- | --- |
@@ -36,6 +38,7 @@ connecte avec `admin` / `admin-local` : la base est un simple fichier, `.local/e
 | `npm run preview` | sert `dist/` sur http://localhost:4173, copie hors ligne et API locale comprises |
 | `npm run verifier` | vérifie que chaque séance tombe juste, au mètre près |
 | `npm run qualite` | relit les séances comme un entraîneur : nage pas dite, trop de papillon d'affilée… (`-- --liste`, `-- --id 190`) |
+| `npm run anglais` | vérifie que chaque ligne de chaque séance a son anglais ([plus bas](#les-deux-langues)) |
 | `npm run objectifs` | recalibre les catégories « Jambes » et « Technique » (`-- --essai` pour voir sans écrire) |
 
 Pour essayer le site sans réseau : l'ouvrir une fois avec `npm run preview`, arrêter la commande, recharger la page.
@@ -44,12 +47,15 @@ Pour essayer le site sans réseau : l'ouvrir une fois avec `npm run preview`, ar
 ## Où est quoi
 
 ```
-index.html              la page publique
+index.html              la page publique, en français
+en/index.html           la même page, en anglais
 admin/index.html        la même page, en mode entraîneur
 src/                    le site (ce dossier)
   main.ts               catalogue, filtres, fiche, impression, démarrage
   calcul.ts             lit le texte d'une séance : mètres, nages, matériel, durée
   selection.ts          l'ordre « Recommandées »
+  langue.ts             français ou anglais : bi() et tx()
+  anglais.ts            traduit le texte des séances, sur /en/ seulement
   bassin.ts             le mode bassin
   lexique.ts            le jargon et ses définitions
   derouler.ts           déroule une séance en étapes, une par série, pour la montre
@@ -62,7 +68,7 @@ src/                    le site (ce dossier)
   secours.js            recharge une page restée vide pendant une mise en ligne
   pool/                 la piscine animée
 functions/              l'API, exécutée par Cloudflare
-public/data/            les séances, en JSON
+public/data/            les séances, en JSON, et leurs dictionnaires anglais
 scripts/                import du Word, vérifications, icônes
 montre-essai/           l'appli pour Galaxy Watch, avec son mode d'emploi
 docs/captures/          les images de la page d'accueil du dépôt
@@ -97,6 +103,7 @@ le reste du code : elle arrive quand elle arrive, sans retarder la liste.
 | `seances-web.json` | 701 séances traduites de sites de clubs et de fédérations, avec leur source |
 | `seances-instagram.json` | 61 séances de coachs sur Instagram, avec leur source |
 | `versions.json` | les versions courtes, 2 000 m et 1 000 m |
+| `en.json`, `en-versions.json` | l'anglais de tous ces textes, ligne par ligne |
 
 Une séance contient des blocs, un bloc contient des lignes, et une ligne est du texte (« 8 × 75 dos »). Une ligne peut avoir des
 sous-lignes (`niveau: 2`) : elles la détaillent (« 25 jb », « 50 educ »), ou sont les lignes d'un tour (« 5 × 350 : », avec les mètres d'un tour et les deux-points ; l'éditeur écrit ces mètres tout seul). Les types sont dans
@@ -117,9 +124,33 @@ récupérations et 4 minutes par bloc. Le réglage vient du club : une séance d
 Quand une ligne est illisible (« puis redescendre de 175 à 25 »), on écrit ses mètres à la main, dans son champ `metres`
 ou dans la case prévue de l'éditeur.
 
+### Les deux langues
+
+Le français est à l'adresse `/`, l'anglais à `/en/` : deux vraies pages, avec le même code. [`en/index.html`](../en/index.html) ne diffère de
+`index.html` que par son titre et par `data-langue="en"`, que lit [`langue.ts`](langue.ts).
+
+- **Les mots du site** sont écrits dans les deux langues, côte à côte : `bi("Fermer", "Close")`. Les répliques de la piscine aussi.
+- **Les séances** restent en français dans les données, et tous les calculs lisent ce français. L'anglais n'est mis qu'au moment d'afficher,
+  par `tx("200 dos souple")`.
+
+Le dictionnaire va du français à l'anglais, ligne par ligne, sans les nombres : `"{a} × {b} dos souple, {c} s de récup"` →
+`"{a} × {b} easy back, {c} s rest"` sert à toutes les distances. Environ 10 000 entrées suffisent aux 1 032 séances et à leurs versions courtes.
+
+Une ligne qu'il ne connaît pas, écrite par un entraîneur dans l'éditeur, est traduite morceau par morceau avec un petit glossaire
+([`anglais.ts`](anglais.ts)). S'il manque encore un seul mot, la ligne s'affiche en français, entière, plutôt qu'à moitié traduite.
+
+| Commande | Ce qu'elle fait |
+| --- | --- |
+| `npm run anglais` | liste les lignes sans anglais, et les traductions qui ont perdu un nombre ou gardé un mot français |
+| `npm run anglais -- --en-ligne` | la même chose, avec les séances corrigées ou ajoutées sur le vrai site |
+| `npm run anglais -- --manque a-traduire.json` | écrit les lignes à traduire dans un fichier, à remplir |
+| `npm run anglais -- --ajouter a-traduire.json` | range le fichier rempli dans les dictionnaires |
+
+À lancer après chaque changement dans les séances. L'espace entraîneurs et l'appli pour la montre sont en français seulement.
+
 ### La recherche et l'ordre des séances
 
-La recherche ignore les accents et connaît les abréviations : « jambes » trouve « jb ». Un nombre se cherche entier, donc « 100 » ne trouve pas « 1000 ».
+La recherche ignore les accents et connaît les abréviations : « jambes » trouve « jb », et en anglais « freestyle » trouve « free ». Un nombre se cherche entier, donc « 100 » ne trouve pas « 1000 ».
 
 L'ordre « Recommandées » ([`selection.ts`](selection.ts)) se fait en deux temps :
 
@@ -131,7 +162,8 @@ L'historique qui sert à ce classement reste sur l'appareil.
 
 ### Les adresses
 
-Tout ce qu'on voit est dans l'adresse, donc tout se partage par un lien.
+Tout ce qu'on voit est dans l'adresse, donc tout se partage par un lien. Les mêmes adresses marchent en anglais, après `/en` : les noms y
+restent en français, pour qu'un lien passe d'une langue à l'autre.
 
 | Adresse | Ce qu'elle ouvre |
 | --- | --- |
@@ -167,7 +199,7 @@ caché, mode bassin, fiche ouverte sur téléphone.
 
 > [!IMPORTANT]
 > Les champions et deux des entraîneurs sont de vraies personnes. Dans `phrases.ts`, une phrase entre guillemets est une vraie citation, avec sa
-> source en commentaire. Sans guillemets, c'est une réplique écrite pour le site.
+> source en commentaire, et son anglais en est la traduction fidèle. Sans guillemets, c'est une réplique écrite pour le site.
 
 ### Hors ligne
 
@@ -176,8 +208,8 @@ change, et le navigateur prend la nouvelle version à la visite suivante.
 
 | Ce qu'on demande | D'où ça vient |
 | --- | --- |
-| la page | le réseau, 3 s au plus, sinon la copie |
-| les séances | la copie tout de suite, puis une mise à jour en arrière-plan |
+| la page, dans les deux langues | le réseau, 3 s au plus, sinon la copie |
+| les séances et leur anglais | la copie tout de suite, puis une mise à jour en arrière-plan |
 | le code, les polices, les icônes | la copie |
 | `/admin/` et l'API | toujours le réseau, jamais de copie |
 
@@ -244,7 +276,13 @@ Titre 2 : tranche de distance, Titre 3 : « n : titre »).
    npm run qualite -- --liste
    ```
 
-Les deux dernières commandes sont aussi à lancer avant toute mise en ligne qui touche à `public/data/` ou à `calcul.ts`. En cas de problème, elles
+5. Traduire les lignes nouvelles ([les deux langues](#les-deux-langues)).
+
+   ```
+   npm run anglais
+   ```
+
+Les trois dernières commandes sont aussi à lancer avant toute mise en ligne qui touche à `public/data/` ou à `calcul.ts`. En cas de problème, elles
 s'arrêtent en erreur et en donnent la liste.
 
 > **Attention** : les séances du Word ont été relues et réécrites dans `seances.json` (nages précisées, séries alternées, sous-lignes).

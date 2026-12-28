@@ -149,7 +149,8 @@ Une ligne qu'il ne connaît pas, écrite par un entraîneur dans l'éditeur, est
 | `npm run anglais -- --manque a-traduire.json` | écrit les lignes à traduire dans un fichier, à remplir |
 | `npm run anglais -- --ajouter a-traduire.json` | range le fichier rempli dans les dictionnaires |
 
-À lancer après chaque changement dans les séances. L'espace entraîneurs et l'appli pour la montre sont en français seulement.
+À lancer après chaque changement dans les séances. L'espace entraîneurs et l'appli pour la montre sont en français seulement :
+dans l'espace entraîneurs, le bouton EN mène au site public anglais, et FR ramène ensuite à l'espace.
 
 ### La recherche et l'ordre des séances
 

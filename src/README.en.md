@@ -149,7 +149,8 @@ A line it doesn't know, written by a coach in the editor, is translated piece by
 | `npm run anglais -- --manque todo.json` | writes the lines to translate into a file, to fill in |
 | `npm run anglais -- --ajouter todo.json` | adds the filled-in file to the dictionaries |
 
-Run it after any change to the workouts. The coaches' area and the watch app are in French only.
+Run it after any change to the workouts. The coaches' area and the watch app are in French only:
+in the coaches' area, the EN button leads to the public English site, and FR then leads back to the area.
 
 ### Search and the order of workouts
 

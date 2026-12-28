@@ -5,7 +5,8 @@
  *   - les textes des séances restent en français dans les données, et tous les calculs lisent ce français-là. Leur anglais
  *     vient d'un dictionnaire (anglais.ts), appliqué seulement au moment d'afficher : tx("200 dos souple").
  *
- * L'espace entraîneurs (/admin/) est toujours en français : bi() et tx() y rendent donc le français.
+ * L'espace entraîneurs (/admin/) est toujours en français : bi() et tx() y rendent donc le français, et son bouton EN
+ * mène au site public anglais.
  */
 // lu sur la page, pas dans l'attribut lang : la traduction automatique d'un navigateur le change
 export const ANGLAIS = typeof document !== "undefined" && document.documentElement.dataset.langue === "en";

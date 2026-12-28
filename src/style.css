@@ -203,7 +203,7 @@ svg { flex: none; }
 .topbar {
   position: sticky; top: 0; z-index: 30;
   height: var(--bar-h);
-  display: grid; grid-template-columns: 1fr minmax(0, 30rem) 1fr; align-items: center; gap: 1rem;
+  display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 30rem) minmax(max-content, 1fr); align-items: center; gap: 1rem;
   padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
   color: #fff;
   background: var(--topbar);
@@ -261,7 +261,17 @@ svg { flex: none; }
 }
 .login:hover { background: rgba(255, 255, 255, 0.26); }
 
-/* Espace entraîneurs : « Nouvelle séance » et le bouton du profil, côte à côte */
+/* FR / EN : deux liens dans une même pastille, la langue de la page en clair */
+.langues { flex: none; display: flex; padding: 0.25rem; background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+.langues a {
+  display: grid; place-items: center; min-width: 2.375rem; height: 2.25rem; padding: 0 0.5rem;
+  font-weight: 600; font-size: 0.85rem; color: #fff; text-decoration: none; border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.langues a:hover { background: rgba(255, 255, 255, 0.16); }
+.langues a[aria-current] { color: #063049; background: #fff; }
+
+/* À droite : la langue et la connexion ; dans l'espace entraîneurs, « Nouvelle séance » et le bouton du profil */
 .topbar-actions { justify-self: end; display: flex; align-items: center; gap: 0.5rem; }
 .profil-bouton {
   display: inline-flex; align-items: center; gap: 0.55rem;
@@ -1231,6 +1241,10 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .logo-name { display: none; }
   .search { height: 2.625rem; padding-left: 0.85rem; }
   .search-key { display: none; }
+  /* la place manque : on ne montre que l'autre langue */
+  .langues { padding: 0; }
+  .langues a { min-width: 2.75rem; height: 2.75rem; }
+  .langues a[aria-current] { display: none; }
 
   .hero { padding-top: 1.25rem; }
   .hero-card { padding: 1rem 1rem 0.45rem; }

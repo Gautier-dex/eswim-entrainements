@@ -20,6 +20,7 @@ import { RELAIS, REPLIQUES, type Repliques } from "./phrases";
 import { pxm, xEau, xPlage, yLigne, type Cote } from "./plage";
 import { angle, clamp, clamp01, lisse, pick, rand, rgb, type Scene } from "./scene";
 import type { Groupe, Membre, Nage, Nageur } from "./swimmers";
+import { bi } from "../langue";
 
 export const CRENEAUX = ["club", "ecole", "aquagym", "invites", "relais"] as const;
 export type SorteCreneau = (typeof CRENEAUX)[number];
@@ -61,29 +62,29 @@ interface Serie {
   outil: Outil | null;
 }
 
-const ECHAUFFEMENT: Serie = { texte: ["Échauffement"], annonce: "", nages: ["crawl"], duree: 15, outil: null };
+const ECHAUFFEMENT: Serie = { texte: [bi("Échauffement", "Warm-up")], annonce: "", nages: ["crawl"], duree: 15, outil: null };
 const SERIES: Serie[] = [
-  { texte: ["Jambes, avec planche", "Planche"], annonce: "On prend les planches. Que les jambes !", nages: ["crawl"], duree: 18.5, outil: "planche" },
-  { texte: ["Bras, avec pull-buoy", "Pull-buoy"], annonce: "Pull-buoy entre les cuisses, et on tire !", nages: ["crawl"], duree: 14.5, outil: "pull" },
-  { texte: ["Ondulations, avec palmes", "Palmes"], annonce: "On met les palmes, et ça ondule !", nages: ["papillon"], duree: 11.5, outil: "palmes" },
-  { texte: ["Plaquettes, amplitude", "Plaquettes"], annonce: "Plaquettes ! Moins de coups de bras, plus de glisse.", nages: ["crawl"], duree: 14, outil: "plaquettes" },
-  { texte: ["Dos, amplitude", "Dos"], annonce: "Du dos. On regarde le plafond, on compte les drapeaux.", nages: ["dos"], duree: 15.5, outil: null },
-  { texte: ["Brasse, coulées longues", "Brasse"], annonce: "En brasse, et on laisse glisser.", nages: ["brasse"], duree: 17, outil: null },
-  { texte: ["Papillon, puis dos", "4 nages"], annonce: "Un papillon, un dos. Et on garde le sourire !", nages: ["papillon", "dos"], duree: 14, outil: null },
-  { texte: ["Sprint !"], annonce: "!Cinquante à fond ! Je veux de l'écume !", nages: ["crawl"], duree: 10.5, outil: null },
+  { texte: [bi("Jambes, avec planche", "Kick, with a board"), bi("Planche", "Kickboard")], annonce: bi("On prend les planches. Que les jambes !", "Grab the kickboards. Legs only!"), nages: ["crawl"], duree: 18.5, outil: "planche" },
+  { texte: [bi("Bras, avec pull-buoy", "Pull, with a buoy"), bi("Pull-buoy", "Pull buoy")], annonce: bi("Pull-buoy entre les cuisses, et on tire !", "Pull buoy between the thighs, and pull!"), nages: ["crawl"], duree: 14.5, outil: "pull" },
+  { texte: [bi("Ondulations, avec palmes", "Dolphin kick, with fins"), bi("Palmes", "Fins")], annonce: bi("On met les palmes, et ça ondule !", "Fins on, and dolphin kick!"), nages: ["papillon"], duree: 11.5, outil: "palmes" },
+  { texte: [bi("Plaquettes, amplitude", "Paddles, long strokes"), bi("Plaquettes", "Paddles")], annonce: bi("Plaquettes ! Moins de coups de bras, plus de glisse.", "Paddles! Fewer strokes, more glide."), nages: ["crawl"], duree: 14, outil: "plaquettes" },
+  { texte: [bi("Dos, amplitude", "Back, long strokes"), bi("Dos", "Back")], annonce: bi("Du dos. On regarde le plafond, on compte les drapeaux.", "Backstroke. Eyes on the ceiling, count the flags."), nages: ["dos"], duree: 15.5, outil: null },
+  { texte: [bi("Brasse, coulées longues", "Breast, long glides"), bi("Brasse", "Breast")], annonce: bi("En brasse, et on laisse glisser.", "Breaststroke, and let it glide."), nages: ["brasse"], duree: 17, outil: null },
+  { texte: [bi("Papillon, puis dos", "Fly, then back"), bi("4 nages", "IM")], annonce: bi("Un papillon, un dos. Et on garde le sourire !", "One fly, one back. And keep smiling!"), nages: ["papillon", "dos"], duree: 14, outil: null },
+  { texte: [bi("Sprint !", "Sprint!")], annonce: bi("!Cinquante à fond ! Je veux de l'écume !", "!Fifty all out! I want to see foam!"), nages: ["crawl"], duree: 10.5, outil: null },
 ];
 const SERIE_ECOLE: Serie = {
-  texte: ["École de natation", "École"], annonce: "On prend sa planche, et on bat des pieds !", nages: ["crawl"], duree: 19, outil: "planche",
+  texte: [bi("École de natation", "Swim school"), bi("École", "School")], annonce: bi("On prend sa planche, et on bat des pieds !", "Grab your board, and kick those feet!"), nages: ["crawl"], duree: 19, outil: "planche",
 };
 
 const PAS: PasGym[] = ["bras", "ciseaux", "twist", "cote", "halteres", "tour"];
 const DIT_PAS: Record<PasGym, string[]> = {
-  bras: ["!Les bras, plus haut !", "!On attrape le plafond !"],
-  ciseaux: ["!On ouvre, on ferme !", "!Et on croise, et on ouvre !"],
-  twist: ["!Et on twiste !", "!Les hanches ! Les hanches !"],
-  cote: ["!À gauche ! À droite !", "!Tous ensemble, on chasse !"],
-  halteres: ["!On pousse, un, deux !", "!Un bras ! L'autre bras !"],
-  tour: ["!Et on tourne !", "!Un tour complet, sans se cogner !"],
+  bras: [bi("!Les bras, plus haut !", "!Arms, higher!"), bi("!On attrape le plafond !", "!Reach for the ceiling!")],
+  ciseaux: [bi("!On ouvre, on ferme !", "!Open, close!"), bi("!Et on croise, et on ouvre !", "!And cross, and open!")],
+  twist: [bi("!Et on twiste !", "!And twist!"), bi("!Les hanches ! Les hanches !", "!Hips! Hips!")],
+  cote: [bi("!À gauche ! À droite !", "!Left! Right!"), bi("!Tous ensemble, on chasse !", "!All together, side step!")],
+  halteres: [bi("!On pousse, un, deux !", "!Push, one, two!"), bi("!Un bras ! L'autre bras !", "!One arm! Other arm!")],
+  tour: [bi("!Et on tourne !", "!And turn!"), bi("!Un tour complet, sans se cogner !", "!All the way around, no bumping!")],
 };
 const TEMPS = 1.05; // s pour un mouvement du cours
 const REPETE = 7; // fois de suite
@@ -535,8 +536,8 @@ export class Creneau {
     n.capBut = this.cote < 0 ? 0 : Math.PI;
     this.pret = n;
     this.tPret = 0;
-    if (!this.annonce) this.annonce = this.dire(["!Top !"], true);
-    else if (this.silence < 0) this.dire([pick(["!Hop !", "!Suivant !", "!Et… top !"])]);
+    if (!this.annonce) this.annonce = this.dire([bi("!Top !", "!Go!")], true);
+    else if (this.silence < 0) this.dire([pick([bi("!Hop !", "!Hup!"), bi("!Suivant !", "!Next!"), bi("!Et… top !", "!And… go!")])]);
   }
 
   /** Le cours : tout le monde fait le même pas, en même temps que la prof. */
@@ -573,7 +574,7 @@ export class Creneau {
   /** Le relais : chacun plonge quand son copain touche ; les autres encouragent. */
   private courir(dt: number) {
     const { g, S } = this.h.scene(), mur = xEau(g, this.cote);
-    if (!this.annonce && this.t > 1.8) this.annonce = this.dire(["!Partez !"], true);
+    if (!this.annonce && this.t > 1.8) this.annonce = this.dire([bi("!Partez !", "!Go!")], true);
     else if (this.annonce && this.silence < -2 && this.dire(RELAIS.pendant)) this.silence += rand(1, 3);
     for (const e of this.equipes) {
       const n = e.file[0];
@@ -690,14 +691,14 @@ export class Creneau {
 
   private texte(e: Equipe): string[] {
     if (this.sorte === "relais") {
-      if (this.gagnant === e) return ["Vainqueur !", "1er"];
-      if (this.phase === "course") return [`Relayeur ${Math.min(this.combien, e.touches + 1)} / ${this.combien}`, `${Math.min(this.combien, e.touches + 1)} / ${this.combien}`];
-      return ["Relais 4 × 50", "Relais"];
+      if (this.gagnant === e) return [bi("Vainqueur !", "Winner!"), bi("1er", "1st")];
+      if (this.phase === "course") return [`${bi("Relayeur", "Swimmer")} ${Math.min(this.combien, e.touches + 1)} / ${this.combien}`, `${Math.min(this.combien, e.touches + 1)} / ${this.combien}`];
+      return [bi("Relais 4 × 50", "4 × 50 relay"), bi("Relais", "Relay")];
     }
-    if (this.phase === "libere" || this.phase === "entree") return ["Ligne réservée", "Réservé"];
-    if (this.phase === "bravo" || this.phase === "sortie") return ["Fin de séance", "Fini"];
-    if (this.sorte === "aquagym") return ["Le cours", ""];
-    if (this.phase === "repos") return ["Récupération", "Repos"];
+    if (this.phase === "libere" || this.phase === "entree") return [bi("Ligne réservée", "Lane reserved"), bi("Réservé", "Reserved")];
+    if (this.phase === "bravo" || this.phase === "sortie") return [bi("Fin de séance", "Workout over"), bi("Fini", "Done")];
+    if (this.sorte === "aquagym") return [bi("Le cours", "Class"), ""];
+    if (this.phase === "repos") return [bi("Récupération", "Recovery"), bi("Repos", "Rest")];
     return this.series[Math.max(0, this.iSerie)].texte;
   }
 
@@ -731,7 +732,7 @@ export class Creneau {
   /** Le cri du groupe, lettre par lettre, au-dessus de l'eau. */
   private dessinerCri(ctx: CanvasRenderingContext2D, s: Scene) {
     const { g, S } = s, e = this.gagnant ?? this.equipes[0];
-    const texte = this.sorte === "relais" ? (e.club.id === "eswim" ? "ALLEZ ESWIM !" : "BRAVO !") : this.repliques.cri;
+    const texte = this.sorte === "relais" ? (e.club.id === "eswim" ? bi("ALLEZ ESWIM !", "GO ESWIM!") : bi("BRAVO !", "BRAVO!")) : this.repliques.cri;
     const place = e.vue;
     if (place < 80) return;
     let corps = clamp(0.4 * S, 20, 34);

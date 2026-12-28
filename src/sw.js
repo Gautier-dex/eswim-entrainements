@@ -43,8 +43,8 @@ self.addEventListener("install", (event) => {
  */
 async function garder(cache, fichier) {
   const r = await fetch(new Request(fichier, { cache: "no-cache" }));
-  // la page du catalogue doit, elle, demander les fichiers de cette version-ci
-  const bon = fichier === "/" ? (await r.clone().text()).match(/\/assets\/[\w.-]+/g)?.every((f) => HORS_LIGNE.fichiers.includes(f)) : !estDuHtml(r);
+  // la page du catalogue (« / », ou « /en/ » en anglais) doit, elle, demander les fichiers de cette version-ci
+  const bon = fichier.endsWith("/") ? (await r.clone().text()).match(/\/assets\/[\w.-]+/g)?.every((f) => HORS_LIGNE.fichiers.includes(f)) : !estDuHtml(r);
   if (!r.ok || !bon) throw new Error(`Pas encore en ligne : ${fichier}`);
   await cache.put(fichier, r);
 }
@@ -92,7 +92,7 @@ async function pageDuCatalogue(requete) {
     // pas de réseau
   }
   // la copie de la page n'est jamais remplacée par celle du réseau : elle va avec les JS et CSS de sa version
-  const copie = await (await caches.open(CACHE)).match("/", UNE_COPIE);
+  const copie = await (await caches.open(CACHE)).match(/^\/en(\/|$)/.test(new URL(requete.url).pathname) ? "/en/" : "/", UNE_COPIE);
   return copie ?? reseau;
 }
 

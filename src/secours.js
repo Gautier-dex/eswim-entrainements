@@ -1,5 +1,5 @@
 /**
- * Une page qui se répare toute seule. Au build, vite.config.ts (plugin « secours ») place ce script en tête des deux pages.
+ * Une page qui se répare toute seule. Au build, vite.config.ts (plugin « secours ») place ce script en tête de toutes les pages.
  *
  * Pendant une mise en ligne, le navigateur peut recevoir la page d'une version et chercher les fichiers d'une autre :
  * le script n'existe plus (ou pas encore) et la page reste vide. Ici, on s'en aperçoit au chargement : on jette la copie
@@ -9,6 +9,7 @@
 (function () {
   var CLE = "eswim-secours";
   var ATTENTES = [0, 4000, 10000]; // ms avant chaque essai : une mise en ligne met quelques secondes à arriver partout
+  var anglais = document.documentElement.dataset.langue === "en";
   var manque = false; // un script ou une feuille de style n'est pas arrivé
 
   addEventListener(
@@ -66,12 +67,12 @@
       "position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;padding:1.5rem;text-align:center;" +
       "font:1.05rem/1.5 Lexend,system-ui,sans-serif;" + (nuit ? "background:#063049;color:#e4f2f7" : "background:#e4f2f7;color:#063049");
     boite.textContent = patience
-      ? "Le site vient d'être mis à jour. Un instant, la page se recharge…"
-      : "La page n'a pas pu se charger. Vérifie ta connexion, puis réessaie.";
+      ? anglais ? "The site has just been updated. One moment, the page is reloading…" : "Le site vient d'être mis à jour. Un instant, la page se recharge…"
+      : anglais ? "The page couldn't load. Check your connection, then try again." : "La page n'a pas pu se charger. Vérifie ta connexion, puis réessaie.";
     if (!patience) {
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = "Recharger la page";
+      b.textContent = anglais ? "Reload the page" : "Recharger la page";
       b.style.cssText = "border:0;border-radius:999px;padding:.7rem 1.2rem;font:inherit;font-weight:600;cursor:pointer;" +
         (nuit ? "background:#7ddcec;color:#063049" : "background:#063049;color:#fff");
       b.onclick = function () {

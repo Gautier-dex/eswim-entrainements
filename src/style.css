@@ -271,7 +271,7 @@ svg { flex: none; }
 .langues a:hover { background: rgba(255, 255, 255, 0.16); }
 .langues a[aria-current] { color: #063049; background: #fff; }
 
-/* À droite : la langue et la connexion ; dans l'espace entraîneurs, « Nouvelle séance » et le bouton du profil */
+/* À droite : la langue et la connexion ; dans l'espace entraîneurs, la langue, « Nouvelle séance » et le bouton du profil */
 .topbar-actions { justify-self: end; display: flex; align-items: center; gap: 0.5rem; }
 .profil-bouton {
   display: inline-flex; align-items: center; gap: 0.55rem;

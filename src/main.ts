@@ -613,9 +613,22 @@ const SUIVRE = bi("Suivre la séance", "Follow the workout");
 const AUCUNE_SEANCE = bi("Aucune séance", "No workouts");
 const motSeance = (n: number) => bi(n > 1 ? "séances" : "séance", n === 1 ? "workout" : "workouts");
 
-/** Les deux langues, côte à côte dans la barre du haut : chacune est une vraie page, avec son adresse. */
+/**
+ * La page française d'où l'on vient : un entraîneur passé par EN retrouve son espace avec FR, pas le site public.
+ * Gardée pour cet onglet seulement.
+ */
+function pageFrancaise(): string {
+  try {
+    if (!ANGLAIS) sessionStorage.setItem("eswim-page-fr", ENTRAINEUR ? "/admin/" : "/");
+    return sessionStorage.getItem("eswim-page-fr") === "/admin/" ? "/admin/" : "/";
+  } catch {
+    return "/"; // stockage refusé
+  }
+}
+
+/** Les deux langues, côte à côte dans la barre du haut : chacune est une vraie page, avec son adresse. L'espace entraîneurs n'existe qu'en français : son EN mène au site public anglais. */
 const LANGUES = [
-  { code: "fr", href: "/", nom: "Version française" },
+  { code: "fr", href: pageFrancaise(), nom: "Version française" },
   { code: "en", href: "/en/", nom: "English version" },
 ];
 const choixLangue = () =>
@@ -662,6 +675,7 @@ function rendreSquelette() {
       ${
         ENTRAINEUR
           ? `<div class="topbar-actions">
+               ${choixLangue()}
                <a class="login" href="#/nouvelle" id="nouvelle">${ICONE_PLUS}<span class="login-text">Nouvelle séance</span></a>
                <button type="button" class="profil-bouton" id="profil-bouton" data-ouvrir="profil" aria-haspopup="dialog" hidden></button>
              </div>`

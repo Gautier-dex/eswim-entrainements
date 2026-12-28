@@ -10,7 +10,7 @@
     "import": "py scripts/import_docx.py",
     "objectifs": "node scripts/objectifs.mts",
     "anglais": "node scripts/anglais.mts",
-    "verifier": "node scripts/verifier.mts",
+    "verifier": "node scripts/verifier.mts && node scripts/garmin.mts",
     "qualite": "node scripts/qualite.mts"
   },
   "devDependencies": {

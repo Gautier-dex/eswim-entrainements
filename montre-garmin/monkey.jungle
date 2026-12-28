@@ -1,0 +1,5 @@
+# L'appli pour de vraies montres : elle parle au site en ligne.
+project.manifest = manifest.xml
+base.sourcePath = source
+base.resourcePath = resources
+base.excludeAnnotations = essai

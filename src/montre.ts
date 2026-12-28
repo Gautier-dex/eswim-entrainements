@@ -1,12 +1,13 @@
 /**
  * « Envoyer sur ma montre » : la montre affiche un code, on le tape une fois dans la vue « Favoris », et les favoris de
  * cet appareil y arrivent. Ensuite ils la suivent tout seuls : chaque changement est renvoyé, tout de suite ou au
- * retour du réseau. L'autre bout est dans functions/_lib/montres.ts et montre-essai/.
+ * retour du réseau. L'autre bout est dans functions/_lib/montres.ts, montre-essai/ (Samsung) et montre-garmin/.
  * Chargé à part, seulement dans la vue « Favoris » ou quand une montre est déjà reliée.
  */
 import { quand, svg } from "./commun";
 import { ANGLAIS, bi } from "./langue";
 import { derouler } from "./derouler.ts";
+import { partiesDe } from "./fit.ts";
 import type { Seance } from "./types";
 
 /** Le secret de la liaison et le dernier envoi, gardés sur l'appareil (main.ts lit seulement s'il y en a un). */
@@ -54,7 +55,12 @@ function garderLien(l: Lien | null) {
   rendre();
 }
 
-const seancesMontre = () => ctx.favoris().slice(0, MAX_SEANCES).map((f) => derouler(f.seance, f.id));
+/** `parties` : en combien d'entraînements une montre Garmin la reçoit, selon le bassin (compté ici, trop long pour le serveur). */
+const seancesMontre = () =>
+  ctx.favoris().slice(0, MAX_SEANCES).map((f) => {
+    const s = derouler(f.seance, f.id);
+    return { ...s, parties: { 25: partiesDe(s, 25).length, 50: partiesDe(s, 50).length } };
+  });
 /** Assez pour voir qu'une séance a changé ; rien à protéger ici. */
 function empreinte(texte: string) {
   let h = 5381;
@@ -112,7 +118,7 @@ function html() {
         <span class="montre-icone">${ICONE_MONTRE}</span>
         <div class="montre-texte">
           <label class="montre-titre" for="montre-code">${bi("Tape le code de ta montre", "Type in the code from your watch")}</label>
-          <p class="montre-infos" id="montre-aide">${bi("Sur la montre, ouvre ESWIM et touche « Relier au téléphone » : six chiffres s'affichent.", "On the watch, open ESWIM and tap “Relier au téléphone”: six digits appear.")}</p>
+          <p class="montre-infos" id="montre-aide">${bi("Sur la montre, ouvre ESWIM : six chiffres s'affichent. Sur une Galaxy Watch, touche d'abord « Relier au téléphone ».", "On the watch, open ESWIM: six digits appear. On a Galaxy Watch, first tap “Relier au téléphone”.")}</p>
         </div>
         <div class="montre-saisie">
           <input id="montre-code" name="code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" aria-describedby="montre-aide montre-erreur" required>
@@ -128,7 +134,7 @@ function html() {
   if (!lien)
     return bandeau(
       bi("Tes favoris au poignet", "Your favorites on your wrist"),
-      bi("Avec l'appli ESWIM sur une Galaxy Watch 4 ou plus récente.", "With the ESWIM app on a Galaxy Watch 4 or newer. The app is in French for now."),
+      bi("Avec l'appli ESWIM, sur une Galaxy Watch 4 ou plus récente et sur certaines Garmin.", "With the ESWIM app, on a Galaxy Watch 4 or newer and on some Garmin watches. The app is in French for now."),
       `<button type="button" class="btn btn-ghost" data-montre="relier">${bi("Envoyer sur ma montre", "Send to my watch")}</button>`,
     );
   if (lien.souci === "perdue")

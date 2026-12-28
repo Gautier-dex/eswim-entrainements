@@ -40,6 +40,7 @@ const ICONE_LECTURE = svg(`<path d="M8 5.5v13l10.5-6.5z"/>`, 18).replace("<svg",
 const ICONE_CHRONO = svg(`<circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.2 1.6M10 3h4M12 3v3.5"/>`, 15);
 const ICONE_SUIVRE = svg(`<path d="M8 5.5v13l10.5-6.5z"/>`, 18);
 const ICONE_PARTAGER = svg(`<path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12"/>`, 18);
+const ICONE_MONTRE = svg(`<rect x="6.5" y="7" width="11" height="10" rx="3"/><path d="M9 7l.6-3.5h4.8L15 7M9 17l.6 3.5h4.8L15 17M12 10v2.2l1.4 1"/>`, 18);
 const ICONE_FAVORI = svg(`<path d="M7 3.5h10a1 1 0 0 1 1 1V20l-6-4.2L6 20V4.5a1 1 0 0 1 1-1z"/>`, 18);
 const ICONE_LIVRE = svg(`<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>`, 18);
 
@@ -1024,12 +1025,31 @@ function lexiqueHtml(s: Seance) {
 /** Partager (téléphone) ou copier le lien (ordinateur). */
 const peutPartager = () => typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches;
 
+/**
+ * Les montres (« Envoyer sur ma montre » dans les favoris, « Montre Garmin » sur une fiche) sont à l'essai : les nageurs
+ * n'ont pas encore les applis. Rien ne s'en voit avant une visite par `/?montre`, que l'appareil retient.
+ * Pour les ouvrir à tous, retirer cette fonction.
+ */
+function montreProposee(): boolean {
+  const oui = import.meta.env.DEV || ADRESSE.has("montre");
+  try {
+    if (oui) localStorage.setItem("eswim-montre-essai", "1");
+    return oui || !!localStorage.getItem("eswim-montre-essai");
+  } catch {
+    return oui; // stockage refusé
+  }
+}
+
+/** La séance de la fiche ouverte, dans la version affichée : pour « Montre Garmin ». */
+let affichee: { seance: Seance; version: Version } | undefined;
+
 function rendreDetail(o: Seance, version: Version = "originale") {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   fermerBassin();
   dlg.classList.remove("bassin-dialog");
   const v = version === "originale" ? undefined : versions[o.id]?.[version];
   const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre, materielTexte: v.materielTexte } : o;
+  affichee = { seance: s, version: v ? version : "originale" };
   const blocs = blocsMesures(s);
   const legende = legendeNages(s.nages);
   const modif = ENTRAINEUR ? modifs[v ? `v:${o.id}:${version}` : `s:${o.id}`] : undefined;
@@ -1112,6 +1132,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
       <footer class="sheet-actions">
         <button type="button" class="btn btn-ghost" data-action="lien" title="${lien}">${peutPartager() ? ICONE_PARTAGER : ICONE_LIEN}<span>${lien}</span></button>
         <button type="button" class="btn btn-ghost" data-action="imprimer" title="${bi("Imprimer", "Print")}">${ICONE_IMPRIMER}<span>${bi("Imprimer", "Print")}</span></button>
+        ${montreProposee() ? `<button type="button" class="btn btn-ghost btn-garmin" data-action="garmin" title="${bi("Montre Garmin", "Garmin watch")}" aria-haspopup="dialog">${ICONE_MONTRE}<span>${bi("Montre Garmin", "Garmin watch")}</span></button>` : ""}
         ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
         ${boutonFavori(o.id, v ? version : "originale")}
         <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>
@@ -1457,20 +1478,16 @@ let montrePossible = false;
 
 /**
  * Le bandeau « Envoyer sur ma montre » de la vue Favoris ; `changes` : renvoyer les favoris à la montre reliée.
- * À l'essai : les nageurs n'ont pas encore l'appli, alors il ne se montre qu'après une visite par `/?montre`, que
- * l'appareil retient. Pour l'ouvrir à tous, retirer `proposee`.
  */
 async function majMontre(changes = false) {
   const place = document.getElementById("montre")!;
-  let reliee = false, proposee = import.meta.env.DEV || ADRESSE.has("montre");
+  let reliee = false;
   try {
-    if (proposee) localStorage.setItem("eswim-montre-essai", "1");
-    else proposee = !!localStorage.getItem("eswim-montre-essai");
     reliee = !!localStorage.getItem("eswim-montre");
   } catch {
     // stockage refusé : pas de favoris non plus
   }
-  if (!montrePossible || !proposee || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
+  if (!montrePossible || !montreProposee() || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
   try {
     const m = await import("./montre");
     m.montrer({ place, favoris: favorisComplets, annoncer }, etat.favoris);
@@ -1735,7 +1752,14 @@ function brancher() {
       dlg.querySelector<HTMLElement>(`a[data-version][aria-current]`)?.focus();
     } else if (el === dlg || el.closest("[data-action=fermer]")) fermerDetail();
     else if (el.closest("[data-action=imprimer]")) window.print();
-    else if (el.closest("[data-action=lien]")) {
+    else if (el.closest("[data-action=garmin]")) {
+      try {
+        const { ouvrirGarmin } = await import("./garmin");
+        if (affichee) ouvrirGarmin(affichee.seance, affichee.version);
+      } catch {
+        annoncer(bi("Impossible de préparer le fichier. Recharge la page et réessaie.", "The file couldn't be prepared. Reload the page and try again."));
+      }
+    } else if (el.closest("[data-action=lien]")) {
       if (peutPartager()) {
         // téléphone : la feuille de partage du système (messagerie du groupe, mail…)
         navigator.share({ title: document.getElementById("detail-titre")?.textContent ?? bi("Séance ESWIM", "ESWIM workout"), url: location.href }).catch(() => {});

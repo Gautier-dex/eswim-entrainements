@@ -12,7 +12,7 @@ Rien d'autre : pas de dépendance à l'exécution, et l'hébergement est gratuit
 
 - [Lancer le site chez soi](#lancer-le-site-chez-soi)
 - [Où est quoi](#où-est-quoi)
-- [Comment ça marche](#comment-ça-marche) : [les données](#les-données) · [le calcul](#le-calcul-dune-séance) · [les deux langues](#les-deux-langues) · [la recherche et l'ordre](#la-recherche-et-lordre-des-séances) · [les adresses](#les-adresses) · [la piscine](#la-piscine) · [hors ligne](#hors-ligne) · [l'API](#lapi-et-les-comptes)
+- [Comment ça marche](#comment-ça-marche) : [les données](#les-données) · [le calcul](#le-calcul-dune-séance) · [les deux langues](#les-deux-langues) · [la recherche et l'ordre](#la-recherche-et-lordre-des-séances) · [les adresses](#les-adresses) · [la montre Garmin](#la-montre-garmin) · [la piscine](#la-piscine) · [hors ligne](#hors-ligne) · [l'API](#lapi-et-les-comptes)
 - [Voir une scène de la piscine](#voir-une-scène-de-la-piscine)
 - [Mettre à jour les séances](#mettre-à-jour-les-séances)
 - [Mettre en ligne](#mettre-en-ligne)
@@ -36,7 +36,7 @@ http://localhost:5173/admin/. En local, on s'y connecte avec `admin` / `admin-lo
 | `npm run dev` | le site en développement, avec l'API locale |
 | `npm run build` | vérifie les types, puis génère le site dans `dist/` |
 | `npm run preview` | sert `dist/` sur http://localhost:4173, copie hors ligne et API locale comprises |
-| `npm run verifier` | vérifie que chaque séance tombe juste, au mètre près |
+| `npm run verifier` | vérifie que chaque séance tombe juste, au mètre près, jusque dans les fichiers pour montres Garmin |
 | `npm run qualite` | relit les séances comme un entraîneur : nage pas dite, trop de papillon d'affilée… (`-- --liste`, `-- --id 190`) |
 | `npm run anglais` | vérifie que chaque ligne de chaque séance a son anglais ([plus bas](#les-deux-langues)) |
 | `npm run objectifs` | recalibre les catégories « Jambes » et « Technique » (`-- --essai` pour voir sans écrire) |
@@ -57,6 +57,8 @@ src/                    le site (ce dossier)
   langue.ts             français ou anglais : bi() et tx()
   anglais.ts            traduit le texte des séances, sur /en/ seulement
   bassin.ts             le mode bassin
+  fit.ts                une séance en fichier d'entraînement pour montre Garmin
+  garmin.ts             « Montre Garmin » : la fenêtre qui donne ce fichier et son mode d'emploi
   lexique.ts            le jargon et ses définitions
   derouler.ts           déroule une séance en étapes, une par série, pour la montre
   montre.ts             « Envoyer sur ma montre », dans les favoris
@@ -71,6 +73,7 @@ functions/              l'API, exécutée par Cloudflare
 public/data/            les séances, en JSON, et leurs dictionnaires anglais
 scripts/                import du Word, vérifications, icônes
 montre-essai/           l'appli pour Galaxy Watch, avec son mode d'emploi
+montre-garmin/          l'appli pour montres Garmin, en essai (rien n'en part avec le site)
 docs/captures/          les images de la page d'accueil du dépôt
 vite.config.ts          le build, l'API locale, la fabrication de sw.js
 ```
@@ -174,6 +177,40 @@ restent en français, pour qu'un lien passe d'une langue à l'autre.
 | `/admin/#/seance/67/modifier` | l'éditeur |
 | `/admin/#/nouvelle` | une nouvelle séance |
 
+### La montre Garmin
+
+Le bouton « Montre Garmin » d'une fiche fabrique, dans le navigateur, un fichier d'entraînement au format FIT de Garmin. Le nageur le copie
+sur sa montre avec le câble USB, dans `GARMIN/NewFiles`, et la montre le guide. Pas de serveur, pas de compte.
+
+**À l'essai** : en ligne, ce bouton et « Envoyer sur ma montre » (dans les favoris) ne se montrent qu'après une visite par `/?montre`, que l'appareil retient.
+La fenêtre est dans les deux langues ; les noms des séries, dans le fichier, sont en français.
+
+**Pourquoi un câble ?** C'est la seule voie qui ne demande rien de plus que ce site (vérifié en décembre 2026) :
+
+| Voie | Ce qu'il en est |
+| --- | --- |
+| Importer le fichier dans Garmin Connect, sur le web ou au téléphone | impossible : Connect n'importe que des activités et des parcours |
+| L'API officielle de Garmin (« Training API ») | possible, même depuis un téléphone, mais l'association doit déposer un dossier, il faut un serveur, et chaque nageur doit relier son compte Garmin |
+| Une petite appli ESWIM sur la montre (Connect IQ) | possible depuis un téléphone, sans câble : l'appli télécharge le même fichier FIT à travers Garmin Connect. [Workout Planner](https://workoutplanner.io/) annonce le faire, piscine comprise. Écrite dans [`montre-garmin/`](../montre-garmin/LISEZMOI.md), branchée sur le site et essayée en simulation ; reste à l'essayer sur une vraie montre et à publier. La Swim 2 n'accepte pas cette appli |
+| Importer un fichier `.json` dans Garmin Connect, avec [une extension Chrome](https://github.com/fulippo/share-your-garmin-workout) | à l'essai : [`garmin-connect.mts`](../scripts/garmin-connect.mts) écrit ce fichier. Il faut un ordinateur, et Garmin ne documente pas ce format : il peut changer sans prévenir |
+| Copier le fichier par USB | marche depuis un ordinateur, sans rien demander à personne |
+
+[`derouler.ts`](derouler.ts) met la séance en étapes, puis [`fit.ts`](fit.ts), chargé seulement quand il sert, les adapte et écrit le fichier.
+Il respecte ce que les montres savent suivre :
+
+- **50 étapes au plus**, répétitions et repos compris (la limite de Garmin Connect). Presque toutes les séances y tiennent. Les autres sont coupées en deux
+  fichiers, entre deux blocs quand c'est possible.
+- **Pas de répétition dans une répétition** : des montres s'y perdent. Les tours qui en contiennent sont écrits en entier.
+- **Jambes et godille en « éducatif »** : la montre compte les longueurs avec les bras. Le nageur appuie sur LAP à chaque arrivée.
+- **Un repos seulement quand la séance en donne un.** Sinon, la montre passe à la suite toute seule. Un « départ 1'45 » reste dans le texte de l'étape.
+- **La longueur du bassin est dans le fichier**, et la montre ne laisse plus la changer : d'où le choix 25 m ou 50 m.
+- **Les consignes sans mètres** (sauts, gainage au bord) sont un repos qui dure jusqu'au bouton LAP. Avant ou après la nage, elles vont dans le texte de
+  l'étape voisine.
+
+`npm run verifier` écrit les fichiers de toutes les séances et de leurs versions courtes, puis les relit avec un lecteur à part : mètres, étapes, repos.
+`node scripts/garmin.mts --vers dossier` les garde. `--sdk chemin` les relit aussi avec le décodeur officiel de Garmin (paquet npm `@garmin/fitsdk`,
+installé hors du projet : le site n'en dépend pas).
+
 ### La piscine
 
 Tout est dans [`pool/`](pool), sur deux calques :
@@ -227,6 +264,7 @@ local.
   30 jours compte moitié moins.
 - `montres.ts` : les montres reliées par un code à six chiffres, valable dix minutes et une seule fois. Une ligne par montre, avec les séances à y
   mettre, déjà déroulées par le navigateur ([`derouler.ts`](derouler.ts)). Les secrets de la montre et du téléphone ne sont gardés que sous forme d'empreinte.
+- `garmin.ts` : la même liaison pour l'appli Garmin, qui reçoit une liste légère, puis un entraînement FIT à la fois ([`fit.ts`](fit.ts)).
 
 Une page ouverte ne change pas sous les yeux : elle redemande les corrections quand on y revient, au plus une fois toutes les 30 secondes.
 

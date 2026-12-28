@@ -12,7 +12,7 @@ Nothing else: no runtime dependency, and hosting is free.
 
 - [Run the site at home](#run-the-site-at-home)
 - [What is where](#what-is-where)
-- [How it works](#how-it-works): [the data](#the-data) · [the calculation](#working-out-a-workout) · [the two languages](#the-two-languages) · [search and order](#search-and-the-order-of-workouts) · [addresses](#addresses) · [the pool](#the-pool) · [offline](#offline) · [the API](#the-api-and-the-accounts)
+- [How it works](#how-it-works): [the data](#the-data) · [the calculation](#working-out-a-workout) · [the two languages](#the-two-languages) · [search and order](#search-and-the-order-of-workouts) · [addresses](#addresses) · [the Garmin watch](#the-garmin-watch) · [the pool](#the-pool) · [offline](#offline) · [the API](#the-api-and-the-accounts)
 - [See a pool scene](#see-a-pool-scene)
 - [Update the workouts](#update-the-workouts)
 - [Put it online](#put-it-online)
@@ -36,7 +36,7 @@ Locally, you log in there with `admin` / `admin-local`: the database is a plain 
 | `npm run dev` | the site in development, with the local API |
 | `npm run build` | checks the types, then builds the site into `dist/` |
 | `npm run preview` | serves `dist/` on http://localhost:4173, offline copy and local API included |
-| `npm run verifier` | checks that every workout adds up, to the meter |
+| `npm run verifier` | checks that every workout adds up, to the meter, right down to the files for Garmin watches |
 | `npm run qualite` | proofreads the workouts like a coach: stroke not given, too much butterfly in a row… (`-- --liste`, `-- --id 190`) |
 | `npm run anglais` | checks that every line of every workout has its English ([more below](#the-two-languages)) |
 | `npm run objectifs` | recalibrates the “Kick” and “Technique” categories (`-- --essai` to see without writing) |
@@ -57,6 +57,8 @@ src/                    the site (this folder)
   langue.ts             French or English: bi() and tx()
   anglais.ts            translates the text of the workouts, on /en/ only
   bassin.ts             pool mode
+  fit.ts                a workout as a training file for a Garmin watch
+  garmin.ts             “Garmin watch”: the window that gives this file and how to use it
   lexique.ts            the jargon and its definitions
   derouler.ts           unrolls a workout into steps, one per set, for the watch
   montre.ts             “Send to my watch”, in the favorites
@@ -71,6 +73,7 @@ functions/              the API, run by Cloudflare
 public/data/            the workouts, in JSON, and their English dictionaries
 scripts/                Word import, checks, icons
 montre-essai/           the Galaxy Watch app, with its manual
+montre-garmin/          the app for Garmin watches, on trial (none of it goes online with the site)
 docs/captures/          the pictures on the repository's home page
 vite.config.ts          the build, the local API, the making of sw.js
 ```
@@ -174,6 +177,40 @@ stay in French, so that a link can go from one language to the other.
 | `/admin/#/seance/67/modifier` | the editor |
 | `/admin/#/nouvelle` | a new workout |
 
+### The Garmin watch
+
+The “Garmin watch” button of a workout makes, in the browser, a training file in Garmin's FIT format. The swimmer copies it
+to the watch with the USB cable, into `GARMIN/NewFiles`, and the watch guides them. No server, no account.
+
+**On trial**: online, this button and “Send to my watch” (in the favorites) only show after a visit through `/?montre`, which the device remembers.
+The window is in both languages; the names of the sets in the file are in French.
+
+**Why a cable?** It is the only way that needs nothing more than this site (checked in December 2026):
+
+| Way | Where it stands |
+| --- | --- |
+| Importing the file into Garmin Connect, on the web or on a phone | impossible: Connect only imports activities and courses |
+| Garmin's official API (“Training API”) | possible, even from a phone, but the club has to apply, a server is needed, and every swimmer has to link their Garmin account |
+| A small ESWIM app on the watch (Connect IQ) | possible from a phone, with no cable: the app downloads the same FIT file through Garmin Connect. [Workout Planner](https://workoutplanner.io/) says it does this, pool swimming included. Written in [`montre-garmin/`](../montre-garmin/LISEZMOI.md), connected to the site and tried in simulation; it still has to be tried on a real watch and published. The Swim 2 doesn't accept this app |
+| Importing a `.json` file into Garmin Connect, with [a Chrome extension](https://github.com/fulippo/share-your-garmin-workout) | on trial: [`garmin-connect.mts`](../scripts/garmin-connect.mts) writes this file. It takes a computer, and Garmin doesn't document this format: it can change without notice |
+| Copying the file over USB | works from a computer, without asking anyone for anything |
+
+[`derouler.ts`](derouler.ts) turns the workout into steps, then [`fit.ts`](fit.ts), loaded only when needed, adapts them and writes the file.
+It sticks to what the watches can follow:
+
+- **50 steps at most**, repeats and rests included (Garmin Connect's limit). Almost all the workouts fit. The others are cut into two
+  files, between two blocks when possible.
+- **No repeat inside a repeat**: some watches get lost in them. The rounds that contain any are written out in full.
+- **Kick and sculling as “drill”**: the watch counts lengths from the arms. The swimmer presses LAP at each finish.
+- **A rest only when the workout gives one.** Otherwise, the watch moves on by itself. A send-off (“départ 1'45”) stays in the text of the step.
+- **The pool length is in the file**, and the watch no longer lets you change it: hence the choice between 25 m and 50 m.
+- **Instructions with no meters** (jumps, core work on deck) are a rest that lasts until the LAP button. Before or after the swim, they go into the text of
+  the next step or the one before.
+
+`npm run verifier` writes the files of all the workouts and their short versions, then reads them back with a separate reader: meters, steps, rests.
+`node scripts/garmin.mts --vers folder` keeps them. `--sdk path` also reads them back with Garmin's official decoder (npm package `@garmin/fitsdk`,
+installed outside the project: the site doesn't depend on it).
+
 ### The pool
 
 Everything is in [`pool/`](pool), on two layers:
@@ -227,6 +264,7 @@ locally.
   counts half as much.
 - `montres.ts`: the watches linked by a six-digit code, valid for ten minutes and only once. One row per watch, with the workouts to put
   on it, already unrolled by the browser ([`derouler.ts`](derouler.ts)). The secrets of the watch and the phone are only kept as hashes.
+- `garmin.ts`: the same link for the Garmin app, which gets a light list, then one FIT workout at a time ([`fit.ts`](fit.ts)).
 
 An open page doesn't change before your eyes: it asks for the corrections again when you come back to it, at most once every 30 seconds.
 

@@ -99,6 +99,7 @@ export async function api<T>(methode: string, url: string, corps?: unknown): Pro
 
 let compte: Compte | null = null;
 let quandConnecte: (c: Compte) => void = () => {};
+let quandDeconnecte = () => {};
 
 export const compteActuel = () => compte;
 
@@ -283,9 +284,10 @@ function ouvrirProfil() {
   $<HTMLDialogElement>("profil").showModal();
 }
 
-/** Branche les fenêtres et vérifie la session ; `connecte` est appelé à chaque connexion réussie. */
-export async function brancherCompte(connecte: (c: Compte) => void) {
+/** Branche les fenêtres et vérifie la session ; `connecte` est appelé à chaque connexion réussie, `deconnecte` quand on s'en va. */
+export async function brancherCompte(connecte: (c: Compte) => void, deconnecte: () => void) {
   quandConnecte = connecte;
+  quandDeconnecte = deconnecte;
 
   // la fenêtre de connexion ne se ferme pas tant qu'on n'est pas connecté
   $("connexion").addEventListener("cancel", (e) => {
@@ -454,6 +456,7 @@ export async function brancherCompte(connecte: (c: Compte) => void) {
       $<HTMLDialogElement>("profil").close();
       compte = null;
       majBandeau();
+      quandDeconnecte();
       ouvrirConnexion();
     }
   });

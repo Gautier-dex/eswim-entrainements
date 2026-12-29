@@ -39,6 +39,7 @@ Locally, you log in there with `admin` / `admin-local`: the database is a plain 
 | `npm run verifier` | checks that every workout adds up, to the meter, right down to the files for Garmin watches |
 | `npm run qualite` | proofreads the workouts like a coach: stroke not given, too much butterfly in a row… (`-- --liste`, `-- --id 190`) |
 | `npm run anglais` | checks that every line of every workout has its English ([more below](#the-two-languages)) |
+| `npm run parcours` | tries the whole journey of a personal workout: private, submitted, accepted, turned down, corrected, and what must be refused |
 | `npm run objectifs` | recalibrates the “Kick” and “Technique” categories (`-- --essai` to see without writing) |
 
 To try the site offline: open it once with `npm run preview`, stop the command, reload the page.
@@ -63,7 +64,9 @@ src/                    the site (this folder)
   derouler.ts           unrolls a workout into steps, one per set, for the watch
   montre.ts             “Send to my watch”, in the favorites
   installer.ts          “Install the app”: the Galaxy Watch file and how to put it on the watch
-  editeur.ts            the coaches' editor
+  editeur.ts            the editor, for the coaches and for personal workouts
+  carnet.ts             “My workouts”: the copy on the device and the exchanges with the API
+  perso.ts              what you see of it: states, personal code, submitting, a coach's answer
   compte.ts             login, profile, account management
   commun.ts, icones.ts  what the catalog and the editor share
   ambiance.ts           day or night
@@ -178,6 +181,9 @@ stay in French, so that a link can go from one language to the other.
 | `/en/#/seance/67/bassin` | pool mode |
 | `/admin/#/seance/67/modifier` | the editor |
 | `/admin/#/nouvelle` | a new workout |
+| `/en/?mes=1` | “My workouts”, the ones on this device |
+| `/#/creer`, `/en/#/ma-seance/<id>` | write a workout, open one of yours (also `/coach`, `/bassin`, and `/modifier` on the French page) |
+| `/admin/?soumises=1`, `/admin/#/soumise/<id>` | the workouts to review, one of them (also `/proposer`) |
 
 ### The Galaxy Watch
 
@@ -274,6 +280,11 @@ locally.
   counts half as much.
 - `montres.ts`: the watches linked by a six-digit code, valid for ten minutes and only once. One row per watch, with the workouts to put
   on it, already unrolled by the browser ([`derouler.ts`](derouler.ts)). The secrets of the watch and the phone are only kept as hashes.
+- `perso.ts`: the personal workouts. They are filed by notebook, opened by a 12-character code of which only the hash is kept: the code cannot be
+  recovered, and changing devices without having written it down loses the notebook. A workout is `privee` (private), `soumise` (submitted), `refusee` (turned
+  down), `modifs` (changes suggested), `publique` (public) or `retiree` (removed). The coaches only receive the `soumise` ones. Once accepted, it is copied into
+  `modifs` like a workout added by a coach, and follows the same path. The server rereads every text (length, format) and redoes the calculations, refuses what
+  comes from an outdated page, and limits what is sent: 60 workouts per notebook, 5 waiting, and a number of attempts per quarter of an hour.
 - `garmin.ts`: the same link for the Garmin app, which gets a light list, then one FIT workout at a time ([`fit.ts`](fit.ts)).
 
 An open page doesn't change before your eyes: it asks for the corrections again when you come back to it, at most once every 30 seconds.

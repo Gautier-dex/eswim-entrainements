@@ -58,7 +58,7 @@ export function ouvrirInstaller() {
       <h3>${bi("Pour finir", "To finish")}</h3>
       <ol>
         <li>${bi("Sur la montre, ouvre ESWIM et touche <b>Relier au téléphone</b> : six chiffres s'affichent.", "On the watch, open ESWIM and tap <b>Relier au téléphone</b>: six digits appear.")}</li>
-        <li>${bi("Ici, dans tes <b>Favoris</b>, touche <b>Envoyer sur ma montre</b> et tape-les.", "Here, in your <b>Favorites</b>, tap <b>Send to my watch</b> and type them in.")}</li>
+        <li>${bi("Ici, dans tes <b>Favoris</b>, touche <b>Envoyer sur ma montre</b>, choisis tes séances et tape les six chiffres.", "Here, in your <b>Favorites</b>, tap <b>Send to my watch</b>, choose your workouts and type in the six digits.")}</li>
         <li>${bi("Coupe <b>Débogage sans fil</b> et <b>Débogage ADB</b> sur la montre : ils ne servent qu'à installer.", "Turn off <b>Wireless debugging</b> and <b>ADB debugging</b> on the watch: they are only for installing.")}</li>
       </ol>
 

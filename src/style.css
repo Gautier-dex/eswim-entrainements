@@ -317,6 +317,26 @@ svg { flex: none; }
 }
 .hero-title:focus { outline: none; }
 
+/* « Créer une séance », au bout de la ligne du titre */
+.hero-creer { align-self: center; margin-left: auto; min-height: 2.75rem; text-decoration: none; }
+.hero-creer svg { flex: none; }
+/* « Toutes les séances » : seulement dans « À valider » */
+html:not([data-vue="soumises"]) .hero-retour { display: none; }
+
+/* Aux entraîneurs : des séances de nageurs attendent. Tout le bandeau mène à « À valider ». */
+.annonce {
+  flex-basis: 100%; display: flex; align-items: center; gap: 0.9rem;
+  margin: 0.6rem 0 0.35rem; padding: 0.6rem 0.6rem 0.6rem 0.8rem; color: var(--ink); text-decoration: none;
+  background: var(--water-pale); border-radius: var(--r-l);
+}
+.annonce[hidden] { display: none; }
+.annonce-icone { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; color: #063049; background: var(--cap); border-radius: 50%; }
+.annonce-texte { flex: 1; min-width: 0; display: grid; gap: 0.1rem; }
+.annonce-titre { font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+.annonce-infos { overflow: hidden; font-size: var(--t-s); color: var(--ink-2); white-space: nowrap; text-overflow: ellipsis; }
+.annonce-bouton { flex: none; min-height: 2.5rem; }
+.annonce:hover .annonce-bouton { background: var(--fill-hover); }
+
 /* Le dernier favori, à un geste du mode bassin, même sans réseau */
 .favori {
   flex-basis: 100%; display: flex; align-items: center; gap: 0.75rem;
@@ -389,10 +409,11 @@ svg { flex: none; }
   border-radius: 0 0 var(--r-xl) var(--r-xl);
   box-shadow: 0 1.75rem 2.5rem -1.875rem rgba(4, 34, 54, 0.6);
 }
-.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+/* sept pastilles, le nombre de séances et le tri tiennent sur une ligne */
+.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .pill {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  height: 2.5rem; padding: 0 0.75rem 0 1rem; cursor: pointer;
+  height: 2.5rem; padding: 0 0.6rem 0 0.8rem; cursor: pointer;
   font-size: 0.9rem; color: var(--ink); white-space: nowrap;
   background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px;
   transition: border-color 0.15s, background-color 0.15s, color 0.15s;
@@ -403,6 +424,15 @@ svg { flex: none; }
 .pill[aria-expanded="true"] svg { transform: rotate(180deg); }
 .pill[data-actif] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
 .pill[data-actif] svg { color: var(--on-fill-soft); }
+/* le point jaune : un coach a répondu, ou des séances attendent l'entraîneur */
+.pill-neuf { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--cap); box-shadow: 0 0 0 1.5px var(--ink); }
+.pill-neuf[hidden] { display: none; }
+.pill-vue, .pill-favoris { padding-right: 0.8rem; }
+/* « Mes séances » : une page à part, sans les filtres du catalogue (« À valider » a la sienne, plus bas) */
+.pill-retour, [data-vue] :is(.cats, .favori, .pill[data-groupe], .pill-favoris, .sort) { display: none; }
+/* sans la rangée des catégories, les deux moitiés du panneau se touchent : aucun filet d'eau entre elles */
+[data-vue] .toolbar { margin-top: -1px; }
+[data-vue] .pill-retour { display: inline-flex; padding: 0 1rem 0 0.6rem; }
 .link {
   background: none; border: 0; padding: 0.25rem 0.1rem; cursor: pointer;
   color: var(--ink); font-size: 0.88rem; font-weight: 600;
@@ -410,7 +440,7 @@ svg { flex: none; }
 }
 .link:hover { color: var(--blue); }
 
-.toolbar-end { margin-left: auto; display: flex; align-items: center; gap: 0.9rem; }
+.toolbar-end { margin-left: auto; display: flex; align-items: center; gap: 0.7rem; }
 .count {
   margin: 0; font-family: var(--f-display); font-size: 1.7rem; font-weight: 600; line-height: 1;
   font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -439,6 +469,30 @@ svg { flex: none; }
 .montre-titre { display: block; margin: 0; font-weight: 600; color: var(--heading); }
 .montre-infos { margin: 0.1rem 0 0; max-width: 75ch; text-wrap: pretty; font-size: var(--t-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .montre-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; }
+/* choisir les séances : une ligne par favori, toute la ligne se touche ; à droite, sa version (dessous sur téléphone) */
+.montre-liste {
+  flex-basis: 100%; max-height: min(24rem, 55dvh); margin: 0; padding: 0; overflow-y: auto; list-style: none;
+  background: var(--surface); border-radius: var(--r-m);
+}
+.montre-liste li { display: flex; align-items: center; }
+.montre-liste li + li { border-top: 1px solid var(--line); }
+.montre-ligne { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.1rem 0.8rem; min-height: 2.875rem; padding: 0.5rem 0.9rem; cursor: pointer; }
+.montre-ligne:hover { background: var(--tint); }
+.montre-ligne:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: var(--r-m); }
+.montre-ligne input { grid-row: span 2; width: 1.25rem; height: 1.25rem; margin: 0; cursor: pointer; outline: none; }
+.montre-nom { font-weight: 600; font-size: 0.92rem; color: var(--heading); }
+.montre-liste .montre-infos { margin: 0; }
+.montre-versions { flex: none; display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.4rem 0.9rem 0.4rem 0; }
+.montre-versions label { position: relative; cursor: pointer; }
+.montre-versions input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.montre-versions span {
+  display: grid; place-items: center; min-height: 2.5rem; padding: 0 0.8rem; white-space: nowrap;
+  font-size: 0.86rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px;
+}
+.montre-versions label:hover span { border-color: var(--ink-3); }
+.montre-versions :checked + span { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
+.montre-versions :focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
 .montre-saisie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; }
 .montre-saisie input {
   width: 9.5rem; min-height: 2.875rem; padding: 0 0.8rem; text-align: center;
@@ -448,6 +502,13 @@ svg { flex: none; }
 .montre-saisie input::placeholder { color: var(--ink-3); }
 .montre-saisie input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
 .montre-saisie input[aria-invalid="true"] { border-color: var(--red); }
+/* le code personnel, à recopier sur un autre appareil : gros, et sélectionné d'un clic */
+.code-perso {
+  font-family: var(--f-display); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.05em; white-space: nowrap;
+  user-select: all; -webkit-user-select: all;
+}
+#carnet .montre-icone { margin-top: 0.3rem; }
+.montre-saisie .code-saisie { width: 15rem; font-size: 1.35rem; text-transform: uppercase; }
 /* le rouge du site, assez foncé le jour et assez clair la nuit pour se lire sur le fond bleu */
 .montre-erreur { flex-basis: 100%; margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--red); color: color-mix(in srgb, var(--red) 55%, var(--heading)); }
 .montre-erreur:empty { display: none; }
@@ -547,6 +608,12 @@ svg { flex: none; }
   border-radius: 999px; background: var(--surface); color: var(--heading); font-size: var(--t-xs); font-weight: 600;
 }
 .goal svg { flex: none; width: 1rem; height: 1rem; color: var(--blue); }
+
+/* « Mes séances » : l'état d'abord, en plein, puis les objectifs */
+.card-top:has(.etat-carte) { padding-right: 1rem; }
+.etat-carte { background: var(--fill); color: var(--on-fill); }
+.etat-carte svg { color: inherit; }
+.etat-carte:is([data-etat="refusee"], [data-etat="modifs"]) { background: var(--cap); color: #063049; }
 
 .card-body { display: flex; flex-direction: column; padding: 0.85rem 1rem 1rem; }
 .card-level { display: flex; align-items: center; gap: 0.45rem; font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
@@ -769,6 +836,25 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .rope > span { min-width: 0.1875rem; }
 .rope-empty { background: repeating-linear-gradient(90deg, var(--line-2) 0 0.375rem, transparent 0.375rem 0.625rem); }
 
+/* Séance personnelle : où elle en est, et ce qu'on peut faire, avant tout le reste */
+.etat { margin: 0 0 1.4rem; padding: 1.1rem 1.25rem 1.2rem; background: var(--water-pale); border-radius: var(--r-l); }
+.etat-titre { display: flex; align-items: center; gap: 0.55rem; margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.3; color: var(--heading); }
+.etat-titre svg { flex: none; width: 1.35rem; height: 1.35rem; color: var(--blue); }
+.etat p { margin: 0.45rem 0 0; max-width: 70ch; font-size: 0.93rem; color: var(--ink-2); text-wrap: pretty; }
+.etat s { color: var(--ink-2); }
+.etat-mot {
+  margin: 0.7rem 0 0; padding: 0.75rem 1rem; max-width: 70ch; color: var(--ink); background: var(--surface); border-radius: var(--r-m);
+  white-space: pre-line; overflow-wrap: anywhere;
+}
+.etat-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.etat-actions .btn { text-decoration: none; }
+.etat .btn-ghost { background: var(--surface); }
+.etat .btn-ghost:hover { background: var(--tint-2); }
+.versions-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.versions-deux .version-nom { overflow: hidden; text-overflow: ellipsis; }
+/* ce que le coach a changé */
+.bloc li.ligne-neuve { background: color-mix(in srgb, var(--cap) 32%, transparent); border-radius: var(--r-s); }
+
 .sheet-note { margin: 1.25rem 0 0; padding: 0.75rem 1rem; background: var(--surface); border-radius: var(--r-m); font-size: 0.93rem; }
 .sheet-note b { font-weight: 600; }
 .sheet-note a { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
@@ -828,9 +914,101 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 
 /* Espace entraîneurs (/admin/, avec connexion) */
 .hero-coach { flex-basis: 100%; margin: 0.2rem 0 0; font-size: max(0.85rem, 11.5px); color: var(--ink-2); }
-.hero-coach a { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
+.hero-coach a { color: var(--ink); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 0.1875rem; }
 .sheet-modif { margin: 0 0 1.1rem; font-size: 0.84rem; color: var(--ink-2); }
-.btn-modifier { text-decoration: none; }
+.btn-modifier, .sheet-actions-perso .btn { text-decoration: none; }
+
+/* « À valider » : un seul panneau. À gauche la file des séances soumises, à droite celle qu'on lit, et les trois réponses
+   qui restent en bas de l'écran. Sous 900 px, la file puis la séance (data-lecture), jamais les deux. */
+[data-vue="soumises"] :is(.hero-coach, .toolbar, #liste, #pages) { display: none; }
+.hero-retour { padding: 0 1.2rem 0 0.8rem; }
+[data-vue="soumises"] .hero-card { padding-bottom: 1.25rem; }
+.relecture {
+  display: grid; grid-template-columns: 21rem minmax(0, 1fr); margin-top: -1px;
+  background: var(--panel); border-top: 1px solid var(--line); border-radius: 0 0 var(--r-xl) var(--r-xl);
+  -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur);
+  box-shadow: 0 1.75rem 2.5rem -1.875rem rgba(4, 34, 54, 0.6);
+}
+.relecture[hidden] { display: none; }
+.relecture[data-vide] { display: block; }
+.rel-rien { padding: 4rem 1.5rem 4.5rem; text-align: center; color: var(--ink-2); }
+.rel-rien p { margin: 0 0 0.4rem; }
+.rel-rien .empty-title { font-weight: 600; font-size: 1.15rem; color: var(--ink); }
+
+.rel-file {
+  position: sticky; top: var(--bar-h); align-self: start; max-height: calc(100dvh - var(--bar-h));
+  padding: 0.9rem; overflow-y: auto; overscroll-behavior: contain;
+}
+.rel-file ul { list-style: none; display: grid; gap: 0.2rem; margin: 0; padding: 0; }
+.rel-lien {
+  display: grid; gap: 0.3rem; padding: 0.75rem 0.85rem 0.8rem; color: var(--ink); text-decoration: none; border-radius: var(--r-m);
+  transition: background-color 0.15s;
+}
+.rel-lien:hover { background: var(--tint); }
+.rel-lien[aria-current] { background: var(--water-pale); }
+.rel-lien:focus-visible { outline-offset: -2px; }
+.rel-nom {
+  font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--heading); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.rel-qui { display: flex; justify-content: space-between; gap: 0.75rem; font-size: var(--t-s); color: var(--ink-2); overflow-wrap: anywhere; }
+.rel-metres { flex: none; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rel-revue { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--t-xs); font-weight: 600; color: var(--blue); }
+.rel-revue svg { width: 1rem; height: 1rem; }
+
+.rel-fiche { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: calc(100dvh - var(--bar-h) - 12rem); border-left: 1px solid var(--line); }
+.rel-corps { padding: 1.5rem 1.8rem 1.9rem; }
+.rel-retour { display: none; align-items: center; gap: 0.3rem; margin: 0 0 1rem -0.3rem; min-height: 2.75rem; text-decoration: none; }
+.rel-titre {
+  margin: 0; font-family: var(--f-display); font-size: 2.3rem; font-weight: 700; line-height: 1.02; color: var(--heading);
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.rel-titre:focus { outline: none; }
+.rel-auteur { margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.rel-auteur b { font-weight: 600; color: var(--ink); }
+.rel-faits { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; margin-top: 1.2rem; }
+.rel-dist { font-family: var(--f-display); font-size: 2.1rem; font-weight: 700; line-height: 0.9; color: var(--heading); font-variant-numeric: tabular-nums; }
+.rel-dist small { margin-left: 0.2rem; font-size: 1.1rem; color: var(--ink-2); }
+.rel-fait { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.92rem; font-weight: 600; white-space: nowrap; }
+.rel-fait svg { flex: none; width: 1.1rem; height: 1.1rem; color: var(--blue); }
+.rel-corps .etat { margin: 1.4rem 0 0; padding: 0.9rem 1.1rem 1rem; }
+.rel-corps .etat-titre { font-size: 0.95rem; }
+.rel-corps .etat-mot { margin-top: 0.4rem; padding: 0; background: none; }
+.rel-nages { margin-top: 1.5rem; }
+.rel-nages .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; }
+.rel-corps .sheet-note { margin-top: 1.1rem; padding: 0; background: none; max-width: 70ch; text-wrap: pretty; }
+.rel-corps .sheet-note + .sheet-note { margin-top: 0.4rem; }
+.rel-corps .blocs { margin-top: 1.4rem; padding: 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.rel-reponse {
+  position: sticky; bottom: 0; z-index: 1; margin-top: auto; container: reponses / inline-size;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 1.8rem calc(0.9rem + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 var(--r-xl) 0;
+}
+.rel-reponse p { flex: 1 1 13rem; margin: 0 0.8rem 0 0; font-size: var(--t-s); line-height: 1.4; color: var(--ink-2); text-wrap: balance; overflow-wrap: anywhere; }
+.rel-reponse .btn { text-decoration: none; }
+/* les trois boutons restent sur une ligne : si la place manque, la phrase passe au-dessus */
+@container reponses (max-width: 48rem) {
+  .rel-reponse p { flex-basis: 100%; margin: 0 0 0.3rem; }
+  .rel-reponse .btn { flex: 1 1 auto; padding-inline: 0.7rem; }
+  .rel-reponse svg { display: none; }
+}
+/* le message passe au-dessus des trois réponses */
+[data-vue="soumises"] body > .toast { bottom: calc(7.5rem + env(safe-area-inset-bottom)); }
+@media (max-width: 1100px) { .relecture { grid-template-columns: 17rem minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  .relecture { display: block; }
+  .rel-file { position: static; max-height: none; }
+  .rel-fiche { display: none; border-left: 0; }
+  .rel-retour { display: inline-flex; }
+  /* une séance ouverte prend toute la page */
+  [data-lecture] :is(.hero, .rel-file) { display: none; }
+  [data-lecture] .rel-fiche { display: flex; min-height: calc(100dvh - var(--bar-h) - 5rem); }
+  [data-lecture] .relecture { margin-top: 1.25rem; border-top: 0; border-radius: var(--r-xl); }
+  .rel-corps { padding-top: 0.8rem; }
+  .rel-reponse { border-radius: 0 0 var(--r-xl) var(--r-xl); }
+  [data-vue="soumises"][data-lecture] body > .toast { bottom: calc(9rem + env(safe-area-inset-bottom)); }
+}
 
 /* Connexion, « Mon mot de passe », comptes des entraîneurs */
 .login-dialog {
@@ -848,7 +1026,13 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   min-height: 2.75rem; padding: 0.5rem 0.8rem; font: inherit; color: var(--ink);
   background: var(--page); border: 1px solid var(--line-2); border-radius: var(--r-s);
 }
-.login-box input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
+.login-box textarea {
+  padding: 0.6rem 0.8rem; font: inherit; line-height: 1.45; color: var(--ink); resize: vertical;
+  background: var(--page); border: 1px solid var(--line-2); border-radius: var(--r-s);
+}
+.login-box .demande-titre { padding-right: 2.4rem; }
+.login-box > p + p { margin-top: 0.5rem; }
+.login-box textarea:focus-visible, .login-box input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
 .login-box .ed-erreur { margin-top: 0.8rem; text-align: left; }
 .login-retour { align-self: center; margin-top: 0.9rem; font-size: 0.85rem; }
 .fenetre-fermer {
@@ -976,6 +1160,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .editeur input::placeholder, .editeur textarea::placeholder { color: var(--placeholder); }
 .editeur input:focus-visible, .editeur select:focus-visible, .editeur textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
 .ed-titre { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; color: var(--heading) !important; }
+.ed-mot { margin: 0 0 1.2rem; }
 .ed-rangee { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .ed-rangee .ed-champ { min-width: min(100%, 18rem); }
 .ed-objectifs { margin: 1rem 0 0; padding: 0; border: 0; }
@@ -1228,6 +1413,16 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .bs-corps { padding-inline: 1.6rem; }
 }
 
+/* ---------- Petit écran d'ordinateur, tablette couchée ---------- */
+@media (max-width: 1270px) {
+  /* « Créer une séance » reste à côté du titre, la phrase passe dessous */
+  .hero-card > :is(.hero-sub, .hero-coach, .hero-alerte, .annonce, .favori) { order: 1; }
+  .hero-sub { flex-basis: 100%; }
+  /* les dernières pastilles partagent leur ligne avec le nombre de séances et le tri */
+  .toolbar { gap: 0.5rem 0.35rem; }
+  .pills { display: contents; }
+}
+
 /* ---------- Tablette ---------- */
 @media (max-width: 900px) {
   .topbar { grid-template-columns: auto minmax(0, 1fr) auto; }
@@ -1236,10 +1431,6 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .login-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .login { width: 2.75rem; padding: 0; justify-content: center; }
   .profil-bouton { width: 2.75rem; padding: 0; justify-content: center; }
-  /* les six pastilles, favoris compris, sur une ligne */
-  .pills { gap: 0.4rem; }
-  .pill { padding: 0 0.6rem 0 0.8rem; }
-  .pill-favoris { padding-right: 0.8rem; }
 }
 
 /* ---------- Téléphone ---------- */
@@ -1273,7 +1464,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 
   .catalogue-inner { padding-bottom: 3rem; }
   .toolbar { gap: 0.75rem; padding: 0.75rem 1rem; }
-  .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem; width: calc(100% + 2rem); }
+  .pills { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem; width: calc(100% + 2rem); }
   .pills::-webkit-scrollbar { display: none; }
   .pill { flex: none; }
   /* le nombre de séances et le tri tiennent sur une ligne, sans que le menu dépasse du panneau */
@@ -1312,10 +1503,22 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   /* 2,75 rem (44 px, assez pour le doigt) : avec « Mettre en favori », « Suivre la séance » tient sur une ligne */
   .sheet-actions .btn-ghost { flex: none; width: 2.75rem; padding: 0; }
   .sheet-actions .btn-suivre { padding: 0 0.6rem; }
+  /* pas d'icône à « Refuser » ni « Accepter » : leur texte reste */
+  .sheet-actions-perso .btn-ghost:not([data-action="imprimer"]) { flex: 1 1 auto; width: auto; padding: 0 0.8rem; }
+  .sheet-actions.sheet-actions-perso:not(.ed-actions) .btn-ghost:not([data-action="imprimer"]) span { position: static; width: auto; height: auto; clip: auto; white-space: normal; }
+  .rel-corps { padding-inline: 1rem; }
+  .rel-reponse { padding-inline: 1rem; }
   .montre > .btn, .montre-actions, .montre-saisie { flex: 1 0 100%; }
   .montre-actions .btn { flex: 1 0 100%; }
   .montre-saisie input { flex: 1 1 8rem; width: auto; min-width: 0; }
+  /* les versions passent sous le titre, qui garde toute la largeur, et grossissent pour le doigt */
+  .montre-liste li { flex-wrap: wrap; }
+  .montre-ligne { flex-basis: 100%; }
+  .montre-versions { flex: 1; padding: 0 0.9rem 0.7rem 2.95rem; }
+  .montre-versions label { flex: 1; }
+  .montre-versions span { min-height: 2.75rem; padding: 0 0.4rem; }
   /* le dernier favori : le titre en entier, et « Suivre la séance » dessous, en grand pour les doigts mouillés */
+  .annonce-infos { white-space: normal; }
   .favori { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.6rem 0.4rem 0.6rem 0.8rem; }
   .favori-titre { white-space: normal; }
   .favori-retirer { order: 2; align-self: flex-start; }

@@ -39,6 +39,7 @@ http://localhost:5173/admin/. En local, on s'y connecte avec `admin` / `admin-lo
 | `npm run verifier` | vérifie que chaque séance tombe juste, au mètre près, jusque dans les fichiers pour montres Garmin |
 | `npm run qualite` | relit les séances comme un entraîneur : nage pas dite, trop de papillon d'affilée… (`-- --liste`, `-- --id 190`) |
 | `npm run anglais` | vérifie que chaque ligne de chaque séance a son anglais ([plus bas](#les-deux-langues)) |
+| `npm run parcours` | essaie tout le trajet d'une séance personnelle : privée, soumise, acceptée, refusée, corrigée, et ce qui doit être refusé |
 | `npm run objectifs` | recalibre les catégories « Jambes » et « Technique » (`-- --essai` pour voir sans écrire) |
 
 Pour essayer le site sans réseau : l'ouvrir une fois avec `npm run preview`, arrêter la commande, recharger la page.
@@ -63,7 +64,9 @@ src/                    le site (ce dossier)
   derouler.ts           déroule une séance en étapes, une par série, pour la montre
   montre.ts             « Envoyer sur ma montre », dans les favoris
   installer.ts          « Installer l'appli » : le fichier pour Galaxy Watch et comment le mettre sur la montre
-  editeur.ts            l'éditeur des entraîneurs
+  editeur.ts            l'éditeur, pour les entraîneurs et pour les séances personnelles
+  carnet.ts             « Mes séances » : la copie sur l'appareil et les échanges avec l'API
+  perso.ts              ce qu'on en voit : états, code personnel, soumission, réponse d'un entraîneur
   compte.ts             connexion, profil, gestion des comptes
   commun.ts, icones.ts  ce que le catalogue et l'éditeur partagent
   ambiance.ts           jour ou nuit
@@ -178,10 +181,14 @@ restent en français, pour qu'un lien passe d'une langue à l'autre.
 | `/#/seance/67/bassin` | le mode bassin |
 | `/admin/#/seance/67/modifier` | l'éditeur |
 | `/admin/#/nouvelle` | une nouvelle séance |
+| `/?mes=1` | « Mes séances », celles de cet appareil |
+| `/#/creer`, `/#/ma-seance/<id>` | écrire une séance, ouvrir une des siennes (aussi `/coach`, `/modifier`, `/bassin`) |
+| `/admin/?soumises=1`, `/admin/#/soumise/<id>` | les séances à valider, l'une d'elles (aussi `/proposer`) |
 
 ### La Galaxy Watch
 
-« Envoyer sur ma montre », dans les favoris, est ouvert à tous. L'appli ([`montre-essai/`](../montre-essai/LISEZMOI.md)) n'est pas sur le Play Store :
+« Envoyer sur ma montre », dans les favoris, est ouvert à tous. Le nageur coche les séances à envoyer, 30 au plus, et choisit leurs versions, une ou plusieurs (`montre: ["originale", "2000"]`). Une seule devient celle du favori, partout sur le site ; un favori décoché est retenu
+avec `montre: false` dans les favoris de l'appareil, les autres et les prochains partent tout seuls. L'appli ([`montre-essai/`](../montre-essai/LISEZMOI.md)) n'est pas sur le Play Store :
 « Installer l'appli » donne le fichier [`public/eswim-montre.apk`](../public/eswim-montre.apk) et explique comment l'envoyer à la montre depuis un téléphone Android,
 avec Wear Installer 2, ou depuis un ordinateur. La fenêtre s'ouvre aussi depuis le bas de page et par `/?montre-samsung`.
 Le service worker ne garde pas ce fichier. Pour en publier une nouvelle version, voir le [mode d'emploi de l'appli](../montre-essai/LISEZMOI.md#publier-une-nouvelle-version).
@@ -273,6 +280,11 @@ local.
   30 jours compte moitié moins.
 - `montres.ts` : les montres reliées par un code à six chiffres, valable dix minutes et une seule fois. Une ligne par montre, avec les séances à y
   mettre, déjà déroulées par le navigateur ([`derouler.ts`](derouler.ts)). Les secrets de la montre et du téléphone ne sont gardés que sous forme d'empreinte.
+- `perso.ts` : les séances personnelles. Elles sont rangées par carnet, ouvert par un code de 12 caractères dont seule l'empreinte est gardée : le code ne
+  se retrouve pas, et changer d'appareil sans l'avoir noté perd le carnet. Une séance est `privee`, `soumise`, `refusee`, `modifs`, `publique` ou
+  `retiree`. Les entraîneurs ne reçoivent que les `soumise`. Acceptée, elle est copiée dans `modifs` comme une séance ajoutée par un entraîneur, et suit
+  le même chemin. Le serveur relit chaque texte (longueur, format) et refait les calculs, refuse ce qui vient d'une page en retard, et
+  limite les envois : 60 séances par carnet, 5 en attente, et un nombre d'essais par quart d'heure.
 - `garmin.ts` : la même liaison pour l'appli Garmin, qui reçoit une liste légère, puis un entraînement FIT à la fois ([`fit.ts`](fit.ts)).
 
 Une page ouverte ne change pas sous les yeux : elle redemande les corrections quand on y revient, au plus une fois toutes les 30 secondes.

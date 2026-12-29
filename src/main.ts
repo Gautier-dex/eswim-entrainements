@@ -9,7 +9,15 @@ import {
   barreNages, barresDifficulte, difficulteParDefaut, esc, escTexte, legendeNages, metres, nombre, nomme, pour100, quand, slugNiveau, svg, typo,
 } from "./commun";
 import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
-import { api, brancherCompte, htmlFenetres } from "./compte";
+import { api, brancherCompte, compteActuel, htmlFenetres } from "./compte";
+import {
+  CARNET, aLire, codePerso, corriger, creer, maSeance, mesSeances, noterLue, oublierCarnet, ouvrirCarnet, prendreVersion, rafraichirCarnet,
+  relireCarnet, reprendre, soumettre, supprimer, type Perso,
+} from "./carnet";
+import {
+  ICONE_CARNET, ICONE_ENVOYER, annonceSoumises, bandeauCode, changements, demanderNom, demanderRaison, deuxVersions, nomEtat, panneauAuteur, fileSoumises, reponseAvant,
+  pastilleEtat, saisirCode, type Soumise,
+} from "./perso";
 import type { Piscine } from "./pool";
 import {
   ICONE_AFFUTAGE, ICONE_ALLURE, ICONE_DEPARTS, ICONE_ENDURANCE, ICONE_JAMBES, ICONE_RECUPERATION,
@@ -119,6 +127,8 @@ interface Etat {
   materiel: string[];
   /** Seulement les séances mises en favori sur cet appareil. */
   favoris: boolean;
+  /** Une page à part, sans filtres : « Mes séances » (nageur), ou les séances soumises (entraîneur). */
+  vue: "" | "mes" | "soumises";
   /** « recommandees » par défaut : une sélection variée, qui change chaque jour (selection.ts). */
   tri: "recommandees" | "populaires" | "distance" | "distance-desc" | "niveau";
   page: number;
@@ -127,7 +137,7 @@ interface Etat {
 /** 24 cartes par page : six rangées de quatre sur ordinateur, et un compte rond à deux ou trois colonnes. */
 const PAR_PAGE = 24;
 
-const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], durees: [], niveaux: [], nages: [], materiel: [], favoris: false, tri: "recommandees", page: 1 });
+const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], durees: [], niveaux: [], nages: [], materiel: [], favoris: false, vue: "", tri: "recommandees", page: 1 });
 
 function lireUrl(): Etat {
   const p = new URLSearchParams(location.search);
@@ -141,7 +151,8 @@ function lireUrl(): Etat {
   e.niveaux = liste("niveau").filter((v) => DIFFICULTES_SLUG.includes(v));
   e.nages = liste("nage");
   e.materiel = liste("materiel");
-  e.favoris = p.has("favoris");
+  e.vue = !ENTRAINEUR && p.has("mes") ? "mes" : ENTRAINEUR && (p.has("soumises") || location.hash.startsWith("#/soumise/")) ? "soumises" : "";
+  e.favoris = !e.vue && p.has("favoris");
   const tri = p.get("tri");
   if (tri === "populaires" || tri === "distance" || tri === "distance-desc" || tri === "niveau") e.tri = tri;
   e.page = Math.max(1, Math.floor(Number(p.get("page"))) || 1);
@@ -150,14 +161,17 @@ function lireUrl(): Etat {
 
 function ecrireUrl(e: Etat) {
   const p = new URLSearchParams();
-  if (e.q) p.set("q", e.q);
-  if (e.objectif) p.set("objectif", e.objectif);
-  for (const g of GROUPES) if (e[g].length) p.set(PARAM[g], e[g].join("|"));
-  if (e.favoris) p.set("favoris", "1");
-  if (e.tri !== "recommandees") p.set("tri", e.tri);
+  if (e.vue) p.set(e.vue, "1");
+  else {
+    if (e.q) p.set("q", e.q);
+    if (e.objectif) p.set("objectif", e.objectif);
+    for (const g of GROUPES) if (e[g].length) p.set(PARAM[g], e[g].join("|"));
+    if (e.favoris) p.set("favoris", "1");
+    if (e.tri !== "recommandees") p.set("tri", e.tri);
+  }
   if (e.page > 1) p.set("page", String(e.page));
-  const qs = p.toString();
-  history.replaceState(null, "", (qs ? "?" + qs : location.pathname) + location.hash);
+  const qs = p.toString(), quittee = e.vue !== "soumises" && location.hash.startsWith("#/soumise/");
+  history.replaceState(null, "", (qs ? "?" + qs : location.pathname) + (quittee ? "" : location.hash));
 }
 
 // ---------- Utilitaires ----------
@@ -433,8 +447,10 @@ function apresEnregistrement(cle: string, m: { donnees: unknown; auteur: string;
   route();
 }
 
-const BLOCS_VIDES = () =>
-  ["Échauffement", "Corps de séance", "Retour au calme"].map((titre) => ({ titre, volume: "", lignes: [{ niveau: 1, texte: "" }] }));
+const brouillonVide = (): Brouillon => ({
+  titre: "", niveau: NIVEAUX[NIVEAUX.length - 1], difficulte: 1, objectifs: [], notes: [], materielTexte: "",
+  blocs: ["Échauffement", "Corps de séance", "Retour au calme"].map((titre) => ({ titre, volume: "", lignes: [{ niveau: 1, texte: "" }] })),
+});
 
 /** Ouvre l'éditeur : nouvelle séance (`o` absent), séance originale, ou une de ses versions courtes. */
 function ouvrirEdition(o: Seance | undefined, version: Version) {
@@ -447,7 +463,7 @@ function ouvrirEdition(o: Seance | undefined, version: Version) {
     ouvrirEditeur({
       dlg,
       entete: "Nouvelle séance",
-      brouillon: { titre: "", niveau: NIVEAUX[NIVEAUX.length - 1], difficulte: 1, objectifs: [], notes: [], materielTexte: "", blocs: BLOCS_VIDES() },
+      brouillon: brouillonVide(),
       version: false,
       objectifsChoix: OBJECTIFS_CHOIX(),
       quitter,
@@ -550,7 +566,17 @@ const titreTrouve = (s: Seance) => {
   return motsDe(etat.q).every((alternatives) => alternatives.some((re) => re.test(t)));
 };
 
+/** Les séances soumises par les nageurs, pour les entraîneurs ; null tant qu'on n'est pas connecté. */
+let soumises: Soumise[] | null = null;
+
+/** Une séance personnelle ou soumise, affichable comme celles du catalogue. Sa durée est recalculée : elle a pu être corrigée. */
+function affichable(x: { id: string; seance: Seance }): Seance {
+  durees.delete(x.id);
+  return { ...x.seance, id: x.id };
+}
+
 function filtrer(): Seance[] {
+  if (etat.vue) return mesSeances().map(affichable);
   const res = seances.filter((s) => correspond(s));
   const cmp: Record<Etat["tri"], (a: Seance, b: Seance) => number> = {
     recommandees: (a, b) => (rangs.get(a.id) ?? Infinity) - (rangs.get(b.id) ?? Infinity) || a.numero - b.numero,
@@ -611,6 +637,9 @@ const ARRETER_ANIMATION = bi("Arrêter l'animation du fond", "Stop the backgroun
 const FAVORIS_TEXTE = bi("Favoris", "Favorites");
 const SUIVRE = bi("Suivre la séance", "Follow the workout");
 const AUCUNE_SEANCE = bi("Aucune séance", "No workouts");
+const MES_SEANCES = bi("Mes séances", "My workouts");
+/** L'éditeur est en français, comme toutes les séances : sur /en/, écrire une séance mène à la page française. */
+const PAGE_EDITEUR = ANGLAIS ? "/" : "";
 const motSeance = (n: number) => bi(n > 1 ? "séances" : "séance", n === 1 ? "workout" : "workouts");
 
 /**
@@ -688,14 +717,16 @@ function rendreSquelette() {
 
     <section class="hero" aria-labelledby="titre-page">
       <div class="hero-card">
-        <h1 class="hero-title" id="titre-page">${bi("Entraînements", "Workouts")}</h1>
+        <h1 class="hero-title" id="titre-page" tabindex="-1">${bi("Entraînements", "Workouts")}</h1>
         <p class="hero-sub" id="hero-sub">${bi("Les séances du club, à choisir par objectif, distance, niveau et nage.", "The club's swim workouts, by goal, distance, level and stroke.")}</p>
         ${
           ENTRAINEUR
             ? `<p class="hero-coach" id="hero-coach">Espace entraîneurs : ouvre une séance puis « Modifier », ou ajoute une séance.
-                <span id="moi"></span> <a href="/">Voir le site public</a></p>`
+                <span id="moi"></span> <a href="/">Voir le site public</a></p>
+              <a class="annonce" id="a-relire" href="?soumises=1" data-vue-lien="soumises" hidden></a>`
             : ""
         }
+        ${ENTRAINEUR ? `<button type="button" class="btn btn-ghost hero-creer hero-retour" data-vue-lien="">${ICONE_PRECEDENT}<span>Toutes les séances</span></button>` : `<a class="btn btn-ghost hero-creer" href="${PAGE_EDITEUR}#/creer">${ICONE_PLUS}<span>${bi("Créer une séance", "Write a workout (in French)")}</span></a>`}
         <div class="favori" id="favori" hidden></div>
       </div>
     </section>
@@ -718,11 +749,13 @@ function rendreSquelette() {
       <div class="catalogue-inner">
         <div class="toolbar">
           <div class="pills" role="group" aria-label="${bi("Filtres rapides", "Quick filters")}">
+            <button type="button" class="pill pill-retour" data-vue-lien="">${ICONE_PRECEDENT}<span class="pill-label">${bi("Toutes les séances", "All the workouts")}</span></button>
             ${GROUPES.map(
               (g) =>
                 `<button type="button" class="pill" data-groupe="${g}" aria-expanded="false" aria-controls="pop"><span class="pill-label">${NOM_GROUPE[g]}</span>${ICONE_CHEVRON}</button>`,
             ).join("")}
             <button type="button" class="pill pill-favoris" id="voir-favoris" aria-pressed="false">${ICONE_FAVORI}<span class="pill-label">${FAVORIS_TEXTE}</span></button>
+            <button type="button" class="pill pill-vue" id="voir-vue" data-vue-lien="${ENTRAINEUR ? "soumises" : "mes"}" aria-pressed="false">${ENTRAINEUR ? ICONE_ENVOYER : ICONE_CARNET}<span class="pill-label"></span><span class="pill-neuf" hidden></span></button>
             <button type="button" class="link" id="effacer" hidden>${bi("Tout effacer", "Clear all")}</button>
           </div>
           <div class="toolbar-end">
@@ -738,7 +771,9 @@ function rendreSquelette() {
             </label>
           </div>
           <div class="montre" id="montre" hidden></div>
+          <div class="montre" id="carnet" hidden></div>
         </div>
+        ${ENTRAINEUR ? '<section class="relecture" id="relecture" aria-label="Séances à valider" hidden></section>' : ""}
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="${bi("Pages des séances", "Workout pages")}" hidden></nav>
       </div>
@@ -799,6 +834,9 @@ function options(g: Groupe) {
 
 /** Une carte : en haut ce que la séance travaille, en bas ce qu'il faut apporter. */
 function carte(s: Seance) {
+  // « Mes séances » : leur état à la place du marque-page, et leur fiche à elles
+  const mienne = etat.vue === "mes" ? maSeance(s.id) : undefined;
+  const adresse = mienne ? `#/ma-seance/${s.id}` : `#/seance/${s.id}`;
   const materiel = s.materiel.length ? esc(listeMateriel(s.materiel)) : nomme(SANS_MATERIEL);
   const titre = titreEn(s.titre);
   const duree = texteDuree(dureeDe(s));
@@ -809,6 +847,7 @@ function carte(s: Seance) {
   // le lecteur d'écran entend d'abord le titre, puis l'essentiel (la carte reste un seul lien)
   const nom = [
     titre,
+    mienne ? nomEtat(mienne) : "",
     `${nombre(s.distance)} ${bi("mètres, environ", "meters, about")} ${duree}`,
     `${bi("niveau", "level:")} ${DIFFICULTES[difficulte(s)].toLowerCase()}`,
     nomme(s.nagePrincipale),
@@ -819,8 +858,8 @@ function carte(s: Seance) {
     .join(". ");
   return `
     <li>
-      <a href="#/seance/${s.id}" class="card" aria-label="${esc(nom)}">
-        <span class="card-top">${objectifsHtml(s, "goal")}</span>
+      <a href="${adresse}" class="card" aria-label="${esc(nom)}">
+        <span class="card-top">${mienne ? pastilleEtat(mienne) : ""}${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
           <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
           <span class="card-title">${escTexte(titre)}</span>
@@ -831,7 +870,7 @@ function carte(s: Seance) {
           <span class="card-kit">${ICONE_SAC}<span class="visually-hidden">${bi("Matériel :", "Gear:")} </span>${materiel}</span>
         </span>
       </a>
-      <button type="button" class="card-favori" data-favori="${esc(s.id)}" aria-pressed="${!!favori(s.id)}" aria-label="${bi("Mettre en favori :", "Add to favorites:")} ${esc(titre)}" title="${titreFavori(!!favori(s.id))}">${ICONE_FAVORI}</button>
+      ${mienne ? "" : `<button type="button" class="card-favori" data-favori="${esc(s.id)}" aria-pressed="${!!favori(s.id)}" aria-label="${bi("Mettre en favori :", "Add to favorites:")} ${esc(titre)}" title="${titreFavori(!!favori(s.id))}">${ICONE_FAVORI}</button>`}
     </li>`;
 }
 
@@ -865,6 +904,8 @@ function barrePages(n: number, c: number) {
 }
 
 function rendreListe() {
+  rendreRelecture();
+  if (etat.vue === "soumises") return; // une page à elle, sans cartes
   const res = filtrer();
   const nbPages = Math.max(1, Math.ceil(res.length / PAR_PAGE));
   etat.page = Math.min(Math.max(1, etat.page), nbPages);
@@ -889,6 +930,12 @@ function rendreListe() {
 
 /** Rien ne correspond : on dit pourquoi (la recherche, les filtres, la catégorie) et on propose d'en retirer. */
 function etatVideHtml() {
+  if (etat.vue === "mes")
+    return `<li class="empty">
+      <p class="empty-title">${bi("Tu n'as pas encore écrit de séance.", "You haven't written a workout yet.")}</p>
+      <p>${bi("Écris-la comme sur une feuille, « 4 × 50 dos » : les mètres et la durée se comptent tout seuls. Elle reste privée tant que tu ne la soumets pas aux coachs.", "Write it as you would on paper: the meters and the duration add up by themselves. It stays private until you submit it to the coaches.")}</p>
+      <div class="empty-actions"><a class="btn" href="${PAGE_EDITEUR}#/creer">${bi("Créer une séance", "Write a workout (in French)")}</a></div>
+    </li>`;
   if (etat.favoris && !favorisPresents().length)
     return `<li class="empty">
       <p class="empty-title">${bi("Tu n'as pas encore de favori.", "You don't have any favorites yet.")}</p>
@@ -967,8 +1014,52 @@ function synchroniserControles() {
   pastille.toggleAttribute("data-actif", etat.favoris);
   const nb = favorisPresents().length;
   pastille.querySelector(".pill-label")!.textContent = nb ? `${FAVORIS_TEXTE} · ${nb}` : FAVORIS_TEXTE;
+  majVue();
   void majMontre();
 }
+
+/** Ce qui dépend de la page ouverte (catalogue, « Mes séances », séances soumises) : titre, pastille, bandeau du code. */
+function majVue() {
+  if (etat.vue) document.documentElement.dataset.vue = etat.vue;
+  else delete document.documentElement.dataset.vue;
+  const pastille = document.getElementById("voir-vue")!, neuf = pastille.querySelector<HTMLElement>(".pill-neuf")!;
+  pastille.setAttribute("aria-pressed", String(!!etat.vue));
+  pastille.toggleAttribute("data-actif", !!etat.vue);
+  const nb = ENTRAINEUR ? (soumises?.length ?? 0) : mesSeances().length, nom = ENTRAINEUR ? "À valider" : MES_SEANCES;
+  pastille.querySelector(".pill-label")!.textContent = nb ? `${nom} · ${nb}` : nom;
+  // un point jaune : un coach a répondu, ou des séances attendent l'entraîneur
+  const reponses = ENTRAINEUR ? 0 : mesSeances().filter(aLire).length;
+  neuf.hidden = ENTRAINEUR ? !nb : !reponses;
+  neuf.innerHTML = reponses ? `<span class="visually-hidden">${bi("Un coach a répondu", "A coach has answered")}</span>` : "";
+  const relire = document.getElementById("a-relire");
+  if (relire) {
+    relire.hidden = !nb || etat.vue === "soumises";
+    const annonce = annonceSoumises(soumises ?? []);
+    if (relire.dataset.dessin !== annonce) relire.innerHTML = relire.dataset.dessin = annonce;
+  }
+  document.querySelector(".hero-creer")?.classList.toggle("btn-ghost", etat.vue !== "mes");
+  const place = document.getElementById("carnet")!, contenu = etat.vue === "mes" ? bandeauCode() : "";
+  place.hidden = !contenu;
+  // redessiné seulement s'il change : un code à moitié tapé reste là
+  if (place.dataset.dessin !== contenu) {
+    place.innerHTML = contenu;
+    place.dataset.dessin = contenu;
+  }
+  majSousTitre();
+}
+
+function ouvrirVue(vue: Etat["vue"]) {
+  etat.vue = vue;
+  if (vue) etat.favoris = false;
+  fermerPop(false);
+  maj();
+  document.title = titrePage();
+}
+const titrePage = () =>
+  etat.vue === "mes" ? `${MES_SEANCES} · ESWIM`
+  : etat.vue ? "À valider · ESWIM"
+  : ENTRAINEUR ? "Espace entraîneurs · ESWIM"
+  : bi("ESWIM · Entraînements", "ESWIM · Swim workouts");
 
 /** Après un changement de filtre, de recherche ou de tri : on repart de la première page. */
 function maj(remonter = true, garderPage = false) {
@@ -1059,7 +1150,40 @@ function garminProposee(): boolean {
 /** La séance de la fiche ouverte, dans la version affichée : pour « Montre Garmin ». */
 let affichee: { seance: Seance; version: Version } | undefined;
 
-function rendreDetail(o: Seance, version: Version = "originale") {
+/** Ce que la fiche d'une séance personnelle a de différent. */
+interface Particularite {
+  chemin: string;
+  panneau: string;
+  versions?: string;
+  actions: string;
+  /** Les lignes à surligner (« bloc:ligne ») : celles que le coach a changées. */
+  neuves?: Set<string>;
+}
+
+/** Les séries, bloc par bloc. `ancre` : le début des identifiants où mène le déroulé de la fiche. */
+const blocsHtml = (s: Seance, ancre = "", neuves?: Set<string>) => `
+        <div class="blocs">
+          ${s.blocs
+            .map(
+              (b, i) => `
+            <section class="bloc"${ancre ? ` id="${ancre}${i}"` : ""}>
+              ${b.titre ? `<h3><span class="bloc-name">${esc(titreEn(b.titre))}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(tx(b.volume))}</span>` : ""}</h3>` : ""}
+              ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${texteAvecTermes(tx(b.volume))}</p>` : ""}
+              ${b.lignes.length ? `<ul>${b.lignes.map((l, j) => `<li style="--d:${l.niveau}"${neuves?.has(`${i}:${j}`) ? ' class="ligne-neuve"' : ""}>${ligneHtml(l.texte)}</li>`).join("")}</ul>` : ""}
+            </section>`,
+            )
+            .join("")}
+        </div>`;
+/** Le matériel et les consignes, écrits au-dessus des séries. */
+const consignesHtml = (s: Seance) => `
+        ${
+          s.materiel.length || s.materielTexte
+            ? `<p class="sheet-note"><b>${bi("Matériel :", "Gear:")}</b> ${esc(materielEcrit(s))}</p>`
+            : ""
+        }
+        ${s.notes.map((n) => `<p class="sheet-note">${typo(texteAvecTermes(tx(n)))}</p>`).join("")}`;
+
+function rendreDetail(o: Seance, version: Version = "originale", x?: Particularite) {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   fermerBassin();
   dlg.classList.remove("bassin-dialog");
@@ -1068,9 +1192,9 @@ function rendreDetail(o: Seance, version: Version = "originale") {
   affichee = { seance: s, version: v ? version : "originale" };
   const blocs = blocsMesures(s);
   const legende = legendeNages(s.nages);
-  const modif = ENTRAINEUR ? modifs[v ? `v:${o.id}:${version}` : `s:${o.id}`] : undefined;
+  const modif = ENTRAINEUR && !x ? modifs[v ? `v:${o.id}:${version}` : `s:${o.id}`] : undefined;
   const ajoutee = !seancesOriginales.some((x) => x.id === o.id);
-  const chemin = `#/seance/${o.id}${v ? "/" + version : ""}`;
+  const chemin = x?.chemin ?? `#/seance/${o.id}${v ? "/" + version : ""}`;
   const lien = peutPartager() ? bi("Partager", "Share") : bi("Copier le lien", "Copy link");
   dlg.innerHTML = `
     <article class="sheet">
@@ -1086,10 +1210,11 @@ function rendreDetail(o: Seance, version: Version = "originale") {
           <span class="sheet-fact"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(nomme(s.nagePrincipale))}</span>
           ${objectifsHtml(s, "sheet-fact")}
         </div>
-        ${cartesVersions(o, v ? version : "originale")}
+        ${x ? (x.versions ?? "") : cartesVersions(o, v ? version : "originale")}
       </header>
 
       <div class="sheet-body">
+        ${x?.panneau ?? ""}
         ${
           modif
             ? `<p class="sheet-modif">${ajoutee && !v ? "Ajoutée" : "Modifiée"} par ${esc(modif.auteur)} ${quand(modif.date)}.</p>`
@@ -1114,12 +1239,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
           </div>
         </div>
 
-        ${
-          s.materiel.length || s.materielTexte
-            ? `<p class="sheet-note"><b>${bi("Matériel :", "Gear:")}</b> ${esc(materielEcrit(s))}</p>`
-            : ""
-        }
-        ${s.notes.map((n) => `<p class="sheet-note">${typo(texteAvecTermes(tx(n)))}</p>`).join("")}
+        ${consignesHtml(s)}
         ${
           s.source
             ? `<p class="sheet-note"><b>${bi("Source :", "Source:")}</b> ${bi("d'après une séance de", "adapted from a workout by")} <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${
@@ -1127,31 +1247,21 @@ function rendreDetail(o: Seance, version: Version = "originale") {
             }</a>.</p>`
             : ""
         }
+        ${s.proposee ? `<p class="sheet-note"><b>${bi("Proposée par", "Submitted by")}</b> ${s.proposee.par ? esc(s.proposee.par) : bi("un nageur du club", "a swimmer from the club")}.</p>` : ""}
 
-        <div class="blocs">
-          ${s.blocs
-            .map(
-              (b, i) => `
-            <section class="bloc" id="bloc-${i}">
-              ${b.titre ? `<h3><span class="bloc-name">${esc(titreEn(b.titre))}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(tx(b.volume))}</span>` : ""}</h3>` : ""}
-              ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${texteAvecTermes(tx(b.volume))}</p>` : ""}
-              ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${ligneHtml(l.texte)}</li>`).join("")}</ul>` : ""}
-            </section>`,
-            )
-            .join("")}
-        </div>
+${blocsHtml(s, "bloc-", x?.neuves)}
 
         <div class="sheet-total"><span>Total</span><span>${metres(s.distance)}</span></div>
         ${lexiqueHtml(s)}
       </div>
 
-      <footer class="sheet-actions">
-        <button type="button" class="btn btn-ghost" data-action="lien" title="${lien}">${peutPartager() ? ICONE_PARTAGER : ICONE_LIEN}<span>${lien}</span></button>
+      <footer class="sheet-actions${x ? " sheet-actions-perso" : ""}">
+        ${x ? x.actions : `<button type="button" class="btn btn-ghost" data-action="lien" title="${lien}">${peutPartager() ? ICONE_PARTAGER : ICONE_LIEN}<span>${lien}</span></button>
         <button type="button" class="btn btn-ghost" data-action="imprimer" title="${bi("Imprimer", "Print")}">${ICONE_IMPRIMER}<span>${bi("Imprimer", "Print")}</span></button>
         ${garminProposee() ? `<button type="button" class="btn btn-ghost btn-garmin" data-action="garmin" title="${bi("Montre Garmin", "Garmin watch")}" aria-haspopup="dialog">${ICONE_MONTRE}<span>${bi("Montre Garmin", "Garmin watch")}</span></button>` : ""}
         ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
         ${boutonFavori(o.id, v ? version : "originale")}
-        <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>
+        <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>`}
       </footer>
     </article>`;
   if (!dlg.open) {
@@ -1167,11 +1277,10 @@ function rendreDetail(o: Seance, version: Version = "originale") {
 /** Vrai quand on est entré dans le mode bassin depuis la fiche : « Quitter » revient alors en arrière dans l'historique. */
 let bassinPousse = false;
 
-function ouvrirSuivi(o: Seance, version: Version) {
+function ouvrirSuivi(o: Seance, version: Version, fiche = `#/seance/${o.id}${version !== "originale" && versions[o.id]?.[version] ? "/" + version : ""}`) {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const v = version === "originale" ? undefined : versions[o.id]?.[version];
   const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
-  const fiche = `#/seance/${o.id}${v ? "/" + version : ""}`;
   document.getElementById("impression")!.replaceChildren();
   ouvrirBassin({
     dlg,
@@ -1193,6 +1302,389 @@ function ouvrirSuivi(o: Seance, version: Version) {
   document.title = `${titreEn(s.titre)} · ${bi("au bassin", "at the pool")} · ESWIM`;
 }
 
+// ---------- Séances personnelles et séances soumises ----------
+
+const IMPRIMER = () => `<button type="button" class="btn btn-ghost" data-action="imprimer" title="${bi("Imprimer", "Print")}">${ICONE_IMPRIMER}<span>${bi("Imprimer", "Print")}</span></button>`;
+
+/** La liste, la fiche ouverte et l'adresse, après un changement dans le carnet ou une réponse. */
+function apresChangement(hash: string, message = "") {
+  fermerEditeur();
+  maj(false, true);
+  history.replaceState(null, "", hash || location.pathname + location.search);
+  route();
+  // une fois la petite fenêtre fermée (« Refuser », « Soumettre ») : le message ne disparaît pas avec elle
+  if (message) setTimeout(() => annoncer(message));
+}
+
+/** La fiche, l'éditeur ou le mode bassin d'une séance personnelle ou soumise. Faux si elle n'est pas là. */
+function ouvrirParticuliere([, genre, id, quoi, fin]: string[], hashAvant: string): boolean {
+  const mienne = genre === "ma-seance" && !ENTRAINEUR ? maSeance(id) : undefined;
+  const soumise = genre === "soumise" && ENTRAINEUR ? soumises?.find((x) => x.id === id) : undefined;
+  if (!mienne && !soumise) return false;
+  fermerPop(false);
+  if (soumise && etat.vue !== "soumises") {
+    etat.vue = "soumises";
+    etat.favoris = false;
+    maj(false);
+  }
+  if (fin === "bassin" && mienne) {
+    fermerEditeur();
+    ouvrirSuivi(affichable(mienne), "originale", `#/ma-seance/${id}`);
+    return true;
+  }
+  fermerBassin();
+  if (mienne && fin === "modifier" && !ANGLAIS && mienne.etat !== "soumise" && mienne.etat !== "publique") {
+    if (!editeurOuvert()) ecrireLaMienne(mienne);
+    return true;
+  }
+  if (soumise && quoi === "proposer") {
+    if (!editeurOuvert()) proposerModifs(soumise);
+    return true;
+  }
+  fermerEditeur();
+  if (soumise) {
+    const dlg = document.getElementById("detail") as HTMLDialogElement;
+    if (dlg.open) dlg.close();
+    rendreRelecture();
+    retenirDepart(hashAvant);
+    document.title = `${soumise.seance.titre} · À valider · ESWIM`;
+    // sur un écran étroit, la séance prend la place de la liste
+    if (!cote.matches) document.getElementById("rel-titre")?.focus({ preventScroll: true });
+    return true;
+  }
+  if (mienne) {
+    const duCoach = quoi === "coach" && !!mienne.proposition;
+    const libre = mienne.etat !== "soumise" && mienne.etat !== "publique";
+    rendreDetail(duCoach ? { ...mienne.proposition!, id } : affichable(mienne), "originale", {
+      chemin: `#/ma-seance/${id}`,
+      panneau: panneauAuteur(mienne, duCoach),
+      versions: deuxVersions(mienne, duCoach),
+      neuves: duCoach ? changements(mienne.seance, mienne.proposition!).neuves : undefined,
+      actions: duCoach
+        ? IMPRIMER()
+        : `${IMPRIMER()}
+        ${libre ? `<a class="btn btn-ghost" href="${PAGE_EDITEUR}#/ma-seance/${id}/modifier">${ICONE_CRAYON}<span>${bi("Modifier", "Edit (in French)")}</span></a>` : ""}
+        <a class="btn btn-suivre" href="#/ma-seance/${id}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>`,
+    });
+    if (aLire(mienne)) {
+      noterLue(mienne);
+      majVue();
+    }
+  }
+  document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
+  retenirDepart(hashAvant);
+  return true;
+}
+
+// ---------- « À valider » ----------
+
+/** La place d'avoir la liste et la séance côte à côte ; sinon, l'une puis l'autre. Même seuil que dans style.css. */
+const cote = matchMedia("(min-width: 901px)");
+const enLecture = () => location.hash.match(/^#\/soumise\/([0-9a-f]{16})$/)?.[1];
+
+/** La séance à lire : ses chiffres, ses séries, et les trois réponses qui restent sous les yeux. */
+function relireHtml(x: Soumise, n: number) {
+  const s = affichable(x), legende = legendeNages(s.nages);
+  return `
+    <article class="rel-fiche" data-soumise="${x.id}" aria-labelledby="rel-titre">
+      <div class="rel-corps">
+        <button type="button" class="link rel-retour" data-rel="liste">${ICONE_PRECEDENT}<span>${n > 1 ? `Les ${n} séances à valider` : "La liste"}</span></button>
+        <h2 id="rel-titre" class="rel-titre" tabindex="-1">${escTexte(s.titre)}</h2>
+        <p class="rel-auteur">Proposée par ${x.nom ? `<b>${esc(x.nom)}</b>` : "un nageur qui n'a pas donné son nom"}, reçue ${quand(x.soumise)}.</p>
+        <div class="rel-faits">
+          <span class="rel-dist">${nombre(s.distance)}<small>m</small></span>
+          <span class="rel-fait" title="${TITRE_GROUPE.durees}">${ICONE_CHRONO}<span class="visually-hidden">Durée estimée : </span>≈ ${texteDuree(dureeEstimee(s))}</span>
+          <span class="rel-fait">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
+          ${objectifsHtml(s, "rel-fait")}
+        </div>
+        ${reponseAvant(x)}
+        <div class="rel-nages">${barreNages(s.nages)}${legende ? `<ul class="legend">${legende}</ul>` : '<p class="legend-empty">Nage au choix ou non précisée.</p>'}</div>
+        ${consignesHtml(s)}
+        ${blocsHtml(s)}
+        ${lexiqueHtml(s)}
+      </div>
+      <footer class="rel-reponse">
+        <p>Acceptée, elle est publique tout de suite${x.nom ? `, au nom de ${esc(x.nom.replace(/\.$/, ""))}` : ""}.</p>
+        <button type="button" class="btn btn-ghost" data-perso="refuser">Refuser</button>
+        <a class="btn btn-ghost" href="#/soumise/${x.id}/proposer">${ICONE_CRAYON}<span>Proposer des modifications</span></a>
+        <button type="button" class="btn" data-perso="accepter">Accepter et publier</button>
+      </footer>
+    </article>`;
+}
+
+/** Toute la page « À valider » : la file à gauche, la séance à droite (la première, tant qu'on n'en a pas choisi). */
+function rendreRelecture() {
+  const place = document.getElementById("relecture");
+  if (!place) return;
+  const ici = etat.vue === "soumises", choisie = ici ? soumises?.find((x) => x.id === enLecture()) : undefined;
+  if (!ici && !place.hidden) document.getElementById("impression")!.replaceChildren();
+  place.hidden = !ici;
+  const quittee = choisie ? undefined : place.dataset.ouverte;
+  place.dataset.ouverte = choisie?.id ?? "";
+  document.documentElement.toggleAttribute("data-lecture", !!choisie);
+  if (!ici) return;
+  const lue = choisie ?? soumises?.[0];
+  place.toggleAttribute("data-vide", !lue);
+  const contenu = lue
+    ? `<nav class="rel-file" aria-label="Séances à valider">${fileSoumises(soumises!, choisie || cote.matches ? lue.id : "")}</nav>${relireHtml(lue, soumises!.length)}`
+    : `<div class="rel-rien">
+        <p class="empty-title">${soumises ? "Rien à valider." : "Chargement des séances à valider…"}</p>
+        <p>${soumises ? "Quand un nageur soumet une séance, elle arrive ici." : "Si rien n'arrive, vérifie que tu es connecté et que tu as du réseau."}</p>
+      </div>`;
+  // redessiné seulement s'il change : la place dans la page et le mot ouvert du lexique restent
+  if (place.dataset.dessin !== contenu) {
+    const dansLaFile = document.activeElement?.closest(".rel-file");
+    fermerBulle();
+    place.innerHTML = contenu;
+    place.dataset.dessin = contenu;
+    if (dansLaFile) place.querySelector<HTMLElement>(".rel-lien[aria-current]")?.focus({ preventScroll: true });
+  }
+  if (lue) rendreImpression(affichable(lue), affichable(lue), "originale");
+  // revenu à la liste : au clavier, on repart de la séance qu'on vient de lire
+  if (quittee && !cote.matches) place.querySelector<HTMLElement>(`.rel-lien[href$="${quittee}"]`)?.focus({ preventScroll: true });
+}
+
+/** En haut de la séance qu'on vient d'ouvrir, si on avait descendu la page. */
+function remonterRelecture() {
+  const haut = document.getElementById("relecture")!.getBoundingClientRect().top + scrollY - document.querySelector<HTMLElement>(".topbar")!.offsetHeight;
+  if (scrollY > haut) window.scrollTo({ top: haut });
+}
+
+function brancherRelecture() {
+  // fenêtre élargie ou tablette tournée : la séance lue est marquée dans la file, ou ne l'est plus
+  cote.addEventListener("change", rendreRelecture);
+  document.getElementById("relecture")?.addEventListener("click", (e) => {
+    const el = e.target as HTMLElement;
+    const terme = el.closest<HTMLElement>(".terme");
+    if (terme) return montrerBulle(terme);
+    if (!el.closest("#bulle")) fermerBulle();
+    const reponse = el.closest<HTMLElement>(".rel-reponse .btn");
+    if (reponse && performance.now() < pasAvant) return e.preventDefault();
+    if (reponse?.dataset.perso) return void agir(reponse as HTMLButtonElement);
+    if (el.closest("[data-rel=liste]")) return fermerDetail();
+    const lien = el.closest<HTMLAnchorElement>(".rel-lien");
+    // côte à côte, passer d'une séance à l'autre ne s'empile pas dans l'historique : « Retour » quitte la page
+    if (lien && cote.matches && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
+      e.preventDefault();
+      history.replaceState(history.state, "", lien.getAttribute("href"));
+      route();
+      remonterRelecture();
+    } else if (lien) requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+  });
+}
+
+/** La suivante prend la place de celle qui vient de recevoir sa réponse : un double-clic ne doit pas y répondre aussi. */
+let pasAvant = 0;
+
+/** Après une réponse : la séance suivante s'ouvre, ou la liste revient quand elles ne sont pas côte à côte. */
+function apresReponse(rang: number, message: string) {
+  pasAvant = performance.now() + 1000;
+  const suivante = cote.matches ? (soumises?.[rang] ?? soumises?.at(-1)) : undefined;
+  apresChangement(suivante ? `#/soumise/${suivante.id}` : "", message);
+  remonterRelecture();
+  // la fenêtre du refus et celle de l'éditeur se ferment d'abord
+  setTimeout(() => document.getElementById(suivante ? "rel-titre" : "titre-page")!.focus({ preventScroll: true }));
+}
+
+/** Le matériel n'est rempli que s'il a été écrit : sinon le calcul le trouve dans les lignes. */
+const brouillonPerso = (s: Seance): Brouillon => ({ ...brouillonDepuis(s), materielTexte: s.materielTexte ?? "" });
+
+/** L'éditeur du nageur : une nouvelle séance, ou une des siennes. */
+function ecrireLaMienne(p?: Perso) {
+  let base = p;
+  ouvrirEditeur({
+    dlg: document.getElementById("detail") as HTMLDialogElement,
+    entete: p ? "Modifier ma séance" : "Ma séance · visible par toi seulement",
+    brouillon: p ? brouillonPerso(p.seance) : brouillonVide(),
+    version: false,
+    objectifsChoix: OBJECTIFS_CHOIX(),
+    quitter: () => {
+      history.replaceState(null, "", p ? `#/ma-seance/${p.id}` : location.pathname + location.search);
+      route();
+    },
+    retablir: p && {
+      libelle: "Supprimer la séance",
+      question: `Supprimer définitivement « ${p.seance.titre} » de ton carnet ?`,
+      action: async () => {
+        await supprimer(p);
+        apresChangement("", "Séance supprimée.");
+      },
+    },
+    enregistrer: async (b, calc) => {
+      const seance = seanceDepuis(b, calc);
+      if (!base) {
+        const premiere = !codePerso(), s = await creer(seance);
+        etat.vue = "mes";
+        etat.favoris = false;
+        apresChangement(`#/ma-seance/${s.id}`, premiere ? "Enregistrée. Ton code personnel est dans « Mes séances »." : "Enregistrée, visible par toi seulement.");
+        return;
+      }
+      try {
+        await corriger(base, seance);
+      } catch (e) {
+        const actuelle = maSeance(base.id);
+        // modifiée ailleurs : le texte tapé ici reste à l'écran, et un deuxième clic le garde en connaissance de cause
+        if (actuelle && actuelle.version !== base.version) {
+          base = actuelle;
+          throw new Error("Cette séance a changé sur un autre appareil. Enregistre encore une fois pour garder ce texte-ci.");
+        }
+        throw e;
+      }
+      apresChangement(`#/ma-seance/${base.id}`, "Enregistrée.");
+    },
+  });
+  document.title = `${p ? `Modifier · ${p.seance.titre}` : "Créer une séance"} · ESWIM`;
+}
+
+/** L'entraîneur corrige la séance d'un nageur, qui prendra cette version ou gardera la sienne. */
+function proposerModifs(s: Soumise) {
+  ouvrirEditeur({
+    dlg: document.getElementById("detail") as HTMLDialogElement,
+    entete: "Proposer des modifications",
+    brouillon: brouillonPerso(s.seance),
+    version: false,
+    objectifsChoix: OBJECTIFS_CHOIX(),
+    mot: { etiquette: `Un mot ${s.nom ? `à ${s.nom}` : "à l'auteur"}`, placeholder: "Ex. : j'ai ajouté du souple entre les deux séries de sprint." },
+    bouton: "Envoyer la proposition",
+    quitter: () => {
+      history.replaceState(null, "", `#/soumise/${s.id}`);
+      route();
+    },
+    enregistrer: async (b, calc, message) => {
+      const rang = soumises!.indexOf(s);
+      await repondre(s, "proposer", { message, seance: seanceDepuis(b, calc) });
+      apresReponse(rang, "Proposition envoyée. L'auteur la verra dans « Mes séances ».");
+    },
+  });
+  document.title = `Proposer des modifications · ${s.seance.titre} · ESWIM`;
+}
+
+/** Envoie la réponse d'un entraîneur ; la séance quitte la liste. */
+async function repondre<T>(s: Soumise, action: "accepter" | "refuser" | "proposer", corps: object = {}): Promise<T> {
+  try {
+    const r = await api<T>("POST", `/admin/api/soumises/${s.id}/${action}`, { version: s.version, ...corps });
+    soumises = soumises?.filter((x) => x.id !== s.id) ?? null;
+    return r;
+  } catch (e) {
+    // un autre entraîneur a pu répondre avant : la liste, et la fiche derrière, se remettent à jour
+    await chargerSoumises();
+    throw e;
+  }
+}
+
+async function chargerSoumises() {
+  if (!compteActuel()) return;
+  const cle = () => soumises?.map((s) => `${s.id}:${s.version}`).join(), avant = cle();
+  try {
+    soumises = await api<Soumise[]>("GET", "/admin/api/soumises");
+  } catch {
+    return; // sans réseau, ou plus connecté : la liste reste telle quelle
+  }
+  if (editeurOuvert() || cle() === avant) return;
+  maj(false, true);
+  // un lien direct vers une séance soumise attendait la liste ; une fiche ouverte a pu changer, ou recevoir sa réponse ailleurs
+  if (location.hash.startsWith("#/soumise/")) route();
+}
+
+/** Les boutons de la fiche d'une séance personnelle ou soumise. */
+async function agir(bouton: HTMLButtonElement) {
+  const id = bouton.closest<HTMLElement>("[data-soumise]")?.dataset.soumise ?? location.hash.split("/")[2];
+  const action = bouton.dataset.perso, hash = `#/ma-seance/${id}`;
+  const p = maSeance(id), rang = soumises?.findIndex((x) => x.id === id) ?? -1, s = soumises?.[rang];
+  if (action === "soumettre" && p) return demanderNom(p, async (nom) => {
+    await soumettre(p, nom);
+    apresChangement(hash, bi("Envoyée. Un coach va la lire.", "Sent. A coach will read it."));
+  });
+  if (action === "refuser" && s) return demanderRaison(s, async (message) => {
+    await repondre(s, "refuser", { message });
+    apresReponse(rang, "Séance refusée. L'auteur verra ta réponse.");
+  });
+  bouton.disabled = true;
+  try {
+    if (action === "reprendre" && p) {
+      await reprendre(p);
+      apresChangement(hash, bi("Elle est de nouveau privée.", "It's private again."));
+    } else if (action === "prendre" && p) {
+      await prendreVersion(p);
+      apresChangement(hash, bi("Publiée : tout le monde la voit.", "Published: everyone can see it."));
+      void rafraichirModifs(true);
+    } else if (action === "accepter" && s) {
+      const r = await repondre<{ cle: string; donnees: unknown; auteur: string; date: string }>(s, "accepter");
+      modifs[r.cle] = r;
+      appliquerModifs();
+      apresReponse(rang, "Publiée : tout le monde la voit.");
+    }
+  } catch (e) {
+    // la page était en retard : on montre où en est la séance
+    if (p) {
+      maj(false, true);
+      route();
+    }
+    annoncer((e as Error).message);
+  } finally {
+    bouton.disabled = false;
+  }
+}
+
+/** Le bandeau du code : copier, ouvrir un autre carnet, retirer celui-ci de l'appareil. */
+function brancherCarnet() {
+  const place = document.getElementById("carnet")!;
+  const redessiner = (oui: boolean) => {
+    saisirCode(oui);
+    majVue();
+    if (oui) document.getElementById("code-perso")?.focus();
+  };
+  place.addEventListener("click", async (e) => {
+    const quoi = (e.target as HTMLElement).closest<HTMLElement>("button[data-code]")?.dataset.code;
+    if (quoi === "copier")
+      try {
+        await navigator.clipboard.writeText(codePerso());
+        annoncer(bi("Code copié", "Code copied"));
+      } catch {
+        annoncer(bi("Copie impossible : note le code à la main.", "Couldn't copy: write the code down."));
+      }
+    else if (quoi === "autre") redessiner(true);
+    else if (quoi === "annuler") redessiner(false);
+    else if (quoi === "oublier" && confirm(bi(`Retirer tes séances de cet appareil ? Tu les retrouveras avec ton code : ${codePerso()}. Note-le avant.`, `Remove your workouts from this device? You can get them back with your code: ${codePerso()}. Write it down first.`))) {
+      oublierCarnet();
+      maj();
+    }
+  });
+  place.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const champ = document.getElementById("code-perso") as HTMLInputElement, erreur = place.querySelector(".montre-erreur")!, bouton = place.querySelector<HTMLButtonElement>("form .btn")!;
+    erreur.textContent = "";
+    champ.removeAttribute("aria-invalid");
+    if (codePerso() && mesSeances().length && !confirm(bi(`Cet appareil a déjà ${mesSeances().length} ${motSeance(mesSeances().length)}, avec le code ${codePerso()}. Note ce code avant de continuer : il faudra le retaper pour les revoir.`, `This device already has ${mesSeances().length} ${motSeance(mesSeances().length)}, with the code ${codePerso()}. Write that code down before you go on: you'll need it to see them again.`))) return;
+    bouton.disabled = true;
+    try {
+      await ouvrirCarnet(champ.value);
+      saisirCode(false);
+      maj();
+      annoncer(bi("Voilà tes séances.", "Here are your workouts."));
+    } catch (err) {
+      erreur.textContent = (err as Error).message;
+      champ.setAttribute("aria-invalid", "true");
+      bouton.disabled = false;
+      champ.focus();
+    }
+  });
+}
+
+/** Redemande le carnet : un coach a pu répondre, ou une séance changer sur un autre appareil. */
+async function relireLeCarnet() {
+  const avant = new Set(mesSeances().filter(aLire).map((p) => p.id));
+  try {
+    if (!(await rafraichirCarnet()) || editeurOuvert()) return;
+  } catch {
+    return; // sans réseau : on garde la copie de l'appareil
+  }
+  maj(false, true);
+  const fiche = location.hash.match(/^#\/ma-seance\/([0-9a-f]{16})(\/coach)?$/);
+  if (fiche && !document.querySelector(".login-dialog[open]")) route();
+  if (mesSeances().some((p) => aLire(p) && !avant.has(p.id))) annoncer(bi("Un coach a répondu à ta séance.", "A coach has answered about your workout."));
+}
+
 /** La piscine du fond ne tourne pas pour rien derrière une fenêtre (mode bassin, et toutes les fenêtres sur téléphone). */
 function majFond() {
   const petit = telephone.matches || "telephone" in document.documentElement.dataset;
@@ -1207,7 +1699,7 @@ function fermerBulle() {
 }
 
 function montrerBulle(terme: HTMLElement) {
-  const dlg = document.getElementById("detail") as HTMLDialogElement;
+  const hote = terme.closest<HTMLElement>("#detail, #relecture")!;
   const deja = document.getElementById("bulle");
   fermerBulle();
   if (deja?.dataset.pour === terme.dataset.terme + ":" + terme.textContent) return;
@@ -1219,11 +1711,11 @@ function montrerBulle(terme: HTMLElement) {
   b.dataset.pour = terme.dataset.terme + ":" + terme.textContent;
   b.setAttribute("role", "status");
   b.innerHTML = `<b>${esc(terme.textContent ?? t.mot)}</b>${esc(t.definition)}`;
-  dlg.append(b);
-  const rd = dlg.getBoundingClientRect();
+  hote.append(b);
+  const rd = hote.getBoundingClientRect();
   const rt = terme.getBoundingClientRect();
   b.style.left = `${Math.max(8, Math.min(rt.left - rd.left, rd.width - b.offsetWidth - 8))}px`;
-  b.style.top = `${rt.bottom - rd.top + dlg.scrollTop + 6}px`;
+  b.style.top = `${rt.bottom - rd.top + hote.scrollTop + 6}px`;
 }
 
 // ---------- Fiche imprimée ----------
@@ -1319,6 +1811,11 @@ let piscine: Piscine | null = null;
 /** L'adresse affichée en dernier : on y revient si l'entraîneur refuse de quitter l'éditeur. */
 let hashCourant = location.hash;
 
+/** Fiche ouverte depuis la liste : la fermer reviendra en arrière dans l'historique, pour que « Retour » ne la rouvre pas. */
+function retenirDepart(hashAvant: string) {
+  if (!/^#\/(seance|nouvelle|ma-seance|creer|soumise)/.test(hashAvant) && !history.state) history.replaceState({ depuisListe: true }, "");
+}
+
 function route() {
   // quitter l'éditeur (bouton retour du navigateur…) avec des changements : on demande d'abord
   if (editeurOuvert() && location.hash !== hashCourant && !peutQuitterEditeur()) {
@@ -1330,13 +1827,20 @@ function route() {
   document.getElementById("impression")!.replaceChildren();
   fermerBulle();
   const m = location.hash.match(/^#\/seance\/(\d+)(?:\/(2000|1000))?(?:\/(modifier|bassin))?$/);
+  const particuliere = location.hash.match(/^#\/(ma-seance|soumise)\/([0-9a-f]{16})(?:\/(coach|proposer))?(?:\/(modifier|bassin))?$/);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const s = m ? seances.find((x) => x.id === m[1]) : undefined;
-  if (m?.[3] !== "bassin") bassinPousse = false;
+  if (m?.[3] !== "bassin" && particuliere?.[4] !== "bassin") bassinPousse = false;
   if (ENTRAINEUR && location.hash === "#/nouvelle") {
     fermerBassin();
     fermerPop(false);
     if (!editeurOuvert()) ouvrirEdition(undefined, "originale");
+  } else if (!ENTRAINEUR && !ANGLAIS && location.hash === "#/creer") {
+    fermerBassin();
+    fermerPop(false);
+    if (!editeurOuvert()) ecrireLaMienne();
+  } else if (particuliere && ouvrirParticuliere(particuliere, hashAvant)) {
+    // la fiche, l'éditeur ou le mode bassin est ouvert
   } else if (ENTRAINEUR && s && m![3] === "modifier") {
     fermerBassin();
     fermerPop(false);
@@ -1352,9 +1856,7 @@ function route() {
     noterVue(s.id);
     compterVue(s.id);
     document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
-    // fiche ouverte depuis la liste : la fermer reviendra en arrière dans l'historique,
-    // pour que « Retour » ne la rouvre pas
-    if (!/^#\/(seance|nouvelle)/.test(hashAvant) && !history.state) history.replaceState({ depuisListe: true }, "");
+    retenirDepart(hashAvant);
   } else {
     fermerEditeur();
     fermerBassin();
@@ -1365,7 +1867,13 @@ function route() {
       hashCourant = location.hash;
       annoncer(bi("Cette séance n'existe pas, ou plus. Voici le catalogue.", "This workout doesn't exist, or no longer does. Here's the catalog."));
     }
-    document.title = ENTRAINEUR ? "Espace entraîneurs · ESWIM" : bi("ESWIM · Entraînements", "ESWIM · Swim workouts");
+    if (particuliere && (!ENTRAINEUR || soumises)) {
+      history.replaceState(null, "", location.pathname + location.search);
+      hashCourant = location.hash;
+      annoncer(ENTRAINEUR ? "Cette séance n'attend plus de réponse." : bi("Cette séance n'est pas dans le carnet de cet appareil. Ouvre-le avec ton code, dans « Mes séances ».", "This workout isn't in this device's notebook. Open it with your code, in “My workouts”."));
+    }
+    rendreRelecture(); // de retour à la liste, sur un écran étroit
+    document.title = titrePage();
   }
   majFond();
 }
@@ -1399,14 +1907,22 @@ function annoncer(texte: string) {
  */
 const FAVORIS = "eswim-favoris";
 const CE_SOIR = "eswim-ce-soir"; // l'ancienne séance « gardée pour ce soir » (une seule) : elle devient le premier favori
-type Favori = { id: string; version: Version };
+/**
+ * `montre` : ce qui va sur la montre. Rien de noté : le favori, dans sa version. `false` : rien. Une liste : ces versions-là
+ * (deux au moins, dont `version`).
+ */
+type Favori = { id: string; version: Version; montre?: false | Version[] };
+const VERSIONS: Version[] = ["originale", "2000", "1000"];
 
 function lireFavoris(): Favori[] {
   try {
     const liste: unknown = JSON.parse(localStorage.getItem(FAVORIS) ?? `[${localStorage.getItem(CE_SOIR) ?? ""}]`);
     return (Array.isArray(liste) ? liste : [])
       .filter((f) => typeof f?.id === "string")
-      .map((f) => ({ id: f.id, version: f.version === "2000" || f.version === "1000" ? f.version : "originale" }));
+      .map((f) => {
+        const montre = f.montre === false ? false : Array.isArray(f.montre) && VERSIONS.filter((v) => f.montre.includes(v));
+        return { id: f.id, version: VERSIONS.includes(f.version) ? f.version : "originale", ...((f.montre === false || (montre && montre.length > 1)) && { montre }) };
+      });
   } catch {
     return [];
   }
@@ -1441,7 +1957,10 @@ function boutonFavori(id: string, version: Version) {
 function basculerFavori(id: string, version?: Version) {
   const avant = favori(id), autres = favoris.filter((f) => f.id !== id);
   const retirer = !!avant && (!version || avant.version === version);
-  if (!garderFavoris(retirer ? autres : [{ id, version: version ?? "originale" }, ...autres])) return annoncer(bi("Cet appareil refuse de garder tes favoris.", "This device won't let us keep your favorites."));
+  const neuf: Favori = { ...avant, id, version: version ?? "originale" };
+  // plusieurs versions sur la montre : celle-ci les rejoint
+  if (neuf.montre) neuf.montre = VERSIONS.filter((v) => v === neuf.version || (neuf.montre as Version[]).includes(v));
+  if (!garderFavoris(retirer ? autres : [neuf, ...autres])) return annoncer(bi("Cet appareil refuse de garder tes favoris.", "This device won't let us keep your favorites."));
   // que le navigateur n'efface pas la copie hors ligne s'il manque de place
   if (!retirer) navigator.storage?.persist?.().catch(() => {});
   majFavoris();
@@ -1506,7 +2025,7 @@ async function majMontre(changes = false) {
   if (!montrePossible || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
   try {
     const m = await import("./montre");
-    m.montrer({ place, favoris: favorisComplets, annoncer, garmin: garminProposee(), installer: installerMontre }, etat.favoris);
+    m.montrer({ place, favoris: favorisComplets, choisir: choisirPourMontre, annoncer, garmin: garminProposee(), installer: installerMontre }, etat.favoris);
     if (reliee && changes) m.envoyer();
   } catch {
     place.hidden = true; // le fichier n'a pas pu se charger : le site marche sans
@@ -1522,12 +2041,34 @@ async function installerMontre() {
   }
 }
 
-/** Les favoris avec leur séance, dans la version choisie. */
+/** Les favoris avec leur séance, dans la version choisie, toutes les versions possibles, et celles qui vont sur la montre. */
 const favorisComplets = () =>
   favorisPresents().map((f) => {
-    const o = seances.find((x) => x.id === f.id)!, v = f.version === "originale" ? undefined : versions[o.id]?.[f.version];
-    return { id: v ? `${o.id}:${f.version}` : String(o.id), seance: v ? ({ ...o, ...v, titre: v.titre ?? o.titre } as Seance) : o };
+    const o = seances.find((x) => x.id === f.id)!;
+    const choix = VERSIONS.flatMap((version) => {
+      const v = version === "originale" ? undefined : versions[o.id]?.[version];
+      if (version !== "originale" && !v) return [];
+      const seance: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
+      return [{ version, id: v ? `${o.id}:${version}` : String(o.id), seance, titre: titreEn(seance.titre), distance: metres(seance.distance), duree: `≈ ${texteDuree(dureeEstimee(seance))}` }];
+    });
+    // les versions gardées ont pu disparaître : c'est alors l'originale
+    const sienne = choix.find((c) => c.version === f.version) ?? choix[0], plusieurs = choix.filter((c) => f.montre && f.montre.includes(c.version));
+    return { cle: f.id, sienne, choix, montre: f.montre === false ? [] : plusieurs.length ? plusieurs : [sienne] };
   });
+
+/** Retient les versions de chaque favori qui vont sur la montre ; faux si l'appareil refuse de stocker. */
+function choisirPourMontre(voulues: Map<string, Version[]>): boolean {
+  const ok = garderFavoris(
+    favoris.map((f) => {
+      const v = voulues.get(f.id);
+      if (!v) return f; // absent du catalogue, donc de la liste : son choix ne change pas
+      if (!v.length) return { id: f.id, version: f.version, montre: false };
+      return { id: f.id, version: v.includes(f.version) ? f.version : v[0], ...(v.length > 1 && { montre: v }) };
+    }),
+  );
+  rendreFavori(); // le dernier favori a pu changer de version
+  return ok;
+}
 
 // ---------- Menus des pastilles (ordinateur) ----------
 
@@ -1605,6 +2146,10 @@ function brancher() {
   suivreCategoriesCollees();
   // un favori ajouté ou retiré dans un autre onglet
   addEventListener("storage", (e) => {
+    if (e.key === CARNET) {
+      relireCarnet();
+      if (!editeurOuvert()) maj(false, true);
+    }
     if (e.key !== FAVORIS) return;
     favoris = lireFavoris();
     majFavoris();
@@ -1615,7 +2160,6 @@ function brancher() {
     if (el.closest("[data-favori]")) {
       // le bandeau change ou disparaît : le focus va au titre de la page (pas à la recherche, qui ouvrirait le clavier)
       const titre = document.getElementById("titre-page");
-      titre?.setAttribute("tabindex", "-1");
       titre?.focus({ preventScroll: true });
       return;
     }
@@ -1633,11 +2177,17 @@ function brancher() {
     clearTimeout(t);
     t = window.setTimeout(() => {
       etat.q = q.value.trim();
+      // chercher, c'est chercher dans tout le catalogue
+      if (etat.q && etat.vue) {
+        etat.vue = "";
+        document.title = titrePage();
+      }
       maj();
     }, 150);
   });
   document.addEventListener("keydown", (e) => {
     const cible = e.target as HTMLElement;
+    if (e.key === "Escape" && !document.querySelector("dialog[open]")) fermerBulle();
     if (e.key === "/" && !/input|select|textarea/i.test(cible.tagName) && !document.querySelector("dialog[open]")) {
       e.preventDefault();
       q.focus();
@@ -1690,8 +2240,11 @@ function brancher() {
     const el = e.target as HTMLElement;
     const pill = el.closest<HTMLButtonElement>(".pill");
     if (pill?.id === "voir-favoris") {
-      etat.favoris = !etat.favoris;
+      etat.favoris = !etat.favoris || !!etat.vue;
+      etat.vue = "";
       maj();
+    } else if (pill && !pill.dataset.groupe) {
+      return; // « Mes séances », « Toutes les séances » : plus bas, avec les autres liens vers une page
     } else if (pill) {
       if (telephone.matches) ouvrirFiltres(pill.dataset.groupe as Groupe);
       else ouvrirPop(pill);
@@ -1705,7 +2258,15 @@ function brancher() {
     const el = e.target as HTMLElement;
     const marque = el.closest<HTMLButtonElement>("[data-favori]");
     if (marque) return basculerFavori(marque.dataset.favori!, marque.dataset.version as Version | undefined);
-    const opt = el.closest<HTMLButtonElement>(".opt");
+    const page = el.closest<HTMLElement>("[data-vue-lien]");
+    if (page) {
+      e.preventDefault();
+      const vue = page.dataset.vueLien as Etat["vue"];
+      // une deuxième pression sur la pastille ramène au catalogue
+      return ouvrirVue(page.id === "voir-vue" && etat.vue === vue ? "" : vue);
+    }
+    // ceux de l'éditeur (objectifs) ne sont pas des filtres
+    const opt = el.closest<HTMLButtonElement>(".opt[data-cle]");
     if (opt) {
       const g = opt.dataset.cle as Groupe;
       const v = opt.dataset.val!;
@@ -1760,6 +2321,8 @@ function brancher() {
       bloc?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
       return;
     }
+    const reponse = el.closest<HTMLButtonElement>("button[data-perso]");
+    if (reponse) return void agir(reponse);
     const suivre = el.closest<HTMLAnchorElement>("a[data-action=bassin]");
     if (suivre) {
       e.preventDefault();
@@ -1915,7 +2478,14 @@ async function demarrer() {
   }
   appliquerModifs();
   // sans session, la fenêtre de connexion s'ouvre par-dessus le catalogue
-  if (ENTRAINEUR) brancherCompte(() => {});
+  if (ENTRAINEUR)
+    brancherCompte(
+      () => void chargerSoumises(),
+      () => {
+        soumises = null;
+        maj(false, true);
+      },
+    );
   majSousTitre();
   if (incomplet || sansAnglais) {
     const alerte = document.createElement("p");
@@ -1930,13 +2500,16 @@ async function demarrer() {
   }
   proposerLesPlusVues();
   brancher();
-  document.addEventListener("visibilitychange", rafraichirModifs);
+  brancherCarnet();
+  brancherRelecture();
+  document.addEventListener("visibilitychange", () => void rafraichirModifs());
   // retour en arrière vers une page gardée en mémoire par le navigateur
   addEventListener("pageshow", (e) => e.persisted && rafraichirModifs());
   maj(false, true);
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");
   if (active) montrerCategorie(active);
   route();
+  if (!ENTRAINEUR) void relireLeCarnet();
   if (ADRESSE.has("montre-samsung")) void installerMontre();
   versionsOriginales = (await chargementVersions) as Versions;
   await chargementAnglaisVersions;
@@ -1988,9 +2561,10 @@ async function lireModifs(): Promise<typeof modifs> {
  * en gardant les filtres, le tri, la page et la position dans la liste. Rien ne bouge si rien n'a changé.
  * Pas pendant une saisie dans l'éditeur ; le mode bassin reste tel quel jusqu'à ce qu'on le quitte.
  */
-async function rafraichirModifs() {
-  if (document.visibilityState !== "visible" || !seancesOriginales.length || Date.now() - modifsDemandees < 30_000) return;
+async function rafraichirModifs(toutDeSuite = false) {
+  if (document.visibilityState !== "visible" || !seancesOriginales.length || (!toutDeSuite && Date.now() - modifsDemandees < 30_000)) return;
   modifsDemandees = Date.now();
+  if (!toutDeSuite) void (ENTRAINEUR ? !editeurOuvert() && chargerSoumises() : relireLeCarnet());
   let recues: typeof modifs;
   try {
     recues = await lireModifs();
@@ -2008,6 +2582,7 @@ async function rafraichirModifs() {
   void majMontre(true);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const fiche = location.hash.match(/^#\/seance\/(\d+)(?:\/(?:2000|1000))?$/);
+  if (toutDeSuite) return; // on vient de le dire
   if (!dlg.open) annoncer(bi("Les séances viennent d'être mises à jour.", "The workouts have just been updated."));
   else if (fiche && !bassinOuvert() && changees.some((cle) => cle.split(":")[1] === fiche[1])) {
     // la fiche ouverte a changé : on la redessine (si la séance a été supprimée, route() revient au catalogue)
@@ -2018,9 +2593,19 @@ async function rafraichirModifs() {
 
 /** « 1 032 séances, de 1 000 m à 8 800 m… » : refait quand une séance est ajoutée ou supprimée. */
 function majSousTitre() {
+  const titre = document.getElementById("titre-page")!, sous = document.getElementById("hero-sub")!;
+  titre.textContent = etat.vue === "mes" ? MES_SEANCES : etat.vue ? "À valider" : bi("Entraînements", "Workouts");
+  if (etat.vue) {
+    const n = soumises?.length ?? 0;
+    sous.textContent = etat.vue === "mes"
+      ? bi("Celles que tu as écrites. Personne d'autre ne les voit, sauf si tu les soumets aux coachs.", "The ones you wrote. Only you can see them, unless you submit them to the coaches.")
+      : n ? `${n > 1 ? `${n} séances de nageurs attendent` : "Une séance de nageur attend"} une réponse. Rien n'est public avant.`
+      : "Les séances que les nageurs proposent pour le site.";
+    return;
+  }
   const dists = seances.map((s) => s.distance);
   const de = metres(Math.min(...dists)), a = metres(Math.max(...dists));
-  document.getElementById("hero-sub")!.textContent = bi(
+  sous.textContent = bi(
     `${nombre(seances.length)} séances, de ${de} à ${a}, à choisir par objectif, durée et niveau.`,
     `${nombre(seances.length)} swim workouts, from ${de} to ${a}, by goal, duration and level.`,
   );

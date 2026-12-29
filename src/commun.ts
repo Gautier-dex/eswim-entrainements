@@ -50,6 +50,11 @@ const NOMS_ANGLAIS: Record<string, string> = {
 };
 export const nomme = (cle: string) => (ANGLAIS && NOMS_ANGLAIS[cle]) || cle;
 
+/** Ce qu'une séance peut travailler. Le serveur s'en sert aussi pour relire celles des visiteurs (functions/_lib/perso.ts). */
+export const OBJECTIFS = [
+  "Endurance", "Vitesse / sprint", "Technique", "Jambes", "Départs, virages, coulées", "Allure course", "Seuil / lactique", "Affûtage", "Récupération",
+];
+
 /**
  * La difficulté d'une séance, le vrai « niveau » du filtre. Les NIVEAUX ci-dessus sont les groupes
  * de SwimSwam (jeunes, seniors, national, Masters), et toutes les séances d'Internet y étaient « Masters ».

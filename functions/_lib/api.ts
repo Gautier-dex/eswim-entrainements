@@ -12,6 +12,17 @@
  *   DELETE /api/montre/lien               (site) détache l'appareil
  *   GET    /api/montre/garmin?version=<n> (montre Garmin) la liste légère de ses séances, voir garmin.ts
  *   GET    /api/montre/garmin/seance.fit  (montre Garmin) ?id=&bassin=&partie= : un entraînement
+ *   GET    /api/perso                     (nageur, avec son code) ses séances personnelles, voir perso.ts
+ *   POST   /api/perso                     { seance } → la séance, et un code personnel si c'est la première
+ *   PUT    /api/perso/<id>                { version, seance } : la corrige
+ *   DELETE /api/perso/<id>                l'efface
+ *   POST   /api/perso/<id>/soumettre      { version, nom } : la soumet aux entraîneurs
+ *   POST   /api/perso/<id>/retirer        { version } : la reprend avant leur réponse
+ *   POST   /api/perso/<id>/prendre        { version } : prend la version proposée par un entraîneur, et la publie
+ *   GET    /admin/api/soumises            les séances qui attendent une réponse
+ *   POST   /admin/api/soumises/<id>/accepter  { version } : la publie
+ *   POST   /admin/api/soumises/<id>/refuser   { version, message }
+ *   POST   /admin/api/soumises/<id>/proposer  { version, message, seance }
  *   POST   /admin/api/connexion           { identifiant, motDePasse } → cookie de session
  *   POST   /admin/api/deconnexion
  *   GET    /admin/api/moi                 le compte connecté
@@ -30,6 +41,7 @@
 import { fichierGarmin, listeGarmin } from "./garmin";
 import { CLE, ecrire, effacer, json, lireTout, nouvelId, type D1, type Env } from "./modifs";
 import { detacher, donnerCode, envoyer, lireMontre, relier, secretDe } from "./montres";
+import { depublier, perso, Refus, repondre, soumises } from "./perso";
 import { compterVue, ID_VUE, lirePopularite } from "./vues";
 import {
   avecPhoto,
@@ -59,6 +71,41 @@ const corps = async (request: Request): Promise<Record<string, unknown>> => {
     return {};
   }
 };
+
+/** Une séance personnelle fait 3 Ko, une énorme 80. */
+const POIDS_SEANCE = 120_000;
+
+/** Le corps d'un visiteur, lu seulement jusqu'à la taille permise, quoi qu'en dise l'en-tête. */
+async function corpsLimite(request: Request): Promise<Record<string, unknown>> {
+  const lecteur = request.body?.getReader(), morceaux: Uint8Array[] = [];
+  let poids = 0;
+  while (lecteur) {
+    const { done, value } = await lecteur.read();
+    if (done) break;
+    if ((poids += value.length) > POIDS_SEANCE) {
+      await lecteur.cancel();
+      throw new Refus(413, "Séance trop lourde.");
+    }
+    morceaux.push(value);
+  }
+  try {
+    const d: unknown = JSON.parse(await new Blob(morceaux as BlobPart[]).text());
+    if (d && typeof d === "object") return d as Record<string, unknown>;
+  } catch {
+    // illisible
+  }
+  throw new Refus(400, "Demande illisible.");
+}
+
+/** La réponse, ou l'erreur prévue avec son message. */
+const oubien = (p: Promise<unknown>) =>
+  p.then(
+    (r) => json(r),
+    (e) => {
+      if (e instanceof Refus) return json({ erreur: e.message }, e.statut);
+      throw e;
+    },
+  );
 
 async function montre(request: Request, url: URL, db: D1 | undefined): Promise<Response> {
   if (!db) return json({ erreur: "La liaison avec la montre n'est pas encore configurée." }, 503);
@@ -125,6 +172,12 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
     return new Response(null, { status: 204 });
   }
   if (/^\/api\/montre(\/lien|\/garmin(\/seance\.fit)?)?$/.test(url.pathname)) return montre(request, url, db);
+  if (/^\/api\/perso(\/|$)/.test(url.pathname)) {
+    if (!db) return json({ erreur: "Les séances personnelles ne sont pas encore configurées." }, 503);
+    const origine = request.headers.get("origin");
+    if (origine && origine !== url.origin) return json({ erreur: "Origine refusée." }, 403);
+    return oubien(perso(request, url.pathname, db, () => corpsLimite(request)));
+  }
   if (!url.pathname.startsWith("/admin/api/")) return json({ erreur: "Demande inconnue." }, 404);
   if (!db) return json({ erreur: "L'espace entraîneurs n'est pas encore configuré (base D1 « DB » manquante)." }, 503);
 
@@ -132,7 +185,7 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
   const origine = request.headers.get("origin");
   if (methode !== "GET" && origine && origine !== url.origin) return json({ erreur: "Origine refusée." }, 403);
 
-  const [quoi, cle] = url.pathname.slice("/admin/api/".length).split("/").map(decodeURIComponent);
+  const [quoi, cle, action] = url.pathname.slice("/admin/api/".length).split("/").map(decodeURIComponent);
   const secure = url.protocol === "https:";
 
   if (quoi === "connexion" && methode === "POST") {
@@ -188,6 +241,10 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
     return json({ cle: `s:${id}`, donnees: complete, ...meta });
   }
 
+  if (quoi === "soumises" && !cle && methode === "GET") return json(await soumises(db));
+  if (quoi === "soumises" && cle && /^(accepter|refuser|proposer)$/.test(action ?? "") && methode === "POST")
+    return oubien(corpsLimite(request).then((d) => repondre(db, compte.nom, cle, action, d)));
+
   if (quoi === "modifs" && cle && CLE.test(cle)) {
     if (methode === "PUT") {
       const donnees = await corps(request);
@@ -197,6 +254,7 @@ export async function traiter(request: Request, env: Env): Promise<Response> {
     }
     if (methode === "DELETE") {
       await effacer(db, cle, compte.nom);
+      if (cle.startsWith("s:")) await depublier(db, cle, compte.nom);
       return json({ cle });
     }
   }

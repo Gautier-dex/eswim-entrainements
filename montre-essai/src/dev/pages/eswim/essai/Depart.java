@@ -71,7 +71,7 @@ public class Depart extends Activity {
 
     private void nager(boolean samsung) {
         SamsungHealth.rendreVerrou(this);
-        startActivity(new Intent(this, Nage.class).putExtra("id", getIntent().getStringExtra("id")).putExtra(Nage.AVEC_SAMSUNG, samsung));
+        startActivity(new Intent(this, Nage.class).putExtras(getIntent()).putExtra(Nage.AVEC_SAMSUNG, samsung));
         finish();
     }
 

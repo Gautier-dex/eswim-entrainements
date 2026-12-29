@@ -17,6 +17,8 @@ import android.widget.Toast;
 public class Nage extends Activity {
     /** la natation tourne aussi dans Samsung Health : il faudra l'y arrêter */
     static final String AVEC_SAMSUNG = "samsung";
+    /** repartir du début, même si la séance est commencée */
+    static final String DEBUT = "debut";
 
     private VueNage vue;
     private EcranDefilant plan;
@@ -24,6 +26,8 @@ public class Nage extends Activity {
     private boolean longFait;
     /** le nageur est sorti d'ESWIM : il a pu arrêter Samsung Health lui-même, et son écran d'exercice serait vide */
     private boolean sorti;
+    /** recommencée, et rien de nagé encore : l'ancien avancement reste, au cas où c'était un appui par erreur */
+    private boolean debut;
     private final Handler fil = new Handler(Looper.getMainLooper());
     private final Runnable appuiLong = () -> {
         longFait = true;
@@ -34,6 +38,7 @@ public class Nage extends Activity {
         super.onCreate(b);
         Dessin.preparer(this);
         sorti = b != null && b.getBoolean("sorti");
+        debut = b != null ? b.getBoolean(DEBUT) : getIntent().getBooleanExtra(DEBUT, false);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         Seance s = Seance.trouver(this, getIntent().getStringExtra("id"));
         if (s == null) { // retirée des favoris entre-temps
@@ -50,7 +55,7 @@ public class Nage extends Activity {
         }
         Parcours p = new Parcours(fois, metres, repos, apres);
         SharedPreferences g = getSharedPreferences("avance", MODE_PRIVATE);
-        p.reprendre(s.avance(this));
+        if (!debut) p.reprendre(s.avance(this));
         boolean reprise = p.etape + p.rep > 0;
         plan = Fiche.apercu(this, s, 80);
         vue = new VueNage(this, s, p, reprise ? g.getLong(s.id + ":ms", 0) : 0, plan, this::quitter, () -> Coeur.demander(this));
@@ -80,6 +85,7 @@ public class Nage extends Activity {
     @Override protected void onSaveInstanceState(Bundle b) {
         super.onSaveInstanceState(b);
         b.putBoolean("sorti", sorti);
+        b.putBoolean(DEBUT, debut);
     }
 
     @Override protected void onResume() {
@@ -99,6 +105,8 @@ public class Nage extends Activity {
         super.onPause();
         if (vue == null) return;
         coeur.arreter();
+        if (debut && vue.p.position() == 0) return;
+        debut = false;
         SharedPreferences.Editor e = getSharedPreferences("avance", MODE_PRIVATE).edit();
         String id = vue.s.id;
         if (vue.p.phase == Parcours.FIN || vue.p.position() == 0) e.remove(id).remove(id + ":ms").remove(id + ":e").remove(id + ":c");

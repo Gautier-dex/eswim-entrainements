@@ -25,7 +25,7 @@ La vraie montre parle au site en ligne, `eswim.pages.dev`.
 
 - **Mes séances** : une carte par favori, le dernier ajouté en haut. Une séance commencée se reprend où elle en était. Tant que la montre n'est pas reliée, quatre séances du site servent d'exemples.
 - **Supprimer des séances** : appui long sur une carte, cocher les autres, puis la poubelle. Elles quittent la montre, pas les favoris du téléphone. « Remettre les supprimées », en bas de la liste, les fait revenir.
-- **L'aperçu** : les blocs et leurs lignes, puis « Nager ».
+- **L'aperçu** : les blocs et leurs lignes, puis « Nager ». Si la séance est déjà commencée : « Reprendre » repart d'où on en était, « Recommencer », tout en bas après le dernier bloc, du début, le temps et le cœur à zéro. L'ancien avancement ne s'efface qu'une fois la première répétition nagée.
 - **La séance** : la distance en grand, la nage dans sa couleur, la ligne d'eau tout autour, où avance le requin du club, pour voir où on en est.
 - **Le repos** : le cadran se vide avec le chrono, trois petites vibrations avant la fin, une longue au départ, qui se fait tout seul.
 - **Les pages en dessous** : glisser vers le haut, ou tourner le cadran (Classic). Le temps (durée, distance, allure aux 100 m, cœur), les longueurs (faites, restantes, heure de fin ; toucher « Bassin 25 m » pour passer à 50 m), puis le cœur (moyenne, maximum). La série en cours reste écrite en bas de chacune.

@@ -32,6 +32,8 @@ export interface Seance {
   nagePrincipale: string;
   /** Séance reprise d'ailleurs : l'auteur et le lien. Sans `site`, c'est une publication Instagram. */
   source?: { compte: string; url: string; site?: string };
+  /** Écrite par un nageur et acceptée par un entraîneur ; `par` : le prénom ou pseudo qu'il a voulu afficher. */
+  proposee?: { par?: string };
 }
 
 /** Une version raccourcie d'une séance (vers 2 000 m ou vers 1 000 m) : elle remplace ces champs de l'originale. */

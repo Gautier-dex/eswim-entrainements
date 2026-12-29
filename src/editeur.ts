@@ -29,7 +29,11 @@ export interface OptionsEditeur {
   objectifsChoix: { val: string; label: string; icone: string }[];
   /** « Revenir au texte d'origine », ou « Supprimer la séance » pour une séance ajoutée */
   retablir?: { libelle: string; question: string; action: () => Promise<void> };
-  enregistrer: (b: Brouillon, calc: SeanceCalculee) => Promise<void>;
+  /** Un entraîneur qui corrige la séance d'un nageur peut lui écrire un mot, au-dessus des blocs. */
+  mot?: { etiquette: string; placeholder: string };
+  /** « Enregistrer », sauf mention contraire. */
+  bouton?: string;
+  enregistrer: (b: Brouillon, calc: SeanceCalculee, mot: string) => Promise<void>;
   quitter: () => void;
 }
 
@@ -67,6 +71,8 @@ export function ouvrirEditeur(o: OptionsEditeur) {
   const suivis = new WeakSet<Ligne>();
   suivreTours(b.blocs, suivis);
   const depart = JSON.stringify(b);
+  const BOUTON = o.bouton ?? "Enregistrer";
+  const mot = () => dlg.querySelector<HTMLTextAreaElement>("#ed-mot")?.value.trim() ?? "";
   // Les blocs dont le calcul ne retombe pas, dès l'ouverture, sur le volume écrit dans le texte d'origine
   // (une ligne que le calcul ne sait pas lire) : on les signale jusqu'à ce que les mètres collent.
   const origine = new WeakMap<Bloc, number>();
@@ -76,7 +82,7 @@ export function ouvrirEditeur(o: OptionsEditeur) {
     if (v > 0 && Math.abs(auDepart.blocs[i].m - v) >= 1) origine.set(bl, v);
   });
   const controleur = new AbortController();
-  enCours = { sale: () => JSON.stringify(b) !== depart, controleur };
+  enCours = { sale: () => JSON.stringify(b) !== depart || !!mot(), controleur };
   const ecoute = { signal: controleur.signal };
 
   dlg.innerHTML = `
@@ -125,6 +131,12 @@ export function ouvrirEditeur(o: OptionsEditeur) {
       </div>
 
       <div class="sheet-body">
+        ${
+          o.mot
+            ? `<label class="ed-champ ed-mot"><span class="ed-etiquette">${esc(o.mot.etiquette)}</span>
+          <textarea id="ed-mot" rows="3" maxlength="1000" placeholder="${esc(o.mot.placeholder)}"></textarea></label>`
+            : ""
+        }
         <div class="ed-aide">
           <p>
             Écris chaque ligne comme d'habitude (« 4 × 50 dos », « 200 crawl souple ») : les mètres, le total et les % des nages
@@ -153,7 +165,7 @@ export function ouvrirEditeur(o: OptionsEditeur) {
         ${o.retablir ? `<button type="button" class="btn btn-ghost ed-retablir" data-ed="retablir"><span>${esc(o.retablir.libelle)}</span></button>` : ""}
         <p class="ed-erreur" id="ed-erreur" role="alert"></p>
         <button type="button" class="btn btn-ghost" data-ed="quitter"><span>Annuler</span></button>
-        <button type="button" class="btn" data-ed="enregistrer">Enregistrer</button>
+        <button type="button" class="btn" data-ed="enregistrer">${esc(BOUTON)}</button>
       </footer>
     </article>`;
 
@@ -595,15 +607,15 @@ export function ouvrirEditeur(o: OptionsEditeur) {
           if (calc.blocs[k].tour > 0) bl.volume = texteVolume(calc.blocs[k].tour, bl.repetitions ?? 1);
         });
         clique.disabled = true;
-        clique.textContent = "Enregistrement…";
+        clique.textContent = o.bouton ? "Envoi…" : "Enregistrement…";
         erreur("");
         try {
-          await o.enregistrer(final, calc);
+          await o.enregistrer(final, calc, mot());
           fermerEditeur();
         } catch (err) {
           erreur(String((err as Error).message ?? err));
           clique.disabled = false;
-          clique.textContent = "Enregistrer";
+          clique.textContent = BOUTON;
         }
       }
     },

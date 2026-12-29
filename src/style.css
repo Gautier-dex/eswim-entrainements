@@ -317,6 +317,11 @@ svg { flex: none; }
 }
 .hero-title:focus { outline: none; }
 
+/* « Créer une séance », au bout de la ligne du titre */
+.hero-creer { align-self: center; margin-left: auto; min-height: 2.75rem; text-decoration: none; }
+.hero-relire { white-space: nowrap; }
+.hero-relire[hidden] { display: none; }
+
 /* Le dernier favori, à un geste du mode bassin, même sans réseau */
 .favori {
   flex-basis: 100%; display: flex; align-items: center; gap: 0.75rem;
@@ -389,10 +394,11 @@ svg { flex: none; }
   border-radius: 0 0 var(--r-xl) var(--r-xl);
   box-shadow: 0 1.75rem 2.5rem -1.875rem rgba(4, 34, 54, 0.6);
 }
-.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+/* sept pastilles, le nombre de séances et le tri tiennent sur une ligne */
+.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .pill {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  height: 2.5rem; padding: 0 0.75rem 0 1rem; cursor: pointer;
+  height: 2.5rem; padding: 0 0.6rem 0 0.8rem; cursor: pointer;
   font-size: 0.9rem; color: var(--ink); white-space: nowrap;
   background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px;
   transition: border-color 0.15s, background-color 0.15s, color 0.15s;
@@ -403,6 +409,15 @@ svg { flex: none; }
 .pill[aria-expanded="true"] svg { transform: rotate(180deg); }
 .pill[data-actif] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
 .pill[data-actif] svg { color: var(--on-fill-soft); }
+/* le point jaune : un coach a répondu, ou des séances attendent l'entraîneur */
+.pill-neuf { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--cap); box-shadow: 0 0 0 1.5px var(--ink); }
+.pill-neuf[hidden] { display: none; }
+.pill-vue, .pill-favoris { padding-right: 0.8rem; }
+/* « Mes séances » et « Séances soumises » : des pages à part, sans les filtres du catalogue */
+.pill-retour, [data-vue] :is(.cats, .pill[data-groupe], .pill-favoris, .sort) { display: none; }
+/* sans la rangée des catégories, les deux moitiés du panneau se touchent : aucun filet d'eau entre elles */
+[data-vue] .toolbar { margin-top: -1px; }
+[data-vue] .pill-retour { display: inline-flex; padding: 0 1rem 0 0.6rem; }
 .link {
   background: none; border: 0; padding: 0.25rem 0.1rem; cursor: pointer;
   color: var(--ink); font-size: 0.88rem; font-weight: 600;
@@ -410,7 +425,7 @@ svg { flex: none; }
 }
 .link:hover { color: var(--blue); }
 
-.toolbar-end { margin-left: auto; display: flex; align-items: center; gap: 0.9rem; }
+.toolbar-end { margin-left: auto; display: flex; align-items: center; gap: 0.7rem; }
 .count {
   margin: 0; font-family: var(--f-display); font-size: 1.7rem; font-weight: 600; line-height: 1;
   font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -460,6 +475,13 @@ svg { flex: none; }
 .montre-saisie input::placeholder { color: var(--ink-3); }
 .montre-saisie input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
 .montre-saisie input[aria-invalid="true"] { border-color: var(--red); }
+/* le code personnel, à recopier sur un autre appareil : gros, et sélectionné d'un clic */
+.code-perso {
+  font-family: var(--f-display); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.05em; white-space: nowrap;
+  user-select: all; -webkit-user-select: all;
+}
+#carnet .montre-icone { margin-top: 0.3rem; }
+.montre-saisie .code-saisie { width: 15rem; font-size: 1.35rem; text-transform: uppercase; }
 /* le rouge du site, assez foncé le jour et assez clair la nuit pour se lire sur le fond bleu */
 .montre-erreur { flex-basis: 100%; margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--red); color: color-mix(in srgb, var(--red) 55%, var(--heading)); }
 .montre-erreur:empty { display: none; }
@@ -559,6 +581,12 @@ svg { flex: none; }
   border-radius: 999px; background: var(--surface); color: var(--heading); font-size: var(--t-xs); font-weight: 600;
 }
 .goal svg { flex: none; width: 1rem; height: 1rem; color: var(--blue); }
+
+/* « Mes séances », séances soumises : l'état d'abord, en plein, puis les objectifs */
+.card-top:has(.etat-carte) { padding-right: 1rem; }
+.etat-carte { background: var(--fill); color: var(--on-fill); }
+.etat-carte svg { color: inherit; }
+.etat-carte:is([data-etat="refusee"], [data-etat="modifs"]) { background: var(--cap); color: #063049; }
 
 .card-body { display: flex; flex-direction: column; padding: 0.85rem 1rem 1rem; }
 .card-level { display: flex; align-items: center; gap: 0.45rem; font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
@@ -781,6 +809,25 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .rope > span { min-width: 0.1875rem; }
 .rope-empty { background: repeating-linear-gradient(90deg, var(--line-2) 0 0.375rem, transparent 0.375rem 0.625rem); }
 
+/* Séance personnelle ou soumise : où elle en est, et ce qu'on peut faire, avant tout le reste */
+.etat { margin: 0 0 1.4rem; padding: 1.1rem 1.25rem 1.2rem; background: var(--water-pale); border-radius: var(--r-l); }
+.etat-titre { display: flex; align-items: center; gap: 0.55rem; margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.3; color: var(--heading); }
+.etat-titre svg { flex: none; width: 1.35rem; height: 1.35rem; color: var(--blue); }
+.etat p { margin: 0.45rem 0 0; max-width: 70ch; font-size: 0.93rem; color: var(--ink-2); text-wrap: pretty; }
+.etat s { color: var(--ink-2); }
+.etat-mot {
+  margin: 0.7rem 0 0; padding: 0.75rem 1rem; max-width: 70ch; color: var(--ink); background: var(--surface); border-radius: var(--r-m);
+  white-space: pre-line; overflow-wrap: anywhere;
+}
+.etat-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.etat-actions .btn { text-decoration: none; }
+.etat .btn-ghost { background: var(--surface); }
+.etat .btn-ghost:hover { background: var(--tint-2); }
+.versions-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.versions-deux .version-nom { overflow: hidden; text-overflow: ellipsis; }
+/* ce que le coach a changé */
+.bloc li.ligne-neuve { background: color-mix(in srgb, var(--cap) 32%, transparent); border-radius: var(--r-s); }
+
 .sheet-note { margin: 1.25rem 0 0; padding: 0.75rem 1rem; background: var(--surface); border-radius: var(--r-m); font-size: 0.93rem; }
 .sheet-note b { font-weight: 600; }
 .sheet-note a { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
@@ -842,7 +889,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .hero-coach { flex-basis: 100%; margin: 0.2rem 0 0; font-size: max(0.85rem, 11.5px); color: var(--ink-2); }
 .hero-coach a { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
 .sheet-modif { margin: 0 0 1.1rem; font-size: 0.84rem; color: var(--ink-2); }
-.btn-modifier { text-decoration: none; }
+.btn-modifier, .sheet-actions-perso .btn { text-decoration: none; }
 
 /* Connexion, « Mon mot de passe », comptes des entraîneurs */
 .login-dialog {
@@ -860,7 +907,13 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   min-height: 2.75rem; padding: 0.5rem 0.8rem; font: inherit; color: var(--ink);
   background: var(--page); border: 1px solid var(--line-2); border-radius: var(--r-s);
 }
-.login-box input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
+.login-box textarea {
+  padding: 0.6rem 0.8rem; font: inherit; line-height: 1.45; color: var(--ink); resize: vertical;
+  background: var(--page); border: 1px solid var(--line-2); border-radius: var(--r-s);
+}
+.login-box .demande-titre { padding-right: 2.4rem; }
+.login-box > p + p { margin-top: 0.5rem; }
+.login-box textarea:focus-visible, .login-box input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
 .login-box .ed-erreur { margin-top: 0.8rem; text-align: left; }
 .login-retour { align-self: center; margin-top: 0.9rem; font-size: 0.85rem; }
 .fenetre-fermer {
@@ -988,6 +1041,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .editeur input::placeholder, .editeur textarea::placeholder { color: var(--placeholder); }
 .editeur input:focus-visible, .editeur select:focus-visible, .editeur textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
 .ed-titre { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; color: var(--heading) !important; }
+.ed-mot { margin: 0 0 1.2rem; }
 .ed-rangee { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .ed-rangee .ed-champ { min-width: min(100%, 18rem); }
 .ed-objectifs { margin: 1rem 0 0; padding: 0; border: 0; }
@@ -1248,10 +1302,6 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .login-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .login { width: 2.75rem; padding: 0; justify-content: center; }
   .profil-bouton { width: 2.75rem; padding: 0; justify-content: center; }
-  /* les six pastilles, favoris compris, sur une ligne */
-  .pills { gap: 0.4rem; }
-  .pill { padding: 0 0.6rem 0 0.8rem; }
-  .pill-favoris { padding-right: 0.8rem; }
 }
 
 /* ---------- Téléphone ---------- */
@@ -1324,6 +1374,10 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   /* 2,75 rem (44 px, assez pour le doigt) : avec « Mettre en favori », « Suivre la séance » tient sur une ligne */
   .sheet-actions .btn-ghost { flex: none; width: 2.75rem; padding: 0; }
   .sheet-actions .btn-suivre { padding: 0 0.6rem; }
+  /* pas d'icône à « Refuser » ni « Accepter » : leur texte reste */
+  .sheet-actions-perso .btn-ghost:not([data-action="imprimer"]) { flex: 1 1 auto; width: auto; padding: 0 0.8rem; }
+  .sheet-actions.sheet-actions-perso:not(.ed-actions) .btn-ghost:not([data-action="imprimer"]) span { position: static; width: auto; height: auto; clip: auto; white-space: normal; }
+  .hero-creer { margin: 0.4rem 0; flex: 1 0 100%; }
   .montre > .btn, .montre-actions, .montre-saisie { flex: 1 0 100%; }
   .montre-actions .btn { flex: 1 0 100%; }
   .montre-saisie input { flex: 1 1 8rem; width: auto; min-width: 0; }

@@ -9,7 +9,15 @@ import {
   barreNages, barresDifficulte, difficulteParDefaut, esc, escTexte, legendeNages, metres, nombre, nomme, pour100, quand, slugNiveau, svg, typo,
 } from "./commun";
 import { editeurOuvert, fermerEditeur, ouvrirEditeur, peutQuitterEditeur, type Brouillon } from "./editeur";
-import { api, brancherCompte, htmlFenetres } from "./compte";
+import { api, brancherCompte, compteActuel, htmlFenetres } from "./compte";
+import {
+  CARNET, aLire, codePerso, corriger, creer, maSeance, mesSeances, noterLue, oublierCarnet, ouvrirCarnet, prendreVersion, rafraichirCarnet,
+  relireCarnet, reprendre, soumettre, supprimer, type Perso,
+} from "./carnet";
+import {
+  ICONE_CARNET, ICONE_ENVOYER, bandeauCode, changements, demanderNom, demanderRaison, deuxVersions, nomEtat, panneauAuteur, panneauSoumise,
+  pastilleEtat, pastilleSoumise, saisirCode, type Soumise,
+} from "./perso";
 import type { Piscine } from "./pool";
 import {
   ICONE_AFFUTAGE, ICONE_ALLURE, ICONE_DEPARTS, ICONE_ENDURANCE, ICONE_JAMBES, ICONE_RECUPERATION,
@@ -119,6 +127,8 @@ interface Etat {
   materiel: string[];
   /** Seulement les séances mises en favori sur cet appareil. */
   favoris: boolean;
+  /** Une page à part, sans filtres : « Mes séances » (nageur), ou les séances soumises (entraîneur). */
+  vue: "" | "mes" | "soumises";
   /** « recommandees » par défaut : une sélection variée, qui change chaque jour (selection.ts). */
   tri: "recommandees" | "populaires" | "distance" | "distance-desc" | "niveau";
   page: number;
@@ -127,7 +137,7 @@ interface Etat {
 /** 24 cartes par page : six rangées de quatre sur ordinateur, et un compte rond à deux ou trois colonnes. */
 const PAR_PAGE = 24;
 
-const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], durees: [], niveaux: [], nages: [], materiel: [], favoris: false, tri: "recommandees", page: 1 });
+const etatVide = (): Etat => ({ q: "", objectif: "", distances: [], durees: [], niveaux: [], nages: [], materiel: [], favoris: false, vue: "", tri: "recommandees", page: 1 });
 
 function lireUrl(): Etat {
   const p = new URLSearchParams(location.search);
@@ -141,7 +151,8 @@ function lireUrl(): Etat {
   e.niveaux = liste("niveau").filter((v) => DIFFICULTES_SLUG.includes(v));
   e.nages = liste("nage");
   e.materiel = liste("materiel");
-  e.favoris = p.has("favoris");
+  e.vue = !ENTRAINEUR && p.has("mes") ? "mes" : ENTRAINEUR && p.has("soumises") ? "soumises" : "";
+  e.favoris = !e.vue && p.has("favoris");
   const tri = p.get("tri");
   if (tri === "populaires" || tri === "distance" || tri === "distance-desc" || tri === "niveau") e.tri = tri;
   e.page = Math.max(1, Math.floor(Number(p.get("page"))) || 1);
@@ -150,11 +161,14 @@ function lireUrl(): Etat {
 
 function ecrireUrl(e: Etat) {
   const p = new URLSearchParams();
-  if (e.q) p.set("q", e.q);
-  if (e.objectif) p.set("objectif", e.objectif);
-  for (const g of GROUPES) if (e[g].length) p.set(PARAM[g], e[g].join("|"));
-  if (e.favoris) p.set("favoris", "1");
-  if (e.tri !== "recommandees") p.set("tri", e.tri);
+  if (e.vue) p.set(e.vue, "1");
+  else {
+    if (e.q) p.set("q", e.q);
+    if (e.objectif) p.set("objectif", e.objectif);
+    for (const g of GROUPES) if (e[g].length) p.set(PARAM[g], e[g].join("|"));
+    if (e.favoris) p.set("favoris", "1");
+    if (e.tri !== "recommandees") p.set("tri", e.tri);
+  }
   if (e.page > 1) p.set("page", String(e.page));
   const qs = p.toString();
   history.replaceState(null, "", (qs ? "?" + qs : location.pathname) + location.hash);
@@ -433,8 +447,10 @@ function apresEnregistrement(cle: string, m: { donnees: unknown; auteur: string;
   route();
 }
 
-const BLOCS_VIDES = () =>
-  ["Échauffement", "Corps de séance", "Retour au calme"].map((titre) => ({ titre, volume: "", lignes: [{ niveau: 1, texte: "" }] }));
+const brouillonVide = (): Brouillon => ({
+  titre: "", niveau: NIVEAUX[NIVEAUX.length - 1], difficulte: 1, objectifs: [], notes: [], materielTexte: "",
+  blocs: ["Échauffement", "Corps de séance", "Retour au calme"].map((titre) => ({ titre, volume: "", lignes: [{ niveau: 1, texte: "" }] })),
+});
 
 /** Ouvre l'éditeur : nouvelle séance (`o` absent), séance originale, ou une de ses versions courtes. */
 function ouvrirEdition(o: Seance | undefined, version: Version) {
@@ -447,7 +463,7 @@ function ouvrirEdition(o: Seance | undefined, version: Version) {
     ouvrirEditeur({
       dlg,
       entete: "Nouvelle séance",
-      brouillon: { titre: "", niveau: NIVEAUX[NIVEAUX.length - 1], difficulte: 1, objectifs: [], notes: [], materielTexte: "", blocs: BLOCS_VIDES() },
+      brouillon: brouillonVide(),
       version: false,
       objectifsChoix: OBJECTIFS_CHOIX(),
       quitter,
@@ -550,7 +566,17 @@ const titreTrouve = (s: Seance) => {
   return motsDe(etat.q).every((alternatives) => alternatives.some((re) => re.test(t)));
 };
 
+/** Les séances soumises par les nageurs, pour les entraîneurs ; null tant qu'on n'est pas connecté. */
+let soumises: Soumise[] | null = null;
+
+/** Une séance personnelle ou soumise, affichable comme celles du catalogue. Sa durée est recalculée : elle a pu être corrigée. */
+function affichable(x: { id: string; seance: Seance }): Seance {
+  durees.delete(x.id);
+  return { ...x.seance, id: x.id };
+}
+
 function filtrer(): Seance[] {
+  if (etat.vue) return (etat.vue === "mes" ? mesSeances() : (soumises ?? [])).map(affichable);
   const res = seances.filter((s) => correspond(s));
   const cmp: Record<Etat["tri"], (a: Seance, b: Seance) => number> = {
     recommandees: (a, b) => (rangs.get(a.id) ?? Infinity) - (rangs.get(b.id) ?? Infinity) || a.numero - b.numero,
@@ -611,6 +637,9 @@ const ARRETER_ANIMATION = bi("Arrêter l'animation du fond", "Stop the backgroun
 const FAVORIS_TEXTE = bi("Favoris", "Favorites");
 const SUIVRE = bi("Suivre la séance", "Follow the workout");
 const AUCUNE_SEANCE = bi("Aucune séance", "No workouts");
+const MES_SEANCES = bi("Mes séances", "My workouts");
+/** L'éditeur est en français, comme toutes les séances : sur /en/, écrire une séance mène à la page française. */
+const PAGE_EDITEUR = ANGLAIS ? "/" : "";
 const motSeance = (n: number) => bi(n > 1 ? "séances" : "séance", n === 1 ? "workout" : "workouts");
 
 /**
@@ -693,9 +722,11 @@ function rendreSquelette() {
         ${
           ENTRAINEUR
             ? `<p class="hero-coach" id="hero-coach">Espace entraîneurs : ouvre une séance puis « Modifier », ou ajoute une séance.
-                <span id="moi"></span> <a href="/">Voir le site public</a></p>`
+                <span id="moi"></span> <a href="/">Voir le site public</a>
+                <a class="hero-relire" id="a-relire" href="?soumises=1" data-vue-lien="soumises" hidden></a></p>`
             : ""
         }
+        ${ENTRAINEUR ? "" : `<a class="btn btn-ghost hero-creer" href="${PAGE_EDITEUR}#/creer">${ICONE_PLUS}<span>${bi("Créer une séance", "Write a workout (in French)")}</span></a>`}
         <div class="favori" id="favori" hidden></div>
       </div>
     </section>
@@ -718,11 +749,13 @@ function rendreSquelette() {
       <div class="catalogue-inner">
         <div class="toolbar">
           <div class="pills" role="group" aria-label="${bi("Filtres rapides", "Quick filters")}">
+            <button type="button" class="pill pill-retour" data-vue-lien="">${ICONE_PRECEDENT}<span class="pill-label">${bi("Toutes les séances", "All the workouts")}</span></button>
             ${GROUPES.map(
               (g) =>
                 `<button type="button" class="pill" data-groupe="${g}" aria-expanded="false" aria-controls="pop"><span class="pill-label">${NOM_GROUPE[g]}</span>${ICONE_CHEVRON}</button>`,
             ).join("")}
             <button type="button" class="pill pill-favoris" id="voir-favoris" aria-pressed="false">${ICONE_FAVORI}<span class="pill-label">${FAVORIS_TEXTE}</span></button>
+            <button type="button" class="pill pill-vue" id="voir-vue" data-vue-lien="${ENTRAINEUR ? "soumises" : "mes"}" aria-pressed="false">${ENTRAINEUR ? ICONE_ENVOYER : ICONE_CARNET}<span class="pill-label"></span><span class="pill-neuf" hidden></span></button>
             <button type="button" class="link" id="effacer" hidden>${bi("Tout effacer", "Clear all")}</button>
           </div>
           <div class="toolbar-end">
@@ -738,6 +771,7 @@ function rendreSquelette() {
             </label>
           </div>
           <div class="montre" id="montre" hidden></div>
+          <div class="montre" id="carnet" hidden></div>
         </div>
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="${bi("Pages des séances", "Workout pages")}" hidden></nav>
@@ -799,6 +833,9 @@ function options(g: Groupe) {
 
 /** Une carte : en haut ce que la séance travaille, en bas ce qu'il faut apporter. */
 function carte(s: Seance) {
+  // « Mes séances » et les séances soumises : leur état à la place du marque-page, et leur fiche à elles
+  const mienne = etat.vue === "mes" ? maSeance(s.id) : undefined, soumise = etat.vue === "soumises" ? soumises?.find((x) => x.id === s.id) : undefined;
+  const adresse = mienne ? `#/ma-seance/${s.id}` : soumise ? `#/soumise/${s.id}` : `#/seance/${s.id}`;
   const materiel = s.materiel.length ? esc(listeMateriel(s.materiel)) : nomme(SANS_MATERIEL);
   const titre = titreEn(s.titre);
   const duree = texteDuree(dureeDe(s));
@@ -809,6 +846,7 @@ function carte(s: Seance) {
   // le lecteur d'écran entend d'abord le titre, puis l'essentiel (la carte reste un seul lien)
   const nom = [
     titre,
+    mienne ? nomEtat(mienne) : soumise ? `proposée par ${soumise.nom || "un nageur"}` : "",
     `${nombre(s.distance)} ${bi("mètres, environ", "meters, about")} ${duree}`,
     `${bi("niveau", "level:")} ${DIFFICULTES[difficulte(s)].toLowerCase()}`,
     nomme(s.nagePrincipale),
@@ -819,8 +857,8 @@ function carte(s: Seance) {
     .join(". ");
   return `
     <li>
-      <a href="#/seance/${s.id}" class="card" aria-label="${esc(nom)}">
-        <span class="card-top">${objectifsHtml(s, "goal")}</span>
+      <a href="${adresse}" class="card" aria-label="${esc(nom)}">
+        <span class="card-top">${mienne ? pastilleEtat(mienne) : soumise ? pastilleSoumise(soumise) : ""}${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
           <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
           <span class="card-title">${escTexte(titre)}</span>
@@ -831,7 +869,7 @@ function carte(s: Seance) {
           <span class="card-kit">${ICONE_SAC}<span class="visually-hidden">${bi("Matériel :", "Gear:")} </span>${materiel}</span>
         </span>
       </a>
-      <button type="button" class="card-favori" data-favori="${esc(s.id)}" aria-pressed="${!!favori(s.id)}" aria-label="${bi("Mettre en favori :", "Add to favorites:")} ${esc(titre)}" title="${titreFavori(!!favori(s.id))}">${ICONE_FAVORI}</button>
+      ${mienne || soumise ? "" : `<button type="button" class="card-favori" data-favori="${esc(s.id)}" aria-pressed="${!!favori(s.id)}" aria-label="${bi("Mettre en favori :", "Add to favorites:")} ${esc(titre)}" title="${titreFavori(!!favori(s.id))}">${ICONE_FAVORI}</button>`}
     </li>`;
 }
 
@@ -889,6 +927,18 @@ function rendreListe() {
 
 /** Rien ne correspond : on dit pourquoi (la recherche, les filtres, la catégorie) et on propose d'en retirer. */
 function etatVideHtml() {
+  if (etat.vue === "mes")
+    return `<li class="empty">
+      <p class="empty-title">${bi("Tu n'as pas encore écrit de séance.", "You haven't written a workout yet.")}</p>
+      <p>${bi("Écris-la comme sur une feuille, « 4 × 50 dos » : les mètres et la durée se comptent tout seuls. Elle reste privée tant que tu ne la soumets pas aux coachs.", "Write it as you would on paper: the meters and the duration add up by themselves. It stays private until you submit it to the coaches.")}</p>
+      <div class="empty-actions"><a class="btn" href="${PAGE_EDITEUR}#/creer">${bi("Créer une séance", "Write a workout (in French)")}</a></div>
+    </li>`;
+  if (etat.vue)
+    return `<li class="empty">
+      <p class="empty-title">${soumises ? "Aucune séance à relire." : "Les séances soumises ne sont pas encore chargées."}</p>
+      <p>${soumises ? "Quand un nageur soumet la sienne, elle arrive ici." : "Il faut être connecté, et avoir du réseau."}</p>
+      <div class="empty-actions"><button type="button" class="btn" data-vue-lien="">Voir toutes les séances</button></div>
+    </li>`;
   if (etat.favoris && !favorisPresents().length)
     return `<li class="empty">
       <p class="empty-title">${bi("Tu n'as pas encore de favori.", "You don't have any favorites yet.")}</p>
@@ -967,8 +1017,51 @@ function synchroniserControles() {
   pastille.toggleAttribute("data-actif", etat.favoris);
   const nb = favorisPresents().length;
   pastille.querySelector(".pill-label")!.textContent = nb ? `${FAVORIS_TEXTE} · ${nb}` : FAVORIS_TEXTE;
+  majVue();
   void majMontre();
 }
+
+/** Ce qui dépend de la page ouverte (catalogue, « Mes séances », séances soumises) : titre, pastille, bandeau du code. */
+function majVue() {
+  if (etat.vue) document.documentElement.dataset.vue = etat.vue;
+  else delete document.documentElement.dataset.vue;
+  const pastille = document.getElementById("voir-vue")!, neuf = pastille.querySelector<HTMLElement>(".pill-neuf")!;
+  pastille.setAttribute("aria-pressed", String(!!etat.vue));
+  pastille.toggleAttribute("data-actif", !!etat.vue);
+  const nb = ENTRAINEUR ? (soumises?.length ?? 0) : mesSeances().length, nom = ENTRAINEUR ? "À valider" : MES_SEANCES;
+  pastille.querySelector(".pill-label")!.textContent = nb ? `${nom} · ${nb}` : nom;
+  // un point jaune : un coach a répondu, ou des séances attendent l'entraîneur
+  const reponses = ENTRAINEUR ? 0 : mesSeances().filter(aLire).length;
+  neuf.hidden = ENTRAINEUR ? !nb : !reponses;
+  neuf.innerHTML = reponses ? `<span class="visually-hidden">${bi("Un coach a répondu", "A coach has answered")}</span>` : "";
+  const relire = document.getElementById("a-relire");
+  if (relire) {
+    relire.hidden = !nb || etat.vue === "soumises";
+    relire.textContent = nb > 1 ? `${nb} séances de nageurs attendent ta réponse` : "Une séance de nageur attend ta réponse";
+  }
+  document.querySelector(".hero-creer")?.classList.toggle("btn-ghost", etat.vue !== "mes");
+  const place = document.getElementById("carnet")!, contenu = etat.vue === "mes" ? bandeauCode() : "";
+  place.hidden = !contenu;
+  // redessiné seulement s'il change : un code à moitié tapé reste là
+  if (place.dataset.dessin !== contenu) {
+    place.innerHTML = contenu;
+    place.dataset.dessin = contenu;
+  }
+  majSousTitre();
+}
+
+function ouvrirVue(vue: Etat["vue"]) {
+  etat.vue = vue;
+  if (vue) etat.favoris = false;
+  fermerPop(false);
+  maj();
+  document.title = titrePage();
+}
+const titrePage = () =>
+  etat.vue === "mes" ? `${MES_SEANCES} · ESWIM`
+  : etat.vue ? "Séances soumises · ESWIM"
+  : ENTRAINEUR ? "Espace entraîneurs · ESWIM"
+  : bi("ESWIM · Entraînements", "ESWIM · Swim workouts");
 
 /** Après un changement de filtre, de recherche ou de tri : on repart de la première page. */
 function maj(remonter = true, garderPage = false) {
@@ -1059,7 +1152,17 @@ function garminProposee(): boolean {
 /** La séance de la fiche ouverte, dans la version affichée : pour « Montre Garmin ». */
 let affichee: { seance: Seance; version: Version } | undefined;
 
-function rendreDetail(o: Seance, version: Version = "originale") {
+/** Ce que la fiche d'une séance personnelle ou soumise a de différent. */
+interface Particularite {
+  chemin: string;
+  panneau: string;
+  versions?: string;
+  actions: string;
+  /** Les lignes à surligner (« bloc:ligne ») : celles que le coach a changées. */
+  neuves?: Set<string>;
+}
+
+function rendreDetail(o: Seance, version: Version = "originale", x?: Particularite) {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   fermerBassin();
   dlg.classList.remove("bassin-dialog");
@@ -1068,9 +1171,9 @@ function rendreDetail(o: Seance, version: Version = "originale") {
   affichee = { seance: s, version: v ? version : "originale" };
   const blocs = blocsMesures(s);
   const legende = legendeNages(s.nages);
-  const modif = ENTRAINEUR ? modifs[v ? `v:${o.id}:${version}` : `s:${o.id}`] : undefined;
+  const modif = ENTRAINEUR && !x ? modifs[v ? `v:${o.id}:${version}` : `s:${o.id}`] : undefined;
   const ajoutee = !seancesOriginales.some((x) => x.id === o.id);
-  const chemin = `#/seance/${o.id}${v ? "/" + version : ""}`;
+  const chemin = x?.chemin ?? `#/seance/${o.id}${v ? "/" + version : ""}`;
   const lien = peutPartager() ? bi("Partager", "Share") : bi("Copier le lien", "Copy link");
   dlg.innerHTML = `
     <article class="sheet">
@@ -1086,10 +1189,11 @@ function rendreDetail(o: Seance, version: Version = "originale") {
           <span class="sheet-fact"><i class="dot ${NAGE_CLASSE[s.nagePrincipale]}"></i>${esc(nomme(s.nagePrincipale))}</span>
           ${objectifsHtml(s, "sheet-fact")}
         </div>
-        ${cartesVersions(o, v ? version : "originale")}
+        ${x ? (x.versions ?? "") : cartesVersions(o, v ? version : "originale")}
       </header>
 
       <div class="sheet-body">
+        ${x?.panneau ?? ""}
         ${
           modif
             ? `<p class="sheet-modif">${ajoutee && !v ? "Ajoutée" : "Modifiée"} par ${esc(modif.auteur)} ${quand(modif.date)}.</p>`
@@ -1127,6 +1231,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
             }</a>.</p>`
             : ""
         }
+        ${s.proposee ? `<p class="sheet-note"><b>${bi("Proposée par", "Submitted by")}</b> ${s.proposee.par ? esc(s.proposee.par) : bi("un nageur du club", "a swimmer from the club")}.</p>` : ""}
 
         <div class="blocs">
           ${s.blocs
@@ -1135,7 +1240,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
             <section class="bloc" id="bloc-${i}">
               ${b.titre ? `<h3><span class="bloc-name">${esc(titreEn(b.titre))}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(tx(b.volume))}</span>` : ""}</h3>` : ""}
               ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${texteAvecTermes(tx(b.volume))}</p>` : ""}
-              ${b.lignes.length ? `<ul>${b.lignes.map((l) => `<li style="--d:${l.niveau}">${ligneHtml(l.texte)}</li>`).join("")}</ul>` : ""}
+              ${b.lignes.length ? `<ul>${b.lignes.map((l, j) => `<li style="--d:${l.niveau}"${x?.neuves?.has(`${i}:${j}`) ? ' class="ligne-neuve"' : ""}>${ligneHtml(l.texte)}</li>`).join("")}</ul>` : ""}
             </section>`,
             )
             .join("")}
@@ -1145,13 +1250,13 @@ function rendreDetail(o: Seance, version: Version = "originale") {
         ${lexiqueHtml(s)}
       </div>
 
-      <footer class="sheet-actions">
-        <button type="button" class="btn btn-ghost" data-action="lien" title="${lien}">${peutPartager() ? ICONE_PARTAGER : ICONE_LIEN}<span>${lien}</span></button>
+      <footer class="sheet-actions${x ? " sheet-actions-perso" : ""}">
+        ${x ? x.actions : `<button type="button" class="btn btn-ghost" data-action="lien" title="${lien}">${peutPartager() ? ICONE_PARTAGER : ICONE_LIEN}<span>${lien}</span></button>
         <button type="button" class="btn btn-ghost" data-action="imprimer" title="${bi("Imprimer", "Print")}">${ICONE_IMPRIMER}<span>${bi("Imprimer", "Print")}</span></button>
         ${garminProposee() ? `<button type="button" class="btn btn-ghost btn-garmin" data-action="garmin" title="${bi("Montre Garmin", "Garmin watch")}" aria-haspopup="dialog">${ICONE_MONTRE}<span>${bi("Montre Garmin", "Garmin watch")}</span></button>` : ""}
         ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
         ${boutonFavori(o.id, v ? version : "originale")}
-        <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>
+        <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>`}
       </footer>
     </article>`;
   if (!dlg.open) {
@@ -1167,11 +1272,10 @@ function rendreDetail(o: Seance, version: Version = "originale") {
 /** Vrai quand on est entré dans le mode bassin depuis la fiche : « Quitter » revient alors en arrière dans l'historique. */
 let bassinPousse = false;
 
-function ouvrirSuivi(o: Seance, version: Version) {
+function ouvrirSuivi(o: Seance, version: Version, fiche = `#/seance/${o.id}${version !== "originale" && versions[o.id]?.[version] ? "/" + version : ""}`) {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const v = version === "originale" ? undefined : versions[o.id]?.[version];
   const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
-  const fiche = `#/seance/${o.id}${v ? "/" + version : ""}`;
   document.getElementById("impression")!.replaceChildren();
   ouvrirBassin({
     dlg,
@@ -1191,6 +1295,266 @@ function ouvrirSuivi(o: Seance, version: Version) {
     },
   });
   document.title = `${titreEn(s.titre)} · ${bi("au bassin", "at the pool")} · ESWIM`;
+}
+
+// ---------- Séances personnelles et séances soumises ----------
+
+const IMPRIMER = () => `<button type="button" class="btn btn-ghost" data-action="imprimer" title="${bi("Imprimer", "Print")}">${ICONE_IMPRIMER}<span>${bi("Imprimer", "Print")}</span></button>`;
+
+/** La liste, la fiche ouverte et l'adresse, après un changement dans le carnet ou une réponse. */
+function apresChangement(hash: string, message = "") {
+  fermerEditeur();
+  maj(false, true);
+  history.replaceState(null, "", hash || location.pathname + location.search);
+  route();
+  if (message) annoncer(message);
+}
+
+/** La fiche, l'éditeur ou le mode bassin d'une séance personnelle ou soumise. Faux si elle n'est pas là. */
+function ouvrirParticuliere([, genre, id, quoi, fin]: string[], hashAvant: string): boolean {
+  const mienne = genre === "ma-seance" && !ENTRAINEUR ? maSeance(id) : undefined;
+  const soumise = genre === "soumise" && ENTRAINEUR ? soumises?.find((x) => x.id === id) : undefined;
+  if (!mienne && !soumise) return false;
+  fermerPop(false);
+  if (fin === "bassin" && mienne) {
+    fermerEditeur();
+    ouvrirSuivi(affichable(mienne), "originale", `#/ma-seance/${id}`);
+    return true;
+  }
+  fermerBassin();
+  if (mienne && fin === "modifier" && !ANGLAIS && mienne.etat !== "soumise" && mienne.etat !== "publique") {
+    if (!editeurOuvert()) ecrireLaMienne(mienne);
+    return true;
+  }
+  if (soumise && quoi === "proposer") {
+    if (!editeurOuvert()) proposerModifs(soumise);
+    return true;
+  }
+  fermerEditeur();
+  if (soumise) {
+    rendreDetail(affichable(soumise), "originale", {
+      chemin: `#/soumise/${id}`,
+      panneau: panneauSoumise(soumise),
+      actions: `<button type="button" class="btn btn-ghost" data-perso="refuser">Refuser</button>
+        <a class="btn btn-ghost" href="#/soumise/${id}/proposer">${ICONE_CRAYON}<span>Proposer des modifications</span></a>
+        <button type="button" class="btn" data-perso="accepter">Accepter et publier</button>`,
+    });
+  } else if (mienne) {
+    const duCoach = quoi === "coach" && !!mienne.proposition;
+    const libre = mienne.etat !== "soumise" && mienne.etat !== "publique";
+    rendreDetail(duCoach ? { ...mienne.proposition!, id } : affichable(mienne), "originale", {
+      chemin: `#/ma-seance/${id}`,
+      panneau: panneauAuteur(mienne, duCoach),
+      versions: deuxVersions(mienne, duCoach),
+      neuves: duCoach ? changements(mienne.seance, mienne.proposition!).neuves : undefined,
+      actions: duCoach
+        ? IMPRIMER()
+        : `${IMPRIMER()}
+        ${libre ? `<a class="btn btn-ghost" href="${PAGE_EDITEUR}#/ma-seance/${id}/modifier">${ICONE_CRAYON}<span>${bi("Modifier", "Edit (in French)")}</span></a>` : ""}
+        <a class="btn btn-suivre" href="#/ma-seance/${id}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>`,
+    });
+    if (aLire(mienne)) {
+      noterLue(mienne);
+      majVue();
+    }
+  }
+  document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
+  retenirDepart(hashAvant);
+  return true;
+}
+
+/** Le matériel n'est rempli que s'il a été écrit : sinon le calcul le trouve dans les lignes. */
+const brouillonPerso = (s: Seance): Brouillon => ({ ...brouillonDepuis(s), materielTexte: s.materielTexte ?? "" });
+
+/** L'éditeur du nageur : une nouvelle séance, ou une des siennes. */
+function ecrireLaMienne(p?: Perso) {
+  let base = p;
+  ouvrirEditeur({
+    dlg: document.getElementById("detail") as HTMLDialogElement,
+    entete: p ? "Modifier ma séance" : "Ma séance · visible par toi seulement",
+    brouillon: p ? brouillonPerso(p.seance) : brouillonVide(),
+    version: false,
+    objectifsChoix: OBJECTIFS_CHOIX(),
+    quitter: () => {
+      history.replaceState(null, "", p ? `#/ma-seance/${p.id}` : location.pathname + location.search);
+      route();
+    },
+    retablir: p && {
+      libelle: "Supprimer la séance",
+      question: `Supprimer définitivement « ${p.seance.titre} » de ton carnet ?`,
+      action: async () => {
+        await supprimer(p);
+        apresChangement("", "Séance supprimée.");
+      },
+    },
+    enregistrer: async (b, calc) => {
+      const seance = seanceDepuis(b, calc);
+      if (!base) {
+        const premiere = !codePerso(), s = await creer(seance);
+        etat.vue = "mes";
+        etat.favoris = false;
+        apresChangement(`#/ma-seance/${s.id}`, premiere ? "Enregistrée. Ton code personnel est dans « Mes séances »." : "Enregistrée, visible par toi seulement.");
+        return;
+      }
+      try {
+        await corriger(base, seance);
+      } catch (e) {
+        const actuelle = maSeance(base.id);
+        // modifiée ailleurs : le texte tapé ici reste à l'écran, et un deuxième clic le garde en connaissance de cause
+        if (actuelle && actuelle.version !== base.version) {
+          base = actuelle;
+          throw new Error("Cette séance a changé sur un autre appareil. Enregistre encore une fois pour garder ce texte-ci.");
+        }
+        throw e;
+      }
+      apresChangement(`#/ma-seance/${base.id}`, "Enregistrée.");
+    },
+  });
+  document.title = `${p ? `Modifier · ${p.seance.titre}` : "Créer une séance"} · ESWIM`;
+}
+
+/** L'entraîneur corrige la séance d'un nageur, qui prendra cette version ou gardera la sienne. */
+function proposerModifs(s: Soumise) {
+  ouvrirEditeur({
+    dlg: document.getElementById("detail") as HTMLDialogElement,
+    entete: "Proposer des modifications",
+    brouillon: brouillonPerso(s.seance),
+    version: false,
+    objectifsChoix: OBJECTIFS_CHOIX(),
+    mot: { etiquette: `Un mot ${s.nom ? `à ${s.nom}` : "à l'auteur"}`, placeholder: "Ex. : j'ai ajouté du souple entre les deux séries de sprint." },
+    bouton: "Envoyer la proposition",
+    quitter: () => {
+      history.replaceState(null, "", `#/soumise/${s.id}`);
+      route();
+    },
+    enregistrer: async (b, calc, message) => {
+      await repondre(s, "proposer", { message, seance: seanceDepuis(b, calc) });
+      apresChangement("", "Proposition envoyée. L'auteur la verra dans « Mes séances ».");
+    },
+  });
+  document.title = `Proposer des modifications · ${s.seance.titre} · ESWIM`;
+}
+
+/** Envoie la réponse d'un entraîneur ; la séance quitte la liste. */
+async function repondre<T>(s: Soumise, action: "accepter" | "refuser" | "proposer", corps: object = {}): Promise<T> {
+  try {
+    const r = await api<T>("POST", `/admin/api/soumises/${s.id}/${action}`, { version: s.version, ...corps });
+    soumises = soumises?.filter((x) => x.id !== s.id) ?? null;
+    return r;
+  } catch (e) {
+    // un autre entraîneur a pu répondre avant : la liste se remet à jour derrière
+    void chargerSoumises();
+    throw e;
+  }
+}
+
+async function chargerSoumises() {
+  if (!compteActuel()) return;
+  try {
+    soumises = await api<Soumise[]>("GET", "/admin/api/soumises");
+  } catch {
+    return; // sans réseau, ou plus connecté : la liste reste telle quelle
+  }
+  if (editeurOuvert()) return;
+  maj(false, true);
+  // un lien direct vers une séance soumise attendait la liste
+  if (location.hash.startsWith("#/soumise/") && !(document.getElementById("detail") as HTMLDialogElement).open) route();
+}
+
+/** Les boutons de la fiche d'une séance personnelle ou soumise. */
+async function agir(bouton: HTMLButtonElement) {
+  const id = location.hash.split("/")[2], action = bouton.dataset.perso, hash = `#/ma-seance/${id}`;
+  const p = maSeance(id), s = soumises?.find((x) => x.id === id);
+  if (action === "soumettre" && p) return demanderNom(p, async (nom) => {
+    await soumettre(p, nom);
+    apresChangement(hash, bi("Envoyée. Un coach va la lire.", "Sent. A coach will read it."));
+  });
+  if (action === "refuser" && s) return demanderRaison(s, async (message) => {
+    await repondre(s, "refuser", { message });
+    apresChangement("", "Séance refusée. L'auteur verra ta réponse.");
+  });
+  bouton.disabled = true;
+  try {
+    if (action === "reprendre" && p) {
+      await reprendre(p);
+      apresChangement(hash, bi("Elle est de nouveau privée.", "It's private again."));
+    } else if (action === "prendre" && p) {
+      await prendreVersion(p);
+      apresChangement(hash, bi("Publiée : tout le monde la voit.", "Published: everyone can see it."));
+      void rafraichirModifs(true);
+    } else if (action === "accepter" && s) {
+      const r = await repondre<{ cle: string; donnees: unknown; auteur: string; date: string }>(s, "accepter");
+      modifs[r.cle] = r;
+      appliquerModifs();
+      apresChangement("", "Publiée : tout le monde la voit.");
+    }
+  } catch (e) {
+    // la page était en retard : on montre où en est la séance
+    maj(false, true);
+    route();
+    annoncer((e as Error).message);
+  } finally {
+    bouton.disabled = false;
+  }
+}
+
+/** Le bandeau du code : copier, ouvrir un autre carnet, retirer celui-ci de l'appareil. */
+function brancherCarnet() {
+  const place = document.getElementById("carnet")!;
+  const redessiner = (oui: boolean) => {
+    saisirCode(oui);
+    majVue();
+    if (oui) document.getElementById("code-perso")?.focus();
+  };
+  place.addEventListener("click", async (e) => {
+    const quoi = (e.target as HTMLElement).closest<HTMLElement>("button[data-code]")?.dataset.code;
+    if (quoi === "copier")
+      try {
+        await navigator.clipboard.writeText(codePerso());
+        annoncer(bi("Code copié", "Code copied"));
+      } catch {
+        annoncer(bi("Copie impossible : note le code à la main.", "Couldn't copy: write the code down."));
+      }
+    else if (quoi === "autre") redessiner(true);
+    else if (quoi === "annuler") redessiner(false);
+    else if (quoi === "oublier" && confirm(bi(`Retirer tes séances de cet appareil ? Tu les retrouveras avec ton code : ${codePerso()}. Note-le avant.`, `Remove your workouts from this device? You can get them back with your code: ${codePerso()}. Write it down first.`))) {
+      oublierCarnet();
+      maj();
+    }
+  });
+  place.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const champ = document.getElementById("code-perso") as HTMLInputElement, erreur = place.querySelector(".montre-erreur")!, bouton = place.querySelector<HTMLButtonElement>("form .btn")!;
+    erreur.textContent = "";
+    champ.removeAttribute("aria-invalid");
+    if (codePerso() && mesSeances().length && !confirm(bi(`Cet appareil a déjà ${mesSeances().length} ${motSeance(mesSeances().length)}, avec le code ${codePerso()}. Note ce code avant de continuer : il faudra le retaper pour les revoir.`, `This device already has ${mesSeances().length} ${motSeance(mesSeances().length)}, with the code ${codePerso()}. Write that code down before you go on: you'll need it to see them again.`))) return;
+    bouton.disabled = true;
+    try {
+      await ouvrirCarnet(champ.value);
+      saisirCode(false);
+      maj();
+      annoncer(bi("Voilà tes séances.", "Here are your workouts."));
+    } catch (err) {
+      erreur.textContent = (err as Error).message;
+      champ.setAttribute("aria-invalid", "true");
+      bouton.disabled = false;
+      champ.focus();
+    }
+  });
+}
+
+/** Redemande le carnet : un coach a pu répondre, ou une séance changer sur un autre appareil. */
+async function relireLeCarnet() {
+  const avant = new Set(mesSeances().filter(aLire).map((p) => p.id));
+  try {
+    if (!(await rafraichirCarnet()) || editeurOuvert()) return;
+  } catch {
+    return; // sans réseau : on garde la copie de l'appareil
+  }
+  maj(false, true);
+  const fiche = location.hash.match(/^#\/ma-seance\/([0-9a-f]{16})(\/coach)?$/);
+  if (fiche && !document.querySelector(".login-dialog[open]")) route();
+  if (mesSeances().some((p) => aLire(p) && !avant.has(p.id))) annoncer(bi("Un coach a répondu à ta séance.", "A coach has answered about your workout."));
 }
 
 /** La piscine du fond ne tourne pas pour rien derrière une fenêtre (mode bassin, et toutes les fenêtres sur téléphone). */
@@ -1319,6 +1683,11 @@ let piscine: Piscine | null = null;
 /** L'adresse affichée en dernier : on y revient si l'entraîneur refuse de quitter l'éditeur. */
 let hashCourant = location.hash;
 
+/** Fiche ouverte depuis la liste : la fermer reviendra en arrière dans l'historique, pour que « Retour » ne la rouvre pas. */
+function retenirDepart(hashAvant: string) {
+  if (!/^#\/(seance|nouvelle|ma-seance|creer|soumise)/.test(hashAvant) && !history.state) history.replaceState({ depuisListe: true }, "");
+}
+
 function route() {
   // quitter l'éditeur (bouton retour du navigateur…) avec des changements : on demande d'abord
   if (editeurOuvert() && location.hash !== hashCourant && !peutQuitterEditeur()) {
@@ -1330,13 +1699,20 @@ function route() {
   document.getElementById("impression")!.replaceChildren();
   fermerBulle();
   const m = location.hash.match(/^#\/seance\/(\d+)(?:\/(2000|1000))?(?:\/(modifier|bassin))?$/);
+  const particuliere = location.hash.match(/^#\/(ma-seance|soumise)\/([0-9a-f]{16})(?:\/(coach|proposer))?(?:\/(modifier|bassin))?$/);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const s = m ? seances.find((x) => x.id === m[1]) : undefined;
-  if (m?.[3] !== "bassin") bassinPousse = false;
+  if (m?.[3] !== "bassin" && particuliere?.[4] !== "bassin") bassinPousse = false;
   if (ENTRAINEUR && location.hash === "#/nouvelle") {
     fermerBassin();
     fermerPop(false);
     if (!editeurOuvert()) ouvrirEdition(undefined, "originale");
+  } else if (!ENTRAINEUR && !ANGLAIS && location.hash === "#/creer") {
+    fermerBassin();
+    fermerPop(false);
+    if (!editeurOuvert()) ecrireLaMienne();
+  } else if (particuliere && ouvrirParticuliere(particuliere, hashAvant)) {
+    // la fiche, l'éditeur ou le mode bassin est ouvert
   } else if (ENTRAINEUR && s && m![3] === "modifier") {
     fermerBassin();
     fermerPop(false);
@@ -1352,9 +1728,7 @@ function route() {
     noterVue(s.id);
     compterVue(s.id);
     document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
-    // fiche ouverte depuis la liste : la fermer reviendra en arrière dans l'historique,
-    // pour que « Retour » ne la rouvre pas
-    if (!/^#\/(seance|nouvelle)/.test(hashAvant) && !history.state) history.replaceState({ depuisListe: true }, "");
+    retenirDepart(hashAvant);
   } else {
     fermerEditeur();
     fermerBassin();
@@ -1365,7 +1739,12 @@ function route() {
       hashCourant = location.hash;
       annoncer(bi("Cette séance n'existe pas, ou plus. Voici le catalogue.", "This workout doesn't exist, or no longer does. Here's the catalog."));
     }
-    document.title = ENTRAINEUR ? "Espace entraîneurs · ESWIM" : bi("ESWIM · Entraînements", "ESWIM · Swim workouts");
+    if (particuliere && (!ENTRAINEUR || soumises)) {
+      history.replaceState(null, "", location.pathname + location.search);
+      hashCourant = location.hash;
+      annoncer(ENTRAINEUR ? "Cette séance n'attend plus de réponse." : bi("Cette séance n'est pas dans le carnet de cet appareil. Ouvre-le avec ton code, dans « Mes séances ».", "This workout isn't in this device's notebook. Open it with your code, in “My workouts”."));
+    }
+    document.title = titrePage();
   }
   majFond();
 }
@@ -1617,6 +1996,10 @@ function brancher() {
   suivreCategoriesCollees();
   // un favori ajouté ou retiré dans un autre onglet
   addEventListener("storage", (e) => {
+    if (e.key === CARNET) {
+      relireCarnet();
+      if (!editeurOuvert()) maj(false, true);
+    }
     if (e.key !== FAVORIS) return;
     favoris = lireFavoris();
     majFavoris();
@@ -1645,6 +2028,8 @@ function brancher() {
     clearTimeout(t);
     t = window.setTimeout(() => {
       etat.q = q.value.trim();
+      // chercher, c'est chercher dans tout le catalogue
+      if (etat.q) etat.vue = "";
       maj();
     }, 150);
   });
@@ -1702,8 +2087,11 @@ function brancher() {
     const el = e.target as HTMLElement;
     const pill = el.closest<HTMLButtonElement>(".pill");
     if (pill?.id === "voir-favoris") {
-      etat.favoris = !etat.favoris;
+      etat.favoris = !etat.favoris || !!etat.vue;
+      etat.vue = "";
       maj();
+    } else if (pill && !pill.dataset.groupe) {
+      return; // « Mes séances », « Toutes les séances » : plus bas, avec les autres liens vers une page
     } else if (pill) {
       if (telephone.matches) ouvrirFiltres(pill.dataset.groupe as Groupe);
       else ouvrirPop(pill);
@@ -1717,7 +2105,15 @@ function brancher() {
     const el = e.target as HTMLElement;
     const marque = el.closest<HTMLButtonElement>("[data-favori]");
     if (marque) return basculerFavori(marque.dataset.favori!, marque.dataset.version as Version | undefined);
-    const opt = el.closest<HTMLButtonElement>(".opt");
+    const page = el.closest<HTMLElement>("[data-vue-lien]");
+    if (page) {
+      e.preventDefault();
+      const vue = page.dataset.vueLien as Etat["vue"];
+      // une deuxième pression sur la pastille ramène au catalogue
+      return ouvrirVue(page.id === "voir-vue" && etat.vue === vue ? "" : vue);
+    }
+    // ceux de l'éditeur (objectifs) ne sont pas des filtres
+    const opt = el.closest<HTMLButtonElement>(".opt[data-cle]");
     if (opt) {
       const g = opt.dataset.cle as Groupe;
       const v = opt.dataset.val!;
@@ -1772,6 +2168,8 @@ function brancher() {
       bloc?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
       return;
     }
+    const reponse = el.closest<HTMLButtonElement>("button[data-perso]");
+    if (reponse) return void agir(reponse);
     const suivre = el.closest<HTMLAnchorElement>("a[data-action=bassin]");
     if (suivre) {
       e.preventDefault();
@@ -1927,7 +2325,14 @@ async function demarrer() {
   }
   appliquerModifs();
   // sans session, la fenêtre de connexion s'ouvre par-dessus le catalogue
-  if (ENTRAINEUR) brancherCompte(() => {});
+  if (ENTRAINEUR)
+    brancherCompte(
+      () => void chargerSoumises(),
+      () => {
+        soumises = null;
+        maj(false, true);
+      },
+    );
   majSousTitre();
   if (incomplet || sansAnglais) {
     const alerte = document.createElement("p");
@@ -1942,13 +2347,15 @@ async function demarrer() {
   }
   proposerLesPlusVues();
   brancher();
-  document.addEventListener("visibilitychange", rafraichirModifs);
+  brancherCarnet();
+  document.addEventListener("visibilitychange", () => void rafraichirModifs());
   // retour en arrière vers une page gardée en mémoire par le navigateur
   addEventListener("pageshow", (e) => e.persisted && rafraichirModifs());
   maj(false, true);
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");
   if (active) montrerCategorie(active);
   route();
+  if (!ENTRAINEUR) void relireLeCarnet();
   if (ADRESSE.has("montre-samsung")) void installerMontre();
   versionsOriginales = (await chargementVersions) as Versions;
   await chargementAnglaisVersions;
@@ -2000,9 +2407,10 @@ async function lireModifs(): Promise<typeof modifs> {
  * en gardant les filtres, le tri, la page et la position dans la liste. Rien ne bouge si rien n'a changé.
  * Pas pendant une saisie dans l'éditeur ; le mode bassin reste tel quel jusqu'à ce qu'on le quitte.
  */
-async function rafraichirModifs() {
-  if (document.visibilityState !== "visible" || !seancesOriginales.length || Date.now() - modifsDemandees < 30_000) return;
+async function rafraichirModifs(toutDeSuite = false) {
+  if (document.visibilityState !== "visible" || !seancesOriginales.length || (!toutDeSuite && Date.now() - modifsDemandees < 30_000)) return;
   modifsDemandees = Date.now();
+  if (!toutDeSuite) void (ENTRAINEUR ? !editeurOuvert() && chargerSoumises() : relireLeCarnet());
   let recues: typeof modifs;
   try {
     recues = await lireModifs();
@@ -2020,6 +2428,7 @@ async function rafraichirModifs() {
   void majMontre(true);
   const dlg = document.getElementById("detail") as HTMLDialogElement;
   const fiche = location.hash.match(/^#\/seance\/(\d+)(?:\/(?:2000|1000))?$/);
+  if (toutDeSuite) return; // on vient de le dire
   if (!dlg.open) annoncer(bi("Les séances viennent d'être mises à jour.", "The workouts have just been updated."));
   else if (fiche && !bassinOuvert() && changees.some((cle) => cle.split(":")[1] === fiche[1])) {
     // la fiche ouverte a changé : on la redessine (si la séance a été supprimée, route() revient au catalogue)
@@ -2030,9 +2439,17 @@ async function rafraichirModifs() {
 
 /** « 1 032 séances, de 1 000 m à 8 800 m… » : refait quand une séance est ajoutée ou supprimée. */
 function majSousTitre() {
+  const titre = document.getElementById("titre-page")!, sous = document.getElementById("hero-sub")!;
+  titre.textContent = etat.vue === "mes" ? MES_SEANCES : etat.vue ? "Séances soumises" : bi("Entraînements", "Workouts");
+  if (etat.vue) {
+    sous.textContent = etat.vue === "mes"
+      ? bi("Celles que tu as écrites. Personne d'autre ne les voit, sauf si tu les soumets aux coachs.", "The ones you wrote. Only you can see them, unless you submit them to the coaches.")
+      : "Écrites par des nageurs. Accepte, refuse ou propose des modifications : rien n'est public avant.";
+    return;
+  }
   const dists = seances.map((s) => s.distance);
   const de = metres(Math.min(...dists)), a = metres(Math.max(...dists));
-  document.getElementById("hero-sub")!.textContent = bi(
+  sous.textContent = bi(
     `${nombre(seances.length)} séances, de ${de} à ${a}, à choisir par objectif, durée et niveau.`,
     `${nombre(seances.length)} swim workouts, from ${de} to ${a}, by goal, duration and level.`,
   );

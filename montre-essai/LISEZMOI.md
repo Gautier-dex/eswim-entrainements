@@ -8,7 +8,7 @@ Pas de compte, pas de nom, pas d'adresse e-mail. Dans l'eau, pas besoin d'Intern
 Une seule fois :
 
 1. Sur la montre, ouvrir ESWIM et toucher « Relier au téléphone » : un code à six chiffres s'affiche (il dure dix minutes).
-2. Sur le téléphone, ouvrir https://eswim.pages.dev/?montre&favoris=1, puis « Envoyer sur ma montre ». Cette adresse ne sert que la première fois : le bouton est caché aux autres visiteurs, et le téléphone la retient.
+2. Sur le téléphone, ouvrir https://eswim.pages.dev/?favoris=1, puis « Envoyer sur ma montre ».
 3. Taper le code. Les favoris arrivent sur la montre en quelques secondes.
 
 Ensuite, tout se fait seul : un favori ajouté, retiré ou corrigé par un entraîneur part vers la montre. Elle le prend à l'ouverture de l'appli, et
@@ -63,6 +63,8 @@ Les vibrations et le mode anti-eau ne s'essaient que sur une vraie montre.
 
 ## L'installer sur la montre
 
+Pour les nageurs, le guide est sur le site, sans PC : https://eswim.pages.dev/?montre-samsung. Depuis ce PC :
+
 La montre et le PC sont sur le même Wi-Fi (pas celui de l'école, qui sépare souvent les appareils : un partage de connexion marche aussi).
 
 1. Sur la montre : Paramètres > À propos de la montre > Informations sur le logiciel, puis toucher 5 fois « Version du logiciel ».
@@ -73,3 +75,11 @@ La montre et le PC sont sur le même Wi-Fi (pas celui de l'école, qui sépare s
 6. `C:\Android\sdk\platform-tools\adb.exe install -r montre-essai\sortie\eswim-essai.apk`
 
 Après l'installation : couper « Débogage sans fil » et « Débogage ADB » sur la montre.
+
+## Publier une nouvelle version
+
+1. Dans `fabriquer.sh`, augmenter `--version-code` et `--version-name`, puis fabriquer et essayer.
+2. Copier `montre-essai/sortie/eswim-essai.apk` sur `public/eswim-montre.apk`. Le fichier part avec le site.
+
+Les montres ne se mettent pas à jour seules : chacun réinstalle le nouveau fichier par-dessus, sans perdre ses séances.
+**Garder une copie de `C:\Android\essai.keystore`**, la clé qui signe l'appli. Elle n'est pas dans le dépôt : sans elle, plus aucune mise à jour ne s'installe, il faut désinstaller l'appli.

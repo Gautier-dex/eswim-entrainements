@@ -33,6 +33,10 @@ interface Contexte {
   place: HTMLElement;
   favoris: () => FavoriComplet[];
   annoncer: (texte: string) => void;
+  /** parler aussi des montres Garmin, encore à l'essai */
+  garmin: boolean;
+  /** la fenêtre qui explique comment mettre l'appli sur une Galaxy Watch */
+  installer: () => void;
 }
 
 const ICONE_MONTRE = svg(`<circle cx="12" cy="12" r="5.5"/><path d="M9 7l.6-3.5h4.8L15 7M9 17l.6 3.5h4.8L15 17M12 9.8V12l1.5 1"/>`, 22);
@@ -110,6 +114,8 @@ async function envoyerMaintenant() {
 
 const seancesTexte = (n: number) => (n > 1 ? `${n} ${bi("séances", "workouts")}` : n ? bi("1 séance", "1 workout") : bi("aucune séance", "no workouts"));
 
+const INSTALLER = () => `<button type="button" class="link" data-montre="installer" aria-haspopup="dialog">${bi("Installer l'appli", "Install the app")}</button>`;
+
 function html() {
   const lien = lireLien();
   if (formulaire)
@@ -118,12 +124,17 @@ function html() {
         <span class="montre-icone">${ICONE_MONTRE}</span>
         <div class="montre-texte">
           <label class="montre-titre" for="montre-code">${bi("Tape le code de ta montre", "Type in the code from your watch")}</label>
-          <p class="montre-infos" id="montre-aide">${bi("Sur la montre, ouvre ESWIM : six chiffres s'affichent. Sur une Galaxy Watch, touche d'abord « Relier au téléphone ».", "On the watch, open ESWIM: six digits appear. On a Galaxy Watch, first tap “Relier au téléphone”.")}</p>
+          <p class="montre-infos" id="montre-aide">${
+            ctx.garmin
+              ? bi("Sur la montre, ouvre ESWIM : six chiffres s'affichent. Sur une Galaxy Watch, touche d'abord « Relier au téléphone ».", "On the watch, open ESWIM: six digits appear. On a Galaxy Watch, first tap “Relier au téléphone”.")
+              : bi("Sur la montre, ouvre ESWIM et touche « Relier au téléphone » : six chiffres s'affichent.", "On the watch, open ESWIM and tap “Relier au téléphone”: six digits appear.")
+          }</p>
         </div>
         <div class="montre-saisie">
           <input id="montre-code" name="code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" aria-describedby="montre-aide montre-erreur" required>
           <button class="btn">${bi("Envoyer", "Send")}</button>
           <button type="button" class="link" data-montre="annuler">${bi("Annuler", "Cancel")}</button>
+          ${INSTALLER()}
         </div>
         <p class="montre-erreur" id="montre-erreur" role="alert"></p>
       </form>`;
@@ -134,8 +145,10 @@ function html() {
   if (!lien)
     return bandeau(
       bi("Tes favoris au poignet", "Your favorites on your wrist"),
-      bi("Avec l'appli ESWIM, sur une Galaxy Watch 4 ou plus récente et sur certaines Garmin.", "With the ESWIM app, on a Galaxy Watch 4 or newer and on some Garmin watches. The app is in French for now."),
-      `<button type="button" class="btn btn-ghost" data-montre="relier">${bi("Envoyer sur ma montre", "Send to my watch")}</button>`,
+      ctx.garmin
+        ? bi("Avec l'appli ESWIM, sur une Galaxy Watch 4 ou plus récente et sur certaines Garmin.", "With the ESWIM app, on a Galaxy Watch 4 or newer and on some Garmin watches. The app is in French for now.")
+        : bi("Avec l'appli ESWIM, sur une Galaxy Watch 4 ou plus récente.", "With the ESWIM app, on a Galaxy Watch 4 or newer. The app is in French for now."),
+      `<div class="montre-actions"><button type="button" class="btn btn-ghost" data-montre="relier">${bi("Envoyer sur ma montre", "Send to my watch")}</button>${INSTALLER()}</div>`,
     );
   if (lien.souci === "perdue")
     return bandeau(
@@ -220,6 +233,7 @@ export function montrer(contexte: Contexte, visible: boolean) {
     ctx.place.addEventListener("click", (e) => {
       const quoi = (e.target as HTMLElement).closest<HTMLElement>("[data-montre]")?.dataset.montre;
       if (quoi === "detacher") return void detacher();
+      if (quoi === "installer") return ctx.installer();
       if (quoi !== "relier" && quoi !== "annuler") return;
       formulaire = quoi === "relier";
       rendre();

@@ -62,6 +62,7 @@ src/                    le site (ce dossier)
   lexique.ts            le jargon et ses définitions
   derouler.ts           déroule une séance en étapes, une par série, pour la montre
   montre.ts             « Envoyer sur ma montre », dans les favoris
+  installer.ts          « Installer l'appli » : le fichier pour Galaxy Watch et comment le mettre sur la montre
   editeur.ts            l'éditeur des entraîneurs
   compte.ts             connexion, profil, gestion des comptes
   commun.ts, icones.ts  ce que le catalogue et l'éditeur partagent
@@ -178,12 +179,19 @@ restent en français, pour qu'un lien passe d'une langue à l'autre.
 | `/admin/#/seance/67/modifier` | l'éditeur |
 | `/admin/#/nouvelle` | une nouvelle séance |
 
+### La Galaxy Watch
+
+« Envoyer sur ma montre », dans les favoris, est ouvert à tous. L'appli ([`montre-essai/`](../montre-essai/LISEZMOI.md)) n'est pas sur le Play Store :
+« Installer l'appli » donne le fichier [`public/eswim-montre.apk`](../public/eswim-montre.apk) et explique comment l'envoyer à la montre depuis un téléphone Android,
+avec Wear Installer 2, ou depuis un ordinateur. La fenêtre s'ouvre aussi depuis le bas de page et par `/?montre-samsung`.
+Le service worker ne garde pas ce fichier. Pour en publier une nouvelle version, voir le [mode d'emploi de l'appli](../montre-essai/LISEZMOI.md#publier-une-nouvelle-version).
+
 ### La montre Garmin
 
 Le bouton « Montre Garmin » d'une fiche fabrique, dans le navigateur, un fichier d'entraînement au format FIT de Garmin. Le nageur le copie
 sur sa montre avec le câble USB, dans `GARMIN/NewFiles`, et la montre le guide. Pas de serveur, pas de compte.
 
-**À l'essai** : en ligne, ce bouton et « Envoyer sur ma montre » (dans les favoris) ne se montrent qu'après une visite par `/?montre`, que l'appareil retient.
+**À l'essai** : en ligne, ce bouton ne se montre qu'après une visite par `/?montre`, que l'appareil retient. Sans elle, le bandeau des favoris ne parle que des Galaxy Watch.
 La fenêtre est dans les deux langues ; les noms des séries, dans le fichier, sont en français.
 
 **Pourquoi un câble ?** C'est la seule voie qui ne demande rien de plus que ce site (vérifié en décembre 2026) :

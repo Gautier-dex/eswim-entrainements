@@ -74,6 +74,8 @@ self.addEventListener("fetch", (event) => {
       if (requete.mode === "navigate") event.respondWith(fetch(requete).catch(pageSansReseau));
       return;
     }
+    // l'appli pour la montre : un fichier à télécharger, jamais remplacé par la copie du catalogue
+    if (chemin.endsWith(".apk")) return;
     if (requete.mode === "navigate") return event.respondWith(pageDuCatalogue(requete));
     if (chemin.startsWith("/data/")) return event.respondWith(seances(event, url));
     if (HORS_LIGNE.fichiers.includes(chemin)) return event.respondWith(copieDabord(requete));

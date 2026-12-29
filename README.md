@@ -26,6 +26,7 @@ https://github.com/user-attachments/assets/7b432e86-7558-46be-8af6-fe73de4a0003
 - [Trouver sa séance](#trouver-sa-séance)
 - [La lire](#la-lire)
 - [La suivre au bord du bassin](#la-suivre-au-bord-du-bassin)
+- [La suivre sur sa montre](#la-suivre-sur-sa-montre)
 - [Écrire la sienne](#écrire-la-sienne)
 - [Une piscine qui vit](#une-piscine-qui-vit)
 - [L'espace entraîneurs](#lespace-entraîneurs)
@@ -77,6 +78,40 @@ ligne d'eau se remplit avec les mètres nagés. L'écran reste allumé quand le 
 
 **Et sans réseau ?** Après une première visite, le catalogue, les fiches et le mode bassin s'ouvrent aussi hors ligne.
 Le site peut s'ajouter à l'écran d'accueil et s'ouvrir comme une application.
+
+## La suivre sur sa montre
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/captures/montre-seances.webp" alt="La liste « Mes séances » sur la montre : Endurance aérobie 10 × 200, 2 800 m, 1 h 50"></td>
+    <td width="25%"><img src="docs/captures/montre-nage.webp" alt="La série en cours : 200 m crawl allure zone 2, la troisième sur quatre, avec le bouton « Fait » et le requin sur la ligne d'eau"></td>
+    <td width="25%"><img src="docs/captures/montre-repos.webp" alt="Le repos : encore 13 secondes, l'écran se vide comme un bassin, puis 4 × 100 souple"></td>
+    <td width="25%"><img src="docs/captures/montre-coeur.webp" alt="Le cœur : 143 battements par minute, 138 en moyenne et 157 au maximum"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Choisir</b><br>tes favoris au poignet</td>
+    <td align="center"><b>Nager</b><br>une série à la fois</td>
+    <td align="center"><b>Souffler</b><br>le repos se décompte</td>
+    <td align="center"><b>Surveiller</b><br>le cœur, l'allure, le temps</td>
+  </tr>
+</table>
+
+Avec l'appli ESWIM pour **Galaxy Watch** (4 ou plus récente), le téléphone reste dans le sac. Les séances sont déjà sur la montre,
+qui n'a pas besoin de réseau dans l'eau.
+
+- **La série en grand** : la distance, la nage dans sa couleur, et ce qui vient après. Une fois nagée, on touche « Fait », ou on appuie
+  sur le bouton Retour, sans toucher l'écran.
+- **Le repos** se décompte, la montre vibre avant la fin, et la série suivante part toute seule.
+- **Les chiffres** sont en dessous, en glissant vers le haut : le temps, la distance, l'allure, les longueurs, l'heure de fin et le cœur.
+  La distance et l'allure viennent des séries validées, pas d'un capteur.
+- **Le requin du club** avance tout autour de l'écran, jusqu'au « Bravo ! » de la fin.
+- **Une séance commencée** se reprend là où on s'est arrêté.
+
+**L'installer.** L'appli n'est pas sur le Play Store : [le guide du site](https://eswim.pages.dev/?montre-samsung) donne le fichier et
+montre comment l'envoyer à la montre depuis un téléphone Android, ou depuis un ordinateur.
+
+**La relier**, une seule fois. La montre affiche un code à six chiffres. Sur le site, dans tes favoris, touche « Envoyer sur ma montre »,
+coche tes séances, choisis leur longueur et tape le code. Ensuite, tes prochains favoris y vont tout seuls.
 
 ## Écrire la sienne
 

@@ -2031,22 +2031,27 @@ async function installerMontre() {
   }
 }
 
-/** Les favoris avec leur séance, dans la version choisie, et s'ils vont sur la montre. */
+/** Les favoris avec leur séance, dans la version choisie, les autres versions possibles, et s'ils vont sur la montre. */
 const favorisComplets = () =>
   favorisPresents().map((f) => {
-    const o = seances.find((x) => x.id === f.id)!, v = f.version === "originale" ? undefined : versions[o.id]?.[f.version];
-    const seance: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
-    return {
-      id: v ? `${o.id}:${f.version}` : String(o.id), cle: f.id, seance, montre: f.montre !== false,
-      titre: titreEn(seance.titre), infos: `${metres(seance.distance)} · ≈ ${texteDuree(dureeEstimee(seance))}`,
-    };
+    const o = seances.find((x) => x.id === f.id)!;
+    const choix = (["originale", "2000", "1000"] as const).flatMap((version) => {
+      const v = version === "originale" ? undefined : versions[o.id]?.[version];
+      if (version !== "originale" && !v) return [];
+      const seance: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
+      return [{ version, id: v ? `${o.id}:${version}` : String(o.id), seance, titre: titreEn(seance.titre), infos: `${metres(seance.distance)} · ≈ ${texteDuree(dureeEstimee(seance))}` }];
+    });
+    // la version gardée a pu disparaître : c'est alors l'originale
+    return { cle: f.id, montre: f.montre !== false, ...(choix.find((c) => c.version === f.version) ?? choix[0]), choix };
   });
 
-/** Retient quels favoris vont sur la montre ; faux si l'appareil refuse de stocker. */
-function choisirPourMontre(oui: Set<string>): boolean {
+/** Retient quels favoris vont sur la montre, et dans quelle version ; faux si l'appareil refuse de stocker. */
+function choisirPourMontre(oui: Set<string>, voulues: Map<string, Version>): boolean {
   // un favori absent du catalogue n'était pas dans la liste : son choix ne change pas
   const vus = new Set(favorisPresents().map((f) => f.id));
-  return garderFavoris(favoris.map((f) => (vus.has(f.id) ? { id: f.id, version: f.version, ...(!oui.has(f.id) && { montre: false as const }) } : f)));
+  const ok = garderFavoris(favoris.map((f) => (vus.has(f.id) ? { id: f.id, version: voulues.get(f.id) ?? f.version, ...(!oui.has(f.id) && { montre: false as const }) } : f)));
+  rendreFavori(); // le dernier favori a pu changer de version
+  return ok;
 }
 
 // ---------- Menus des pastilles (ordinateur) ----------

@@ -1,7 +1,7 @@
 /**
  * « Envoyer sur ma montre » : la montre affiche un code, on le tape une fois dans la vue « Favoris », et les favoris de
  * cet appareil y arrivent. Ensuite ils la suivent tout seuls : chaque changement est renvoyé, tout de suite ou au
- * retour du réseau. On peut n'en envoyer que certains : le choix est retenu avec les favoris (main.ts). L'autre bout est dans functions/_lib/montres.ts, montre-essai/ (Samsung) et montre-garmin/.
+ * retour du réseau. On peut n'en envoyer que certains, et choisir leur version : c'est retenu avec les favoris (main.ts). L'autre bout est dans functions/_lib/montres.ts, montre-essai/ (Samsung) et montre-garmin/.
  * Chargé à part, seulement dans la vue « Favoris » ou quand une montre est déjà reliée.
  */
 import { esc, quand, svg, typo } from "./commun";
@@ -24,22 +24,28 @@ interface Lien {
   /** « attente » : pas de réseau, à renvoyer ; « perdue » : la montre a été reliée à un autre appareil, ou oubliée */
   souci?: "attente" | "perdue";
 }
-export interface FavoriComplet {
+type Version = "originale" | "2000" | "1000";
+interface Choix {
+  version: Version;
   /** « 105 », ou « 105:2000 » pour une version courte */
   id: string;
   seance: Seance;
+  titre: string;
+  infos: string;
+}
+/** Le favori dans sa version, et toutes celles qui existent, l'originale d'abord. */
+export interface FavoriComplet extends Choix {
   /** le favori, quelle que soit la version */
   cle: string;
   /** le nageur le veut sur sa montre */
   montre: boolean;
-  titre: string;
-  infos: string;
+  choix: Choix[];
 }
 interface Contexte {
   place: HTMLElement;
   favoris: () => FavoriComplet[];
-  /** retient quels favoris vont sur la montre (leurs `cle`) ; faux si l'appareil refuse */
-  choisir: (oui: Set<string>) => boolean;
+  /** retient quels favoris vont sur la montre (leurs `cle`), et leur version ; faux si l'appareil refuse */
+  choisir: (oui: Set<string>, versions: Map<string, Version>) => boolean;
   annoncer: (texte: string) => void;
   /** parler aussi des montres Garmin, encore à l'essai */
   garmin: boolean;
@@ -54,6 +60,8 @@ let ctx: Contexte;
 let etape: "choix" | "code" | "" = "";
 /** Les favoris cochés pendant l'étape « choix » (leurs `cle`). */
 let coches = new Set<string>();
+/** Les versions changées pendant cette étape. */
+let voulues = new Map<string, Version>();
 let dessin = "";
 
 function lireLien(): Lien | null {
@@ -72,8 +80,10 @@ function garderLien(l: Lien | null) {
 
 /** Les favoris qui vont sur la montre : ceux que le nageur a gardés, les plus récents s'il y en a trop. */
 const pourMontre = () => ctx.favoris().filter((f) => f.montre).slice(0, MAX_SEANCES);
-/** Avec un seul favori, il n'y a rien à choisir (sauf s'il a été décoché : il faut pouvoir le remettre). */
-const aChoisir = () => ctx.favoris().length > 1 || ctx.favoris().some((f) => !f.montre);
+/** Avec un seul favori, sans version courte, il n'y a rien à choisir (sauf s'il a été décoché : il faut pouvoir le remettre). */
+const aChoisir = () => ctx.favoris().length > 1 || ctx.favoris().some((f) => !f.montre || f.choix.length > 1);
+/** La version montrée dans la liste. */
+const voulue = (f: FavoriComplet): Choix => f.choix.find((c) => c.version === voulues.get(f.cle)) ?? f;
 
 /** `parties` : en combien d'entraînements une montre Garmin la reçoit, selon le bassin (compté ici, trop long pour le serveur). */
 const seancesMontre = () =>
@@ -137,7 +147,9 @@ function motsChoix() {
   const liste = ctx.favoris(), n = liste.filter((f) => coches.has(f.cle)).length;
   return {
     n,
-    compte: n
+    compte: n && liste.length === 1
+      ? bi("Tes prochains favoris iront aussi sur la montre.", "Your next favorites will go to the watch too.")
+      : n
       ? bi(`${seancesTexte(n)} sur ${liste.length}. Tes prochains favoris iront aussi sur la montre.`, `${n} of ${liste.length} workouts. Your next favorites will go to the watch too.`)
       : bi("Coche au moins une séance.", "Tick at least one workout."),
     tout: n < Math.min(liste.length, MAX_SEANCES) ? bi("Tout cocher", "Tick all") : bi("Tout décocher", "Untick all"),
@@ -145,21 +157,30 @@ function motsChoix() {
   };
 }
 
+const NOMS: Record<Version, string> = { originale: bi("Originale", "Original"), 2000: bi("2 000 m", "2,000 m"), 1000: bi("1 000 m", "1,000 m") };
+
+/** Une ligne : la case, le titre, et les versions quand il y en a plusieurs. */
+function ligneChoix(f: FavoriComplet) {
+  const v = voulue(f);
+  const versions = f.choix.map((c) => `<label><input type="radio" name="version-${esc(f.cle)}" value="${c.version}" data-cle="${esc(f.cle)}"${c.version === v.version ? " checked" : ""}><span>${NOMS[c.version]}</span></label>`);
+  return `<li data-ligne="${esc(f.cle)}">
+            <label class="montre-ligne"><input type="checkbox" value="${esc(f.cle)}"${coches.has(f.cle) ? " checked" : ""}><span class="montre-nom">${esc(v.titre)}</span><span class="montre-infos">${v.infos}</span></label>
+            ${versions.length > 1 ? `<div class="montre-versions" role="radiogroup" aria-label="${bi("Version de", "Version of")} ${esc(f.titre)}">${versions.join("")}</div>` : ""}
+          </li>`;
+}
+
 function htmlChoix() {
-  const { n, compte, tout, envoi } = motsChoix();
+  const { n, compte, tout, envoi } = motsChoix(), seule = ctx.favoris().length === 1;
   return `
       <form class="montre-form" data-etape="choix" novalidate>
         <span class="montre-icone">${ICONE_MONTRE}</span>
         <div class="montre-texte">
-          <p class="montre-titre" id="montre-choix">${bi("Quelles séances sur ta montre ?", "Which workouts on your watch?")}</p>
+          <p class="montre-titre" id="montre-choix">${seule ? bi("Quelle version sur ta montre ?", "Which version on your watch?") : bi("Quelles séances sur ta montre ?", "Which workouts on your watch?")}</p>
           <p class="montre-infos" id="montre-compte" role="status">${compte}</p>
         </div>
-        <button type="button" class="link" data-montre="tout">${tout}</button>
+        <button type="button" class="link" data-montre="tout"${seule ? " hidden" : ""}>${tout}</button>
         <ul class="montre-liste" aria-labelledby="montre-choix">
-          ${ctx
-            .favoris()
-            .map((f) => `<li><label><input type="checkbox" value="${esc(f.cle)}"${coches.has(f.cle) ? " checked" : ""}><span class="montre-nom">${esc(f.titre)}</span><span class="montre-infos">${f.infos}</span></label></li>`)
-            .join("")}
+          ${ctx.favoris().map(ligneChoix).join("")}
         </ul>
         <div class="montre-saisie">
           <button class="btn"${n ? "" : " disabled"}>${envoi}</button>
@@ -169,10 +190,16 @@ function htmlChoix() {
       </form>`;
 }
 
-/** Une case a changé : on met à jour les mots autour, sans redessiner la liste (le focus et le défilement restent). */
+/** Une case ou une version a changé : on met à jour les mots, sans redessiner la liste (le focus et le défilement restent). */
 function majChoix() {
   const { n, compte, tout, envoi } = motsChoix(), bouton = ctx.place.querySelector<HTMLButtonElement>(".btn")!;
-  for (const c of ctx.place.querySelectorAll<HTMLInputElement>(".montre-liste input")) c.checked = coches.has(c.value);
+  for (const f of ctx.favoris()) {
+    const ligne = ctx.place.querySelector(`[data-ligne="${CSS.escape(f.cle)}"]`), v = voulue(f);
+    if (!ligne) continue;
+    ligne.querySelector<HTMLInputElement>("[type=checkbox]")!.checked = coches.has(f.cle);
+    ligne.querySelector(".montre-nom")!.textContent = typo(v.titre);
+    ligne.querySelector(".montre-infos")!.textContent = typo(v.infos);
+  }
   ctx.place.querySelector("#montre-compte")!.textContent = compte;
   ctx.place.querySelector("[data-montre=tout]")!.textContent = tout;
   ctx.place.querySelector("#montre-erreur")!.textContent = "";
@@ -181,18 +208,21 @@ function majChoix() {
   dessin = html();
 }
 
+/** Une case, ou une version : choisir la version d'une séance décochée la coche aussi. */
 function cocher(champ: HTMLInputElement) {
-  if (champ.checked) coches.add(champ.value);
-  else coches.delete(champ.value);
+  const cle = champ.dataset.cle ?? champ.value;
+  if (champ.dataset.cle) voulues.set(cle, champ.value as Version);
+  if (champ.checked) coches.add(cle);
+  else coches.delete(cle);
   const trop = motsChoix().n > MAX_SEANCES;
-  if (trop) coches.delete(champ.value);
+  if (trop) coches.delete(cle);
   majChoix();
   if (trop) ctx.place.querySelector("#montre-erreur")!.textContent = bi(`La montre garde ${MAX_SEANCES} séances au plus : décoches-en une d'abord.`, `The watch keeps ${MAX_SEANCES} workouts at most: untick one first.`);
 }
 
 /** Le choix est fait : la montre reliée le reçoit tout de suite, sinon il reste à taper son code. */
 function validerChoix() {
-  if (!ctx.choisir(coches)) return ctx.annoncer(bi("Cet appareil refuse de garder ton choix.", "This device won't let us keep your choice."));
+  if (!ctx.choisir(coches, voulues)) return ctx.annoncer(bi("Cet appareil refuse de garder ton choix.", "This device won't let us keep your choice."));
   const lien = lireLien(), reliee = !!lien && lien.souci !== "perdue";
   etape = reliee ? "" : "code";
   rendre();
@@ -329,6 +359,7 @@ export function montrer(contexte: Contexte, visible: boolean) {
       if (quoi !== "relier" && quoi !== "choisir" && quoi !== "annuler") return;
       etape = quoi === "annuler" ? "" : aChoisir() ? "choix" : "code";
       coches = new Set(pourMontre().map((f) => f.cle));
+      voulues = new Map();
       rendre();
       ctx.place.querySelector<HTMLElement>(etape ? "input" : "button")?.focus();
     });

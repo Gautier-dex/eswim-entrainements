@@ -17,11 +17,12 @@ The website of the swim club at Efrei, a French engineering school.
 <a href="https://eswim.pages.dev/en/"><img src="docs/captures/en/accueil.webp" alt="The home page: the workout catalog laid over a pool seen from above, with swimmers and the ESWIM coach shouting from the deck" width="100%"></a>
 
 A coach needs a workout for tonight, often on a phone, sometimes already standing by the water. That's what the site is
-for: filter, open, swim. No account to create, nothing to install.
+for: filter, open, swim. No account to create, nothing to install, even to write your own workout.
 
 - [Find your workout](#find-your-workout)
 - [Read it](#read-it)
 - [Follow it at the poolside](#follow-it-at-the-poolside)
+- [Write your own](#write-your-own)
 - [A living pool](#a-living-pool)
 - [The coaches' area](#the-coaches-area)
 - [Where the workouts come from](#where-the-workouts-come-from)
@@ -72,6 +73,15 @@ meters you've swum. The screen stays on when the phone allows it, and your progr
 
 **And offline?** After a first visit, the catalog, the workouts and pool mode also open without a connection.
 You can add the site to your home screen and open it like an app.
+
+## Write your own
+
+“Write a workout” opens the same editor the coaches use (in French). The workout goes into **My workouts**, and nobody else can see it.
+
+- **A personal code** brings it back on another device. There is no email and no password, so write it down: nobody can give it back to you.
+- **“Submit to the coaches”** offers it to the club, with a first name or a nickname if you like.
+- **A coach answers**: they accept it, and it joins the catalog; they turn it down, and can say why; or they suggest a corrected version, with
+  the changes highlighted. You take it, or you keep yours and submit it again.
 
 ## A living pool
 
@@ -136,6 +146,8 @@ Every coach in the club has an account. They can correct a workout, rework one o
 You type “8 × 75” as you would on paper, and the rest works itself out: the meters of each line, the total, the share of
 each stroke, the gear. Drag a line to move it, and detail it with sub-lines (“600”, then “200 back”, “200 breast”, “200 free”).
 
+Workouts written by swimmers wait in **« À valider »**: read one, accept it, turn it down or suggest changes. Nothing is public before that.
+
 The corrected workout is online right away, the coaches can see who changed it, and you can always go back to the original text.
 
 This area is in French, and so are the workouts written there. The English page translates them on its own when it knows all the words;
@@ -155,6 +167,7 @@ The workouts are kept in French, and the English is a translation of it. If a li
 
 As for privacy, a visitor has no account and no cookie. The site only counts how many times each workout is opened, without knowing by whom.
 If you link a watch, it keeps your favorite workouts for it, with no name or email; “Unlink the watch” erases them.
+If you write a workout, it is kept with your personal code. A coach only sees it if you submit it, and your nickname is only public if you gave one and the workout is accepted.
 
 ## And under the water?
 

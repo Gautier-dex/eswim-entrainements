@@ -9,7 +9,7 @@ web
 ## Users
 
 - Entraîneurs d'ESWIM (pôle natation de l'Efrei) qui cherchent une séance à donner à leur groupe, souvent sur téléphone, au bord du bassin ou la veille.
-- Adhérents du club, en lecture seule, qui consultent les séances.
+- Adhérents du club, qui consultent les séances et peuvent écrire les leurs : privées, ou soumises aux entraîneurs pour rejoindre le catalogue.
 
 ## Product Purpose
 
@@ -18,6 +18,7 @@ Un catalogue des séances de natation d'ESWIM : retrouver vite une séance adapt
 ## Operating Context
 
 - Consultation sans compte ni connexion : on ouvre le lien et on lit.
+- Séances personnelles, sans compte non plus (choix du responsable, décembre 2026) : elles sont sur l'appareil et sur le serveur, et un code personnel les ouvre ailleurs. Privées par défaut. Soumises, elles attendent un entraîneur, qui accepte (publique tout de suite), refuse (raison facultative) ou propose une version corrigée, que l'auteur prend (publique tout de suite) ou non. Le prénom ou pseudo est facultatif. La séance qu'un entraîneur écrit dans son espace reste publique directement.
 - Espace entraîneurs à `/admin/`, avec un compte par entraîneur (identifiant et mot de passe créés par l'administrateur) : chaque entraîneur peut modifier une séance ou une de ses versions courtes, et en ajouter. Distances, volumes des blocs et % des nages se recalculent tout seuls. Les modifications sont dans une base Cloudflare D1, par-dessus les fichiers JSON (qui ne changent pas). Elles se voient tout de suite chez quiconque ouvre ou recharge le site ; une page déjà ouverte les redemande quand elle redevient visible (téléphone rallumé, retour sur l'onglet), au plus une fois toutes les 30 s, et se met à jour sans se recharger, en gardant filtres, tri et position (pas pendant une saisie dans l'éditeur ; le mode bassin reste tel quel jusqu'à ce qu'on le quitte). Ce n'est pas du temps réel : une page qu'on regarde ne change pas sous les yeux.
 - Hébergement : Cloudflare Pages, offre gratuite.
 

@@ -438,6 +438,7 @@ svg { flex: none; }
 .montre-texte { flex: 1 1 15rem; min-width: 0; }
 .montre-titre { display: block; margin: 0; font-weight: 600; color: var(--heading); }
 .montre-infos { margin: 0.1rem 0 0; max-width: 75ch; text-wrap: pretty; font-size: var(--t-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.montre-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; }
 .montre-saisie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; }
 .montre-saisie input {
   width: 9.5rem; min-height: 2.875rem; padding: 0 0.8rem; text-align: center;
@@ -570,13 +571,14 @@ svg { flex: none; }
 }
 .card-kit svg { flex: none; color: var(--ink-3); }
 
-/* Tout en bas : le lien vers le code du site, dans la même capsule que les pages */
-.pied-page { display: flex; justify-content: center; padding: 0 var(--gutter) 2.5rem; }
+/* Tout en bas : l'appli pour la montre et le code du site, dans la même capsule que les pages */
+.pied-page { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; padding: 0 var(--gutter) 2.5rem; }
 .pied-lien {
   display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0 1.1rem;
   background: var(--panel); border-radius: 999px; box-shadow: var(--lift);
   -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur);
-  color: var(--ink); font-size: 0.88rem; font-weight: 600; text-decoration: none;
+  border: 0; cursor: pointer;
+  color: var(--ink); font: inherit; font-size: 0.88rem; font-weight: 600; text-decoration: none;
 }
 .pied-lien:hover { color: var(--blue); }
 
@@ -872,20 +874,29 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .compte-ok:empty { display: none; }
 @media screen { [data-ambiance="nuit"] .compte-ok { color: #9ff0cf; background: rgba(14, 154, 143, 0.2); } }
 
-/* « Montre Garmin » (src/garmin.ts) : le bassin et le fichier d'abord, puis les étapes pour le copier sur la montre */
+/* « Montre Garmin » (src/garmin.ts) : le bassin et le fichier d'abord, puis les étapes pour le copier sur la montre.
+   La même fenêtre sert à installer l'appli sur une Galaxy Watch (src/installer.ts). */
 .garmin-dialog { width: min(34rem, 100vw - 2rem); }
 .garmin-dialog h2 { padding-right: 3rem; outline: none; }
 .garmin-dialog h3 { margin: 1.4rem 0 0.5rem; font-size: 1rem; }
 .garmin-dialog :is(ol, ul) { margin: 0; padding-left: 1.3rem; font-size: 0.92rem; line-height: 1.5; }
 .garmin-dialog li + li { margin-top: 0.5rem; }
 .garmin-dialog small { display: block; margin-top: 0.15rem; font-size: 0.86rem; color: var(--ink-2); }
-.garmin-dialog a { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
+.garmin-dialog a.btn { text-decoration: none; }
+.garmin-dialog a:not(.btn) { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
 .garmin-choix, .garmin-fichiers { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.garmin-dialog .garmin-fichiers .btn { flex: 1 1 12rem; margin-top: 0.9rem; }
+.garmin-fichiers { margin-top: 0.9rem; }
+.garmin-dialog .garmin-fichiers .btn { flex: 1 1 12rem; margin-top: 0; }
 .login-box > :is(.garmin-alerte, #garmin-ok) { margin: 0.8rem 0 0; }
 .login-box > .garmin-alerte { font-size: 0.88rem; color: var(--ink-2); }
 .login-box > .garmin-alerte:empty { display: none; }
 .login-box > .garmin-info { margin: 0.9rem 0 0; padding: 0.7rem 0.9rem; font-size: 0.9rem; color: var(--ink); background: var(--tint); border-radius: var(--r-s); }
+.login-box > .installer-note { margin: 0; }
+.installer-adresse { overflow-wrap: anywhere; user-select: all; }
+.garmin-dialog pre {
+  margin: 0.6rem 0 0; padding: 0.7rem 0.9rem; overflow-x: auto; user-select: all;
+  font-size: 0.82rem; line-height: 1.6; color: var(--ink); background: var(--tint); border-radius: var(--r-s);
+}
 .garmin-dialog details { margin-top: 0.8rem; font-size: 0.9rem; }
 .garmin-dialog summary { cursor: pointer; font-weight: 600; color: var(--heading); }
 .garmin-dialog details p { margin: 0.5rem 0 0; color: var(--ink-2); }
@@ -1301,7 +1312,8 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   /* 2,75 rem (44 px, assez pour le doigt) : avec « Mettre en favori », « Suivre la séance » tient sur une ligne */
   .sheet-actions .btn-ghost { flex: none; width: 2.75rem; padding: 0; }
   .sheet-actions .btn-suivre { padding: 0 0.6rem; }
-  .montre > .btn, .montre-saisie { flex: 1 0 100%; }
+  .montre > .btn, .montre-actions, .montre-saisie { flex: 1 0 100%; }
+  .montre-actions .btn { flex: 1 0 100%; }
   .montre-saisie input { flex: 1 1 8rem; width: auto; min-width: 0; }
   /* le dernier favori : le titre en entier, et « Suivre la séance » dessous, en grand pour les doigts mouillés */
   .favori { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.6rem 0.4rem 0.6rem 0.8rem; }
@@ -1344,6 +1356,8 @@ html[data-telephone] { font-size: 100%; }
 [data-telephone] .sheet-actions { background: var(--page); }
 /* Le mode bassin se lit de loin, avec des doigts mouillés : lui garde sa grande taille. */
 [data-telephone] .bassin { zoom: 1.75; }
+/* le guide d'installation aussi reste grand : on le suit étape par étape, la montre dans l'autre main */
+[data-telephone] #installer { zoom: 1.6; width: calc(100vw / 1.6 - 1.5rem); max-height: calc(100dvh / 1.6 - 1.5rem); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

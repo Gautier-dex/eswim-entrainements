@@ -62,6 +62,7 @@ src/                    the site (this folder)
   lexique.ts            the jargon and its definitions
   derouler.ts           unrolls a workout into steps, one per set, for the watch
   montre.ts             “Send to my watch”, in the favorites
+  installer.ts          “Install the app”: the Galaxy Watch file and how to put it on the watch
   editeur.ts            the coaches' editor
   compte.ts             login, profile, account management
   commun.ts, icones.ts  what the catalog and the editor share
@@ -178,12 +179,19 @@ stay in French, so that a link can go from one language to the other.
 | `/admin/#/seance/67/modifier` | the editor |
 | `/admin/#/nouvelle` | a new workout |
 
+### The Galaxy Watch
+
+“Send to my watch”, in the favorites, is open to everyone. The app ([`montre-essai/`](../montre-essai/LISEZMOI.md), in French) isn't on the Play Store:
+“Install the app” gives the file [`public/eswim-montre.apk`](../public/eswim-montre.apk) and explains how to send it to the watch from an Android phone,
+with Wear Installer 2, or from a computer. The window also opens from the bottom of the page and through `/en/?montre-samsung`.
+The service worker doesn't keep this file. To publish a new version, see the [app's manual](../montre-essai/LISEZMOI.md#publier-une-nouvelle-version).
+
 ### The Garmin watch
 
 The “Garmin watch” button of a workout makes, in the browser, a training file in Garmin's FIT format. The swimmer copies it
 to the watch with the USB cable, into `GARMIN/NewFiles`, and the watch guides them. No server, no account.
 
-**On trial**: online, this button and “Send to my watch” (in the favorites) only show after a visit through `/?montre`, which the device remembers.
+**On trial**: online, this button only shows after a visit through `/?montre`, which the device remembers. Without it, the banner in the favorites only mentions Galaxy Watches.
 The window is in both languages; the names of the sets in the file are in French.
 
 **Why a cable?** It is the only way that needs nothing more than this site (checked in December 2026):

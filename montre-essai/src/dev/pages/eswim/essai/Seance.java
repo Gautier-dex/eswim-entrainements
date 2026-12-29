@@ -5,7 +5,9 @@ import android.content.SharedPreferences;
 import android.util.Log;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -35,6 +37,8 @@ final class Seance {
     int marque;
 
     private static List<Seance> toutes;
+    /** combien de séances reçues ont été enlevées de la montre */
+    private static int enlevees;
 
     static synchronized List<Seance> toutes(Context c) {
         if (toutes != null) return toutes;
@@ -45,14 +49,47 @@ final class Seance {
             throw new IllegalStateException(e);
         }
         List<Seance> res = new ArrayList<>();
+        Set<String> sans = sans(c), vues = new HashSet<>();
         for (int i = 0; i < a.length(); i++) {
             try {
-                res.add(lire(a.getJSONObject(i)));
+                Seance s = lire(a.getJSONObject(i));
+                if (sans.contains(s.id)) vues.add(s.id);
+                else res.add(s);
             } catch (JSONException e) {
                 Log.w("ESWIM", "séance illisible, laissée de côté", e);
             }
         }
+        // retirée aussi des favoris du téléphone : si elle y revient un jour, elle reviendra ici
+        if (sans.size() > vues.size()) noter(c, vues);
+        enlevees = vues.size();
         return toutes = res;
+    }
+
+    // ---------- Celles enlevées de la montre : elles restent dans les favoris du téléphone ----------
+
+    static int enlevees(Context c) {
+        toutes(c);
+        return enlevees;
+    }
+
+    static void enlever(Context c, Set<String> ids) {
+        Set<String> sans = sans(c);
+        sans.addAll(ids);
+        noter(c, sans);
+        relire();
+    }
+
+    static void remettre(Context c) {
+        noter(c, new HashSet<>());
+        relire();
+    }
+
+    private static Set<String> sans(Context c) {
+        return new HashSet<>(c.getSharedPreferences("enlevees", Context.MODE_PRIVATE).getStringSet("ids", new HashSet<>()));
+    }
+
+    private static void noter(Context c, Set<String> ids) {
+        c.getSharedPreferences("enlevees", Context.MODE_PRIVATE).edit().putStringSet("ids", ids).apply();
     }
 
     static Seance trouver(Context c, String id) {

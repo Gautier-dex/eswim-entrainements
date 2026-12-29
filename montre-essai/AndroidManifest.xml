@@ -6,6 +6,14 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- le cœur, affiché pendant la séance ; il ne quitte pas la montre -->
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-feature android:name="android.hardware.sensor.heartrate" android:required="false" />
+    <!-- donnée depuis un PC, pour que la natation de Samsung ne verrouille pas l'écran (voir SamsungHealth.java) -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <queries>
+        <package android:name="com.samsung.android.wear.shealth" />
+    </queries>
     <application android:label="@string/nom" android:icon="@mipmap/icone" android:theme="@style/Liste" android:allowBackup="false">
         <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
         <activity android:name=".Liste" android:exported="true">
@@ -15,7 +23,9 @@
             </intent-filter>
         </activity>
         <activity android:name=".Fiche" />
+        <activity android:name=".Choisir" />
         <activity android:name=".Relier" />
+        <activity android:name=".Depart" />
         <service android:name=".MiseAJour" android:permission="android.permission.BIND_JOB_SERVICE" />
         <activity android:name=".Nage" android:theme="@style/DansLEau" android:launchMode="singleTop" />
     </application>

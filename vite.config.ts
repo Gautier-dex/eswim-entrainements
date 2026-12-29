@@ -95,11 +95,11 @@ function horsLigne(): Plugin {
         if (nom.startsWith("admin/") || nom.endsWith(".map")) continue;
         garder(nom, f.type === "chunk" ? f.code : f.source);
       }
-      // public/ est recopié tel quel dans dist/ ; _headers, _redirects… sont pour Cloudflare
+      // public/ est recopié tel quel dans dist/ ; _headers, _redirects… sont pour Cloudflare, l'appli de la montre est à télécharger
       for (const nom of readdirSync(dossierPublic, { recursive: true, encoding: "utf8" }).sort()) {
         const chemin = resolve(dossierPublic, nom);
         const url = nom.replaceAll("\\", "/");
-        if (statSync(chemin).isDirectory() || /(^|\/)[._]/.test(url) || url === "sw.js" || /(^|\/)404\.html$/.test(url)) continue;
+        if (statSync(chemin).isDirectory() || /(^|\/)[._]/.test(url) || url === "sw.js" || /(^|\/)404\.html$|\.apk$/.test(url)) continue;
         garder(url, readFileSync(chemin));
       }
       const modele = readFileSync(resolve(__dirname, "src/sw.js"), "utf8");

@@ -745,6 +745,7 @@ function rendreSquelette() {
     </main>
 
     <footer class="pied-page">
+      <button type="button" class="pied-lien" id="pied-montre" aria-haspopup="dialog">${ICONE_MONTRE}<span>${bi("L'appli pour Galaxy Watch", "The Galaxy Watch app")}</span></button>
       <a class="pied-lien" href="${DEPOT}" target="_blank" rel="noopener">${ICONE_GITHUB}<span>${bi("Le code du site sur GitHub", "The site's code on GitHub")}</span><span class="visually-hidden"> ${bi("(nouvel onglet)", "(new tab)")}</span></a>
     </footer>
 
@@ -770,6 +771,7 @@ function rendreSquelette() {
     ${ENTRAINEUR ? htmlFenetres() : ""}
   `;
   for (const quand of ["pointerdown", "click"]) app.querySelector(".langues")?.addEventListener(quand, garderSaPlace);
+  document.getElementById("pied-montre")!.addEventListener("click", installerMontre);
   // la fiche papier, hors de #app : à l'impression, elle est seule sur la page
   const imp = document.createElement("div");
   imp.id = "impression";
@@ -1040,11 +1042,11 @@ function lexiqueHtml(s: Seance) {
 const peutPartager = () => typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches;
 
 /**
- * Les montres (« Envoyer sur ma montre » dans les favoris, « Montre Garmin » sur une fiche) sont à l'essai : les nageurs
- * n'ont pas encore les applis. Rien ne s'en voit avant une visite par `/?montre`, que l'appareil retient.
- * Pour les ouvrir à tous, retirer cette fonction.
+ * Les montres Garmin sont à l'essai (« Montre Garmin » sur une fiche, et leur nom dans le bandeau des favoris) : rien ne
+ * s'en voit avant une visite par `/?montre`, que l'appareil retient. Pour les ouvrir à tous, retirer cette fonction.
+ * Les Galaxy Watch, elles, sont proposées à tout le monde.
  */
-function montreProposee(): boolean {
+function garminProposee(): boolean {
   const oui = import.meta.env.DEV || ADRESSE.has("montre");
   try {
     if (oui) localStorage.setItem("eswim-montre-essai", "1");
@@ -1146,7 +1148,7 @@ function rendreDetail(o: Seance, version: Version = "originale") {
       <footer class="sheet-actions">
         <button type="button" class="btn btn-ghost" data-action="lien" title="${lien}">${peutPartager() ? ICONE_PARTAGER : ICONE_LIEN}<span>${lien}</span></button>
         <button type="button" class="btn btn-ghost" data-action="imprimer" title="${bi("Imprimer", "Print")}">${ICONE_IMPRIMER}<span>${bi("Imprimer", "Print")}</span></button>
-        ${montreProposee() ? `<button type="button" class="btn btn-ghost btn-garmin" data-action="garmin" title="${bi("Montre Garmin", "Garmin watch")}" aria-haspopup="dialog">${ICONE_MONTRE}<span>${bi("Montre Garmin", "Garmin watch")}</span></button>` : ""}
+        ${garminProposee() ? `<button type="button" class="btn btn-ghost btn-garmin" data-action="garmin" title="${bi("Montre Garmin", "Garmin watch")}" aria-haspopup="dialog">${ICONE_MONTRE}<span>${bi("Montre Garmin", "Garmin watch")}</span></button>` : ""}
         ${ENTRAINEUR ? `<a class="btn btn-ghost btn-modifier" href="${chemin}/modifier">${ICONE_CRAYON}<span>Modifier</span></a>` : ""}
         ${boutonFavori(o.id, v ? version : "originale")}
         <a class="btn btn-suivre" href="${chemin}/bassin" data-action="bassin">${ICONE_SUIVRE}<span>${SUIVRE}</span></a>
@@ -1501,13 +1503,22 @@ async function majMontre(changes = false) {
   } catch {
     // stockage refusé : pas de favoris non plus
   }
-  if (!montrePossible || !montreProposee() || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
+  if (!montrePossible || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
   try {
     const m = await import("./montre");
-    m.montrer({ place, favoris: favorisComplets, annoncer }, etat.favoris);
+    m.montrer({ place, favoris: favorisComplets, annoncer, garmin: garminProposee(), installer: installerMontre }, etat.favoris);
     if (reliee && changes) m.envoyer();
   } catch {
     place.hidden = true; // le fichier n'a pas pu se charger : le site marche sans
+  }
+}
+
+/** L'appli pour Galaxy Watch : le fichier et son mode d'emploi. */
+async function installerMontre() {
+  try {
+    (await import("./installer")).ouvrirInstaller();
+  } catch {
+    annoncer(bi("Impossible d'ouvrir le guide. Vérifie ta connexion et réessaie.", "The guide couldn't be opened. Check your connection and try again."));
   }
 }
 
@@ -1926,6 +1937,7 @@ async function demarrer() {
   const active = document.querySelector<HTMLElement>(".cat[aria-pressed=true]");
   if (active) montrerCategorie(active);
   route();
+  if (ADRESSE.has("montre-samsung")) void installerMontre();
   versionsOriginales = (await chargementVersions) as Versions;
   await chargementAnglaisVersions;
   appliquerModifs();

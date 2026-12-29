@@ -320,9 +320,22 @@ svg { flex: none; }
 /* « Créer une séance », au bout de la ligne du titre */
 .hero-creer { align-self: center; margin-left: auto; min-height: 2.75rem; text-decoration: none; }
 .hero-creer svg { flex: none; }
-.hero-retour { display: none; }
-.hero-relire { white-space: nowrap; }
-.hero-relire[hidden] { display: none; }
+/* « Toutes les séances » : seulement dans « À valider » */
+html:not([data-vue="soumises"]) .hero-retour { display: none; }
+
+/* Aux entraîneurs : des séances de nageurs attendent. Tout le bandeau mène à « À valider ». */
+.annonce {
+  flex-basis: 100%; display: flex; align-items: center; gap: 0.9rem;
+  margin: 0.6rem 0 0.35rem; padding: 0.6rem 0.6rem 0.6rem 0.8rem; color: var(--ink); text-decoration: none;
+  background: var(--water-pale); border-radius: var(--r-l);
+}
+.annonce[hidden] { display: none; }
+.annonce-icone { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; color: #063049; background: var(--cap); border-radius: 50%; }
+.annonce-texte { flex: 1; min-width: 0; display: grid; gap: 0.1rem; }
+.annonce-titre { font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+.annonce-infos { overflow: hidden; font-size: var(--t-s); color: var(--ink-2); white-space: nowrap; text-overflow: ellipsis; }
+.annonce-bouton { flex: none; min-height: 2.5rem; }
+.annonce:hover .annonce-bouton { background: var(--fill-hover); }
 
 /* Le dernier favori, à un geste du mode bassin, même sans réseau */
 .favori {
@@ -889,14 +902,14 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 
 /* Espace entraîneurs (/admin/, avec connexion) */
 .hero-coach { flex-basis: 100%; margin: 0.2rem 0 0; font-size: max(0.85rem, 11.5px); color: var(--ink-2); }
-.hero-coach a { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
+.hero-coach a { color: var(--ink); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 0.1875rem; }
 .sheet-modif { margin: 0 0 1.1rem; font-size: 0.84rem; color: var(--ink-2); }
 .btn-modifier, .sheet-actions-perso .btn { text-decoration: none; }
 
 /* « À valider » : un seul panneau. À gauche la file des séances soumises, à droite celle qu'on lit, et les trois réponses
    qui restent en bas de l'écran. Sous 900 px, la file puis la séance (data-lecture), jamais les deux. */
 [data-vue="soumises"] :is(.hero-coach, .toolbar, #liste, #pages) { display: none; }
-[data-vue="soumises"] .hero-retour { display: inline-flex; padding: 0 1.2rem 0 0.8rem; }
+.hero-retour { padding: 0 1.2rem 0 0.8rem; }
 [data-vue="soumises"] .hero-card { padding-bottom: 1.25rem; }
 .relecture {
   display: grid; grid-template-columns: 21rem minmax(0, 1fr); margin-top: -1px;
@@ -1391,7 +1404,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 /* ---------- Petit écran d'ordinateur, tablette couchée ---------- */
 @media (max-width: 1270px) {
   /* « Créer une séance » reste à côté du titre, la phrase passe dessous */
-  .hero-card > :is(.hero-sub, .hero-coach, .hero-alerte, .favori) { order: 1; }
+  .hero-card > :is(.hero-sub, .hero-coach, .hero-alerte, .annonce, .favori) { order: 1; }
   .hero-sub { flex-basis: 100%; }
   /* les dernières pastilles partagent leur ligne avec le nombre de séances et le tri */
   .toolbar { gap: 0.5rem 0.35rem; }
@@ -1490,6 +1503,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .montre-liste label { display: grid; grid-template-columns: auto 1fr; }
   .montre-liste input { grid-row: span 2; }
   /* le dernier favori : le titre en entier, et « Suivre la séance » dessous, en grand pour les doigts mouillés */
+  .annonce-infos { white-space: normal; }
   .favori { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.6rem 0.4rem 0.6rem 0.8rem; }
   .favori-titre { white-space: normal; }
   .favori-retirer { order: 2; align-self: flex-start; }

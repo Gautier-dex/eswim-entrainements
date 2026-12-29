@@ -15,7 +15,7 @@ import {
   relireCarnet, reprendre, soumettre, supprimer, type Perso,
 } from "./carnet";
 import {
-  ICONE_CARNET, ICONE_ENVOYER, bandeauCode, changements, demanderNom, demanderRaison, deuxVersions, nomEtat, panneauAuteur, fileSoumises, reponseAvant,
+  ICONE_CARNET, ICONE_ENVOYER, annonceSoumises, bandeauCode, changements, demanderNom, demanderRaison, deuxVersions, nomEtat, panneauAuteur, fileSoumises, reponseAvant,
   pastilleEtat, saisirCode, type Soumise,
 } from "./perso";
 import type { Piscine } from "./pool";
@@ -722,8 +722,8 @@ function rendreSquelette() {
         ${
           ENTRAINEUR
             ? `<p class="hero-coach" id="hero-coach">Espace entraîneurs : ouvre une séance puis « Modifier », ou ajoute une séance.
-                <span id="moi"></span> <a href="/">Voir le site public</a>
-                <a class="hero-relire" id="a-relire" href="?soumises=1" data-vue-lien="soumises" hidden></a></p>`
+                <span id="moi"></span> <a href="/">Voir le site public</a></p>
+              <a class="annonce" id="a-relire" href="?soumises=1" data-vue-lien="soumises" hidden></a>`
             : ""
         }
         ${ENTRAINEUR ? `<button type="button" class="btn btn-ghost hero-creer hero-retour" data-vue-lien="">${ICONE_PRECEDENT}<span>Toutes les séances</span></button>` : `<a class="btn btn-ghost hero-creer" href="${PAGE_EDITEUR}#/creer">${ICONE_PLUS}<span>${bi("Créer une séance", "Write a workout (in French)")}</span></a>`}
@@ -1034,7 +1034,8 @@ function majVue() {
   const relire = document.getElementById("a-relire");
   if (relire) {
     relire.hidden = !nb || etat.vue === "soumises";
-    relire.textContent = nb > 1 ? `${nb} séances de nageurs attendent ta réponse` : "Une séance de nageur attend ta réponse";
+    const annonce = annonceSoumises(soumises ?? []);
+    if (relire.dataset.dessin !== annonce) relire.innerHTML = relire.dataset.dessin = annonce;
   }
   document.querySelector(".hero-creer")?.classList.toggle("btn-ghost", etat.vue !== "mes");
   const place = document.getElementById("carnet")!, contenu = etat.vue === "mes" ? bandeauCode() : "";

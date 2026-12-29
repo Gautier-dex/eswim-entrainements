@@ -11,7 +11,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.text.SpannableString;
 import android.text.Spanned;
-import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -32,13 +31,8 @@ public class Fiche extends Activity {
         }
         boolean reprise = s.avance(this) != null;
 
-        EcranDefilant ecran = apercu(this, s, 74);
-        if (reprise) {
-            TextView titre = (TextView) ecran.page.getChildAt(0); // sur trois lignes, il pousserait « Recommencer » sous « Reprendre »
-            titre.setMaxLines(2);
-            titre.setEllipsize(TextUtils.TruncateAt.END);
-            ecran.page.addView(recommencer(() -> partir(s, true)), 1);
-        }
+        EcranDefilant ecran = apercu(this, s, reprise ? 84 : 74);
+        if (reprise) ecran.page.addView(recommencer(() -> partir(s, true)));
         FrameLayout tout = new FrameLayout(this);
         tout.addView(ecran);
         tout.addView(new Bouton(this, reprise ? "Reprendre" : "Nager", () -> partir(s, false)));
@@ -50,7 +44,7 @@ public class Fiche extends Activity {
         startActivity(new Intent(this, Depart.class).putExtra("id", s.id).putExtra(Nage.DEBUT, debut));
     }
 
-    /** Juste sous le titre : plus bas, l'ombre de « Reprendre » le couvrirait. */
+    /** Tout en bas, après le dernier bloc : il ne prend pas la place de la séance. */
     private View recommencer(Runnable action) {
         TextView v = texte(this, "Recommencer", 22, Dessin.CLAIR, false, 0, 0, Gravity.CENTER);
         v.setTypeface(Dessin.titre);
@@ -62,8 +56,7 @@ public class Fiche extends Activity {
         v.setOnClickListener(x -> action.run());
         LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(Math.round(136 * Dessin.u), Math.round(39 * Dessin.u));
         l.gravity = Gravity.CENTER_HORIZONTAL;
-        l.topMargin = Math.round(8 * Dessin.u);
-        l.bottomMargin = Math.round(4 * Dessin.u);
+        l.topMargin = Math.round(18 * Dessin.u);
         v.setLayoutParams(l);
         return v;
     }

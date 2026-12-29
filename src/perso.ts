@@ -3,7 +3,7 @@
  * fenêtres pour soumettre (nageur) ou répondre (entraîneur). Les données sont dans carnet.ts, l'assemblage dans main.ts.
  */
 import { codePerso, garde, nomPerso, type EtatPerso, type Perso } from "./carnet";
-import { ICONE_CROIX, esc, escTexte, nombre, quand, svg } from "./commun";
+import { ICONE_CROIX, esc, escTexte, metres, nombre, quand, svg } from "./commun";
 import { ANGLAIS, bi } from "./langue";
 import type { Seance } from "./types";
 
@@ -31,10 +31,6 @@ const ETATS: Record<EtatPerso, { icone: string; nom: string }> = {
 /** L'état d'une séance personnelle, en tête de sa carte. */
 export const pastilleEtat = (p: Perso) => `<span class="goal etat-carte" data-etat="${p.etat}">${ETATS[p.etat].icone}${ETATS[p.etat].nom}</span>`;
 export const nomEtat = (p: Perso) => ETATS[p.etat].nom;
-
-const jour = (iso: string) => new Date(iso).toLocaleDateString(bi("fr-FR", "en-US"), { day: "numeric", month: "long" });
-/** Sur la page des entraîneurs : qui l'a écrite, et depuis quand elle attend. */
-export const pastilleSoumise = (s: Soumise) => `<span class="goal etat-carte" data-etat="soumise">${ICONE_ATTENTE}${esc(s.nom || "Sans nom")} · ${jour(s.soumise)}</span>`;
 
 const motDuCoach = (m: string | null) => (m ? `<blockquote class="etat-mot">${escTexte(m)}</blockquote>` : "");
 const panneau = (etat: EtatPerso, titre: string, contenu: string, actions = "") => `
@@ -112,14 +108,35 @@ export function panneauAuteur(p: Perso, versionCoach: boolean): string {
   }
 }
 
-/** En haut de la fiche, pour l'entraîneur qui la relit. */
-export const panneauSoumise = (s: Soumise) =>
-  panneau(
-    "soumise",
-    s.nom ? `Proposée par ${esc(s.nom)}` : "Proposée par un nageur, sans nom",
-    `<p>Reçue ${quand(s.soumise)}. Si tu l'acceptes, tout le monde la voit tout de suite${s.nom ? ", avec ce nom" : ""}.</p>
-     ${s.reponse ? `<p class="etat-avant">Déjà vue par ${esc(s.coach || "un coach")} ${quand(s.reponse)}${s.message ? " :" : ", sans commentaire."}</p>${motDuCoach(s.message)}` : ""}`,
-  );
+// ---------- « À valider » : la file des séances soumises ----------
+
+/** Depuis combien de jours elle attend, en jours du calendrier : « aujourd'hui », « hier », « il y a 9 jours ». */
+function depuis(iso: string): string {
+  const minuit = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const jours = Math.round((minuit(new Date()) - minuit(new Date(iso))) / 864e5);
+  return jours <= 0 ? "aujourd'hui" : jours === 1 ? "hier" : `il y a ${jours} jours`;
+}
+
+/** À gauche de la page : une ligne par séance, la plus ancienne d'abord. Celle qu'on lit est marquée. */
+export const fileSoumises = (liste: Soumise[], lue: string) =>
+  `<ul>${liste
+    .map(
+      (s) => `<li><a class="rel-lien" href="#/soumise/${s.id}"${s.id === lue ? ' aria-current="true"' : ""}>
+        <span class="rel-nom">${escTexte(s.seance.titre)}</span>
+        <span class="rel-qui"><span>${esc(s.nom || "Sans nom")}, ${depuis(s.soumise)}</span><span class="rel-metres">${metres(s.seance.distance)}</span></span>
+        ${s.reponse ? `<span class="rel-revue">${ICONE_REPONSE}Déjà relue</span>` : ""}
+      </a></li>`,
+    )
+    .join("")}</ul>`;
+
+/** Elle avait déjà reçu une réponse, puis son auteur l'a soumise à nouveau : ce qui lui avait été dit. */
+export const reponseAvant = (s: Soumise) =>
+  s.reponse
+    ? `<section class="etat">
+        <h3 class="etat-titre">${ICONE_REPONSE}<span>Déjà relue par ${esc(s.coach || "un coach")} ${quand(s.reponse)}</span></h3>
+        ${s.message ? motDuCoach(s.message) : "<p>Il n'avait pas laissé de commentaire.</p>"}
+      </section>`
+    : "";
 
 /** Les lignes que la version du coach a en plus (« bloc:ligne »), et celles de l'auteur qu'elle n'a plus. */
 export function changements(avant: Seance, apres: Seance): { neuves: Set<string>; retirees: string[] } {

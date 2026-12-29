@@ -19,6 +19,10 @@ Le site du pôle natation de l'Efrei.
 Un entraîneur cherche une séance pour ce soir, souvent sur son téléphone, parfois déjà au bord de l'eau. Le site est fait
 pour ça : on filtre, on ouvre, on nage. Pas de compte à créer, rien à installer, même pour écrire sa propre séance.
 
+**Le tour du site en vidéo**, 1 min 30. Le son est coupé au départ : on l'active dans le lecteur.
+
+https://github.com/user-attachments/assets/7b432e86-7558-46be-8af6-fe73de4a0003
+
 - [Trouver sa séance](#trouver-sa-séance)
 - [La lire](#la-lire)
 - [La suivre au bord du bassin](#la-suivre-au-bord-du-bassin)

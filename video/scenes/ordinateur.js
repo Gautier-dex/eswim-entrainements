@@ -14,7 +14,7 @@ export default {
     if (fonce <= 0) k.camera({ pos: p0, cible: [0, 2.6, 0], fov: 36, flou: 0.2, roulis: tour });
     else {
       // de la caméra libre vers une caméra collée à l'écran
-      const e = k.ecranDe("ordinateur", pose).m, c = [e[12], e[13], e[14]], n = [e[8], e[9], e[10]], d = mix(40, 15.3, fonce);
+      const e = k.ecranDe("ordinateur", pose).m, c = [e[12], e[13], e[14]], n = [e[8], e[9], e[10]], d = mix(40, k.selon(15.3, 12), fonce);
       const p1 = c.map((v, i) => v + n[i] * d);
       k.camera({ pos: mix(p0, p1, fonce), cible: mix([0, 2.6, 0], c, fonce), fov: mix(36, 62.4, fonce), roulis: mix(tour, 0, fonce) });
     }
@@ -23,6 +23,6 @@ export default {
     k.ordinateur({ ...pose, ecran: { prise: "pc-accueil", sec: caler(t, [[2.6, 0.6], [12, 3.85]]), lum: 1.04 * part(t, 2.1, 3) } });
     k.bulles({ n: 200, rafale: { t: 0.4, pos: [0, 2, 0], vitesse: 1.6 }, ech: 1.3 });
     k.bulles({ n: 110, graine: 9 });
-    k.titre(["Elles sont toutes là."], { x: 960, y: 200, corps: 170, cale: 0.5, t0: 3.6, t1: 8.2, pas: 0.03 });
+    k.titre(["Elles sont toutes là."], { x: 960, y: 200, corps: 170, cale: 0.5, t0: 3.6, t1: 8.2, pas: 0.03, haut: { lignes: ["Elles sont", "toutes là."], x: 540, y: 390, corps: 232 } });
   },
 };

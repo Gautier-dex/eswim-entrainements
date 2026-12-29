@@ -12,10 +12,11 @@ export default {
     // t : les temps depuis le début de la scène. Il peut être négatif, ou dépasser la fin, pendant les passages.
     k.lumiere("profond", { vers: "jour", x: 0.6 });
     // viser : le point (0,4 ; 0,4) de l'écran, de plus en plus près. dx pousse l'ordinateur vers la droite : la gauche reste libre pour le titre
-    k.viser("ordinateur", POSE, 0.4, 0.4, { dist: chemin(t, [[-1, 44], [3, 31, sortie], [12, 28]]), fov: 36, lacet: 24 - t * 1.2, tangage: 4, roulis: 2.5, dx: 0.56, flou: 0.05 });
+    // haut : le cadrage du film debout (« --vertical »), titre en haut et appareil dessous
+    k.viser("ordinateur", POSE, 0.4, 0.4, { dist: chemin(t, [[-1, 44], [3, 31, sortie], [12, 28]]), fov: 36, lacet: 24 - t * 1.2, tangage: 4, roulis: 2.5, dx: 0.56, flou: 0.05, haut: { dist: chemin(t, [[-1, 32], [3, 24, sortie], [12, 22]]), dx: 0, dy: -0.3 } });
     k.bassin();
     k.ordinateur({ ...POSE, ecran: { prise: "pc-categories", sec: caler(t, [[-1, 0], [4, 0.75], [12, 4]]) } }); // le premier clic, à 0,75 s de la prise, tombe sur le temps 4
     k.bulles({ n: 90 });
-    k.titre(["Ma nouvelle", "fonctionnalité."], { x: 110, y: 470, corps: 140, t0: 1, t1: 11 });
+    k.titre(["Ma nouvelle", "fonctionnalité."], { x: 110, y: 470, corps: 140, t0: 1, t1: 11, haut: { x: 80, y: 340, corps: 160 } });
   },
 };

@@ -161,9 +161,10 @@ precision highp float;in vec2 uv;out vec4 o;uniform sampler2D uA,uB;uniform floa
 ${COMMUN}
 float dents(float x,float n,float p){float k=abs(fract(x*n+p)-.5)*2.;return pow(k,.82);}
 void main(){vec2 p=uv;vec3 c;
-  if(uGenre==1){ /* une vague traverse l'écran */
-    float av=uX*1.5-.25;float bord=av+.055*sin(p.y*7.+uT*9.)+.03*sin(p.y*17.-uT*13.)+.05*(fbm(vec2(p.y*5.,uT*2.5))-.5)*2.;
-    float d=bord-(p.x*.86+p.y*.14);float pres=exp(-abs(d)*13.);
+  if(uGenre==1){ /* une vague traverse l'écran ; dans un film debout, elle monte */
+    vec2 w=uAspect<1.?p.yx:p;
+    float av=uX*1.5-.25;float bord=av+.055*sin(w.y*7.+uT*9.)+.03*sin(w.y*17.-uT*13.)+.05*(fbm(vec2(w.y*5.,uT*2.5))-.5)*2.;
+    float d=bord-(w.x*.86+w.y*.14);float pres=exp(-abs(d)*13.);
     vec2 r=vec2(pres*.055*sin(p.y*36.+uT*16.),pres*.045*cos(p.x*32.-uT*13.));
     vec3 a=texture(uA,p+r).rgb,b=texture(uB,p-r+vec2(pres*.03,0.)).rgb;
     c=mix(a,b,smoothstep(-.004,.004,d));
@@ -180,8 +181,8 @@ void main(){vec2 p=uv;vec3 c;
     for(int i=0;i<12;i++){float s=(float(i)+dep)/12.;if(uX<.5)c+=texture(uA,.5+m*(1.-a*a*(.45+.4*s))).rgb;else c+=texture(uB,.5+m*(1.+pow(1.-b,3.)*(.5*s))).rgb;}
     c/=12.;c+=vec3(.75,.97,1.)*pow(1.-abs(uX*2.-1.),2.4)*2.2;
   } else if(uGenre==5){ /* la mâchoire du requin se referme, puis se rouvre */
-    float f=uX<.42?pow(uX/.42,2.6):uX<.56?1.:1.-pow((uX-.56)/.44,.55);float x=(p.x-.5)*uAspect;
-    float courbe=.07*(1.-x*x*.6);float h=.27;
+    float f=uX<.42?pow(uX/.42,2.6):uX<.56?1.:1.-pow((uX-.56)/.44,.55);float fin=uAspect<1.?.62:1.;float x=(p.x-.5)*(uAspect<1.?1.1:uAspect); /* debout : quatre dents de large, moins longues */
+    float courbe=.07*(1.-x*x*.6);float h=.27*fin;
     float hautB=1.02+h-(f*(.52+h*.5))-courbe*f+.0;float basB=-.02-h+(f*(.52+h*.5))+courbe*f;
     float dh=hautB-h*dents(x,3.6,0.);float db=basB+h*dents(x,3.6,.5);
     vec3 dessous=uX<.49?texture(uA,p).rgb:texture(uB,p).rgb;c=dessous;

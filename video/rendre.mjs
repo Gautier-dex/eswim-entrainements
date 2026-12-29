@@ -23,6 +23,8 @@ const QUALITES = {
 };
 const qualite = mode === "morceau" ? "film" : mode, q = { ...(QUALITES[qualite] ?? QUALITES.essai) };
 if (drapeau("4k")) Object.assign(q, { l: 3840, h: 2160 });
+const VERTICAL = !!drapeau("vertical"), SENS = VERTICAL ? "vertical-" : ""; // --vertical : le même film, debout, pour les téléphones
+if (VERTICAL) [q.l, q.h] = [q.h, q.l];
 if (drapeau("instants")) q.N = +drapeau("instants");
 const IPS = 60 / q.pas;
 
@@ -75,12 +77,13 @@ async function ouvrir(noms) {
 
 /** Ce qui fait qu'un morceau est à refaire : le moteur, la scène, ses voisines (les passages les mélangent) et leurs prises. */
 function empreinte(nom, i) {
+  const lire = (...ou) => readFileSync(join(VIDEO, ...ou), "utf8").replaceAll("\r\n", "\n"); // Git change les fins de ligne d'un dossier à l'autre
   const h = createHash("sha1").update(JSON.stringify(q)), noms = [SCENES[i - 1], nom, SCENES[i + 1]].filter(Boolean);
-  for (const f of ["kit.js", "maths.js", "maillages.js", "nuanceurs.js", "page.js"]) h.update(readFileSync(join(VIDEO, "moteur", f)));
+  for (const f of ["kit.js", "maths.js", "maillages.js", "nuanceurs.js", "page.js"]) h.update(lire("moteur", f));
   for (const n of noms) {
-    const texte = readFileSync(join(VIDEO, "scenes", `${n}.js`), "utf8");
+    const texte = lire("scenes", `${n}.js`);
     h.update(texte);
-    for (const d of readdirSync(PRISES).sort()) if (texte.includes(`"${d}"`) && existsSync(join(PRISES, d, "prise.json"))) h.update(d + statSync(join(PRISES, d, "prise.json")).mtimeMs);
+    for (const d of readdirSync(PRISES).sort()) if (texte.includes(`"${VERTICAL ? d.replace(/-haut$/, "") : d}"`) && existsSync(join(PRISES, d, "prise.json"))) h.update(d + statSync(join(PRISES, d, "prise.json")).mtimeMs);
   }
   return h.digest("hex").slice(0, 12);
 }
@@ -90,7 +93,7 @@ async function images() {
   if (!s) throw new Error(`Scène inconnue : ${nom}`);
   mkdirSync(join(SORTIE, "images"), { recursive: true });
   for (const t of temps.length ? temps.map(Number) : [s.mesures * 2]) {
-    const f = join(SORTIE, "images", `${nom}-${String(t).replace(".", "_")}.jpg`), debut = Date.now();
+    const f = join(SORTIE, "images", `${SENS}${nom}-${String(t).replace(".", "_")}.jpg`), debut = Date.now();
     recevoir = async (b) => { const e = encoder(f, ["-vf", "vflip", "-frames:v", "1", "-q:v", "2"]); await e.ecrire(b); await e.finir(); };
     await page.evaluer(`window.__image(${Math.round((s.debut + t) * 24)}, { N: ${q.N} })`);
     const dessin = Date.now() - debut;
@@ -102,7 +105,7 @@ async function images() {
 
 async function morceaux(noms) {
   const sorties = [], aFaire = [];
-  noms.forEach((nom) => { const i = SCENES.indexOf(nom), f = join(SEGMENTS, `${qualite}-${nom}-${empreinte(nom, i)}.mp4`); sorties.push(f); if (!existsSync(f) || drapeau("tout")) aFaire.push([nom, f]); else console.log(`${nom} : déjà prête`); });
+  noms.forEach((nom) => { const i = SCENES.indexOf(nom), f = join(SEGMENTS, `${qualite}-${SENS}${nom}-${empreinte(nom, i)}.mp4`); sorties.push(f); if (!existsSync(f) || drapeau("tout")) aFaire.push([nom, f]); else console.log(`${nom} : déjà prête`); });
   for (const [nom, f] of aFaire) {
     const { nav, page, film } = await ouvrir([nom]), s = film.scenes.find((x) => x.nom === nom), debut = Date.now();
     const a = s.debut * 24, b = a + s.mesures * 96, provisoire = f.replace(/\.mp4$/, ".encours.mp4");
@@ -128,7 +131,7 @@ async function son() {
   return composer(adresse);
 }
 async function assembler(sorties, bande, nom) {
-  const liste = join(SEGMENTS, "liste.txt");
+  const liste = join(SEGMENTS, `${SENS}liste.txt`);
   writeFileSync(liste, sorties.map((f) => `file '${f.replaceAll("\\", "/")}'`).join("\n"));
   const f = join(SORTIE, nom);
   execFileSync(ffmpeg(), ["-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", liste, ...(bande ? ["-i", bande] : []), "-c:v", "copy", ...(bande ? ["-c:a", "aac", "-b:a", "320k", "-shortest"] : []), ...COULEUR, "-movflags", "+faststart", f]);
@@ -142,7 +145,7 @@ try {
   else {
     const noms = args.length ? args : SCENES, sorties = await morceaux(noms);
     const bande = noms.length === SCENES.length && existsSync(join(VIDEO, "son", "composer.mjs")) ? await son() : null;
-    await assembler(sorties, bande, mode === "film" ? "eswim-4k.mp4" : `essai${args.length ? "-" + args.join("-") : ""}.mp4`);
+    await assembler(sorties, bande, mode === "film" ? `eswim-${SENS}4k.mp4` : `essai${VERTICAL ? "-vertical" : ""}${args.length ? "-" + args.join("-") : ""}.mp4`);
   }
 } finally { serveur.close(); serveur.closeAllConnections(); }
 process.exit();

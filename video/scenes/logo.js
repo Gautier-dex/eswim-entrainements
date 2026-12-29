@@ -16,10 +16,10 @@ export default {
     k.bulles({ n: 260, rafale: { t: -0.6, pos: [0, -6, 0], vitesse: 1.9 }, ech: 1.5 });
     k.bulles({ n: 120, graine: 4 });
     const q = part(t, 0.1, 2.2), monte = deux(part(t, 2.3, 3.6));
-    k.logo({ x: 960, y: 500 - monte * 170, taille: (780 - monte * 280) * ressort(q, 0.4) * (1 + t * 0.006 + 0.035 * k.temps_fort()), tour: (1 - sortie(q)) * -14 });
+    k.logo({ x: 960, y: 500 - monte * 170, taille: (780 - monte * 280) * ressort(q, 0.4) * (1 + t * 0.006 + 0.035 * k.temps_fort()), tour: (1 - sortie(q)) * -14, haut: { x: 540, y: 900 - monte * 250, taille: (900 - monte * 200) * ressort(q, 0.4) * (1 + t * 0.006 + 0.035 * k.temps_fort()) } });
     const n = Math.round(SEANCES * sortie(part(t, 2.6, 4), 3));
-    k.texte(nombre(n), { y: 830, corps: 300, opacite: part(t, 2.5, 2.9), ech: 1 + 0.14 * (1 - sortie(part(t, 4, 5.4))) * (t > 4) + 0.02 * k.temps_fort() * (t > 5.9), ombre: 0.4 });
-    k.titre(["séances de natation"], { x: 960, y: 945, corps: 104, cale: 0.5, t0: 3.9, t1: 7.6, pas: 0.015 });
-    k.titre(["de 1\u202f000 à 8\u202f800 mètres"], { x: 960, y: 945, corps: 104, cale: 0.5, t0: 8, pas: 0.015 });
+    k.texte(nombre(n), { y: 830, corps: 300, opacite: part(t, 2.5, 2.9), ech: 1 + 0.14 * (1 - sortie(part(t, 4, 5.4))) * (t > 4) + 0.02 * k.temps_fort() * (t > 5.9), ombre: 0.4, haut: { y: 1290, corps: 400 } });
+    k.titre(["séances de natation"], { x: 960, y: 945, corps: 104, cale: 0.5, t0: 3.9, t1: 7.6, pas: 0.015, haut: { x: 540, y: 1430, corps: 118 } });
+    k.titre(["de 1\u202f000 à 8\u202f800 mètres"], { x: 960, y: 945, corps: 104, cale: 0.5, t0: 8, pas: 0.015, haut: { x: 540, y: 1430, corps: 108 } });
   },
 };

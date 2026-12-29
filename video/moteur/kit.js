@@ -17,11 +17,14 @@ const AMBIANCES = {
   profond: { bas: "#021a2b", mil: "#075a78", haut: "#4fcbdd", nuit: 0, eclat: 0.95 },
   nuit: { bas: "#010c18", mil: "#052c46", haut: "#2a86a8", nuit: 1, eclat: 0.8 },
 };
-const L = 1920, H = 1080; // les mesures des textes, quelle que soit la taille du film
+/** Dans un film debout, ce qui est écrit sous « haut » remplace le reste : k.titre([…], { x: 1210, y: 470, haut: { x: 80, y: 330 } }). */
+const debout = (k, { haut, ...o }) => (k.vertical && haut ? { ...o, ...haut } : o);
 
 export class Kit {
   constructor(toile, { largeur, hauteur, base = "/" }) {
-    this.L = largeur; this.H = hauteur; this.base = base; this.ech = hauteur / H;
+    this.L = largeur; this.H = hauteur; this.base = base;
+    // les mesures des textes, quelle que soit la taille du film : 1920 × 1080, ou 1080 × 1920 quand il est debout
+    this.vertical = hauteur > largeur; this.cadre = this.vertical ? [1080, 1920] : [1920, 1080]; this.ech = hauteur / this.cadre[1];
     toile.width = largeur; toile.height = hauteur;
     const gl = (this.gl = toile.getContext("webgl2", { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }));
     if (!gl) throw new Error("WebGL 2 est nécessaire");
@@ -157,7 +160,12 @@ export class Kit {
     await Promise.all([police("Barlow Condensed", "src/polices/barlow-condensed-700.woff2", { weight: "700" }), police("Barlow Condensed", "src/polices/barlow-condensed-600.woff2", { weight: "600" }), police("Lexend", "src/polices/lexend.woff2", { weight: "100 900" })]);
     this.fixes.set("logo", this.texture(await this.charger("video/sortie/logo.png")));
     this.fixes.set("curseur", this.texture(this.dessinerCurseur()));
-    await Promise.all([...noms].map(async (n) => { const r = await fetch(`${this.base}video/sortie/prises/${n}/prise.json`); if (!r.ok) throw new Error(`La prise « ${n} » n'est pas encore filmée (video/prises/)`); this.prises[n] = await r.json(); }));
+    const lire = (n) => fetch(`${this.base}video/sortie/prises/${n}/prise.json`);
+    await Promise.all([...noms].map(async (n) => {
+      // debout, une prise « nom-haut » prend toute seule la place de la prise large
+      const h = this.vertical ? await lire(n + "-haut") : null, r = h?.ok ? h : await lire(n);
+      if (!r.ok) throw new Error(`La prise « ${n} » n'est pas encore filmée (video/prises/)`); this.prises[n] = { ...(await r.json()), dossier: h?.ok ? n + "-haut" : n };
+    }));
   }
   async charger(u) {
     const r = await fetch(this.base + u);
@@ -191,7 +199,7 @@ export class Kit {
   imageDe(nom, sec) {
     const p = this.prises[nom];
     if (!p) throw new Error(`Prise « ${nom} » : à ajouter dans la liste « prises » de la scène`);
-    const n = M.borne(Math.round((sec - this.decal) * p.ips), 0, p.images - 1), cle = `${nom}/${String(n).padStart(5, "0")}.jpg`;
+    const n = M.borne(Math.round((sec - this.decal) * p.ips), 0, p.images - 1), cle = `${p.dossier}/${String(n).padStart(5, "0")}.jpg`;
     this.voulues.add(cle);
     const im = this.images.get(cle);
     if (im) im.vu = this.numero;
@@ -231,6 +239,8 @@ export class Kit {
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   }
   s(t) { return t * TEMPS; }
+  /** Une valeur pour le film large, une autre pour le film debout. */
+  selon(large, haut) { return this.vertical ? haut : large; }
 
   /** nom : « jour », « profond » ou « nuit » ; vers + x : à mi-chemin d'une autre ; teinte + force : l'eau prend une couleur. */
   lumiere(nom, { vers = null, x = 0, caustiques = 0.55, teinte = null, force = 0 } = {}) {
@@ -240,10 +250,12 @@ export class Kit {
     this.amb.caustiques = caustiques;
     if (teinte && force > 0) { const c = Array.isArray(teinte) ? teinte : M.couleur(teinte); this.amb.bas = M.mix(this.amb.bas, M.fois(c, 0.05), force); this.amb.mil = M.mix(this.amb.mil, M.fois(c, 0.36), force); this.amb.haut = M.mix(this.amb.haut, M.plus(M.fois(c, 0.75), [0.12, 0.12, 0.12]), force); }
   }
-  /** pos, cible : en cm ; fov en degrés ; roulis en degrés ; flou : ouverture de l'objectif (0 : tout est net), mise au point sur `net` ou la cible. */
-  camera({ pos = [0, 0, 40], cible = [0, 0, 0], fov = 34, roulis = 0, flou = 0, net = null } = {}) {
+  /** pos, cible : en cm ; fov en degrés, sur le petit côté de l'image (ce qui tient en hauteur dans le film large tient en largeur dans le film debout) ; roulis en degrés ; flou : ouverture de l'objectif (0 : tout est net), mise au point sur `net` ou la cible. */
+  camera(options = {}) {
+    let { pos = [0, 0, 40], cible = [0, 0, 0], fov = 34, roulis = 0, flou = 0, net = null } = debout(this, options);
     if (this.tremble) { pos = M.plus(pos, this.tremble.pos); roulis += this.tremble.roulis; }
     fov *= 1 - 0.016 * this.temps_fort();
+    if (this.vertical) fov = this.fovHaut(fov);
     const asp = this.L / this.H, r0 = M.regarder(pos, cible, roulis), dist = net ?? Math.hypot(...M.sous(pos, cible)), [lx, ly] = this.lentille ?? [0, 0];
     // la profondeur de champ : l'œil bouge un peu sur la lentille, le plan net reste en place
     const oeil = M.plus(pos, M.plus(M.fois(r0.x, lx * flou), M.fois(r0.y, ly * flou)));
@@ -254,6 +266,8 @@ export class Kit {
     // la scène ne bouge pas quand l'œil se décale : on annule le décalage au plan de mise au point
     this.cam.vp = M.mul(p, m);
   }
+  /** L'angle de l'image dans sa hauteur, quand on le connaît dans sa largeur. */
+  fovHaut(fov) { return (Math.atan((Math.tan(M.rad(fov) / 2) * this.H) / this.L) * 360) / Math.PI; }
   /** 1 sur la grosse caisse et la claque (un temps sur deux), puis ça retombe : l'image respire avec la musique. 0 dans les passages calmes. */
   temps_fort() { if (!this.rythme || this.t < 0) return 0; const u = this.t % 2; return Math.min(1, u / 0.12) * Math.exp(-2.6 * u) * this.rythme; }
   /** Où est l'écran d'un appareil : quoi = "ordinateur" | "telephone" | "montre", pose = celle qu'on lui donne en le dessinant. */
@@ -266,10 +280,10 @@ export class Kit {
    * Une caméra tournée vers un point de l'écran d'un appareil (u, v : de 0 à 1 depuis le coin haut gauche).
    * dist : en cm ; lacet, tangage : l'angle par rapport à l'écran, en degrés ; dx, dy : où tombe ce point dans l'image (-1 à 1, 0 au centre).
    */
-  viser(quoi, pose, u, v, { dist = 30, lacet = 0, tangage = 0, dx = 0, dy = 0, fov = 34, ...reste } = {}) {
-    const e = this.ecranDe(quoi, pose), c = M.point(e.m, [(u * 2 - 1) * e.l, (1 - v * 2) * e.h, 0]);
+  viser(quoi, pose, u, v, options = {}) {
+    const { dist = 30, lacet = 0, tangage = 0, dx = 0, dy = 0, fov = 34, ...reste } = debout(this, options), e = this.ecranDe(quoi, pose), c = M.point(e.m, [(u * 2 - 1) * e.l, (1 - v * 2) * e.h, 0]);
     const d = M.suite(e.m, M.tourY(M.rad(lacet)), M.tourX(M.rad(-tangage))), n = M.norme([d[8], d[9], d[10]]);
-    const pos = M.plus(c, M.fois(n, dist)), r = M.regarder(pos, c, reste.roulis ?? 0), hy = Math.tan(M.rad(fov) / 2) * dist, hx = (hy * this.L) / this.H;
+    const pos = M.plus(c, M.fois(n, dist)), r = M.regarder(pos, c, reste.roulis ?? 0), hy = Math.tan(M.rad(this.vertical ? this.fovHaut(fov) : fov) / 2) * dist, hx = (hy * this.L) / this.H;
     const s = M.plus(M.fois(r.x, -dx * hx), M.fois(r.y, -dy * hy));
     this.camera({ pos: M.plus(pos, s), cible: M.plus(c, s), fov, ...reste });
   }
@@ -278,8 +292,9 @@ export class Kit {
     const t = this.s(this.t) + graine * 17.3;
     return { pos: [Math.sin(t * 0.7) * 0.5 * force, Math.sin(t * 0.93 + 1) * 0.6 * force, Math.cos(t * 0.6) * 0.4 * force], rot: [Math.sin(t * 0.8 + 2) * 1.6 * force, Math.sin(t * 0.55) * 2.6 * force, Math.sin(t * 0.67 + 4) * 1.3 * force] };
   }
-  /** Plusieurs lignes qui arrivent l'une après l'autre à t0 et repartent à t1. x, y : la première ligne. */
-  titre(lignes, { x = 150, y = 480, corps = 150, cale = 0, t0 = 0, t1 = 1e9, saut = 1.0, ecart = 0.5, genre = "monte", pas = 0.05, ...reste } = {}) {
+  /** Plusieurs lignes qui arrivent l'une après l'autre à t0 et repartent à t1. x, y : la première ligne. haut : { lignes, x, y… } pour le film debout. */
+  titre(texte, options = {}) {
+    const { lignes = texte, x = 150, y = 480, corps = 150, cale = 0, t0 = 0, t1 = 1e9, saut = 1.0, ecart = 0.5, genre = "monte", pas = 0.05, ...reste } = debout(this, options);
     lignes.forEach((l, i) => this.texte(l, { x, y: y + i * corps * saut, corps, cale, entree: { t: t0 + i * ecart, genre, pas, duree: 1.3 }, sortie: { t: t1 + i * 0.12, duree: 0.8, genre, pas: 0.015 }, ombre: 0.35, ...reste }));
   }
   /** Le bassin vu de sous l'eau. fond : 0 la brume seule, 1 le sol et la surface. */
@@ -359,6 +374,7 @@ export class Kit {
   }
   /** Une ligne d'eau le long de x : bouts rouges, milieu bleu et blanc. */
   flotteurs({ pos = [0, 0, 0], rot = [0, 0, 0], ech = 1, n = 90, houle = 1, glisse = 0, rouge = 14 } = {}) {
+    if (this.vertical) pos = [pos[0], pos[1] * 1.8, pos[2]]; // debout, elle passe au-dessus des titres
     const m = M.pose({ pos, rot, ech }), t = this.s(this.t), i = [];
     for (let k = 0; k < n; k++) {
       const x = (k - n / 2 + ((glisse % 1) + 1) % 1) * 2.5, e = Math.min(k, n - 1 - k);
@@ -389,8 +405,8 @@ export class Kit {
     gl.depthMask(true); gl.disable(gl.BLEND);
   }
   /** Une prise plein cadre. cx, cy : le point au centre (0 à 1, depuis le haut) ; rond : { x, y, k } une onde qui s'ouvre. */
-  plein(nom, sec, { zoom = 1, cx = 0.5, cy = 0.5, tour = 0, lum = 1, ondule = 0, rond = null } = {}) {
-    const gl = this.gl, { tex, prise } = this.imageDe(nom, sec), g = this.gigue ?? [0, 0];
+  plein(nom, sec, options = {}) {
+    const { zoom = 1, cx = 0.5, cy = 0.5, tour = 0, lum = 1, ondule = 0, rond = null } = debout(this, options), gl = this.gl, { tex, prise } = this.imageDe(nom, sec), g = this.gigue ?? [0, 0];
     gl.disable(gl.DEPTH_TEST);
     this.utiliser("prise", { uTex: tex, uCadre: [cx + (g[0] / 2 / zoom), 1 - cy + (g[1] / 2 / zoom), zoom, 0], uTour: M.rad(tour), uAspect: this.L / this.H, uForme: prise.largeur / prise.hauteur, uLum: lum, uT: this.s(this.t), uOndule: ondule, uRond: rond ? [rond.x, 1 - rond.y, rond.k] : [0, 0, 0] });
     this.pleinCadre(); gl.enable(gl.DEPTH_TEST);
@@ -415,16 +431,17 @@ export class Kit {
     return l;
   }
   /**
-   * Un texte. x, y : la ligne de base, dans un cadre de 1920 × 1080 (l'origine est en haut à gauche) ; cale : 0 à gauche, 0.5 au centre, 1 à droite.
+   * Un texte. x, y : la ligne de base, dans un cadre de 1920 × 1080, ou 1080 × 1920 debout (l'origine est en haut à gauche) ; cale : 0 à gauche, 0.5 au centre, 1 à droite.
    * entree / sortie : { t, duree, genre, pas } ; genre : "monte" (sort d'un cache), "frappe" (tombe de loin), "vague", "fondu" ; pas : décalage entre lettres.
    * monde : une matrice, pour poser le texte dans l'espace (1 unité = 1 cm) au lieu de l'écran.
    */
-  texte(texte, { x = 960, y = 540, corps = 120, couleur = COULEURS.clair, police = "700 $px 'Barlow Condensed'", cale = 0.5, espace = 0, entree = null, sortie = null, monde = null, lum = 1, opacite = 1, tour = 0, ech = 1, ombre = 0 } = {}) {
+  texte(texte, options = {}) {
+    const { x = this.cadre[0] / 2, y = this.cadre[1] / 2, corps = 120, couleur = COULEURS.clair, police = "700 $px 'Barlow Condensed'", cale = 0.5, espace = 0, entree = null, sortie = null, monde = null, lum = 1, opacite = 1, tour = 0, ech = 1, ombre = 0 } = debout(this, options);
     if (opacite <= 0) return;
     const gl = this.gl, px = Math.min(900, Math.round(corps * (monde ? 26 : this.ech) * Math.max(1, ech))), l = this.lettres(texte, police, px), k = corps / px, larg = l.large * k + espace * (l.cases.length - 1);
     const g = this.gigue ?? [0, 0];
-    // de l'écran (1920 × 1080, y vers le bas) vers WebGL
-    const ecran = [2 / L, 0, 0, 0, 0, 2 / H, 0, 0, 0, 0, 1, 0, -1 + g[0], 1 + g[1], 0, 1];
+    // de l'écran (y vers le bas) vers WebGL
+    const [L, H] = this.cadre, ecran = [2 / L, 0, 0, 0, 0, 2 / H, 0, 0, 0, 0, 1, 0, -1 + g[0], 1 + g[1], 0, 1];
     const pied = monde ? M.mul(this.cam.vp, monde) : M.suite(ecran, M.place(x, -y, 0), M.tourZ(M.rad(-tour)), M.taille(ech));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (!monde) gl.disable(gl.DEPTH_TEST);
     gl.bindVertexArray(this.vide);
@@ -457,8 +474,9 @@ export class Kit {
     gl.depthMask(true); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
     return larg;
   }
-  /** Un rectangle à coins ronds, en 1920 × 1080. x, y : son centre. */
-  aplat({ x, y, l, h, coin = 0, couleur = COULEURS.eau, opacite = 1, tour = 0, lum = 1 }) {
+  /** Un rectangle à coins ronds, dans le même cadre que les textes. x, y : son centre. */
+  aplat(options) {
+    const { x, y, l, h, coin = 0, couleur = COULEURS.eau, opacite = 1, tour = 0, lum = 1 } = debout(this, options), [L, H] = this.cadre;
     if (l <= 0 || h <= 0 || opacite <= 0) return;
     const gl = this.gl, g = this.gigue ?? [0, 0], ecran = [2 / L, 0, 0, 0, 0, 2 / H, 0, 0, 0, 0, 1, 0, -1 + g[0], 1 + g[1], 0, 1];
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST);
@@ -466,8 +484,9 @@ export class Kit {
     gl.bindVertexArray(this.vide); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
   }
-  /** Le requin du club, en 1920 × 1080 (ou dans l'espace avec `monde`). */
-  logo({ x = 960, y = 540, taille = 300, tour = 0, opacite = 1, lum = 1, monde = null } = {}) {
+  /** Le requin du club, dans le même cadre que les textes (ou dans l'espace avec `monde`). */
+  logo(options = {}) {
+    const [L, H] = this.cadre, { x = L / 2, y = H / 2, taille = 300, tour = 0, opacite = 1, lum = 1, monde = null } = debout(this, options);
     if (opacite <= 0 || taille <= 0) return;
     const gl = this.gl, g = this.gigue ?? [0, 0], ecran = [2 / L, 0, 0, 0, 0, 2 / H, 0, 0, 0, 0, 1, 0, -1 + g[0], 1 + g[1], 0, 1];
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (!monde) gl.disable(gl.DEPTH_TEST);

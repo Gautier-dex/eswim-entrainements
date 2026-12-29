@@ -1,5 +1,6 @@
 // Filme le vrai site, image par image : node video/prises/filmer-site.mjs [nom de la prise…] [--essai]
 // (--essai --fin : à la vraie finesse, quand le tirage en dépend.)
+// --haut : le même bassin, filmé debout pour la vidéo verticale (rangé dans « nom-haut »).
 // Une prise = un fichier de video/prises/site/. --essai : une image sur 30, petite, pour régler vite.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,6 +18,9 @@ const RETOUCHES = [
   [{ fichier: "/src/main.ts", texte: "import.meta.env.DEV || ADRESSE" }, "ADRESSE"],
   [{ fichier: "/src/pool/index.ts", texte: "dessin: 2," }, "dessin: 8,"],
   [{ fichier: "/src/pool/evenements.ts", texte: "this.vedette -= dt;" }, ""], // pas de vrais champions dans une vidéo du club
+  // la bulle du coach passerait derrière les titres
+  [{ fichier: "/src/pool/evenements.ts", texte: "c.e.dessinerBulle(ctx, nuit)" }, "0"],
+  [{ fichier: "/src/pool/creneaux.ts", texte: "this.coach?.dessinerBulle(ctx, nuit)" }, "0"],
 ];
 const HORLOGE = readFileSync(join(import.meta.dirname, "horloge.js"), "utf8");
 const doux = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
@@ -179,7 +183,7 @@ export async function filmer(nom, prise, { essai = false } = {}) {
 
 if (process.argv[1] === import.meta.filename) {
   // --graine=23 : un autre tirage (nageurs, requin…) de la même prise, rangé à part
-  const graine = process.argv.find((a) => a.startsWith("--graine="))?.slice(9);
+  const haut = process.argv.includes("--haut"), graine = process.argv.find((a) => a.startsWith("--graine="))?.slice(9);
   const args = process.argv.slice(2), essai = args.includes("--essai"), noms = args.filter((a) => !a.startsWith("--"));
   const toutes = readdirSync(join(import.meta.dirname, "site")).map((n) => n.replace(/\.mjs$/, ""));
   const file = noms.length ? noms : toutes;
@@ -187,7 +191,8 @@ if (process.argv[1] === import.meta.filename) {
   await Promise.all(Array.from({ length: Math.min(+(process.env.EN_MEME_TEMPS ?? 4), file.length) }, async () => {
     for (let nom; (nom = file.shift()); ) {
       try {
-        const prise = (await import(`./site/${nom}.mjs`)).default;
+        let prise = (await import(`./site/${nom}.mjs`)).default;
+        if (haut) { if (!prise.haut) throw new Error("cette prise n'existe pas debout"); prise = { ...prise, taille: prise.haut, graine: prise.haut.graine ?? prise.graine }; nom += "-haut"; }
         await filmer(graine ? `${nom}-${graine}` : nom, graine ? { ...prise, graine: +graine } : prise, { essai });
       }
       catch (e) { console.error(`${nom} : ${e.message}`); process.exitCode = 1; }

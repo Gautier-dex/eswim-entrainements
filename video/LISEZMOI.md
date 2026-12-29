@@ -54,6 +54,30 @@ autres : seuls les morceaux qui ont changé (et leurs voisins, à cause des pass
 
 Changer un texte, une durée, un mouvement : modifier la scène, relancer `film`. Retirer une scène : l'enlever de `film.js`.
 
+## Le film debout, pour les téléphones
+
+Le même film existe en vertical (2160 × 3840) : mêmes scènes, même musique, mêmes durées. Il suffit d'ajouter `--vertical` :
+
+```
+node video/rendre.mjs image ma-scene 1 4 --vertical    → sortie/images/vertical-ma-scene-1.jpg
+node video/rendre.mjs essai --vertical                 → sortie/essai-vertical.mp4
+node video/rendre.mjs film --vertical                  → sortie/eswim-vertical-4k.mp4
+```
+
+Une scène donne son cadrage debout à côté du cadrage large, sous `haut` : ce qui y est écrit remplace le reste.
+
+```
+k.titre(["Écris", "la tienne."], { x: 1210, y: 470, corps: 190, t0: 0.8, haut: { x: 80, y: 380, corps: 220 } });
+k.viser("ordinateur", pose, u, v, { dist: 18, dx: -0.5, haut: { dist: 21, dx: 0, dy: -0.4 } });
+```
+
+- Debout, les textes se comptent sur 1080 × 1920. Le titre va en haut (entre 250 et 700), l'appareil dessous : les applis
+  posent leurs boutons tout en bas et à droite.
+- `k.vertical` dit si le film est debout ; `k.selon(large, haut)` choisit entre deux valeurs. Un titre peut changer de lignes : `haut: { lignes: […] }`.
+- L'angle de la caméra se compte sur le petit côté de l'image : ce qui tenait en hauteur tient en largeur.
+- Les bassins plein cadre sont filmés une deuxième fois, debout : `node video/prises/filmer-site.mjs requin --haut`. Une prise
+  `nom-haut` remplace toute seule la prise large. Les autres prises servent aux deux films.
+
 ## Le temps
 
 Tout se compte en **temps de musique**, à 150 par minute : 1 temps = 0,4 s, 1 mesure = 4 temps. Dans une scène, `t` part
@@ -64,7 +88,7 @@ de 0. Un clic tombe sur la musique avec `caler(t, [[temps, seconde de la prise],
 - **Les appareils** : `k.ordinateur`, `k.telephone`, `k.montre`, avec `ecran: { prise, sec }`. `k.viser(appareil, pose, u, v, …)`
   approche la caméra d'un point de l'écran.
 - **Le décor** : `k.lumiere`, `k.bassin`, `k.bulles`, `k.flotteurs`, `k.plein` (une prise plein cadre), `k.logo`.
-- **Les mots** : `k.titre`, `k.texte`. Les positions se comptent sur 1920 × 1080.
+- **Les mots** : `k.titre`, `k.texte`. Les positions se comptent sur 1920 × 1080 (1080 × 1920 dans le film debout).
 - **Les effets** : `k.trembler`, `k.eclat`, `k.noir`, `k.temps_fort()`.
 - **Les passages** entre scènes : `coupe`, `vague`, `fouet`, `eclair`, `plongee`, `machoire`, `fondu`.
 

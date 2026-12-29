@@ -12,7 +12,7 @@ export default {
     k.lumiere("profond", { vers: "jour", x: 0.35 + 0.3 * part(t, 17.5, 18.5) });
     const tel = { pos: [chemin(t, [[5, -4.1], [12, -3.45, l], [14.4, -4.1, deux]]) - (1 - arrive) * 13 - seule * 15 + f.pos[0] * 0.4, chemin(t, [[5, -0.7], [12, -0.5, l], [14.4, -1.4, deux]]) + f.pos[1] * 0.4, 0.5 - seule * 4], rot: [f.rot[0], 13 + (1 - arrive) * 60 + seule * 40 + f.rot[1], -3 + f.rot[2]] };
     const montre = {
-      pos: [chemin(t, [[4, 0], [6, 5.6, deux], [12, 5.6], [14.2, 4.4, deux], [20, 4.4], [22.6, 3.6, deux]]) + g.pos[0] * 0.3, chemin(t, [[1.2, -14], [3.8, -4.4, sortie], [4.2, -4.4], [6, -13, deux], [12, -13], [14.2, -1.5, deux], [20, -1.5], [22.6, 0.1, deux]]) + g.pos[1] * 0.3, chemin(t, [[1.2, 3], [6, 0.8], [20, 0.8], [22.6, 4.6, deux]])],
+      pos: [chemin(t, [[4, 0], [6, 5.6, deux], [12, 5.6], [14.2, 4.4, deux], [20, 4.4], [22.6, 3.6, deux]]) + g.pos[0] * 0.3, chemin(t, [[1.2, -14], [3.8, -4.4, sortie], [4.2, -4.4], [6, -13, deux], [12.6, -13], [14.4, -1.5, deux], [20, -1.5], [22.6, 0.1, deux]]) + g.pos[1] * 0.3, chemin(t, [[1.2, 3], [6, 0.8], [20, 0.8], [22.6, 4.6, deux]])],
       rot: [chemin(t, [[1.2, -62], [4.5, -16, sortie], [12, -30], [14.2, -6, deux], [28, -2, l]]) + g.rot[0], chemin(t, [[1.2, 70], [4.5, 0, sortie], [6, 30, deux], [12, 40], [14.2, -13, deux], [20, -8, l], [22.6, -19], [28, -11, l]]) + g.rot[1], chemin(t, [[1.2, -30], [4.5, 0, sortie]]) + g.rot[2]], ech: chemin(t, [[4, 1.42], [6, 1.16, deux], [20, 1.16], [22.6, 1.42, deux]]),
     };
     k.camera({ pos: [0, 0.4, chemin(t, [[0, 21], [6, 17, l], [12, 14.4, l], [14.4, 17, deux], [17, 16.6, l], [20, 17.4], [28, 16.4, l]])], cible: [0, 0.1, 0], fov: 32, flou: 0.05 });
@@ -28,7 +28,7 @@ export default {
       k.titre(["au poignet."], { x: 960, y: 640, corps: 290, cale: 0.5, t0: 1.8, t1: 3.6, genre: "monte", pas: 0.03 });
     }
     k.titre(["Coche", "tes séances,"], { x: 1060, y: 380, corps: 170, t0: 6, t1: 12.4, pas: 0.03 });
-    k.titre(["choisis leur longueur."], { x: 1060, y: 680, corps: 98, t0: 9.6, t1: 12.6, pas: 0.02, couleur: "#7ddcec" });
+    k.titre(["choisis leur longueur."], { x: 1060, y: 680, corps: 98, t0: 9.6, t1: 12.3, pas: 0.02, couleur: "#7ddcec" });
     k.titre(["Un code à taper,", "une seule fois."], { x: 1070, y: 170, corps: 112, t0: 13.6, t1: 20, pas: 0.02, ecart: 0.6 });
     k.titre(["Tes favoris", "sont dessus."], { x: 130, y: 500, corps: 190, t0: 21.6, pas: 0.035 });
   },

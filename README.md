@@ -157,6 +157,7 @@ Si tu relies une montre, il garde pour elle tes séances favorites, sans nom ni 
 | Pour savoir… | C'est ici |
 | --- | --- |
 | comment le code marche, comment le lancer et le mettre en ligne | [**Le README technique**](src/README.md) |
+| refaire la vidéo de présentation, ou y ajouter une scène | [**Le mode d'emploi de la vidéo**](video/LISEZMOI.md) |
 | pourquoi le site a cette tête-là, et tout ce qui se passe dans la piscine | [DESIGN.md](DESIGN.md) |
 | à qui il s'adresse et les choix qui le guident | [PRODUCT.md](PRODUCT.md) |
 

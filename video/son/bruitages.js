@@ -1,0 +1,22 @@
+// Les bruitages. Une scène en demande avec « sons: [[temps, "nom", volume]] ». Pour en ajouter un : une fonction de plus ici.
+// (m : la table de mixage, t : le moment en secondes, v : le volume, i : le combientième de ce nom dans la scène)
+import { hz } from "./outils.js";
+const GAMME = ["D5", "E5", "F#5", "A5", "B5", "D6", "E6", "F#6"];
+const bulle = (m, t, v, f = 500) => m.note({ t, f: [[0, f], [0.07, f * 2.1]], vol: [[0, 0], [0.008, v], [0.075, 0]], pan: m.hasard() * 1.2 - 0.6, vers: [m.effets, m.salle] });
+export const BRUITAGES = {
+  clic(m, t, v) { m.note({ t, onde: "triangle", f: [[0, 2300], [0.03, 900]], vol: [[0, v * 0.5], [0.045, 0]] }); m.bruit({ t, vol: [[0, v * 0.4], [0.018, 0]], filtres: [{ genre: "bandpass", f: 4200, q: 1.2 }] }); m.note({ t, f: [[0, 260], [0.05, 120]], vol: [[0, v * 0.35], [0.06, 0]] }); },
+  touche(m, t, v) { const k = 0.85 + m.hasard() * 0.35; m.bruit({ t, vol: [[0, v * 0.5], [0.022, 0]], filtres: [{ genre: "bandpass", f: 3100 * k, q: 2 }], pan: m.hasard() * 0.5 - 0.25 }); m.note({ t, f: 330 * k, vol: [[0, v * 0.22], [0.035, 0]] }); },
+  coche(m, t, v, i) { BRUITAGES.clic(m, t, v * 0.6); const f = hz(GAMME[i % GAMME.length]); for (const [k, a] of [[1, 0.24], [2, 0.09], [3.01, 0.04]]) m.note({ t: t + 0.02, f: f * k, vol: [[0, 0], [0.004, v * a], [0.5 / k, 0]], vers: [m.effets, m.salle, m.echo] }); },
+  bulle(m, t, v) { [0, 0.07, 0.13, 0.24].forEach((d, i) => bulle(m, t + d, v * 0.3 * (1 - i * 0.15), 380 + m.hasard() * 420)); },
+  souffle(m, t, v) { m.bruit({ t: t - 0.32, vol: [[0, 0], [0.3, v * 0.5], [0.75, 0]], filtres: [{ genre: "bandpass", f: [[0, 260], [0.32, 2600], [0.75, 420]], q: 0.9 }], pan: [[0, -0.7], [0.75, 0.7]], vers: [m.effets, m.salle] }); },
+  vague(m, t, v) { m.bruit({ t: t - 0.5, vol: [[0, 0], [0.55, v * 0.62], [1.5, 0]], filtres: [{ f: [[0, 300], [0.5, 4200], [1.5, 300]], q: 0.5 }], pan: [[0, -0.8], [1.3, 0.8]], vers: [m.effets, m.salle] }); for (let i = 0; i < 9; i++) bulle(m, t + 0.1 + m.hasard() * 0.8, v * 0.12, 300 + m.hasard() * 700); },
+  plouf(m, t, v) { m.bruit({ t, vol: [[0, 0], [0.01, v * 0.85], [0.18, v * 0.32], [0.95, 0]], filtres: [{ f: [[0, 6500], [0.2, 1500], [0.95, 260]], q: 0.6 }], vers: [m.effets, m.salle] }); m.note({ t, f: [[0, 170], [0.25, 48]], vol: [[0, v * 0.7], [0.4, 0]] }); for (let i = 0; i < 14; i++) bulle(m, t + 0.12 + m.hasard() ** 1.6 * 1.1, v * 0.15 * (1 - i / 18), 260 + m.hasard() * 800); },
+  impact(m, t, v) { m.note({ t, f: [[0, 130], [0.12, 52], [1.1, 34]], vol: [[0, 0], [0.004, v * 0.75], [0.25, v * 0.32], [1, 0]] }); m.bruit({ t, vol: [[0, v * 0.8], [0.05, v * 0.26], [0.5, 0]], filtres: [{ f: [[0, 7000], [0.4, 500]] }], vers: [m.effets, m.salle] }); },
+  coeur(m, t, v) { [[0, 1], [0.15, 0.7]].forEach(([d, a]) => m.note({ t: t + d, f: [[0, 92], [0.09, 46]], vol: [[0, 0], [0.006, v * a], [0.17, 0]] })); },
+  croc(m, t, v) { [[0, 1], [0.022, 0.8], [0.05, 0.55], [0.085, 0.3]].forEach(([d, a]) => m.bruit({ t: t + d, vol: [[0, v * a], [0.03, 0]], filtres: [{ genre: "bandpass", f: 1500 + m.hasard() * 2400, q: 1.4 }], vers: [m.effets, m.salle] })); m.note({ t, onde: "square", f: [[0, 190], [0.09, 55]], vol: [[0, v * 0.5], [0.13, 0]], filtre: { f: 900 } }); BRUITAGES.impact(m, t, v * 0.9); },
+  compteur(m, t, v) { let d = 0, i = 0; while (d < 0.78) { m.note({ t: t + d, onde: "triangle", f: 900 + d * 1500, vol: [[0, v * 0.24], [0.025, 0]], pan: i++ % 2 ? 0.35 : -0.35 }); d += 0.022 + d ** 2 * 0.07; } },
+  cloche(m, t, v) { for (const [k, a, s] of [[1, 0.36, 2.4], [2, 0.2, 1.7], [2.99, 0.13, 1.1], [4.21, 0.08, 0.7], [5.4, 0.05, 0.4]]) m.note({ t, f: hz("D5") * k, vol: [[0, 0], [0.003, v * a], [s, 0]], vers: [m.effets, m.salle] }); },
+  bip(m, t, v) { [0, 0.13, 0.26].forEach((d, i) => m.note({ t: t + d, onde: "triangle", f: i === 2 ? 1760 : 1318, vol: [[0, 0], [0.005, v * 0.3], [0.08, v * 0.26], [0.1, 0]], vers: [m.effets, m.salle] })); },
+  vidange(m, t, v) { const L = 2.2; m.bruit({ t, vol: [[0, 0], [0.15, v * 0.2], [L - 0.3, v * 0.12], [L, 0]], filtres: [{ f: [[0, 2400], [L, 160]], q: 3 }] }); for (let i = 0; i < 26; i++) { const d = m.hasard() * L; bulle(m, t + d, v * 0.12, 720 - (d / L) * 520); } for (let i = 0; i < 10; i++) m.note({ t: t + i * L / 10, onde: "triangle", f: 1180, vol: [[0, v * 0.1], [0.03, 0]] }); },
+  nuit(m, t, v) { ["F#6", "D6", "B5", "A5", "F#5", "D5", "B4"].forEach((n, i) => m.note({ t: t + i * 0.11, f: hz(n), vol: [[0, 0], [0.01, v * 0.16], [1.3, 0]], pan: Math.sin(i * 2) * 0.6, vers: [m.effets, m.salle, m.echo] })); },
+};

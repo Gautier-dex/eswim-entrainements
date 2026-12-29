@@ -15,8 +15,8 @@ import {
   relireCarnet, reprendre, soumettre, supprimer, type Perso,
 } from "./carnet";
 import {
-  ICONE_CARNET, ICONE_ENVOYER, bandeauCode, changements, demanderNom, demanderRaison, deuxVersions, nomEtat, panneauAuteur, panneauSoumise,
-  pastilleEtat, pastilleSoumise, saisirCode, type Soumise,
+  ICONE_CARNET, ICONE_ENVOYER, bandeauCode, changements, demanderNom, demanderRaison, deuxVersions, nomEtat, panneauAuteur, fileSoumises, reponseAvant,
+  pastilleEtat, saisirCode, type Soumise,
 } from "./perso";
 import type { Piscine } from "./pool";
 import {
@@ -151,7 +151,7 @@ function lireUrl(): Etat {
   e.niveaux = liste("niveau").filter((v) => DIFFICULTES_SLUG.includes(v));
   e.nages = liste("nage");
   e.materiel = liste("materiel");
-  e.vue = !ENTRAINEUR && p.has("mes") ? "mes" : ENTRAINEUR && p.has("soumises") ? "soumises" : "";
+  e.vue = !ENTRAINEUR && p.has("mes") ? "mes" : ENTRAINEUR && (p.has("soumises") || location.hash.startsWith("#/soumise/")) ? "soumises" : "";
   e.favoris = !e.vue && p.has("favoris");
   const tri = p.get("tri");
   if (tri === "populaires" || tri === "distance" || tri === "distance-desc" || tri === "niveau") e.tri = tri;
@@ -170,8 +170,8 @@ function ecrireUrl(e: Etat) {
     if (e.tri !== "recommandees") p.set("tri", e.tri);
   }
   if (e.page > 1) p.set("page", String(e.page));
-  const qs = p.toString();
-  history.replaceState(null, "", (qs ? "?" + qs : location.pathname) + location.hash);
+  const qs = p.toString(), quittee = e.vue !== "soumises" && location.hash.startsWith("#/soumise/");
+  history.replaceState(null, "", (qs ? "?" + qs : location.pathname) + (quittee ? "" : location.hash));
 }
 
 // ---------- Utilitaires ----------
@@ -576,7 +576,7 @@ function affichable(x: { id: string; seance: Seance }): Seance {
 }
 
 function filtrer(): Seance[] {
-  if (etat.vue) return (etat.vue === "mes" ? mesSeances() : (soumises ?? [])).map(affichable);
+  if (etat.vue) return mesSeances().map(affichable);
   const res = seances.filter((s) => correspond(s));
   const cmp: Record<Etat["tri"], (a: Seance, b: Seance) => number> = {
     recommandees: (a, b) => (rangs.get(a.id) ?? Infinity) - (rangs.get(b.id) ?? Infinity) || a.numero - b.numero,
@@ -717,7 +717,7 @@ function rendreSquelette() {
 
     <section class="hero" aria-labelledby="titre-page">
       <div class="hero-card">
-        <h1 class="hero-title" id="titre-page">${bi("Entraînements", "Workouts")}</h1>
+        <h1 class="hero-title" id="titre-page" tabindex="-1">${bi("Entraînements", "Workouts")}</h1>
         <p class="hero-sub" id="hero-sub">${bi("Les séances du club, à choisir par objectif, distance, niveau et nage.", "The club's swim workouts, by goal, distance, level and stroke.")}</p>
         ${
           ENTRAINEUR
@@ -726,7 +726,7 @@ function rendreSquelette() {
                 <a class="hero-relire" id="a-relire" href="?soumises=1" data-vue-lien="soumises" hidden></a></p>`
             : ""
         }
-        ${ENTRAINEUR ? "" : `<a class="btn btn-ghost hero-creer" href="${PAGE_EDITEUR}#/creer">${ICONE_PLUS}<span>${bi("Créer une séance", "Write a workout (in French)")}</span></a>`}
+        ${ENTRAINEUR ? `<button type="button" class="btn btn-ghost hero-creer hero-retour" data-vue-lien="">${ICONE_PRECEDENT}<span>Toutes les séances</span></button>` : `<a class="btn btn-ghost hero-creer" href="${PAGE_EDITEUR}#/creer">${ICONE_PLUS}<span>${bi("Créer une séance", "Write a workout (in French)")}</span></a>`}
         <div class="favori" id="favori" hidden></div>
       </div>
     </section>
@@ -773,6 +773,7 @@ function rendreSquelette() {
           <div class="montre" id="montre" hidden></div>
           <div class="montre" id="carnet" hidden></div>
         </div>
+        ${ENTRAINEUR ? '<section class="relecture" id="relecture" aria-label="Séances à valider" hidden></section>' : ""}
         <ul class="cards" id="liste" tabindex="-1"></ul>
         <nav class="pager" id="pages" aria-label="${bi("Pages des séances", "Workout pages")}" hidden></nav>
       </div>
@@ -833,9 +834,9 @@ function options(g: Groupe) {
 
 /** Une carte : en haut ce que la séance travaille, en bas ce qu'il faut apporter. */
 function carte(s: Seance) {
-  // « Mes séances » et les séances soumises : leur état à la place du marque-page, et leur fiche à elles
-  const mienne = etat.vue === "mes" ? maSeance(s.id) : undefined, soumise = etat.vue === "soumises" ? soumises?.find((x) => x.id === s.id) : undefined;
-  const adresse = mienne ? `#/ma-seance/${s.id}` : soumise ? `#/soumise/${s.id}` : `#/seance/${s.id}`;
+  // « Mes séances » : leur état à la place du marque-page, et leur fiche à elles
+  const mienne = etat.vue === "mes" ? maSeance(s.id) : undefined;
+  const adresse = mienne ? `#/ma-seance/${s.id}` : `#/seance/${s.id}`;
   const materiel = s.materiel.length ? esc(listeMateriel(s.materiel)) : nomme(SANS_MATERIEL);
   const titre = titreEn(s.titre);
   const duree = texteDuree(dureeDe(s));
@@ -846,7 +847,7 @@ function carte(s: Seance) {
   // le lecteur d'écran entend d'abord le titre, puis l'essentiel (la carte reste un seul lien)
   const nom = [
     titre,
-    mienne ? nomEtat(mienne) : soumise ? `proposée par ${soumise.nom || "un nageur"}` : "",
+    mienne ? nomEtat(mienne) : "",
     `${nombre(s.distance)} ${bi("mètres, environ", "meters, about")} ${duree}`,
     `${bi("niveau", "level:")} ${DIFFICULTES[difficulte(s)].toLowerCase()}`,
     nomme(s.nagePrincipale),
@@ -858,7 +859,7 @@ function carte(s: Seance) {
   return `
     <li>
       <a href="${adresse}" class="card" aria-label="${esc(nom)}">
-        <span class="card-top">${mienne ? pastilleEtat(mienne) : soumise ? pastilleSoumise(soumise) : ""}${objectifsHtml(s, "goal")}</span>
+        <span class="card-top">${mienne ? pastilleEtat(mienne) : ""}${objectifsHtml(s, "goal")}</span>
         <span class="card-body">
           <span class="card-level">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
           <span class="card-title">${escTexte(titre)}</span>
@@ -869,7 +870,7 @@ function carte(s: Seance) {
           <span class="card-kit">${ICONE_SAC}<span class="visually-hidden">${bi("Matériel :", "Gear:")} </span>${materiel}</span>
         </span>
       </a>
-      ${mienne || soumise ? "" : `<button type="button" class="card-favori" data-favori="${esc(s.id)}" aria-pressed="${!!favori(s.id)}" aria-label="${bi("Mettre en favori :", "Add to favorites:")} ${esc(titre)}" title="${titreFavori(!!favori(s.id))}">${ICONE_FAVORI}</button>`}
+      ${mienne ? "" : `<button type="button" class="card-favori" data-favori="${esc(s.id)}" aria-pressed="${!!favori(s.id)}" aria-label="${bi("Mettre en favori :", "Add to favorites:")} ${esc(titre)}" title="${titreFavori(!!favori(s.id))}">${ICONE_FAVORI}</button>`}
     </li>`;
 }
 
@@ -903,6 +904,8 @@ function barrePages(n: number, c: number) {
 }
 
 function rendreListe() {
+  rendreRelecture();
+  if (etat.vue === "soumises") return; // une page à elle, sans cartes
   const res = filtrer();
   const nbPages = Math.max(1, Math.ceil(res.length / PAR_PAGE));
   etat.page = Math.min(Math.max(1, etat.page), nbPages);
@@ -932,12 +935,6 @@ function etatVideHtml() {
       <p class="empty-title">${bi("Tu n'as pas encore écrit de séance.", "You haven't written a workout yet.")}</p>
       <p>${bi("Écris-la comme sur une feuille, « 4 × 50 dos » : les mètres et la durée se comptent tout seuls. Elle reste privée tant que tu ne la soumets pas aux coachs.", "Write it as you would on paper: the meters and the duration add up by themselves. It stays private until you submit it to the coaches.")}</p>
       <div class="empty-actions"><a class="btn" href="${PAGE_EDITEUR}#/creer">${bi("Créer une séance", "Write a workout (in French)")}</a></div>
-    </li>`;
-  if (etat.vue)
-    return `<li class="empty">
-      <p class="empty-title">${soumises ? "Aucune séance à relire." : "Les séances soumises ne sont pas encore chargées."}</p>
-      <p>${soumises ? "Quand un nageur soumet la sienne, elle arrive ici." : "Il faut être connecté, et avoir du réseau."}</p>
-      <div class="empty-actions"><button type="button" class="btn" data-vue-lien="">Voir toutes les séances</button></div>
     </li>`;
   if (etat.favoris && !favorisPresents().length)
     return `<li class="empty">
@@ -1059,7 +1056,7 @@ function ouvrirVue(vue: Etat["vue"]) {
 }
 const titrePage = () =>
   etat.vue === "mes" ? `${MES_SEANCES} · ESWIM`
-  : etat.vue ? "Séances soumises · ESWIM"
+  : etat.vue ? "À valider · ESWIM"
   : ENTRAINEUR ? "Espace entraîneurs · ESWIM"
   : bi("ESWIM · Entraînements", "ESWIM · Swim workouts");
 
@@ -1152,7 +1149,7 @@ function garminProposee(): boolean {
 /** La séance de la fiche ouverte, dans la version affichée : pour « Montre Garmin ». */
 let affichee: { seance: Seance; version: Version } | undefined;
 
-/** Ce que la fiche d'une séance personnelle ou soumise a de différent. */
+/** Ce que la fiche d'une séance personnelle a de différent. */
 interface Particularite {
   chemin: string;
   panneau: string;
@@ -1161,6 +1158,29 @@ interface Particularite {
   /** Les lignes à surligner (« bloc:ligne ») : celles que le coach a changées. */
   neuves?: Set<string>;
 }
+
+/** Les séries, bloc par bloc. `ancre` : le début des identifiants où mène le déroulé de la fiche. */
+const blocsHtml = (s: Seance, ancre = "", neuves?: Set<string>) => `
+        <div class="blocs">
+          ${s.blocs
+            .map(
+              (b, i) => `
+            <section class="bloc"${ancre ? ` id="${ancre}${i}"` : ""}>
+              ${b.titre ? `<h3><span class="bloc-name">${esc(titreEn(b.titre))}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(tx(b.volume))}</span>` : ""}</h3>` : ""}
+              ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${texteAvecTermes(tx(b.volume))}</p>` : ""}
+              ${b.lignes.length ? `<ul>${b.lignes.map((l, j) => `<li style="--d:${l.niveau}"${neuves?.has(`${i}:${j}`) ? ' class="ligne-neuve"' : ""}>${ligneHtml(l.texte)}</li>`).join("")}</ul>` : ""}
+            </section>`,
+            )
+            .join("")}
+        </div>`;
+/** Le matériel et les consignes, écrits au-dessus des séries. */
+const consignesHtml = (s: Seance) => `
+        ${
+          s.materiel.length || s.materielTexte
+            ? `<p class="sheet-note"><b>${bi("Matériel :", "Gear:")}</b> ${esc(materielEcrit(s))}</p>`
+            : ""
+        }
+        ${s.notes.map((n) => `<p class="sheet-note">${typo(texteAvecTermes(tx(n)))}</p>`).join("")}`;
 
 function rendreDetail(o: Seance, version: Version = "originale", x?: Particularite) {
   const dlg = document.getElementById("detail") as HTMLDialogElement;
@@ -1218,12 +1238,7 @@ function rendreDetail(o: Seance, version: Version = "originale", x?: Particulari
           </div>
         </div>
 
-        ${
-          s.materiel.length || s.materielTexte
-            ? `<p class="sheet-note"><b>${bi("Matériel :", "Gear:")}</b> ${esc(materielEcrit(s))}</p>`
-            : ""
-        }
-        ${s.notes.map((n) => `<p class="sheet-note">${typo(texteAvecTermes(tx(n)))}</p>`).join("")}
+        ${consignesHtml(s)}
         ${
           s.source
             ? `<p class="sheet-note"><b>${bi("Source :", "Source:")}</b> ${bi("d'après une séance de", "adapted from a workout by")} <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${
@@ -1233,18 +1248,7 @@ function rendreDetail(o: Seance, version: Version = "originale", x?: Particulari
         }
         ${s.proposee ? `<p class="sheet-note"><b>${bi("Proposée par", "Submitted by")}</b> ${s.proposee.par ? esc(s.proposee.par) : bi("un nageur du club", "a swimmer from the club")}.</p>` : ""}
 
-        <div class="blocs">
-          ${s.blocs
-            .map(
-              (b, i) => `
-            <section class="bloc" id="bloc-${i}">
-              ${b.titre ? `<h3><span class="bloc-name">${esc(titreEn(b.titre))}</span>${/\d/.test(b.volume) ? `<span class="bloc-vol">${esc(tx(b.volume))}</span>` : ""}</h3>` : ""}
-              ${b.volume && !/\d/.test(b.volume) ? `<p class="bloc-note">${texteAvecTermes(tx(b.volume))}</p>` : ""}
-              ${b.lignes.length ? `<ul>${b.lignes.map((l, j) => `<li style="--d:${l.niveau}"${x?.neuves?.has(`${i}:${j}`) ? ' class="ligne-neuve"' : ""}>${ligneHtml(l.texte)}</li>`).join("")}</ul>` : ""}
-            </section>`,
-            )
-            .join("")}
-        </div>
+${blocsHtml(s, "bloc-", x?.neuves)}
 
         <div class="sheet-total"><span>Total</span><span>${metres(s.distance)}</span></div>
         ${lexiqueHtml(s)}
@@ -1307,7 +1311,8 @@ function apresChangement(hash: string, message = "") {
   maj(false, true);
   history.replaceState(null, "", hash || location.pathname + location.search);
   route();
-  if (message) annoncer(message);
+  // une fois la petite fenêtre fermée (« Refuser », « Soumettre ») : le message ne disparaît pas avec elle
+  if (message) setTimeout(() => annoncer(message));
 }
 
 /** La fiche, l'éditeur ou le mode bassin d'une séance personnelle ou soumise. Faux si elle n'est pas là. */
@@ -1316,6 +1321,11 @@ function ouvrirParticuliere([, genre, id, quoi, fin]: string[], hashAvant: strin
   const soumise = genre === "soumise" && ENTRAINEUR ? soumises?.find((x) => x.id === id) : undefined;
   if (!mienne && !soumise) return false;
   fermerPop(false);
+  if (soumise && etat.vue !== "soumises") {
+    etat.vue = "soumises";
+    etat.favoris = false;
+    maj(false);
+  }
   if (fin === "bassin" && mienne) {
     fermerEditeur();
     ouvrirSuivi(affichable(mienne), "originale", `#/ma-seance/${id}`);
@@ -1332,14 +1342,16 @@ function ouvrirParticuliere([, genre, id, quoi, fin]: string[], hashAvant: strin
   }
   fermerEditeur();
   if (soumise) {
-    rendreDetail(affichable(soumise), "originale", {
-      chemin: `#/soumise/${id}`,
-      panneau: panneauSoumise(soumise),
-      actions: `<button type="button" class="btn btn-ghost" data-perso="refuser">Refuser</button>
-        <a class="btn btn-ghost" href="#/soumise/${id}/proposer">${ICONE_CRAYON}<span>Proposer des modifications</span></a>
-        <button type="button" class="btn" data-perso="accepter">Accepter et publier</button>`,
-    });
-  } else if (mienne) {
+    const dlg = document.getElementById("detail") as HTMLDialogElement;
+    if (dlg.open) dlg.close();
+    rendreRelecture();
+    retenirDepart(hashAvant);
+    document.title = `${soumise.seance.titre} · À valider · ESWIM`;
+    // sur un écran étroit, la séance prend la place de la liste
+    if (!cote.matches) document.getElementById("rel-titre")?.focus({ preventScroll: true });
+    return true;
+  }
+  if (mienne) {
     const duCoach = quoi === "coach" && !!mienne.proposition;
     const libre = mienne.etat !== "soumise" && mienne.etat !== "publique";
     rendreDetail(duCoach ? { ...mienne.proposition!, id } : affichable(mienne), "originale", {
@@ -1361,6 +1373,116 @@ function ouvrirParticuliere([, genre, id, quoi, fin]: string[], hashAvant: strin
   document.title = `${document.getElementById("detail-titre")!.textContent} · ESWIM`;
   retenirDepart(hashAvant);
   return true;
+}
+
+// ---------- « À valider » ----------
+
+/** La place d'avoir la liste et la séance côte à côte ; sinon, l'une puis l'autre. Même seuil que dans style.css. */
+const cote = matchMedia("(min-width: 901px)");
+const enLecture = () => location.hash.match(/^#\/soumise\/([0-9a-f]{16})$/)?.[1];
+
+/** La séance à lire : ses chiffres, ses séries, et les trois réponses qui restent sous les yeux. */
+function relireHtml(x: Soumise, n: number) {
+  const s = affichable(x), legende = legendeNages(s.nages);
+  return `
+    <article class="rel-fiche" data-soumise="${x.id}" aria-labelledby="rel-titre">
+      <div class="rel-corps">
+        <button type="button" class="link rel-retour" data-rel="liste">${ICONE_PRECEDENT}<span>${n > 1 ? `Les ${n} séances à valider` : "La liste"}</span></button>
+        <h2 id="rel-titre" class="rel-titre" tabindex="-1">${escTexte(s.titre)}</h2>
+        <p class="rel-auteur">Proposée par ${x.nom ? `<b>${esc(x.nom)}</b>` : "un nageur qui n'a pas donné son nom"}, reçue ${quand(x.soumise)}.</p>
+        <div class="rel-faits">
+          <span class="rel-dist">${nombre(s.distance)}<small>m</small></span>
+          <span class="rel-fait" title="${TITRE_GROUPE.durees}">${ICONE_CHRONO}<span class="visually-hidden">Durée estimée : </span>≈ ${texteDuree(dureeEstimee(s))}</span>
+          <span class="rel-fait">${barresDifficulte(difficulte(s))}${DIFFICULTES[difficulte(s)]}</span>
+          ${objectifsHtml(s, "rel-fait")}
+        </div>
+        ${reponseAvant(x)}
+        <div class="rel-nages">${barreNages(s.nages)}${legende ? `<ul class="legend">${legende}</ul>` : '<p class="legend-empty">Nage au choix ou non précisée.</p>'}</div>
+        ${consignesHtml(s)}
+        ${blocsHtml(s)}
+        ${lexiqueHtml(s)}
+      </div>
+      <footer class="rel-reponse">
+        <p>Acceptée, elle est publique tout de suite${x.nom ? `, au nom de ${esc(x.nom.replace(/\.$/, ""))}` : ""}.</p>
+        <button type="button" class="btn btn-ghost" data-perso="refuser">Refuser</button>
+        <a class="btn btn-ghost" href="#/soumise/${x.id}/proposer">${ICONE_CRAYON}<span>Proposer des modifications</span></a>
+        <button type="button" class="btn" data-perso="accepter">Accepter et publier</button>
+      </footer>
+    </article>`;
+}
+
+/** Toute la page « À valider » : la file à gauche, la séance à droite (la première, tant qu'on n'en a pas choisi). */
+function rendreRelecture() {
+  const place = document.getElementById("relecture");
+  if (!place) return;
+  const ici = etat.vue === "soumises", choisie = ici ? soumises?.find((x) => x.id === enLecture()) : undefined;
+  if (!ici && !place.hidden) document.getElementById("impression")!.replaceChildren();
+  place.hidden = !ici;
+  const quittee = choisie ? undefined : place.dataset.ouverte;
+  place.dataset.ouverte = choisie?.id ?? "";
+  document.documentElement.toggleAttribute("data-lecture", !!choisie);
+  if (!ici) return;
+  const lue = choisie ?? soumises?.[0];
+  place.toggleAttribute("data-vide", !lue);
+  const contenu = lue
+    ? `<nav class="rel-file" aria-label="Séances à valider">${fileSoumises(soumises!, choisie || cote.matches ? lue.id : "")}</nav>${relireHtml(lue, soumises!.length)}`
+    : `<div class="rel-rien">
+        <p class="empty-title">${soumises ? "Rien à valider." : "Chargement des séances à valider…"}</p>
+        <p>${soumises ? "Quand un nageur soumet une séance, elle arrive ici." : "Si rien n'arrive, vérifie que tu es connecté et que tu as du réseau."}</p>
+      </div>`;
+  // redessiné seulement s'il change : la place dans la page et le mot ouvert du lexique restent
+  if (place.dataset.dessin !== contenu) {
+    const dansLaFile = document.activeElement?.closest(".rel-file");
+    fermerBulle();
+    place.innerHTML = contenu;
+    place.dataset.dessin = contenu;
+    if (dansLaFile) place.querySelector<HTMLElement>(".rel-lien[aria-current]")?.focus({ preventScroll: true });
+  }
+  if (lue) rendreImpression(affichable(lue), affichable(lue), "originale");
+  // revenu à la liste : au clavier, on repart de la séance qu'on vient de lire
+  if (quittee && !cote.matches) place.querySelector<HTMLElement>(`.rel-lien[href$="${quittee}"]`)?.focus({ preventScroll: true });
+}
+
+/** En haut de la séance qu'on vient d'ouvrir, si on avait descendu la page. */
+function remonterRelecture() {
+  const haut = document.getElementById("relecture")!.getBoundingClientRect().top + scrollY - document.querySelector<HTMLElement>(".topbar")!.offsetHeight;
+  if (scrollY > haut) window.scrollTo({ top: haut });
+}
+
+function brancherRelecture() {
+  // fenêtre élargie ou tablette tournée : la séance lue est marquée dans la file, ou ne l'est plus
+  cote.addEventListener("change", rendreRelecture);
+  document.getElementById("relecture")?.addEventListener("click", (e) => {
+    const el = e.target as HTMLElement;
+    const terme = el.closest<HTMLElement>(".terme");
+    if (terme) return montrerBulle(terme);
+    if (!el.closest("#bulle")) fermerBulle();
+    const reponse = el.closest<HTMLElement>(".rel-reponse .btn");
+    if (reponse && performance.now() < pasAvant) return e.preventDefault();
+    if (reponse?.dataset.perso) return void agir(reponse as HTMLButtonElement);
+    if (el.closest("[data-rel=liste]")) return fermerDetail();
+    const lien = el.closest<HTMLAnchorElement>(".rel-lien");
+    // côte à côte, passer d'une séance à l'autre ne s'empile pas dans l'historique : « Retour » quitte la page
+    if (lien && cote.matches && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
+      e.preventDefault();
+      history.replaceState(history.state, "", lien.getAttribute("href"));
+      route();
+      remonterRelecture();
+    } else if (lien) requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+  });
+}
+
+/** La suivante prend la place de celle qui vient de recevoir sa réponse : un double-clic ne doit pas y répondre aussi. */
+let pasAvant = 0;
+
+/** Après une réponse : la séance suivante s'ouvre, ou la liste revient quand elles ne sont pas côte à côte. */
+function apresReponse(rang: number, message: string) {
+  pasAvant = performance.now() + 1000;
+  const suivante = cote.matches ? (soumises?.[rang] ?? soumises?.at(-1)) : undefined;
+  apresChangement(suivante ? `#/soumise/${suivante.id}` : "", message);
+  remonterRelecture();
+  // la fenêtre du refus et celle de l'éditeur se ferment d'abord
+  setTimeout(() => document.getElementById(suivante ? "rel-titre" : "titre-page")!.focus({ preventScroll: true }));
 }
 
 /** Le matériel n'est rempli que s'il a été écrit : sinon le calcul le trouve dans les lignes. */
@@ -1428,8 +1550,9 @@ function proposerModifs(s: Soumise) {
       route();
     },
     enregistrer: async (b, calc, message) => {
+      const rang = soumises!.indexOf(s);
       await repondre(s, "proposer", { message, seance: seanceDepuis(b, calc) });
-      apresChangement("", "Proposition envoyée. L'auteur la verra dans « Mes séances ».");
+      apresReponse(rang, "Proposition envoyée. L'auteur la verra dans « Mes séances ».");
     },
   });
   document.title = `Proposer des modifications · ${s.seance.titre} · ESWIM`;
@@ -1464,15 +1587,16 @@ async function chargerSoumises() {
 
 /** Les boutons de la fiche d'une séance personnelle ou soumise. */
 async function agir(bouton: HTMLButtonElement) {
-  const id = location.hash.split("/")[2], action = bouton.dataset.perso, hash = `#/ma-seance/${id}`;
-  const p = maSeance(id), s = soumises?.find((x) => x.id === id);
+  const id = bouton.closest<HTMLElement>("[data-soumise]")?.dataset.soumise ?? location.hash.split("/")[2];
+  const action = bouton.dataset.perso, hash = `#/ma-seance/${id}`;
+  const p = maSeance(id), rang = soumises?.findIndex((x) => x.id === id) ?? -1, s = soumises?.[rang];
   if (action === "soumettre" && p) return demanderNom(p, async (nom) => {
     await soumettre(p, nom);
     apresChangement(hash, bi("Envoyée. Un coach va la lire.", "Sent. A coach will read it."));
   });
   if (action === "refuser" && s) return demanderRaison(s, async (message) => {
     await repondre(s, "refuser", { message });
-    apresChangement("", "Séance refusée. L'auteur verra ta réponse.");
+    apresReponse(rang, "Séance refusée. L'auteur verra ta réponse.");
   });
   bouton.disabled = true;
   try {
@@ -1487,7 +1611,7 @@ async function agir(bouton: HTMLButtonElement) {
       const r = await repondre<{ cle: string; donnees: unknown; auteur: string; date: string }>(s, "accepter");
       modifs[r.cle] = r;
       appliquerModifs();
-      apresChangement("", "Publiée : tout le monde la voit.");
+      apresReponse(rang, "Publiée : tout le monde la voit.");
     }
   } catch (e) {
     // la page était en retard : on montre où en est la séance
@@ -1574,7 +1698,7 @@ function fermerBulle() {
 }
 
 function montrerBulle(terme: HTMLElement) {
-  const dlg = document.getElementById("detail") as HTMLDialogElement;
+  const hote = terme.closest<HTMLElement>("#detail, #relecture")!;
   const deja = document.getElementById("bulle");
   fermerBulle();
   if (deja?.dataset.pour === terme.dataset.terme + ":" + terme.textContent) return;
@@ -1586,11 +1710,11 @@ function montrerBulle(terme: HTMLElement) {
   b.dataset.pour = terme.dataset.terme + ":" + terme.textContent;
   b.setAttribute("role", "status");
   b.innerHTML = `<b>${esc(terme.textContent ?? t.mot)}</b>${esc(t.definition)}`;
-  dlg.append(b);
-  const rd = dlg.getBoundingClientRect();
+  hote.append(b);
+  const rd = hote.getBoundingClientRect();
   const rt = terme.getBoundingClientRect();
   b.style.left = `${Math.max(8, Math.min(rt.left - rd.left, rd.width - b.offsetWidth - 8))}px`;
-  b.style.top = `${rt.bottom - rd.top + dlg.scrollTop + 6}px`;
+  b.style.top = `${rt.bottom - rd.top + hote.scrollTop + 6}px`;
 }
 
 // ---------- Fiche imprimée ----------
@@ -1747,6 +1871,7 @@ function route() {
       hashCourant = location.hash;
       annoncer(ENTRAINEUR ? "Cette séance n'attend plus de réponse." : bi("Cette séance n'est pas dans le carnet de cet appareil. Ouvre-le avec ton code, dans « Mes séances ».", "This workout isn't in this device's notebook. Open it with your code, in “My workouts”."));
     }
+    rendreRelecture(); // de retour à la liste, sur un écran étroit
     document.title = titrePage();
   }
   majFond();
@@ -2013,7 +2138,6 @@ function brancher() {
     if (el.closest("[data-favori]")) {
       // le bandeau change ou disparaît : le focus va au titre de la page (pas à la recherche, qui ouvrirait le clavier)
       const titre = document.getElementById("titre-page");
-      titre?.setAttribute("tabindex", "-1");
       titre?.focus({ preventScroll: true });
       return;
     }
@@ -2032,12 +2156,16 @@ function brancher() {
     t = window.setTimeout(() => {
       etat.q = q.value.trim();
       // chercher, c'est chercher dans tout le catalogue
-      if (etat.q) etat.vue = "";
+      if (etat.q && etat.vue) {
+        etat.vue = "";
+        document.title = titrePage();
+      }
       maj();
     }, 150);
   });
   document.addEventListener("keydown", (e) => {
     const cible = e.target as HTMLElement;
+    if (e.key === "Escape" && !document.querySelector("dialog[open]")) fermerBulle();
     if (e.key === "/" && !/input|select|textarea/i.test(cible.tagName) && !document.querySelector("dialog[open]")) {
       e.preventDefault();
       q.focus();
@@ -2351,6 +2479,7 @@ async function demarrer() {
   proposerLesPlusVues();
   brancher();
   brancherCarnet();
+  brancherRelecture();
   document.addEventListener("visibilitychange", () => void rafraichirModifs());
   // retour en arrière vers une page gardée en mémoire par le navigateur
   addEventListener("pageshow", (e) => e.persisted && rafraichirModifs());
@@ -2443,11 +2572,13 @@ async function rafraichirModifs(toutDeSuite = false) {
 /** « 1 032 séances, de 1 000 m à 8 800 m… » : refait quand une séance est ajoutée ou supprimée. */
 function majSousTitre() {
   const titre = document.getElementById("titre-page")!, sous = document.getElementById("hero-sub")!;
-  titre.textContent = etat.vue === "mes" ? MES_SEANCES : etat.vue ? "Séances soumises" : bi("Entraînements", "Workouts");
+  titre.textContent = etat.vue === "mes" ? MES_SEANCES : etat.vue ? "À valider" : bi("Entraînements", "Workouts");
   if (etat.vue) {
+    const n = soumises?.length ?? 0;
     sous.textContent = etat.vue === "mes"
       ? bi("Celles que tu as écrites. Personne d'autre ne les voit, sauf si tu les soumets aux coachs.", "The ones you wrote. Only you can see them, unless you submit them to the coaches.")
-      : "Écrites par des nageurs. Accepte, refuse ou propose des modifications : rien n'est public avant.";
+      : n ? `${n > 1 ? `${n} séances de nageurs attendent` : "Une séance de nageur attend"} une réponse. Rien n'est public avant.`
+      : "Les séances que les nageurs proposent pour le site.";
     return;
   }
   const dists = seances.map((s) => s.distance);

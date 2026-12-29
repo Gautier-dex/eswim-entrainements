@@ -117,6 +117,19 @@ function depuis(iso: string): string {
   return jours <= 0 ? "aujourd'hui" : jours === 1 ? "hier" : `il y a ${jours} jours`;
 }
 
+/** En haut du catalogue des entraîneurs : des séances attendent, et par laquelle commencer. */
+export function annonceSoumises(liste: Soumise[]): string {
+  const [s] = liste;
+  if (!s) return "";
+  const n = liste.length, qui = esc(s.nom || "un nageur");
+  return `<span class="annonce-icone">${ICONE_ENVOYER}</span>
+    <span class="annonce-texte">
+      <span class="annonce-titre">${n > 1 ? `${n} séances de nageurs attendent ta réponse` : `${s.nom ? qui : "Un nageur"} propose une séance`}</span>
+      <span class="annonce-infos">${n > 1 ? "La plus ancienne : " : ""}« ${escTexte(s.seance.titre)} »${n > 1 ? `, de ${qui}` : `, ${metres(s.seance.distance)}`}, ${depuis(s.soumise)}</span>
+    </span>
+    <span class="btn annonce-bouton">Relire</span>`;
+}
+
 /** À gauche de la page : une ligne par séance, la plus ancienne d'abord. Celle qu'on lit est marquée. */
 export const fileSoumises = (liste: Soumise[], lue: string) =>
   `<ul>${liste

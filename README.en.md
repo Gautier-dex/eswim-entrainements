@@ -19,6 +19,10 @@ The website of the swim club at Efrei, a French engineering school.
 A coach needs a workout for tonight, often on a phone, sometimes already standing by the water. That's what the site is
 for: filter, open, swim. No account to create, nothing to install, even to write your own workout.
 
+**A video tour of the site**, a minute and a half, with on-screen text in French. It starts muted: turn the sound on in the player.
+
+https://github.com/user-attachments/assets/7b432e86-7558-46be-8af6-fe73de4a0003
+
 - [Find your workout](#find-your-workout)
 - [Read it](#read-it)
 - [Follow it at the poolside](#follow-it-at-the-poolside)

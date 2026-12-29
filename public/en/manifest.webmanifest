@@ -1,0 +1,18 @@
+{
+  "id": "/en/",
+  "name": "ESWIM · Swim workouts",
+  "short_name": "ESWIM",
+  "description": "ESWIM's swim workouts, to follow at the poolside, even offline.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/en/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#063049",
+  "background_color": "#063049",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

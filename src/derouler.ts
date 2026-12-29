@@ -206,7 +206,7 @@ export function derouler(s: Seance, id = String(s.id)): SeanceMontre {
     id,
     titre: s.titre,
     m: s.distance,
-    duree: texteDuree(dureeEstimee(s)),
+    duree: texteDuree(dureeEstimee(s), false), // l'appli de la montre est en français
     materiel: s.materiel.join(", "),
     nages: Object.entries(s.nages).map(([n, p]) => [CLES[n] ?? "", p]),
     blocs: s.blocs.map((b, i) => ({ titre: b.titre, m: Math.round(metresDe(parBloc[i])), lignes: b.lignes.map((l) => ({ n: l.niveau, t: l.texte })) })),

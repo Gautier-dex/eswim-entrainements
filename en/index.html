@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- La page anglaise : la même que index.html. C'est data-langue qui fait parler tout le site en anglais (src/langue.ts). -->
+<html lang="en" data-langue="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Sur un téléphone, tout le site est dessiné à 50 %, comme avec le zoom du navigateur à 50 % (demande du club) :
+      // la page est deux fois plus large que l'écran. Posé avant l'affichage. Pincer l'écran agrandit toujours.
+      (function () {
+        if (Math.min(screen.width, screen.height) >= 600 || !matchMedia("(pointer: coarse)").matches) return;
+        document.documentElement.dataset.telephone = "";
+        document.querySelector("meta[name=viewport]").content = "width=device-width, initial-scale=0.5";
+      })();
+    </script>
+    <meta name="theme-color" content="#063049" />
+    <title>ESWIM · Swim workouts</title>
+    <meta name="description" content="ESWIM's swim workouts, to filter by distance, level, goal and stroke." />
+    <!-- le même site dans les deux langues, pour les moteurs de recherche -->
+    <link rel="alternate" hreflang="fr" href="https://eswim.pages.dev/" />
+    <link rel="alternate" hreflang="en" href="https://eswim.pages.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://eswim.pages.dev/" />
+    <link rel="preload" href="../src/polices/lexend.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../src/polices/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Mode nuit de 18 h à 7 h, à l'heure de l'appareil (même règle que src/ambiance.ts), posé avant
+      // l'affichage pour éviter un flash de jour. ?ambiance=nuit ou ?ambiance=jour pour forcer.
+      (function () {
+        var f = new URLSearchParams(location.search).get("ambiance");
+        var h = new Date().getHours();
+        document.documentElement.dataset.ambiance = f === "nuit" || f === "jour" ? f : h >= 18 || h < 7 ? "nuit" : "jour";
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- installable sur l'écran d'accueil ; le service worker (src/sw.js) le garde pour le bord du bassin, sans réseau -->
+    <link rel="manifest" href="/en/manifest.webmanifest" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -50,7 +50,7 @@ function apiLocale(): Plugin {
       const r: Response = await traiter(requete, env);
       res.statusCode = r.status;
       r.headers.forEach((v, k) => res.setHeader(k, k === "set-cookie" ? r.headers.getSetCookie() : v));
-      res.end(await r.text());
+      res.end(new Uint8Array(await r.arrayBuffer()));
     });
   }
 
@@ -88,7 +88,7 @@ function horsLigne(): Plugin {
       const empreinte = createHash("sha256");
       const fichiers: string[] = [];
       const garder = (nom: string, contenu: string | Uint8Array) => {
-        fichiers.push(nom === "index.html" ? base : base + nom);
+        fichiers.push(base + nom.replace(/(^|\/)index\.html$/, "$1"));
         empreinte.update(nom).update(contenu);
       };
       for (const [nom, f] of Object.entries(bundle)) {
@@ -99,7 +99,7 @@ function horsLigne(): Plugin {
       for (const nom of readdirSync(dossierPublic, { recursive: true, encoding: "utf8" }).sort()) {
         const chemin = resolve(dossierPublic, nom);
         const url = nom.replaceAll("\\", "/");
-        if (statSync(chemin).isDirectory() || /(^|\/)[._]/.test(url) || url === "sw.js" || url === "404.html") continue;
+        if (statSync(chemin).isDirectory() || /(^|\/)[._]/.test(url) || url === "sw.js" || /(^|\/)404\.html$/.test(url)) continue;
         garder(url, readFileSync(chemin));
       }
       const modele = readFileSync(resolve(__dirname, "src/sw.js"), "utf8");
@@ -114,7 +114,7 @@ function horsLigne(): Plugin {
   };
 }
 
-/** Au build, src/secours.js passe en tête des deux pages, sans ses commentaires : il recharge une page restée vide. */
+/** Au build, src/secours.js passe en tête de toutes les pages, sans ses commentaires : il recharge une page restée vide. */
 function secours(): Plugin {
   return {
     name: "secours",
@@ -132,8 +132,8 @@ export default defineConfig({
   plugins: [apiLocale(), horsLigne(), secours()],
   build: {
     rollupOptions: {
-      // deux pages : le catalogue public, et le même catalogue en mode entraîneur
-      input: { main: resolve(__dirname, "index.html"), admin: resolve(__dirname, "admin/index.html") },
+      // trois pages : le catalogue public, le même en anglais, et le même en mode entraîneur
+      input: { main: resolve(__dirname, "index.html"), en: resolve(__dirname, "en/index.html"), admin: resolve(__dirname, "admin/index.html") },
     },
   },
 });

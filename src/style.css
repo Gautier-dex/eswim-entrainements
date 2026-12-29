@@ -203,7 +203,7 @@ svg { flex: none; }
 .topbar {
   position: sticky; top: 0; z-index: 30;
   height: var(--bar-h);
-  display: grid; grid-template-columns: 1fr minmax(0, 30rem) 1fr; align-items: center; gap: 1rem;
+  display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 30rem) minmax(max-content, 1fr); align-items: center; gap: 1rem;
   padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
   color: #fff;
   background: var(--topbar);
@@ -261,7 +261,17 @@ svg { flex: none; }
 }
 .login:hover { background: rgba(255, 255, 255, 0.26); }
 
-/* Espace entraîneurs : « Nouvelle séance » et le bouton du profil, côte à côte */
+/* FR / EN : deux liens dans une même pastille, la langue de la page en clair */
+.langues { flex: none; display: flex; padding: 0.25rem; background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+.langues a {
+  display: grid; place-items: center; min-width: 2.375rem; height: 2.25rem; padding: 0 0.5rem;
+  font-weight: 600; font-size: 0.85rem; color: #fff; text-decoration: none; border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.langues a:hover { background: rgba(255, 255, 255, 0.16); }
+.langues a[aria-current] { color: #063049; background: #fff; }
+
+/* À droite : la langue et la connexion ; dans l'espace entraîneurs, la langue, « Nouvelle séance » et le bouton du profil */
 .topbar-actions { justify-self: end; display: flex; align-items: center; gap: 0.5rem; }
 .profil-bouton {
   display: inline-flex; align-items: center; gap: 0.55rem;
@@ -803,11 +813,15 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   border-top: 1px solid var(--line);
 }
 
-/* Côté entraîneurs, « Modifier » s'ajoute : si les cinq boutons ne tiennent pas en entier, « Copier le lien » et
-   « Imprimer » gardent seulement leur icône, pour que tout reste sur une ligne. */
+/* Tout reste sur une ligne : si la place manque, « Copier le lien » et « Imprimer » gardent seulement leur icône.
+   « Montre Garmin » aussi, sur téléphone et côté entraîneurs, où « Modifier » s'ajoute. */
 @container pied (max-width: 54rem) {
-  .sheet-actions:has(.btn-modifier) .btn-ghost:not(.btn-modifier, .btn-favori) { width: 2.875rem; padding: 0; }
-  .sheet-actions:has(.btn-modifier) .btn-ghost:not(.btn-modifier, .btn-favori) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sheet-actions:has(.btn-modifier, .btn-garmin) .btn-ghost:not(.btn-modifier, .btn-favori, .btn-garmin), .sheet-actions:has(.btn-modifier) .btn-garmin { width: 2.875rem; padding: 0; }
+  .sheet-actions:has(.btn-modifier, .btn-garmin) .btn-ghost:not(.btn-modifier, .btn-favori, .btn-garmin) span, .sheet-actions:has(.btn-modifier) .btn-garmin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@container pied (max-width: 46rem) {
+  .sheet-actions .btn-garmin { width: 2.875rem; padding: 0; }
+  .sheet-actions .btn-garmin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* Espace entraîneurs (/admin/, avec connexion) */
@@ -857,6 +871,24 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .compte-ok { margin: 0.8rem 0 0; padding: 0.6rem 0.8rem; font-size: 0.88rem; font-weight: 600; color: #0a6b4f; background: #e2f6ee; border-radius: var(--r-s); user-select: all; }
 .compte-ok:empty { display: none; }
 @media screen { [data-ambiance="nuit"] .compte-ok { color: #9ff0cf; background: rgba(14, 154, 143, 0.2); } }
+
+/* « Montre Garmin » (src/garmin.ts) : le bassin et le fichier d'abord, puis les étapes pour le copier sur la montre */
+.garmin-dialog { width: min(34rem, 100vw - 2rem); }
+.garmin-dialog h2 { padding-right: 3rem; outline: none; }
+.garmin-dialog h3 { margin: 1.4rem 0 0.5rem; font-size: 1rem; }
+.garmin-dialog :is(ol, ul) { margin: 0; padding-left: 1.3rem; font-size: 0.92rem; line-height: 1.5; }
+.garmin-dialog li + li { margin-top: 0.5rem; }
+.garmin-dialog small { display: block; margin-top: 0.15rem; font-size: 0.86rem; color: var(--ink-2); }
+.garmin-dialog a { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
+.garmin-choix, .garmin-fichiers { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.garmin-dialog .garmin-fichiers .btn { flex: 1 1 12rem; margin-top: 0.9rem; }
+.login-box > :is(.garmin-alerte, #garmin-ok) { margin: 0.8rem 0 0; }
+.login-box > .garmin-alerte { font-size: 0.88rem; color: var(--ink-2); }
+.login-box > .garmin-alerte:empty { display: none; }
+.login-box > .garmin-info { margin: 0.9rem 0 0; padding: 0.7rem 0.9rem; font-size: 0.9rem; color: var(--ink); background: var(--tint); border-radius: var(--r-s); }
+.garmin-dialog details { margin-top: 0.8rem; font-size: 0.9rem; }
+.garmin-dialog summary { cursor: pointer; font-weight: 600; color: var(--heading); }
+.garmin-dialog details p { margin: 0.5rem 0 0; color: var(--ink-2); }
 
 /* « Mon profil » : la personne en tête, puis une section par réglage, la déconnexion en bas */
 .profil-dialog { width: min(27.5rem, 100vw - 2rem); }
@@ -1209,6 +1241,10 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .logo-name { display: none; }
   .search { height: 2.625rem; padding-left: 0.85rem; }
   .search-key { display: none; }
+  /* la place manque : on ne montre que l'autre langue */
+  .langues { padding: 0; }
+  .langues a { min-width: 2.75rem; height: 2.75rem; }
+  .langues a[aria-current] { display: none; }
 
   .hero { padding-top: 1.25rem; }
   .hero-card { padding: 1rem 1rem 0.45rem; }

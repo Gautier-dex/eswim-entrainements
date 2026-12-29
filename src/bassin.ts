@@ -8,6 +8,7 @@
 import type { Bloc } from "./types";
 import { calculerBloc, repetitionsBloc, volumeBloc } from "./calcul";
 import { ICONE_CROIX, esc, escTexte, nombre, svg } from "./commun";
+import { bi, titreEn, tx } from "./langue";
 
 const ICONE_FAIT = svg(`<path d="M5 12.5l4.5 4.5L19 7.5"/>`, 22);
 const ICONE_ANNULER = svg(`<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>`, 20);
@@ -36,11 +37,13 @@ interface LigneBassin {
   titres: { texte: string; niveau: number }[];
 }
 
+const aFaire = (fois: number) => bi(`À faire ${fois} fois`, `Repeat ${fois} times`);
+
 /** « 5 × 350 : » se lit « 5 × 350 » ; sans les mètres du tour, « 5 × : » se lit « À faire 5 fois ». */
 function titreSerie(texte: string): string {
-  const t = texte.trim().replace(/\s*:$/u, "");
-  const q = t.match(/^(\d+)\s*(?:[×x*]|tours?|fois|séries?)(?!\s*\d)\s*(.*)$/iu);
-  return q ? `À faire ${q[1]} fois${q[2] ? " " + q[2] : ""}` : t;
+  const t = tx(texte).trim().replace(/\s*:$/u, "");
+  const q = t.match(/^(\d+)\s*(?:[×x*]|tours?|fois|séries?|rounds?|times|sets?)(?!\s*\d)\s*(.*)$/iu);
+  return q ? aFaire(Number(q[1])) + (q[2] ? " " + q[2] : "") : t;
 }
 
 /** Les lignes de la séance, avec leurs mètres : la somme d'un bloc retombe sur son volume écrit. */
@@ -65,10 +68,10 @@ function lignesDe(blocs: Bloc[]): LigneBassin[] {
     b.lignes.forEach((l, i) => {
       const suite = b.lignes[i + 1];
       const m = brut[i] * echelle || parLigne;
-      if (c.lignes[i].incluse && res.at(-1)?.bloc === ib) res.at(-1)!.detail.push({ texte: l.texte, niveau: l.niveau - res.at(-1)!.niveau });
+      if (c.lignes[i].incluse && res.at(-1)?.bloc === ib) res.at(-1)!.detail.push({ texte: tx(l.texte), niveau: l.niveau - res.at(-1)!.niveau });
       else if (!m && suite && suite.niveau > l.niveau && !c.lignes[i + 1].incluse) titres.push({ texte: titreSerie(l.texte), niveau: l.niveau });
       else {
-        res.push({ bloc: ib, texte: l.texte, niveau: l.niveau, m, detail: [], titres });
+        res.push({ bloc: ib, texte: tx(l.texte), niveau: l.niveau, m, detail: [], titres });
         titres = [];
       }
     });
@@ -142,10 +145,10 @@ export function ouvrirBassin(o: OptionsBassin) {
       return `
         <section class="bs-bloc" aria-labelledby="bs-b${ib}">
           <h3 id="bs-b${ib}">
-            <span>${esc(b.titre || "Série")}</span>
-            ${rep > 1 ? `<span class="bs-rep">${/[×x]\s*\d/.test(b.volume) ? esc(b.volume) : `à faire ${rep} fois`}</span>` : /\d/.test(b.volume) ? `<span class="bs-vol">${esc(b.volume)}</span>` : ""}
+            <span>${esc(titreEn(b.titre) || bi("Série", "Set"))}</span>
+            ${rep > 1 ? `<span class="bs-rep">${/[×x]\s*\d/.test(b.volume) ? esc(tx(b.volume)) : aFaire(rep).toLowerCase()}</span>` : /\d/.test(b.volume) ? `<span class="bs-vol">${esc(tx(b.volume))}</span>` : ""}
           </h3>
-          ${b.volume && !/\d/.test(b.volume) ? `<p class="bs-note">${esc(b.volume)}</p>` : ""}
+          ${b.volume && !/\d/.test(b.volume) ? `<p class="bs-note">${esc(tx(b.volume))}</p>` : ""}
           <ul>${items}</ul>
         </section>`;
     })
@@ -157,20 +160,20 @@ export function ouvrirBassin(o: OptionsBassin) {
       <header class="bs-tete">
         <div class="bs-tete-l">
           <h2 id="bs-titre">${escTexte(o.titre)}</h2>
-          <p class="bs-meta">${nombre(o.distance)} m · ≈ ${esc(o.duree)}<span class="bs-ecran" hidden>${ICONE_SOLEIL}Écran gardé allumé</span></p>
+          <p class="bs-meta">${nombre(o.distance)} m · ≈ ${esc(o.duree)}<span class="bs-ecran" hidden>${ICONE_SOLEIL}${bi("Écran gardé allumé", "Screen kept on")}</span></p>
         </div>
-        <button type="button" class="bs-fermer" data-bs="fermer" aria-label="Quitter le mode bassin">${ICONE_CROIX}</button>
+        <button type="button" class="bs-fermer" data-bs="fermer" aria-label="${bi("Quitter le mode bassin", "Leave pool mode")}">${ICONE_CROIX}</button>
       </header>
-      <div class="bs-avance" role="progressbar" aria-label="Avancement de la séance" aria-valuemin="0" aria-valuemax="${Math.round(total)}">
+      <div class="bs-avance" role="progressbar" aria-label="${bi("Avancement de la séance", "Workout progress")}" aria-valuemin="0" aria-valuemax="${Math.round(total)}">
         <span class="bs-avance-barre"><span class="bs-avance-eau"></span></span>
         <span class="bs-avance-txt"></span>
       </div>
       <div class="bs-corps">${blocsHtml}
-        <p class="bs-fin" hidden>Séance terminée. Bravo !</p>
+        <p class="bs-fin" hidden>${bi("Séance terminée. Bravo !", "Workout done. Well swum!")}</p>
       </div>
       <footer class="bs-pied">
-        <button type="button" class="btn btn-ghost bs-annuler" data-bs="annuler" disabled>${ICONE_ANNULER}<span>Annuler</span></button>
-        <button type="button" class="btn bs-suivant" data-bs="suivant">${ICONE_FAIT}<span>Ligne faite</span></button>
+        <button type="button" class="btn btn-ghost bs-annuler" data-bs="annuler" disabled>${ICONE_ANNULER}<span>${bi("Annuler", "Undo")}</span></button>
+        <button type="button" class="btn bs-suivant" data-bs="suivant">${ICONE_FAIT}<span>${bi("Ligne faite", "Line done")}</span></button>
       </footer>
     </article>`;
   if (!dlg.open) dlg.showModal();
@@ -186,7 +189,7 @@ export function ouvrirBassin(o: OptionsBassin) {
     dlg.querySelector<HTMLElement>(".bs-avance-txt")!.innerHTML = `<b>${nombre(Math.round(fait / 25) * 25)}</b> / ${nombre(Math.round(total))} m`;
     const barre = dlg.querySelector<HTMLElement>(".bs-avance")!;
     barre.setAttribute("aria-valuenow", String(Math.round(fait)));
-    barre.setAttribute("aria-valuetext", `${nombre(Math.round(fait))} mètres sur ${nombre(Math.round(total))}`);
+    barre.setAttribute("aria-valuetext", `${nombre(Math.round(fait))} ${bi("mètres sur", "meters out of")} ${nombre(Math.round(total))}`);
     const n = prochaine();
     boutons.forEach((b, i) => {
       b.setAttribute("aria-pressed", String(faites.has(i)));

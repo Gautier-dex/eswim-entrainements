@@ -1,11 +1,13 @@
 /**
  * « Envoyer sur ma montre » : la montre affiche un code, on le tape une fois dans la vue « Favoris », et les favoris de
  * cet appareil y arrivent. Ensuite ils la suivent tout seuls : chaque changement est renvoyé, tout de suite ou au
- * retour du réseau. L'autre bout est dans functions/_lib/montres.ts et montre-essai/.
+ * retour du réseau. L'autre bout est dans functions/_lib/montres.ts, montre-essai/ (Samsung) et montre-garmin/.
  * Chargé à part, seulement dans la vue « Favoris » ou quand une montre est déjà reliée.
  */
 import { quand, svg } from "./commun";
+import { ANGLAIS, bi } from "./langue";
 import { derouler } from "./derouler.ts";
+import { partiesDe } from "./fit.ts";
 import type { Seance } from "./types";
 
 /** Le secret de la liaison et le dernier envoi, gardés sur l'appareil (main.ts lit seulement s'il y en a un). */
@@ -53,7 +55,12 @@ function garderLien(l: Lien | null) {
   rendre();
 }
 
-const seancesMontre = () => ctx.favoris().slice(0, MAX_SEANCES).map((f) => derouler(f.seance, f.id));
+/** `parties` : en combien d'entraînements une montre Garmin la reçoit, selon le bassin (compté ici, trop long pour le serveur). */
+const seancesMontre = () =>
+  ctx.favoris().slice(0, MAX_SEANCES).map((f) => {
+    const s = derouler(f.seance, f.id);
+    return { ...s, parties: { 25: partiesDe(s, 25).length, 50: partiesDe(s, 50).length } };
+  });
 /** Assez pour voir qu'une séance a changé ; rien à protéger ici. */
 function empreinte(texte: string) {
   let h = 5381;
@@ -101,7 +108,7 @@ async function envoyerMaintenant() {
 
 // ---------- Le bandeau ----------
 
-const seancesTexte = (n: number) => (n > 1 ? `${n} séances` : n ? "1 séance" : "aucune séance");
+const seancesTexte = (n: number) => (n > 1 ? `${n} ${bi("séances", "workouts")}` : n ? bi("1 séance", "1 workout") : bi("aucune séance", "no workouts"));
 
 function html() {
   const lien = lireLien();
@@ -110,13 +117,13 @@ function html() {
       <form class="montre-form" novalidate>
         <span class="montre-icone">${ICONE_MONTRE}</span>
         <div class="montre-texte">
-          <label class="montre-titre" for="montre-code">Tape le code de ta montre</label>
-          <p class="montre-infos" id="montre-aide">Sur la montre, ouvre ESWIM et touche « Relier au téléphone » : six chiffres s'affichent.</p>
+          <label class="montre-titre" for="montre-code">${bi("Tape le code de ta montre", "Type in the code from your watch")}</label>
+          <p class="montre-infos" id="montre-aide">${bi("Sur la montre, ouvre ESWIM : six chiffres s'affichent. Sur une Galaxy Watch, touche d'abord « Relier au téléphone ».", "On the watch, open ESWIM: six digits appear. On a Galaxy Watch, first tap “Relier au téléphone”.")}</p>
         </div>
         <div class="montre-saisie">
           <input id="montre-code" name="code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" aria-describedby="montre-aide montre-erreur" required>
-          <button class="btn">Envoyer</button>
-          <button type="button" class="link" data-montre="annuler">Annuler</button>
+          <button class="btn">${bi("Envoyer", "Send")}</button>
+          <button type="button" class="link" data-montre="annuler">${bi("Annuler", "Cancel")}</button>
         </div>
         <p class="montre-erreur" id="montre-erreur" role="alert"></p>
       </form>`;
@@ -126,22 +133,24 @@ function html() {
       ${action}`;
   if (!lien)
     return bandeau(
-      "Tes favoris au poignet",
-      "Avec l'appli ESWIM sur une Galaxy Watch 4 ou plus récente.",
-      `<button type="button" class="btn btn-ghost" data-montre="relier">Envoyer sur ma montre</button>`,
+      bi("Tes favoris au poignet", "Your favorites on your wrist"),
+      bi("Avec l'appli ESWIM, sur une Galaxy Watch 4 ou plus récente et sur certaines Garmin.", "With the ESWIM app, on a Galaxy Watch 4 or newer and on some Garmin watches. The app is in French for now."),
+      `<button type="button" class="btn btn-ghost" data-montre="relier">${bi("Envoyer sur ma montre", "Send to my watch")}</button>`,
     );
   if (lien.souci === "perdue")
     return bandeau(
-      "Ta montre n'est plus reliée à cet appareil",
-      "Elle garde les séances qu'elle a déjà. Relie-la à nouveau pour lui envoyer tes favoris.",
-      `<button type="button" class="btn" data-montre="relier">Relier ma montre</button>`,
+      bi("Ta montre n'est plus reliée à cet appareil", "Your watch is no longer linked to this device"),
+      bi("Elle garde les séances qu'elle a déjà. Relie-la à nouveau pour lui envoyer tes favoris.", "It keeps the workouts it already has. Link it again to send it your favorites."),
+      `<button type="button" class="btn" data-montre="relier">${bi("Relier ma montre", "Link my watch")}</button>`,
     );
   const total = ctx.favoris().length;
   const infos =
     lien.souci === "attente"
-      ? "Tes derniers changements partiront dès que le réseau revient."
-      : `${seancesTexte(lien.nb)}, à jour ${quand(lien.quand)}.${total > MAX_SEANCES ? ` La montre garde tes ${MAX_SEANCES} derniers favoris.` : " Les prochains suivront tout seuls."}`;
-  return bandeau("Tes favoris vont sur ta montre", infos.charAt(0).toUpperCase() + infos.slice(1), `<button type="button" class="link" data-montre="detacher">Détacher la montre</button>`);
+      ? bi("Tes derniers changements partiront dès que le réseau revient.", "Your latest changes will be sent as soon as you're back online.")
+      : `${seancesTexte(lien.nb)}, ${bi("à jour", "updated")} ${quand(lien.quand)}. ${
+          total > MAX_SEANCES ? bi(`La montre garde tes ${MAX_SEANCES} derniers favoris.`, `The watch keeps your ${MAX_SEANCES} latest favorites.`) : bi("Les prochains suivront tout seuls.", "The next ones will follow on their own.")
+        }`;
+  return bandeau(bi("Tes favoris vont sur ta montre", "Your favorites go to your watch"), infos.charAt(0).toUpperCase() + infos.slice(1), `<button type="button" class="link" data-montre="detacher">${bi("Détacher la montre", "Unlink the watch")}</button>`);
 }
 
 /** Redessine le bandeau seulement s'il change : une saisie en cours n'est pas effacée. */
@@ -152,6 +161,13 @@ function rendre() {
   ctx.place.innerHTML = neuf;
 }
 
+/** Le serveur (functions/_lib/montres.ts) explique ses refus en français ; sur la page anglaise, on les dit d'après leur statut. */
+const REFUS: Record<number, string> = {
+  400: "These workouts can't go on the watch.",
+  404: "That code isn't right, or it has changed. Check the one on the watch.",
+  429: "Too many tries. Try again in a few minutes.",
+};
+
 async function relier(form: HTMLFormElement) {
   const champ = form.querySelector("input")!, erreur = form.querySelector(".montre-erreur")!, bouton = form.querySelector<HTMLButtonElement>(".btn")!;
   const code = champ.value.replace(/\D/g, "");
@@ -161,24 +177,28 @@ async function relier(form: HTMLFormElement) {
     champ.focus();
     champ.select();
   };
-  if (code.length !== 6) return refuser("Il faut les six chiffres affichés sur la montre.");
+  if (code.length !== 6) return refuser(bi("Il faut les six chiffres affichés sur la montre.", "Enter the six digits shown on the watch."));
   erreur.textContent = "";
   champ.removeAttribute("aria-invalid");
   bouton.disabled = true;
-  bouton.textContent = "Envoi…";
+  bouton.textContent = bi("Envoi…", "Sending…");
   const seances = seancesMontre();
   try {
     const r = await appeler("POST", null, { code, seances });
-    if (!r.donnees.cle) return refuser(r.donnees.erreur ?? "Le site n'a pas pu répondre. Réessaie dans un instant.");
+    if (!r.donnees.cle) return refuser((ANGLAIS ? REFUS[r.statut] : r.donnees.erreur) ?? bi("Le site n'a pas pu répondre. Réessaie dans un instant.", "The site couldn't answer. Try again in a moment."));
     formulaire = false;
     garderLien({ cle: r.donnees.cle, nb: seances.length, quand: new Date().toISOString(), empreinte: empreinte(JSON.stringify(seances)) });
-    ctx.annoncer(seances.length > 1 ? `C'est fait : ${seances.length} séances sont sur ta montre.` : "C'est fait : ta séance est sur ta montre.");
+    ctx.annoncer(
+      seances.length > 1
+        ? bi(`C'est fait : ${seances.length} séances sont sur ta montre.`, `Done: ${seances.length} workouts are on your watch.`)
+        : bi("C'est fait : ta séance est sur ta montre.", "Done: your workout is on your watch."),
+    );
     ctx.place.focus({ preventScroll: true });
   } catch {
-    refuser("Pas de connexion à Internet. Réessaie dans un instant.");
+    refuser(bi("Pas de connexion à Internet. Réessaie dans un instant.", "No internet connection. Try again in a moment."));
   } finally {
     bouton.disabled = false;
-    bouton.textContent = "Envoyer";
+    bouton.textContent = bi("Envoyer", "Send");
   }
 }
 
@@ -186,7 +206,7 @@ async function detacher() {
   const lien = lireLien();
   clearTimeout(minuterie);
   garderLien(null);
-  ctx.annoncer("Montre détachée. Elle garde les séances qu'elle a déjà.");
+  ctx.annoncer(bi("Montre détachée. Elle garde les séances qu'elle a déjà.", "Watch unlinked. It keeps the workouts it already has."));
   ctx.place.focus({ preventScroll: true });
   // sans réseau, la montre garde simplement ce qu'elle a : cet appareil ne lui enverra plus rien
   if (lien) await appeler("DELETE", lien.cle).catch(() => {});

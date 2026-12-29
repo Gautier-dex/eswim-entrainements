@@ -1,8 +1,10 @@
 /**
  * Calcul automatique d'une séance à partir de son texte : mètres de chaque ligne, volume de chaque bloc,
  * distance totale, répartition des nages, nage principale et matériel.
+ * Il lit toujours le texte français, même sur la page anglaise, où la traduction ne sert qu'à l'affichage (langue.ts).
  * Mêmes règles que scripts/import_docx.py, en un peu plus complet (« 3 × (50 + 25) », « 4 × : » suivi de sous-lignes…).
  */
+import { ANGLAIS } from "./langue.ts";
 import type { Bloc } from "./types";
 
 /** Un mot entier, accents compris : `\b` ne connaît pas « é ». */
@@ -540,11 +542,12 @@ export function dureeEstimee(s: { distance: number; blocs: Bloc[] }): number {
   return total / 60;
 }
 
-/** « ≈ 1 h 20 », « ≈ 45 min », arrondi aux 5 minutes. */
-export function texteDuree(min: number) {
+/** « 1 h 20 », « 45 min », arrondi aux 5 minutes. En anglais : « 1h 20m ». */
+export function texteDuree(min: number, anglais = ANGLAIS) {
   const m = Math.max(5, Math.round(min / 5) * 5);
   const h = Math.floor(m / 60);
   const r = m % 60;
+  if (anglais && h) return `${h}h${r ? ` ${r}m` : ""}`;
   return h ? `${h} h${r ? " " + String(r).padStart(2, "0") : ""}` : `${r} min`;
 }
 

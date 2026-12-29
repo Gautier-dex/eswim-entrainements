@@ -414,7 +414,7 @@ svg { flex: none; }
 .pill-neuf[hidden] { display: none; }
 .pill-vue, .pill-favoris { padding-right: 0.8rem; }
 /* « Mes séances » et « Séances soumises » : des pages à part, sans les filtres du catalogue */
-.pill-retour, [data-vue] :is(.cats, .pill[data-groupe], .pill-favoris, .sort) { display: none; }
+.pill-retour, [data-vue] :is(.cats, .favori, .pill[data-groupe], .pill-favoris, .sort) { display: none; }
 /* sans la rangée des catégories, les deux moitiés du panneau se touchent : aucun filet d'eau entre elles */
 [data-vue] .toolbar { margin-top: -1px; }
 [data-vue] .pill-retour { display: inline-flex; padding: 0 1rem 0 0.6rem; }
@@ -1302,6 +1302,12 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .login-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .login { width: 2.75rem; padding: 0; justify-content: center; }
   .profil-bouton { width: 2.75rem; padding: 0; justify-content: center; }
+  /* « Créer une séance » reste à côté du titre, la phrase passe dessous */
+  .hero-card > :is(.hero-sub, .hero-coach, .hero-alerte, .favori) { order: 1; }
+  .hero-sub { flex-basis: 100%; }
+  /* les dernières pastilles partagent leur ligne avec le nombre de séances et le tri */
+  .toolbar { gap: 0.5rem 0.35rem; }
+  .pills { display: contents; }
 }
 
 /* ---------- Téléphone ---------- */
@@ -1335,7 +1341,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 
   .catalogue-inner { padding-bottom: 3rem; }
   .toolbar { gap: 0.75rem; padding: 0.75rem 1rem; }
-  .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem; width: calc(100% + 2rem); }
+  .pills { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem; width: calc(100% + 2rem); }
   .pills::-webkit-scrollbar { display: none; }
   .pill { flex: none; }
   /* le nombre de séances et le tri tiennent sur une ligne, sans que le menu dépasse du panneau */
@@ -1377,7 +1383,6 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   /* pas d'icône à « Refuser » ni « Accepter » : leur texte reste */
   .sheet-actions-perso .btn-ghost:not([data-action="imprimer"]) { flex: 1 1 auto; width: auto; padding: 0 0.8rem; }
   .sheet-actions.sheet-actions-perso:not(.ed-actions) .btn-ghost:not([data-action="imprimer"]) span { position: static; width: auto; height: auto; clip: auto; white-space: normal; }
-  .hero-creer { margin: 0.4rem 0; flex: 1 0 100%; }
   .montre > .btn, .montre-actions, .montre-saisie { flex: 1 0 100%; }
   .montre-actions .btn { flex: 1 0 100%; }
   .montre-saisie input { flex: 1 1 8rem; width: auto; min-width: 0; }

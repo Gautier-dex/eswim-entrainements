@@ -223,6 +223,8 @@ export function ouvrirEditeur(o: OptionsEditeur) {
    */
   let totalAnnonce: number | null = null;
   let attenteAnnonce: number | undefined;
+  // enregistré juste après la dernière frappe : l'éditeur n'est plus là pour l'annonce
+  controleur.signal.addEventListener("abort", () => clearTimeout(attenteAnnonce), { once: true });
   const annoncerTotal = (m: number) => {
     clearTimeout(attenteAnnonce);
     if (totalAnnonce === null) totalAnnonce = m; // à l'ouverture : rien à annoncer

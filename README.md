@@ -17,11 +17,12 @@ Le site du pôle natation de l'Efrei.
 <a href="https://eswim.pages.dev"><img src="docs/captures/accueil.webp" alt="La page d'accueil : le catalogue des séances posé sur une piscine vue de dessus, avec des nageurs et le coach d'ESWIM qui crie « Le dernier à l'eau range les planches ! »" width="100%"></a>
 
 Un entraîneur cherche une séance pour ce soir, souvent sur son téléphone, parfois déjà au bord de l'eau. Le site est fait
-pour ça : on filtre, on ouvre, on nage. Pas de compte à créer, rien à installer.
+pour ça : on filtre, on ouvre, on nage. Pas de compte à créer, rien à installer, même pour écrire sa propre séance.
 
 - [Trouver sa séance](#trouver-sa-séance)
 - [La lire](#la-lire)
 - [La suivre au bord du bassin](#la-suivre-au-bord-du-bassin)
+- [Écrire la sienne](#écrire-la-sienne)
 - [Une piscine qui vit](#une-piscine-qui-vit)
 - [L'espace entraîneurs](#lespace-entraîneurs)
 - [D'où viennent les séances](#doù-viennent-les-séances)
@@ -72,6 +73,15 @@ ligne d'eau se remplit avec les mètres nagés. L'écran reste allumé quand le 
 
 **Et sans réseau ?** Après une première visite, le catalogue, les fiches et le mode bassin s'ouvrent aussi hors ligne.
 Le site peut s'ajouter à l'écran d'accueil et s'ouvrir comme une application.
+
+## Écrire la sienne
+
+« Créer une séance » ouvre le même éditeur que celui des entraîneurs. La séance va dans **Mes séances**, et personne d'autre ne la voit.
+
+- **Un code personnel** la retrouve sur un autre appareil. Il n'y a ni e-mail ni mot de passe, donc il faut le noter : personne ne peut le redonner.
+- **« Soumettre aux coachs »** la propose au club, avec un prénom ou un pseudo si on veut.
+- **Un coach répond** : il l'accepte, et elle rejoint le catalogue ; il la refuse, en disant pourquoi s'il le souhaite ; ou il propose une version
+  corrigée, où ce qui change est surligné. On la prend, ou on garde la sienne et on la soumet à nouveau.
 
 ## Une piscine qui vit
 
@@ -137,6 +147,8 @@ On tape « 8 × 75 » comme sur une feuille, et le reste se calcule tout seul 
 chaque nage, le matériel. Une ligne se déplace en la faisant glisser, et se détaille avec des sous-lignes (« 600 », puis « 200 dos », « 200 brasse »,
 « 200 crawl »).
 
+Les séances écrites par les nageurs attendent dans **« À valider »** : la lire, l'accepter, la refuser ou proposer des modifications. Rien n'est public avant.
+
 La séance corrigée est tout de suite en ligne, les entraîneurs voient qui l'a modifiée, et on peut toujours revenir au texte d'origine.
 
 ## D'où viennent les séances
@@ -151,6 +163,7 @@ et la durée sont calculés automatiquement : ce sont de bons repères, qui peuv
 
 Côté vie privée, un visiteur n'a ni compte ni cookie. Le site compte seulement combien de fois chaque séance est ouverte, sans savoir par qui.
 Si tu relies une montre, il garde pour elle tes séances favorites, sans nom ni e-mail ; « Détacher la montre » l'efface.
+Si tu écris une séance, elle est gardée avec ton code personnel. Un coach ne la voit que si tu la soumets, et ton pseudo n'est public que si tu l'as donné et qu'elle est acceptée.
 
 ## Et sous l'eau ?
 

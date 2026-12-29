@@ -1442,23 +1442,24 @@ async function repondre<T>(s: Soumise, action: "accepter" | "refuser" | "propose
     soumises = soumises?.filter((x) => x.id !== s.id) ?? null;
     return r;
   } catch (e) {
-    // un autre entraîneur a pu répondre avant : la liste se remet à jour derrière
-    void chargerSoumises();
+    // un autre entraîneur a pu répondre avant : la liste, et la fiche derrière, se remettent à jour
+    await chargerSoumises();
     throw e;
   }
 }
 
 async function chargerSoumises() {
   if (!compteActuel()) return;
+  const cle = () => soumises?.map((s) => `${s.id}:${s.version}`).join(), avant = cle();
   try {
     soumises = await api<Soumise[]>("GET", "/admin/api/soumises");
   } catch {
     return; // sans réseau, ou plus connecté : la liste reste telle quelle
   }
-  if (editeurOuvert()) return;
+  if (editeurOuvert() || cle() === avant) return;
   maj(false, true);
-  // un lien direct vers une séance soumise attendait la liste
-  if (location.hash.startsWith("#/soumise/") && !(document.getElementById("detail") as HTMLDialogElement).open) route();
+  // un lien direct vers une séance soumise attendait la liste ; une fiche ouverte a pu changer, ou recevoir sa réponse ailleurs
+  if (location.hash.startsWith("#/soumise/")) route();
 }
 
 /** Les boutons de la fiche d'une séance personnelle ou soumise. */
@@ -1490,8 +1491,10 @@ async function agir(bouton: HTMLButtonElement) {
     }
   } catch (e) {
     // la page était en retard : on montre où en est la séance
-    maj(false, true);
-    route();
+    if (p) {
+      maj(false, true);
+      route();
+    }
     annoncer((e as Error).message);
   } finally {
     bouton.disabled = false;

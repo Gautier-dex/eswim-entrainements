@@ -46,7 +46,7 @@ autres : seuls les morceaux qui ont changé (et leurs voisins, à cause des pass
    node video/rendre.mjs film                             → sortie/eswim-4k.mp4
    ```
 
-   Tout refaire est long (DUREE sur l'ordinateur du club) ; changer une scène ne refait qu'elle et ses voisines. Un seul
+   Tout refaire prend une bonne demi-heure ; changer une scène ne refait qu'elle et ses voisines (2 à 4 minutes chacune). Un seul
    rendu à la fois : à plusieurs, la mémoire ne suit pas. Le rendu passe après les autres programmes, on peut donc
    continuer à se servir de l'ordinateur. Pour le couper en plusieurs fois : `node video/rendre.mjs morceau trouver lire`
    calcule ces scènes et les garde, `film` reprend ce qui est déjà prêt et assemble.
@@ -87,7 +87,13 @@ la partie qu'elle veut (`calme`, `depart`, `plein`, `coupe`, `final`) et ses bru
 
 ## À savoir
 
-- `sortie/` contient les prises, les morceaux et les films. Le dossier est gros et **n'est pas gardé dans Git** : tout se refabrique.
+- `sortie/` contient les prises, les morceaux et les films. Le dossier est gros et **n'est pas gardé dans Git**. Une copie des
+  prises et des morceaux 4K est dans `Vidéos\ESWIM\atelier` : **la recopier dans `video/sortie/` avant de commencer** (avec
+  `robocopy`, qui garde les dates), sinon il faut tout refilmer et tout recalculer. La remettre à jour après un nouveau film.
+
+  ```
+  robocopy "$HOME\Videos\ESWIM\atelier" video\sortie /E /COPY:DAT
+  ```
 - Pas de vrai champion ni de vrai entraîneur dans le film : `filmer-site.mjs` les empêche d'entrer dans le bassin.
 - Si le script dit qu'une « retouche ne s'applique plus », c'est qu'une ligne du site a changé : corriger la liste `RETOUCHES`.
 - Le nombre de séances affiché au début est écrit dans `scenes/logo.js`.

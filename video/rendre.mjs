@@ -67,6 +67,8 @@ async function ouvrir(noms) {
   const nav = await ouvrirNavigateur(["--enable-gpu-rasterization"]), page = await nav.page();
   await page.aller(`${adresse}/video/moteur/page.html?scenes=${SCENES.join(",")}`);
   for (let i = 0; i < 100 && !(await page.evaluer("window.__pret === true")); i++) await new Promise((ok) => setTimeout(ok, 100));
+  // un VPN qui se connecte, un Wi-Fi qui change : le navigateur coupe alors tous ses échanges, même sur place. On réessaie.
+  await page.evaluer(`{ const aller = window.fetch.bind(window); window.fetch = async (...x) => { for (let essai = 1; ; essai++) try { return await aller(...x); } catch (e) { if (essai === 6) throw e; await new Promise((ok) => setTimeout(ok, essai * 500)); } }; }`);
   await page.evaluer(`window.__preparer(${q.l}, ${q.h}, ${JSON.stringify(noms)})`);
   return { nav, page, film: await page.evaluer("window.__film()") };
 }
@@ -105,10 +107,11 @@ async function morceaux(noms) {
     const { nav, page, film } = await ouvrir([nom]), s = film.scenes.find((x) => x.nom === nom), debut = Date.now();
     const a = s.debut * 24, b = a + s.mesures * 96, provisoire = f.replace(/\.mp4$/, ".encours.mp4");
     const e = encoder(provisoire, [...encodeur(), "-g", String(IPS), "-profile:v", "high", ...COULEUR, "-bsf:v", "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0"], "nv12");
-    recevoir = (b) => e.ecrire(b);
+    let derniere = null, ecriture; // une image renvoyée une deuxième fois n'est pas écrite deux fois
+    recevoir = (b, url) => (url === derniere ? ecriture : ((derniere = url), (ecriture = e.ecrire(b))));
     for (let n = a; n < b; n += q.pas) {
       await page.evaluer(`window.__image(${n}, { N: ${q.N}, obturateur: ${0.55 * q.pas}, nv12: true, suivante: ${n + q.pas < b ? n + q.pas : null} })`);
-      await page.evaluer(`window.__envoyer("/image", { nv12: true, attendre: false })`);
+      await page.evaluer(`window.__envoyer("/image?${n}", { nv12: true, attendre: false })`);
       if ((n - a) % 96 === 0 && n > a) console.log(`${nom} : ${Math.round(((n - a) / (b - a)) * 100)} % (${((Date.now() - debut) / ((n - a) / q.pas)).toFixed(0)} ms par image : ${await page.evaluer("Object.entries(__durees).map(([k, v]) => k + ' ' + Math.round(v / (window.__faites = " + ((n - a) / q.pas) + ")) ).join(', ')")})`);
     }
     await page.evaluer("window.__finir()");

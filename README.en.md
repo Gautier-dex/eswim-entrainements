@@ -26,6 +26,7 @@ https://github.com/user-attachments/assets/7b432e86-7558-46be-8af6-fe73de4a0003
 - [Find your workout](#find-your-workout)
 - [Read it](#read-it)
 - [Follow it at the poolside](#follow-it-at-the-poolside)
+- [Follow it on your watch](#follow-it-on-your-watch)
 - [Write your own](#write-your-own)
 - [A living pool](#a-living-pool)
 - [The coaches' area](#the-coaches-area)
@@ -77,6 +78,40 @@ meters you've swum. The screen stays on when the phone allows it, and your progr
 
 **And offline?** After a first visit, the catalog, the workouts and pool mode also open without a connection.
 You can add the site to your home screen and open it like an app.
+
+## Follow it on your watch
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/captures/montre-seances.webp" alt="The list of workouts on the watch: an aerobic endurance workout, 10 × 200, 2,800 m, 1 h 50"></td>
+    <td width="25%"><img src="docs/captures/montre-nage.webp" alt="The current set: 200 m freestyle at zone 2 pace, the third of four, with the “Fait” (done) button and the shark on the lane line"></td>
+    <td width="25%"><img src="docs/captures/montre-repos.webp" alt="The rest: 13 seconds left, the screen drains like a pool, then 4 × 100 easy"></td>
+    <td width="25%"><img src="docs/captures/montre-coeur.webp" alt="Heart rate: 143 beats per minute, 138 on average and 157 at most"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Pick</b><br>your favorites on your wrist</td>
+    <td align="center"><b>Swim</b><br>one set at a time</td>
+    <td align="center"><b>Breathe</b><br>the rest counts down</td>
+    <td align="center"><b>Check</b><br>heart rate, pace, time</td>
+  </tr>
+</table>
+
+With the ESWIM app for **Galaxy Watch** (4 or newer), your phone stays in your bag. The workouts are already on the watch, which
+doesn't need a connection in the water. The app is in French for now.
+
+- **The set in large type**: the distance, the stroke in its own color, and what comes next. Once you've swum it, tap “Fait” (done), or press
+  the Back button without touching the screen.
+- **The rest** counts down, the watch vibrates before it ends, and the next set starts by itself.
+- **The numbers** are underneath, swipe up: time, distance, pace, lengths, finishing time and heart rate.
+  Distance and pace come from the sets you've marked as done, not from a sensor.
+- **The club's shark** makes its way around the screen, right up to the final “Bravo !”.
+- **A workout you've started** picks up where you left off.
+
+**Installing it.** The app isn't on the Play Store: [the guide on the site](https://eswim.pages.dev/en/?montre-samsung) gives you the file and
+shows how to send it to the watch from an Android phone, or from a computer.
+
+**Linking it**, just once. The watch shows a six-digit code. On the site, in your favorites, tap “Send to my watch”, tick your workouts,
+choose their length and type in the code. After that, your next favorites go there on their own.
 
 ## Write your own
 

@@ -1399,14 +1399,15 @@ function annoncer(texte: string) {
  */
 const FAVORIS = "eswim-favoris";
 const CE_SOIR = "eswim-ce-soir"; // l'ancienne séance « gardée pour ce soir » (une seule) : elle devient le premier favori
-type Favori = { id: string; version: Version };
+/** `montre: false` : le nageur ne veut pas de ce favori sur sa montre. Sans rien de noté, il y va. */
+type Favori = { id: string; version: Version; montre?: false };
 
 function lireFavoris(): Favori[] {
   try {
     const liste: unknown = JSON.parse(localStorage.getItem(FAVORIS) ?? `[${localStorage.getItem(CE_SOIR) ?? ""}]`);
     return (Array.isArray(liste) ? liste : [])
       .filter((f) => typeof f?.id === "string")
-      .map((f) => ({ id: f.id, version: f.version === "2000" || f.version === "1000" ? f.version : "originale" }));
+      .map((f) => ({ id: f.id, version: f.version === "2000" || f.version === "1000" ? f.version : "originale", ...(f.montre === false && { montre: false }) }));
   } catch {
     return [];
   }
@@ -1441,7 +1442,7 @@ function boutonFavori(id: string, version: Version) {
 function basculerFavori(id: string, version?: Version) {
   const avant = favori(id), autres = favoris.filter((f) => f.id !== id);
   const retirer = !!avant && (!version || avant.version === version);
-  if (!garderFavoris(retirer ? autres : [{ id, version: version ?? "originale" }, ...autres])) return annoncer(bi("Cet appareil refuse de garder tes favoris.", "This device won't let us keep your favorites."));
+  if (!garderFavoris(retirer ? autres : [{ ...avant, id, version: version ?? "originale" }, ...autres])) return annoncer(bi("Cet appareil refuse de garder tes favoris.", "This device won't let us keep your favorites."));
   // que le navigateur n'efface pas la copie hors ligne s'il manque de place
   if (!retirer) navigator.storage?.persist?.().catch(() => {});
   majFavoris();
@@ -1506,7 +1507,7 @@ async function majMontre(changes = false) {
   if (!montrePossible || (!etat.favoris && !(reliee && changes))) return void (place.hidden = true);
   try {
     const m = await import("./montre");
-    m.montrer({ place, favoris: favorisComplets, annoncer, garmin: garminProposee(), installer: installerMontre }, etat.favoris);
+    m.montrer({ place, favoris: favorisComplets, choisir: choisirPourMontre, annoncer, garmin: garminProposee(), installer: installerMontre }, etat.favoris);
     if (reliee && changes) m.envoyer();
   } catch {
     place.hidden = true; // le fichier n'a pas pu se charger : le site marche sans
@@ -1522,12 +1523,23 @@ async function installerMontre() {
   }
 }
 
-/** Les favoris avec leur séance, dans la version choisie. */
+/** Les favoris avec leur séance, dans la version choisie, et s'ils vont sur la montre. */
 const favorisComplets = () =>
   favorisPresents().map((f) => {
     const o = seances.find((x) => x.id === f.id)!, v = f.version === "originale" ? undefined : versions[o.id]?.[f.version];
-    return { id: v ? `${o.id}:${f.version}` : String(o.id), seance: v ? ({ ...o, ...v, titre: v.titre ?? o.titre } as Seance) : o };
+    const seance: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
+    return {
+      id: v ? `${o.id}:${f.version}` : String(o.id), cle: f.id, seance, montre: f.montre !== false,
+      titre: titreEn(seance.titre), infos: `${metres(seance.distance)} · ≈ ${texteDuree(dureeEstimee(seance))}`,
+    };
   });
+
+/** Retient quels favoris vont sur la montre ; faux si l'appareil refuse de stocker. */
+function choisirPourMontre(oui: Set<string>): boolean {
+  // un favori absent du catalogue n'était pas dans la liste : son choix ne change pas
+  const vus = new Set(favorisPresents().map((f) => f.id));
+  return garderFavoris(favoris.map((f) => (vus.has(f.id) ? { id: f.id, version: f.version, ...(!oui.has(f.id) && { montre: false as const }) } : f)));
+}
 
 // ---------- Menus des pastilles (ordinateur) ----------
 

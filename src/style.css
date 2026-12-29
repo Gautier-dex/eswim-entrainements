@@ -439,6 +439,18 @@ svg { flex: none; }
 .montre-titre { display: block; margin: 0; font-weight: 600; color: var(--heading); }
 .montre-infos { margin: 0.1rem 0 0; max-width: 75ch; text-wrap: pretty; font-size: var(--t-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .montre-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; }
+/* choisir les séances : une ligne par favori, toute la ligne se touche */
+.montre-liste {
+  flex-basis: 100%; max-height: min(24rem, 55dvh); margin: 0; padding: 0; overflow-y: auto; list-style: none;
+  background: var(--surface); border-radius: var(--r-m);
+}
+.montre-liste li + li { border-top: 1px solid var(--line); }
+.montre-liste label { display: flex; align-items: center; gap: 0.2rem 0.8rem; min-height: 2.875rem; padding: 0.5rem 0.9rem; cursor: pointer; }
+.montre-liste label:hover { background: var(--tint); }
+.montre-liste label:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: var(--r-m); }
+.montre-liste input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; cursor: pointer; outline: none; }
+.montre-nom { flex: 1; min-width: 0; font-weight: 600; font-size: 0.92rem; color: var(--heading); }
+.montre-liste .montre-infos { flex: none; margin: 0; }
 .montre-saisie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; }
 .montre-saisie input {
   width: 9.5rem; min-height: 2.875rem; padding: 0 0.8rem; text-align: center;
@@ -1315,6 +1327,9 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
   .montre > .btn, .montre-actions, .montre-saisie { flex: 1 0 100%; }
   .montre-actions .btn { flex: 1 0 100%; }
   .montre-saisie input { flex: 1 1 8rem; width: auto; min-width: 0; }
+  /* la distance passe sous le titre, qui garde toute la largeur */
+  .montre-liste label { display: grid; grid-template-columns: auto 1fr; }
+  .montre-liste input { grid-row: span 2; }
   /* le dernier favori : le titre en entier, et « Suivre la séance » dessous, en grand pour les doigts mouillés */
   .favori { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.6rem 0.4rem 0.6rem 0.8rem; }
   .favori-titre { white-space: normal; }

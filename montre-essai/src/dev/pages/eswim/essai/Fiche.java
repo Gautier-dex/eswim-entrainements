@@ -7,8 +7,11 @@ import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Shader;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -17,7 +20,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** L'aperçu d'une séance : ce qu'on va nager, bloc par bloc, et « Nager ». */
+/** L'aperçu d'une séance : ce qu'on va nager, bloc par bloc, et « Nager ». Déjà commencée, elle se reprend ou se recommence. */
 public class Fiche extends Activity {
     @Override protected void onResume() {
         super.onResume();
@@ -30,11 +33,46 @@ public class Fiche extends Activity {
         boolean reprise = s.avance(this) != null;
 
         EcranDefilant ecran = apercu(this, s, 74);
+        if (reprise) {
+            TextView titre = (TextView) ecran.page.getChildAt(0); // sur trois lignes, il pousserait « Recommencer » sous « Reprendre »
+            titre.setMaxLines(2);
+            titre.setEllipsize(TextUtils.TruncateAt.END);
+            ecran.page.addView(recommencer(() -> partir(s, true)), 1);
+        }
         FrameLayout tout = new FrameLayout(this);
         tout.addView(ecran);
-        tout.addView(new Bouton(this, reprise ? "Reprendre" : "Nager", () -> startActivity(new Intent(this, Depart.class).putExtra("id", s.id))));
+        tout.addView(new Bouton(this, reprise ? "Reprendre" : "Nager", () -> partir(s, false)));
         setContentView(tout);
         ecran.requestFocus();
+    }
+
+    private void partir(Seance s, boolean debut) {
+        startActivity(new Intent(this, Depart.class).putExtra("id", s.id).putExtra(Nage.DEBUT, debut));
+    }
+
+    /** Juste sous le titre : plus bas, l'ombre de « Reprendre » le couvrirait. */
+    private View recommencer(Runnable action) {
+        TextView v = texte(this, "Recommencer", 22, Dessin.CLAIR, false, 0, 0, Gravity.CENTER);
+        v.setTypeface(Dessin.titre);
+        StateListDrawable fond = new StateListDrawable();
+        fond.addState(new int[] {android.R.attr.state_pressed}, pastille(Dessin.SURFACE));
+        fond.addState(new int[0], pastille(Dessin.SURFACE_2));
+        v.setBackground(fond);
+        v.setPadding(0, 0, 0, 0);
+        v.setOnClickListener(x -> action.run());
+        LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(Math.round(136 * Dessin.u), Math.round(39 * Dessin.u));
+        l.gravity = Gravity.CENTER_HORIZONTAL;
+        l.topMargin = Math.round(8 * Dessin.u);
+        l.bottomMargin = Math.round(4 * Dessin.u);
+        v.setLayoutParams(l);
+        return v;
+    }
+
+    private static GradientDrawable pastille(int couleur) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(couleur);
+        g.setCornerRadius(20 * Dessin.u);
+        return g;
     }
 
     /** Toute la séance, bloc par bloc. Le numéro du bloc est l'étiquette (tag) de son titre. */

@@ -42,7 +42,7 @@ for (const nom of noms.length ? noms : TOUTES) {
     if (Date.now() - debut > 15 * 60_000) throw new Error(`${nom} : trop long\n${log}`);
   }
   await tel;
-  if (existsSync(join(PRISES, nom))) rmSync(join(PRISES, nom), { recursive: true });
+  if (existsSync(join(PRISES, nom))) rmSync(join(PRISES, nom), { recursive: true, maxRetries: 8, retryDelay: 500 });
   mkdirSync(PRISES, { recursive: true });
   await copier(`/sdcard/Android/data/${APPLI}/files/${nom}`, PRISES);
   a("shell", "rm", "-r", `/sdcard/Android/data/${APPLI}/files/${nom}`);

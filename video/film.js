@@ -1,6 +1,6 @@
 // Le film : la liste des scènes, dans l'ordre. Une scène = un fichier de video/scenes/.
 // Pour en ajouter une : écrire scenes/<nom>.js, mettre son nom ici, puis « node video/rendre.mjs film ».
-export const SCENES = (globalThis.process?.env?.ESWIM_SCENES?.split(",") ?? null) ?? ["ouverture", "logo", "ordinateur", "trouver", "lire", "telephone", "saisons", "liaison", "montre", "final", "noir"];
+export const SCENES = (globalThis.process?.env?.ESWIM_SCENES?.split(",") ?? null) ?? ["ouverture", "logo", "ordinateur", "trouver", "lire", "creer", "telephone", "saisons", "liaison", "montre", "final", "noir"];
 
 /** Charge les scènes et les met bout à bout. Les temps sont ceux de la musique : 4 par mesure, 150 à la minute. */
 export async function deroule(seulement = null) {

@@ -1,6 +1,6 @@
 # La vidéo de présentation
 
-Un film de 80 secondes, en 4K (3840 × 2160), 60 images par seconde, avec le son. Tout est fabriqué par le code :
+Un film de 90 secondes, en 4K (3840 × 2160), 60 images par seconde, avec le son. Tout est fabriqué par le code :
 le **vrai site** et la **vraie appli Samsung** sont filmés, puis posés sur un ordinateur, un téléphone et une montre en 3D.
 
 Le film est coupé en **scènes**, un fichier chacune. On en ajoute, on en retire ou on en change une sans toucher aux
@@ -12,10 +12,11 @@ autres : seuls les morceaux qui ont changé (et leurs voisins, à cause des pass
 | Logo | `scenes/logo.js` | Le requin du club, le nombre de séances |
 | Ordinateur | `scenes/ordinateur.js` | L'ordinateur s'ouvre sur le catalogue |
 | Trouver | `scenes/trouver.js` | Objectifs, filtres, recherche |
-| Lire | `scenes/lire.js` | Les versions courtes, le lexique |
+| Lire | `scenes/lire.js` | Les versions courtes |
+| Créer | `scenes/creer.js` | Écrire sa propre séance, la garder pour soi ou la proposer aux coachs |
 | Téléphone | `scenes/telephone.js` | Les favoris, le mode bassin |
 | Saisons | `scenes/saisons.js` | Les six saisons, la nuit à 18 h |
-| Liaison | `scenes/liaison.js` | Le code tapé, les favoris qui passent sur la montre |
+| Liaison | `scenes/liaison.js` | Les séances et leur longueur à cocher, le code tapé, les favoris qui passent sur la montre |
 | Montre | `scenes/montre.js` | Couleurs des nages, repos, pages, « Bravo » |
 | Fin | `scenes/final.js`, `scenes/noir.js` | Les trois écrans, l'adresse du site |
 

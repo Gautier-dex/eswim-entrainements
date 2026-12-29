@@ -20,6 +20,8 @@ retoucher Nage.java 'private VueNage vue' 'VueNage vue'
 retoucher Nage.java 'if (coeur != null) coeur\.ecouter(this)' '\/\/ le cœur vient du film'
 retoucher Relier.java 'private int etat' 'int etat'
 retoucher Relier.java 'private String code' 'String code'
+# la montre simulée peut avoir un faux Samsung Health : le film ne pose pas la question
+retoucher SamsungHealth.java 'static boolean existe(Context c) {' 'static boolean existe(Context c) {\n        if (true) return false;'
 retoucher Liste.java 'if (!isTaskRoot()) finish();' ''
 retoucher Liste.java 'ecran\.aimant = true;' ''
 sed -i 's|<activity android:name=".Fiche" />|<activity android:name=".Film" android:exported="true" android:launchMode="singleInstancePerTask" />\n        &|' "$D/AndroidManifest.xml"

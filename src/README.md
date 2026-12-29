@@ -181,7 +181,8 @@ restent en français, pour qu'un lien passe d'une langue à l'autre.
 
 ### La Galaxy Watch
 
-« Envoyer sur ma montre », dans les favoris, est ouvert à tous. L'appli ([`montre-essai/`](../montre-essai/LISEZMOI.md)) n'est pas sur le Play Store :
+« Envoyer sur ma montre », dans les favoris, est ouvert à tous. Le nageur coche les séances à envoyer, 30 au plus ; un favori décoché est retenu
+avec `montre: false` dans les favoris de l'appareil, les autres et les prochains partent tout seuls. L'appli ([`montre-essai/`](../montre-essai/LISEZMOI.md)) n'est pas sur le Play Store :
 « Installer l'appli » donne le fichier [`public/eswim-montre.apk`](../public/eswim-montre.apk) et explique comment l'envoyer à la montre depuis un téléphone Android,
 avec Wear Installer 2, ou depuis un ordinateur. La fenêtre s'ouvre aussi depuis le bas de page et par `/?montre-samsung`.
 Le service worker ne garde pas ce fichier. Pour en publier une nouvelle version, voir le [mode d'emploi de l'appli](../montre-essai/LISEZMOI.md#publier-une-nouvelle-version).

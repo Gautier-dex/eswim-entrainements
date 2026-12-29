@@ -1907,15 +1907,22 @@ function annoncer(texte: string) {
  */
 const FAVORIS = "eswim-favoris";
 const CE_SOIR = "eswim-ce-soir"; // l'ancienne séance « gardée pour ce soir » (une seule) : elle devient le premier favori
-/** `montre: false` : le nageur ne veut pas de ce favori sur sa montre. Sans rien de noté, il y va. */
-type Favori = { id: string; version: Version; montre?: false };
+/**
+ * `montre` : ce qui va sur la montre. Rien de noté : le favori, dans sa version. `false` : rien. Une liste : ces versions-là
+ * (deux au moins, dont `version`).
+ */
+type Favori = { id: string; version: Version; montre?: false | Version[] };
+const VERSIONS: Version[] = ["originale", "2000", "1000"];
 
 function lireFavoris(): Favori[] {
   try {
     const liste: unknown = JSON.parse(localStorage.getItem(FAVORIS) ?? `[${localStorage.getItem(CE_SOIR) ?? ""}]`);
     return (Array.isArray(liste) ? liste : [])
       .filter((f) => typeof f?.id === "string")
-      .map((f) => ({ id: f.id, version: f.version === "2000" || f.version === "1000" ? f.version : "originale", ...(f.montre === false && { montre: false }) }));
+      .map((f) => {
+        const montre = f.montre === false ? false : Array.isArray(f.montre) && VERSIONS.filter((v) => f.montre.includes(v));
+        return { id: f.id, version: VERSIONS.includes(f.version) ? f.version : "originale", ...((f.montre === false || (montre && montre.length > 1)) && { montre }) };
+      });
   } catch {
     return [];
   }
@@ -1950,7 +1957,10 @@ function boutonFavori(id: string, version: Version) {
 function basculerFavori(id: string, version?: Version) {
   const avant = favori(id), autres = favoris.filter((f) => f.id !== id);
   const retirer = !!avant && (!version || avant.version === version);
-  if (!garderFavoris(retirer ? autres : [{ ...avant, id, version: version ?? "originale" }, ...autres])) return annoncer(bi("Cet appareil refuse de garder tes favoris.", "This device won't let us keep your favorites."));
+  const neuf: Favori = { ...avant, id, version: version ?? "originale" };
+  // plusieurs versions sur la montre : celle-ci les rejoint
+  if (neuf.montre) neuf.montre = VERSIONS.filter((v) => v === neuf.version || (neuf.montre as Version[]).includes(v));
+  if (!garderFavoris(retirer ? autres : [neuf, ...autres])) return annoncer(bi("Cet appareil refuse de garder tes favoris.", "This device won't let us keep your favorites."));
   // que le navigateur n'efface pas la copie hors ligne s'il manque de place
   if (!retirer) navigator.storage?.persist?.().catch(() => {});
   majFavoris();
@@ -2031,22 +2041,33 @@ async function installerMontre() {
   }
 }
 
-/** Les favoris avec leur séance, dans la version choisie, et s'ils vont sur la montre. */
+/** Les favoris avec leur séance, dans la version choisie, toutes les versions possibles, et celles qui vont sur la montre. */
 const favorisComplets = () =>
   favorisPresents().map((f) => {
-    const o = seances.find((x) => x.id === f.id)!, v = f.version === "originale" ? undefined : versions[o.id]?.[f.version];
-    const seance: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
-    return {
-      id: v ? `${o.id}:${f.version}` : String(o.id), cle: f.id, seance, montre: f.montre !== false,
-      titre: titreEn(seance.titre), infos: `${metres(seance.distance)} · ≈ ${texteDuree(dureeEstimee(seance))}`,
-    };
+    const o = seances.find((x) => x.id === f.id)!;
+    const choix = VERSIONS.flatMap((version) => {
+      const v = version === "originale" ? undefined : versions[o.id]?.[version];
+      if (version !== "originale" && !v) return [];
+      const seance: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
+      return [{ version, id: v ? `${o.id}:${version}` : String(o.id), seance, titre: titreEn(seance.titre), distance: metres(seance.distance), duree: `≈ ${texteDuree(dureeEstimee(seance))}` }];
+    });
+    // les versions gardées ont pu disparaître : c'est alors l'originale
+    const sienne = choix.find((c) => c.version === f.version) ?? choix[0], plusieurs = choix.filter((c) => f.montre && f.montre.includes(c.version));
+    return { cle: f.id, sienne, choix, montre: f.montre === false ? [] : plusieurs.length ? plusieurs : [sienne] };
   });
 
-/** Retient quels favoris vont sur la montre ; faux si l'appareil refuse de stocker. */
-function choisirPourMontre(oui: Set<string>): boolean {
-  // un favori absent du catalogue n'était pas dans la liste : son choix ne change pas
-  const vus = new Set(favorisPresents().map((f) => f.id));
-  return garderFavoris(favoris.map((f) => (vus.has(f.id) ? { id: f.id, version: f.version, ...(!oui.has(f.id) && { montre: false as const }) } : f)));
+/** Retient les versions de chaque favori qui vont sur la montre ; faux si l'appareil refuse de stocker. */
+function choisirPourMontre(voulues: Map<string, Version[]>): boolean {
+  const ok = garderFavoris(
+    favoris.map((f) => {
+      const v = voulues.get(f.id);
+      if (!v) return f; // absent du catalogue, donc de la liste : son choix ne change pas
+      if (!v.length) return { id: f.id, version: f.version, montre: false };
+      return { id: f.id, version: v.includes(f.version) ? f.version : v[0], ...(v.length > 1 && { montre: v }) };
+    }),
+  );
+  rendreFavori(); // le dernier favori a pu changer de version
+  return ok;
 }
 
 // ---------- Menus des pastilles (ordinateur) ----------

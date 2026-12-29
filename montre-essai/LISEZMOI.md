@@ -8,13 +8,13 @@ Pas de compte, pas de nom, pas d'adresse e-mail. Dans l'eau, pas besoin d'Intern
 Une seule fois :
 
 1. Sur la montre, ouvrir ESWIM et toucher « Relier au téléphone » : un code à six chiffres s'affiche (il dure dix minutes).
-2. Sur le téléphone, ouvrir https://eswim.pages.dev/?favoris=1, puis « Envoyer sur ma montre », et cocher les séances à y mettre.
+2. Sur le téléphone, ouvrir https://eswim.pages.dev/?favoris=1, puis « Envoyer sur ma montre », cocher les séances à y mettre et choisir leurs versions (originale, 2 000 m, 1 000 m ; plusieurs si on veut).
 3. Taper le code. Les favoris arrivent sur la montre en quelques secondes.
 
 Ensuite, tout se fait seul : un favori ajouté, retiré ou corrigé par un entraîneur part vers la montre. Elle le prend à l'ouverture de l'appli, et
 toutes les trois heures si elle a Internet (par le téléphone ou en Wi-Fi). Elle garde les 30 derniers favoris.
 
-- **Choisir les séances** : sur le site, « Choisir les séances » dans les favoris. Une séance décochée quitte la montre et reste en favori.
+- **Choisir les séances** : sur le site, « Choisir les séances » dans les favoris. Une séance décochée quitte la montre et reste en favori. Chaque version a sa carte sur la montre, avec son propre avancement.
 - **Changer de téléphone** : sur la montre, « Téléphone relié » (sous les séances) donne un nouveau code. L'ancien téléphone n'envoie alors plus rien.
 - **Détacher** : sur le site, « Détacher la montre ». Elle garde les séances qu'elle a déjà.
 - Effacer les données du navigateur efface aussi les favoris et la liaison : il faut retaper un code.

@@ -187,7 +187,7 @@ stay in French, so that a link can go from one language to the other.
 
 ### The Galaxy Watch
 
-“Send to my watch”, in the favorites, is open to everyone. The swimmer ticks the workouts to send, 30 at most; an unticked favorite is kept
+“Send to my watch”, in the favorites, is open to everyone. The swimmer ticks the workouts to send, 30 at most, and picks their versions, one or several (`montre: ["originale", "2000"]`). A single one becomes the favorite's version, everywhere on the site; an unticked favorite is kept
 as `montre: false` in the device's favorites, and the others and the next ones go on their own. The app ([`montre-essai/`](../montre-essai/LISEZMOI.md), in French) isn't on the Play Store:
 “Install the app” gives the file [`public/eswim-montre.apk`](../public/eswim-montre.apk) and explains how to send it to the watch from an Android phone,
 with Wear Installer 2, or from a computer. The window also opens from the bottom of the page and through `/en/?montre-samsung`.

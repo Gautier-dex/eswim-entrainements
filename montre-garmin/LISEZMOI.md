@@ -91,6 +91,6 @@ nageur ([`src/montre.ts`](../src/montre.ts)) : pour trente favoris, le serveur g
 | `paquet.mts`, `mode-d-emploi/` | le zip à donner à une personne qui a une vraie montre |
 
 `manifest.xml` liste les montres : 78 modèles, ceux qui ont à la fois les entraînements de piscine et `PersistedContent.Workout` : Forerunner 245, 255, 265, 570,
-745 et 9xx, fēnix 5 Plus à 9, epix, Enduro, Instinct, MARQ, et leurs cousines quatix, tactix, D2 et Descent. Toutes sont fabriquées ; neuf ont été
+745 et 9xx, fēnix 5 Plus à 9, epix, Enduro, Instinct, MARQ, et leurs cousines quatix, tactix, D2 et Descent. Toutes sont fabriquées ; dix ont été
 regardées en simulation. Pas les Venu 3, vívoactive, Forerunner 55 et 165, ni la Swim 2, qui n'accepte pas d'appli de ce genre. Pas non plus les Instinct
 Crossover : leurs aiguilles passent devant le code.

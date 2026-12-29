@@ -30,7 +30,7 @@
   .cote { display: grid; grid-template-columns: 1fr 36mm; gap: 6mm; align-items: start; }
   .montre { width: 36mm; border-radius: 50%; border: 1.6mm solid #26333b; display: block; }
   .site { display: block; border-radius: 2mm; border: .3mm solid #cfe0e6; }
-  .images { display: flex; gap: 4mm; align-items: center; margin-top: 2.4mm; }
+  .images { display: flex; gap: 3mm; align-items: center; margin-top: 2.4mm; }
   .note { color: #3d5e70; font-size: 8.8pt; }
   table { border-collapse: collapse; width: 100%; }
   td { vertical-align: top; padding: 1.8mm 0; border-top: .3mm solid #cfe0e6; }
@@ -86,14 +86,16 @@
   <div>
     <h2>Choisis une séance sur ton téléphone</h2>
     <ol>
-      <li>Ouvre <a href="https://eswim.pages.dev/?montre">eswim.pages.dev/?montre</a>. Tape bien <code>?montre</code> à la fin : sans lui, le bouton « Envoyer sur ma montre » reste caché.</li>
+      <li>Ouvre <a href="https://eswim.pages.dev/?montre">eswim.pages.dev/?montre</a>. Tape bien <code>?montre</code> à la fin : le site t'aide alors pour une Garmin.</li>
       <li>Ouvre une séance et choisis sa <b>version la plus courte</b>. Touche le <b>signet</b>, en bas : il devient plein, la séance est en favori. Ferme-la.</li>
-      <li>Fais glisser la ligne de filtres jusqu'à <b>Favoris</b> et touche-le. Touche <b>Envoyer sur ma montre</b>, tape le code de la montre, puis <b>Envoyer</b>.</li>
+      <li>Fais glisser la ligne de filtres jusqu'à <b>Favoris</b> et touche-le. Touche <b>Envoyer sur ma montre</b>, puis <b>Continuer</b>. Tape le code de la montre, puis <b>Envoyer</b>.</li>
+      <li>Ne touche pas à « Installer l'appli » : c'est pour les montres Samsung.</li>
     </ol>
     <div class="images">
-      <div><img class="site" src="site-versions.jpg" style="width: 62mm" alt="Les trois versions d'une séance"><img class="site" src="site-signet.jpg" style="width: 62mm; margin-top: 2mm" alt="Le signet, en bas de la séance"></div>
-      <img class="site" src="site-favoris.jpg" style="width: 41mm" alt="Le filtre Favoris et le bouton Envoyer sur ma montre">
-      <img class="site" src="site-code.jpg" style="width: 47mm" alt="La case où taper le code">
+      <div><img class="site" src="site-versions.jpg" style="width: 45mm" alt="Les trois versions d'une séance"><img class="site" src="site-signet.jpg" style="width: 45mm; margin-top: 2mm" alt="Le signet, en bas de la séance"></div>
+      <img class="site" src="site-favoris.jpg" style="width: 36mm" alt="Le filtre Favoris et le bouton Envoyer sur ma montre">
+      <img class="site" src="site-choix.jpg" style="width: 36mm" alt="Le choix de la version et le bouton Continuer">
+      <img class="site" src="site-code.jpg" style="width: 36mm" alt="La case où taper le code">
     </div>
   </div>
 </section>
@@ -103,7 +105,7 @@
   <div class="cote">
     <div>
       <h2>Ouvre la séance sur la montre</h2>
-      <p>En quelques secondes, ta séance apparaît sur la montre. Choisis-la, et dis oui si la montre demande confirmation. Puis regarde ce qui se passe :</p>
+      <p>En quelques secondes, ta séance apparaît sur la montre. Choisis-la. Si la montre demande de lancer l'entraînement, dis oui ; si elle demande « toujours ? », dis non. Puis regarde ce qui se passe :</p>
       <ul>
         <li><b>A.</b> La montre passe dans « Natation en piscine » avec la séance : c'est gagné !</li>
         <li><b>B.</b> Elle affiche « Cette montre ne prend pas les séances de piscine ».</li>

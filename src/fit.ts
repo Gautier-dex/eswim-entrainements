@@ -1,7 +1,7 @@
 /**
  * Une séance pour une montre Garmin : un fichier d'entraînement au format FIT, le même partout.
- * Le navigateur le fabrique pour la fenêtre « Montre Garmin » (garmin.ts), et le serveur pour l'appli de la montre
- * (functions/_lib/garmin.ts) : ici, rien qui touche à la page. `npm run verifier` (scripts/garmin.mts) écrit et relit tout le catalogue.
+ * Le serveur le fabrique pour l'appli de la montre (functions/_lib/garmin.ts), et la fenêtre « Montre Garmin » part des mêmes
+ * étapes pour son fichier .json (garmin-connect.ts) : ici, rien qui touche à la page. `npm run verifier` (scripts/garmin.mts) écrit et relit tout le catalogue.
  *
  * Ce que la montre impose, et ce qu'on en fait :
  * - 50 étapes au plus par entraînement (la limite de Garmin Connect ; une répétition en est une) : une séance plus longue

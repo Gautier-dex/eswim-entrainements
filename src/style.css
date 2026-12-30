@@ -1058,7 +1058,7 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .compte-ok:empty { display: none; }
 @media screen { [data-ambiance="nuit"] .compte-ok { color: #9ff0cf; background: rgba(14, 154, 143, 0.2); } }
 
-/* « Montre Garmin » (src/garmin.ts) : le bassin et le fichier d'abord, puis les étapes pour le copier sur la montre.
+/* « Montre Garmin » (src/garmin.ts) : quatre étapes, chacune avec son bouton.
    La même fenêtre sert à installer l'appli sur une Galaxy Watch (src/installer.ts). */
 .garmin-dialog { width: min(34rem, 100vw - 2rem); }
 .garmin-dialog h2 { padding-right: 3rem; outline: none; }
@@ -1068,12 +1068,30 @@ a.version:focus-visible { outline: 3px solid var(--cap); outline-offset: 2px; }
 .garmin-dialog small { display: block; margin-top: 0.15rem; font-size: 0.86rem; color: var(--ink-2); }
 .garmin-dialog a.btn { text-decoration: none; }
 .garmin-dialog a:not(.btn) { color: var(--blue); font-weight: 600; text-underline-offset: 2px; }
+/* Les quatre étapes : leur numéro dans la marge, relié au suivant par une ligne d'eau */
+.garmin-dialog .garmin-etapes { list-style: none; margin: 1.3rem 0 0.4rem; padding: 0; counter-reset: etape; }
+.garmin-etapes > li { position: relative; margin: 0; padding: 0 0 1.6rem 2.9rem; counter-increment: etape; }
+.garmin-etapes > li + li { margin-top: 0; }
+.garmin-etapes > li::before {
+  content: counter(etape); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  font-family: var(--f-display); font-size: 1.2rem; font-weight: 700; line-height: 1; color: var(--heading); background: var(--tint-2);
+}
+.garmin-etapes > li:not(:last-child)::after { content: ""; position: absolute; left: calc(0.95rem - 1px); top: 2.3rem; bottom: 0.4rem; width: 2px; border-radius: 1px; background: var(--line-2); }
+.garmin-etapes > li:last-child { padding-bottom: 0.6rem; }
+.garmin-dialog .garmin-etapes h3 { margin: 0; padding-top: 0.2rem; font-size: 1.05rem; line-height: 1.4; color: var(--heading); }
+.garmin-etapes h3 small { display: inline; margin: 0 0 0 0.3rem; font-size: 0.82rem; font-weight: 500; }
+.garmin-etapes p:not(.compte-ok) { margin: 0.2rem 0 0; color: var(--ink-2); text-wrap: pretty; }
+.garmin-etapes p + p:not(.compte-ok) { margin-top: 0.4rem; }
+.garmin-etapes b { color: var(--ink); }
+.garmin-etapes .btn { margin-top: 0.7rem; }
+.garmin-etapes .garmin-choix { margin-top: 0.6rem; }
 .garmin-choix, .garmin-fichiers { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .garmin-fichiers { margin-top: 0.9rem; }
 .garmin-dialog .garmin-fichiers .btn { flex: 1 1 12rem; margin-top: 0; }
-.login-box > :is(.garmin-alerte, #garmin-ok) { margin: 0.8rem 0 0; }
-.login-box > .garmin-alerte { font-size: 0.88rem; color: var(--ink-2); }
-.login-box > .garmin-alerte:empty { display: none; }
+.garmin-etapes .garmin-alerte:not(.compte-ok) { margin-top: 0.7rem; font-size: 0.88rem; }
+.garmin-alerte:empty { display: none; }
+.garmin-info p { margin: 0; }
+.login-box .garmin-info .btn { margin-top: 0.7rem; }
 .login-box > .garmin-info { margin: 0.9rem 0 0; padding: 0.7rem 0.9rem; font-size: 0.9rem; color: var(--ink); background: var(--tint); border-radius: var(--r-s); }
 .login-box > .installer-note { margin: 0; }
 .installer-adresse { overflow-wrap: anywhere; user-select: all; }
@@ -1559,8 +1577,8 @@ html[data-telephone] { font-size: 100%; }
 [data-telephone] .sheet-actions { background: var(--page); }
 /* Le mode bassin se lit de loin, avec des doigts mouillés : lui garde sa grande taille. */
 [data-telephone] .bassin { zoom: 1.75; }
-/* le guide d'installation aussi reste grand : on le suit étape par étape, la montre dans l'autre main */
-[data-telephone] #installer { zoom: 1.6; width: calc(100vw / 1.6 - 1.5rem); max-height: calc(100dvh / 1.6 - 1.5rem); }
+/* les guides pour les montres aussi restent grands : on les suit étape par étape, la montre dans l'autre main */
+[data-telephone] :is(#installer, #garmin) { zoom: 1.6; width: calc(100vw / 1.6 - 1.5rem); max-height: calc(100dvh / 1.6 - 1.5rem); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

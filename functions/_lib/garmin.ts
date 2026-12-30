@@ -1,7 +1,7 @@
 /**
  * L'appli pour montres Garmin (montre-garmin/). La liaison est celle des autres montres (montres.ts) : un code tapé une fois,
  * puis les favoris suivent. Mais une montre Garmin a trop peu de mémoire pour les séances entières : elle reçoit une liste
- * légère, puis un seul entraînement à la fois, le même fichier que le bouton « Montre Garmin » du site (src/fit.ts).
+ * légère, puis un seul entraînement à la fois, au format FIT (src/fit.ts).
  */
 import type { SeanceMontre } from "../../src/derouler";
 import { fichiersMontre, type Fichier } from "../../src/fit";

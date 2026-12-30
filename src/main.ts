@@ -1147,8 +1147,8 @@ function garminProposee(): boolean {
   }
 }
 
-/** La séance de la fiche ouverte, dans la version affichée : pour « Montre Garmin ». */
-let affichee: { seance: Seance; version: Version } | undefined;
+/** La séance de la fiche ouverte (l'originale) et la version affichée : pour « Montre Garmin ». */
+let affichee: { originale: Seance; version: Version } | undefined;
 
 /** Ce que la fiche d'une séance personnelle a de différent. */
 interface Particularite {
@@ -1189,7 +1189,7 @@ function rendreDetail(o: Seance, version: Version = "originale", x?: Particulari
   dlg.classList.remove("bassin-dialog");
   const v = version === "originale" ? undefined : versions[o.id]?.[version];
   const s: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre, materielTexte: v.materielTexte } : o;
-  affichee = { seance: s, version: v ? version : "originale" };
+  affichee = { originale: o, version: v ? version : "originale" };
   const blocs = blocsMesures(s);
   const legende = legendeNages(s.nages);
   const modif = ENTRAINEUR && !x ? modifs[v ? `v:${o.id}:${version}` : `s:${o.id}`] : undefined;
@@ -2041,16 +2041,22 @@ async function installerMontre() {
   }
 }
 
+/** Les versions qui existent, l'originale d'abord, chacune en séance entière. */
+const versionsDe = (o: Seance) =>
+  VERSIONS.flatMap((version): { version: Version; seance: Seance }[] => {
+    const v = version === "originale" ? undefined : versions[o.id]?.[version];
+    if (version !== "originale" && !v) return [];
+    return [{ version, seance: v ? { ...o, ...v, titre: v.titre ?? o.titre } : o }];
+  });
+
 /** Les favoris avec leur séance, dans la version choisie, toutes les versions possibles, et celles qui vont sur la montre. */
 const favorisComplets = () =>
   favorisPresents().map((f) => {
     const o = seances.find((x) => x.id === f.id)!;
-    const choix = VERSIONS.flatMap((version) => {
-      const v = version === "originale" ? undefined : versions[o.id]?.[version];
-      if (version !== "originale" && !v) return [];
-      const seance: Seance = v ? { ...o, ...v, titre: v.titre ?? o.titre } : o;
-      return [{ version, id: v ? `${o.id}:${version}` : String(o.id), seance, titre: titreEn(seance.titre), distance: metres(seance.distance), duree: `≈ ${texteDuree(dureeEstimee(seance))}` }];
-    });
+    const choix = versionsDe(o).map(({ version, seance }) => ({
+      version, seance, id: version === "originale" ? String(o.id) : `${o.id}:${version}`,
+      titre: titreEn(seance.titre), distance: metres(seance.distance), duree: `≈ ${texteDuree(dureeEstimee(seance))}`,
+    }));
     // les versions gardées ont pu disparaître : c'est alors l'originale
     const sienne = choix.find((c) => c.version === f.version) ?? choix[0], plusieurs = choix.filter((c) => f.montre && f.montre.includes(c.version));
     return { cle: f.id, sienne, choix, montre: f.montre === false ? [] : plusieurs.length ? plusieurs : [sienne] };
@@ -2343,7 +2349,7 @@ function brancher() {
     else if (el.closest("[data-action=garmin]")) {
       try {
         const { ouvrirGarmin } = await import("./garmin");
-        if (affichee) ouvrirGarmin(affichee.seance, affichee.version);
+        if (affichee) ouvrirGarmin(versionsDe(affichee.originale), affichee.version);
       } catch {
         annoncer(bi("Impossible de préparer le fichier. Recharge la page et réessaie.", "The file couldn't be prepared. Reload the page and try again."));
       }

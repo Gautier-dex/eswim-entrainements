@@ -58,7 +58,8 @@ src/                    le site (ce dossier)
   langue.ts             français ou anglais : bi() et tx()
   anglais.ts            traduit le texte des séances, sur /en/ seulement
   bassin.ts             le mode bassin
-  fit.ts                une séance en fichier d'entraînement pour montre Garmin
+  fit.ts                une séance en étapes pour montre Garmin, et en fichier FIT pour notre appli
+  garmin-connect.ts     ces étapes en fichier .json, à importer dans Garmin Connect
   garmin.ts             « Montre Garmin » : la fenêtre qui donne ce fichier et son mode d'emploi
   lexique.ts            le jargon et ses définitions
   derouler.ts           déroule une séance en étapes, une par série, pour la montre
@@ -195,24 +196,28 @@ Le service worker ne garde pas ce fichier. Pour en publier une nouvelle version,
 
 ### La montre Garmin
 
-Le bouton « Montre Garmin » d'une fiche fabrique, dans le navigateur, un fichier d'entraînement au format FIT de Garmin. Le nageur le copie
-sur sa montre avec le câble USB, dans `GARMIN/NewFiles`, et la montre le guide. Pas de serveur, pas de compte.
+Le bouton « Montre Garmin » d'une fiche donne la séance en fichier `.json`, dans la version et pour le bassin choisis. Sur un ordinateur, le nageur
+l'importe dans son compte Garmin Connect avec [une extension Chrome gratuite](https://github.com/fulippo/share-your-garmin-workout), qui n'est ni de Garmin ni
+de nous, puis l'envoie à sa montre. Essayé pour de vrai le 30 décembre 2026.
+
+Le fichier est fabriqué dans le navigateur, au clic ([`garmin-connect.ts`](garmin-connect.ts)) : il existe donc pour chaque séance et chaque version, et suit les
+corrections des entraîneurs sans rien à refaire. Pas de serveur, pas de compte ESWIM.
 
 **À l'essai** : en ligne, ce bouton ne se montre qu'après une visite par `/?montre`, que l'appareil retient. Sans elle, le bandeau des favoris ne parle que des Galaxy Watch.
 La fenêtre est dans les deux langues ; les noms des séries, dans le fichier, sont en français.
 
-**Pourquoi un câble ?** C'est la seule voie qui ne demande rien de plus que ce site (vérifié en décembre 2026) :
+**Pourquoi une extension ?** Garmin Connect n'a pas de bouton pour importer une séance. Les voies possibles, vérifiées en décembre 2026 :
 
 | Voie | Ce qu'il en est |
 | --- | --- |
-| Importer le fichier dans Garmin Connect, sur le web ou au téléphone | impossible : Connect n'importe que des activités et des parcours |
+| Importer un fichier FIT ou TCX dans Garmin Connect | impossible : Connect n'importe que des activités et des parcours, et a refusé les deux |
 | L'API officielle de Garmin (« Training API ») | possible, même depuis un téléphone, mais l'association doit déposer un dossier, il faut un serveur, et chaque nageur doit relier son compte Garmin |
-| Une petite appli ESWIM sur la montre (Connect IQ) | possible depuis un téléphone, sans câble : l'appli télécharge le même fichier FIT à travers Garmin Connect. [Workout Planner](https://workoutplanner.io/) annonce le faire, piscine comprise. Écrite dans [`montre-garmin/`](../montre-garmin/LISEZMOI.md), branchée sur le site et essayée en simulation ; reste à l'essayer sur une vraie montre et à publier. La Swim 2 n'accepte pas cette appli |
-| Importer un fichier `.json` dans Garmin Connect, avec [une extension Chrome](https://github.com/fulippo/share-your-garmin-workout) | à l'essai : [`garmin-connect.mts`](../scripts/garmin-connect.mts) écrit ce fichier. Il faut un ordinateur, et Garmin ne documente pas ce format : il peut changer sans prévenir |
-| Copier le fichier par USB | marche depuis un ordinateur, sans rien demander à personne |
+| Une petite appli ESWIM sur la montre (Connect IQ) | possible depuis un téléphone, sans câble : l'appli télécharge un fichier FIT à travers Garmin Connect. [Workout Planner](https://workoutplanner.io/) annonce le faire, piscine comprise. Écrite dans [`montre-garmin/`](../montre-garmin/LISEZMOI.md), branchée sur le site et essayée en simulation ; reste à l'essayer sur une vraie montre et à publier. La Swim 2 n'accepte pas cette appli |
+| Importer un fichier `.json` dans Garmin Connect, avec [une extension Chrome](https://github.com/fulippo/share-your-garmin-workout) | **la voie choisie**. Il faut un ordinateur. Garmin ne documente pas ce format, et l'extension s'appuie sur la page de Garmin : l'un ou l'autre peut changer sans prévenir |
+| Copier un fichier FIT par USB | demande un ordinateur et le câble de la montre : écarté |
 
-[`derouler.ts`](derouler.ts) met la séance en étapes, puis [`fit.ts`](fit.ts), chargé seulement quand il sert, les adapte et écrit le fichier.
-Il respecte ce que les montres savent suivre :
+[`derouler.ts`](derouler.ts) met la séance en étapes, puis [`fit.ts`](fit.ts), chargé seulement quand il sert, les adapte à ce que les montres savent suivre.
+Le fichier `.json` et le fichier FIT de l'appli partent des mêmes étapes :
 
 - **50 étapes au plus**, répétitions et repos compris (la limite de Garmin Connect). Presque toutes les séances y tiennent. Les autres sont coupées en deux
   fichiers, entre deux blocs quand c'est possible.
@@ -223,8 +228,9 @@ Il respecte ce que les montres savent suivre :
 - **Les consignes sans mètres** (sauts, gainage au bord) sont un repos qui dure jusqu'au bouton LAP. Avant ou après la nage, elles vont dans le texte de
   l'étape voisine.
 
-`npm run verifier` écrit les fichiers de toutes les séances et de leurs versions courtes, puis les relit avec un lecteur à part : mètres, étapes, repos.
-`node scripts/garmin.mts --vers dossier` les garde. `--sdk chemin` les relit aussi avec le décodeur officiel de Garmin (paquet npm `@garmin/fitsdk`,
+`npm run verifier` écrit les fichiers de toutes les séances et de leurs versions courtes, dans les deux formats, puis les relit : mètres, étapes, repos.
+`node scripts/garmin-connect.mts --vers dossier --en-ligne` écrit tous les `.json`, rangés par bassin et par version, avec leur liste.
+`node scripts/garmin.mts --vers dossier` garde les FIT. `--sdk chemin` les relit aussi avec le décodeur officiel de Garmin (paquet npm `@garmin/fitsdk`,
 installé hors du projet : le site n'en dépend pas).
 
 ### La piscine

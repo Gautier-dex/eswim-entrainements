@@ -1,5 +1,7 @@
 <div align="center">
 
+**Français** &nbsp;·&nbsp; [English](README.en.md)
+
 <img src="public/logo-eswim.webp" alt="Le requin d'ESWIM" width="130">
 
 # ESWIM · Entraînements
@@ -15,15 +17,24 @@ Le site du pôle natation de l'Efrei.
 <a href="https://eswim.pages.dev"><img src="docs/captures/accueil.webp" alt="La page d'accueil : le catalogue des séances posé sur une piscine vue de dessus, avec des nageurs et le coach d'ESWIM qui crie « Le dernier à l'eau range les planches ! »" width="100%"></a>
 
 Un entraîneur cherche une séance pour ce soir, souvent sur son téléphone, parfois déjà au bord de l'eau. Le site est fait
-pour ça : on filtre, on ouvre, on nage. Pas de compte à créer, rien à installer.
+pour ça : on filtre, on ouvre, on nage. Pas de compte à créer, rien à installer, même pour écrire sa propre séance.
+
+**Le tour du site en vidéo**, 1 min 30. Le son est coupé au départ : on l'active dans le lecteur.
+
+https://github.com/user-attachments/assets/7b432e86-7558-46be-8af6-fe73de4a0003
 
 - [Trouver sa séance](#trouver-sa-séance)
 - [La lire](#la-lire)
 - [La suivre au bord du bassin](#la-suivre-au-bord-du-bassin)
+- [La suivre sur sa montre](#la-suivre-sur-sa-montre)
+- [Écrire la sienne](#écrire-la-sienne)
 - [Une piscine qui vit](#une-piscine-qui-vit)
 - [L'espace entraîneurs](#lespace-entraîneurs)
 - [D'où viennent les séances](#doù-viennent-les-séances)
 - [Un problème avec le site ?](#un-problème-avec-le-site-)
+
+Le site existe en français et [en anglais](https://eswim.pages.dev/en/) : le bouton **FR / EN**, en haut, passe de l'un à l'autre en gardant la
+séance ouverte et les filtres. Les séances sont traduites elles aussi, ligne par ligne.
 
 ## Trouver sa séance
 
@@ -67,6 +78,49 @@ ligne d'eau se remplit avec les mètres nagés. L'écran reste allumé quand le 
 
 **Et sans réseau ?** Après une première visite, le catalogue, les fiches et le mode bassin s'ouvrent aussi hors ligne.
 Le site peut s'ajouter à l'écran d'accueil et s'ouvrir comme une application.
+
+## La suivre sur sa montre
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/captures/montre-seances.webp" alt="La liste « Mes séances » sur la montre : Endurance aérobie 10 × 200, 2 800 m, 1 h 50"></td>
+    <td width="25%"><img src="docs/captures/montre-nage.webp" alt="La série en cours : 200 m crawl allure zone 2, la troisième sur quatre, avec le bouton « Fait » et le requin sur la ligne d'eau"></td>
+    <td width="25%"><img src="docs/captures/montre-repos.webp" alt="Le repos : encore 13 secondes, l'écran se vide comme un bassin, puis 4 × 100 souple"></td>
+    <td width="25%"><img src="docs/captures/montre-coeur.webp" alt="Le cœur : 143 battements par minute, 138 en moyenne et 157 au maximum"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Choisir</b><br>tes favoris au poignet</td>
+    <td align="center"><b>Nager</b><br>une série à la fois</td>
+    <td align="center"><b>Souffler</b><br>le repos se décompte</td>
+    <td align="center"><b>Surveiller</b><br>le cœur, l'allure, le temps</td>
+  </tr>
+</table>
+
+Avec l'appli ESWIM pour **Galaxy Watch** (4 ou plus récente), le téléphone reste dans le sac. Les séances sont déjà sur la montre,
+qui n'a pas besoin de réseau dans l'eau.
+
+- **La série en grand** : la distance, la nage dans sa couleur, et ce qui vient après. Une fois nagée, on touche « Fait », ou on appuie
+  sur le bouton Retour, sans toucher l'écran.
+- **Le repos** se décompte, la montre vibre avant la fin, et la série suivante part toute seule.
+- **Les chiffres** sont en dessous, en glissant vers le haut : le temps, la distance, l'allure, les longueurs, l'heure de fin et le cœur.
+  La distance et l'allure viennent des séries validées, pas d'un capteur.
+- **Le requin du club** avance tout autour de l'écran, jusqu'au « Bravo ! » de la fin.
+- **Une séance commencée** se reprend là où on s'est arrêté.
+
+**L'installer.** L'appli n'est pas sur le Play Store : [le guide du site](https://eswim.pages.dev/?montre-samsung) donne le fichier et
+montre comment l'envoyer à la montre depuis un téléphone Android, ou depuis un ordinateur.
+
+**La relier**, une seule fois. La montre affiche un code à six chiffres. Sur le site, dans tes favoris, touche « Envoyer sur ma montre »,
+coche tes séances, choisis leur longueur et tape le code. Ensuite, tes prochains favoris y vont tout seuls.
+
+## Écrire la sienne
+
+« Créer une séance » ouvre le même éditeur que celui des entraîneurs. La séance va dans **Mes séances**, et personne d'autre ne la voit.
+
+- **Un code personnel** la retrouve sur un autre appareil. Il n'y a ni e-mail ni mot de passe, donc il faut le noter : personne ne peut le redonner.
+- **« Soumettre aux coachs »** la propose au club, avec un prénom ou un pseudo si on veut.
+- **Un coach répond** : il l'accepte, et elle rejoint le catalogue ; il la refuse, en disant pourquoi s'il le souhaite ; ou il propose une version
+  corrigée, où ce qui change est surligné. On la prend, ou on garde la sienne et on la soumet à nouveau.
 
 ## Une piscine qui vit
 
@@ -132,6 +186,8 @@ On tape « 8 × 75 » comme sur une feuille, et le reste se calcule tout seul 
 chaque nage, le matériel. Une ligne se déplace en la faisant glisser, et se détaille avec des sous-lignes (« 600 », puis « 200 dos », « 200 brasse »,
 « 200 crawl »).
 
+Les séances écrites par les nageurs attendent dans **« À valider »** : la lire, l'accepter, la refuser ou proposer des modifications. Rien n'est public avant.
+
 La séance corrigée est tout de suite en ligne, les entraîneurs voient qui l'a modifiée, et on peut toujours revenir au texte d'origine.
 
 ## D'où viennent les séances
@@ -146,6 +202,7 @@ et la durée sont calculés automatiquement : ce sont de bons repères, qui peuv
 
 Côté vie privée, un visiteur n'a ni compte ni cookie. Le site compte seulement combien de fois chaque séance est ouverte, sans savoir par qui.
 Si tu relies une montre, il garde pour elle tes séances favorites, sans nom ni e-mail ; « Détacher la montre » l'efface.
+Si tu écris une séance, elle est gardée avec ton code personnel. Un coach ne la voit que si tu la soumets, et ton pseudo n'est public que si tu l'as donné et qu'elle est acceptée.
 
 ## Et sous l'eau ?
 

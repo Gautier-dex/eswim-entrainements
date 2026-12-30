@@ -6,6 +6,7 @@
 
 import type { Tenue } from "./entraineurs";
 import { TAU, calque, clamp, css, melange, rgb, type RGB, type Scene } from "./scene";
+import { bi } from "../langue";
 
 type C2D = CanvasRenderingContext2D;
 
@@ -104,7 +105,7 @@ export const CLUBS: Record<IdClub, Club> = {
   // l'école de natation d'ESWIM : les petits ont un bonnet jaune, on les voit de loin
   requins: {
     id: "requins",
-    nom: "PETITS REQUINS",
+    nom: bi("PETITS REQUINS", "LITTLE SHARKS"),
     bonnet: "#ffd23f",
     maillot: "#1f6bff",
     c1: "#ffd23f",
@@ -114,7 +115,7 @@ export const CLUBS: Record<IdClub, Club> = {
   },
   aquagym: {
     id: "aquagym",
-    nom: "AQUAGYM",
+    nom: bi("AQUAGYM", "AQUA FITNESS"),
     bonnet: "#ff8fb8",
     maillot: "#7c3aed",
     c1: "#ff7fb0",
@@ -134,7 +135,7 @@ export const CLUBS: Record<IdClub, Club> = {
   },
   canards: {
     id: "canards",
-    nom: "LES CANARDS",
+    nom: bi("LES CANARDS", "THE DUCKS"),
     bonnet: "#ffd52e",
     maillot: "#b45309",
     c1: "#ffc91f",
@@ -165,7 +166,7 @@ export const CLUBS: Record<IdClub, Club> = {
   },
   flamants: {
     id: "flamants",
-    nom: "LES FLAMANTS",
+    nom: bi("LES FLAMANTS", "THE FLAMINGOS"),
     bonnet: "#ff7bb0",
     maillot: "#be185d",
     c1: "#ff6fa8",
@@ -199,7 +200,7 @@ export const CLUBS: Record<IdClub, Club> = {
   },
   manchots: {
     id: "manchots",
-    nom: "LES MANCHOTS",
+    nom: bi("LES MANCHOTS", "THE PENGUINS"),
     bonnet: "#1d2430",
     maillot: "#0f1620",
     c1: "#1d2430",
@@ -235,7 +236,7 @@ export const CLUBS: Record<IdClub, Club> = {
   },
   grenouilles: {
     id: "grenouilles",
-    nom: "LES GRENOUILLES",
+    nom: bi("LES GRENOUILLES", "THE FROGS"),
     bonnet: "#4fbf3a",
     maillot: "#166534",
     c1: "#37a329",
@@ -278,19 +279,19 @@ export const INVITES: readonly IdClub[] = ["canards", "flamants", "manchots", "g
 /** La tenue du coach d'un club invité. */
 export const TENUES: Partial<Record<IdClub, Tenue>> = {
   canards: {
-    nom: "Coach des Canards", disque: "#ffb13d", accent: "#a84c00", accentNuit: "#ffc65c",
+    nom: bi("Coach des Canards", "Ducks' coach"), disque: "#ffb13d", accent: "#a84c00", accentNuit: "#ffc65c",
     polo: "#e8890c", casquette: "#ffc91f", visiere: "#ff8a1f", peau: "#8a573a", embleme: CLUBS.canards.embleme,
   },
   flamants: {
-    nom: "Coach des Flamants", disque: "#ffb3cf", accent: "#b3135a", accentNuit: "#ff9fc4",
+    nom: bi("Coach des Flamants", "Flamingos' coach"), disque: "#ffb3cf", accent: "#b3135a", accentNuit: "#ff9fc4",
     polo: "#c02669", casquette: "#ff6fa8", visiere: "#c02669", peau: "#efc09b", embleme: CLUBS.flamants.embleme,
   },
   manchots: {
-    nom: "Coach des Manchots", disque: "#b9d4e3", accent: "#1d2430", accentNuit: "#ffffff",
+    nom: bi("Coach des Manchots", "Penguins' coach"), disque: "#b9d4e3", accent: "#1d2430", accentNuit: "#ffffff",
     polo: "#262f3d", casquette: "#e9eef2", visiere: "#ff9b21", peau: "#f3cdb0", embleme: CLUBS.manchots.embleme,
   },
   grenouilles: {
-    nom: "Coach des Grenouilles", disque: "#c9ee8d", accent: "#1f6b14", accentNuit: "#b6ec5a",
+    nom: bi("Coach des Grenouilles", "Frogs' coach"), disque: "#c9ee8d", accent: "#1f6b14", accentNuit: "#b6ec5a",
     polo: "#1f7a2e", casquette: "#37a329", visiere: "#1f6b14", peau: "#b27650", embleme: CLUBS.grenouilles.embleme,
   },
 };

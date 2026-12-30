@@ -15,7 +15,7 @@ fabriquer() { # nom de l'APK, adresse du site, attributs en plus pour <applicati
   echo "package dev.pages.eswim.essai; final class Adresse { static final String SITE = \"$2\"; private Adresse() {} }" > $T/gen/Adresse.java
   sed "s|<application |<application $3 |" AndroidManifest.xml > $T/AndroidManifest.xml
   "$B/aapt2" compile --dir res -o $T/res.zip
-  "$B/aapt2" link -o $T/base.apk -I "$P" --manifest $T/AndroidManifest.xml --min-sdk-version 30 --target-sdk-version 34 --version-code 4 --version-name essai-4 -A assets --java $T/gen $T/res.zip
+  "$B/aapt2" link -o $T/base.apk -I "$P" --manifest $T/AndroidManifest.xml --min-sdk-version 30 --target-sdk-version 34 --version-code 10 --version-name essai-10 -A assets --java $T/gen $T/res.zip
   "$J/javac" -encoding UTF-8 -Xlint:all,-options -source 11 -target 11 -classpath "$P" -d $T/classes $(find src $T/gen -name '*.java')
   "$J/java" -cp "$B/lib/d8.jar" com.android.tools.r8.D8 --release --min-api 30 --lib "$P" --output $T $T/classes/dev/pages/eswim/essai/*.class
   ( cd $T && "$J/jar" uf base.apk classes.dex )

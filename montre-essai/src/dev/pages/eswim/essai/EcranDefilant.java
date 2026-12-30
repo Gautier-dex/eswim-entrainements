@@ -5,12 +5,15 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import java.util.function.IntSupplier;
 
 /** Une liste qui suit le cadran : la lunette la fait défiler, et chaque élément rapetisse près des bords. */
 final class EcranDefilant extends ScrollView {
     final LinearLayout page;
     /** les cartes s'arrêtent au milieu du cadran, là où il est le plus large */
     boolean aimant;
+    /** où commencer, demandé une fois les cartes posées et avant le premier dessin */
+    IntSupplier depart;
     private final Runnable centrer = this::centrer;
     private boolean doigt;
 
@@ -28,6 +31,12 @@ final class EcranDefilant extends ScrollView {
             courber();
             return true;
         });
+    }
+
+    @Override protected void onLayout(boolean change, int g, int h, int d, int b) {
+        super.onLayout(change, g, h, d, b);
+        if (depart != null) scrollTo(0, depart.getAsInt());
+        depart = null;
     }
 
     @Override protected void onScrollChanged(int x, int y, int ax, int ay) {

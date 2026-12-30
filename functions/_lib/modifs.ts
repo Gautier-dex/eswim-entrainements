@@ -60,6 +60,14 @@ export async function tables(db: D1) {
     ),
     db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS montres_code ON montres (code)"),
     db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS montres_cle ON montres (cle)"),
+    // les séances personnelles (functions/_lib/perso.ts) : un carnet par nageur, dont on ne garde que l'empreinte du code
+    db.prepare("CREATE TABLE IF NOT EXISTS carnets (cle TEXT PRIMARY KEY, cree TEXT NOT NULL)"),
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS perso (id TEXT PRIMARY KEY, carnet TEXT NOT NULL, etat TEXT NOT NULL, donnees TEXT NOT NULL, version INTEGER NOT NULL, maj TEXT NOT NULL, nom TEXT NOT NULL, soumise TEXT, coach TEXT, message TEXT, reponse TEXT, proposition TEXT, publique INTEGER)",
+    ),
+    db.prepare("CREATE INDEX IF NOT EXISTS perso_carnet ON perso (carnet)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS perso_etat ON perso (etat, soumise)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS perso_publique ON perso (publique)"),
   ]);
   tablesPretes = true;
 }

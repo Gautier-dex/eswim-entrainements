@@ -7,6 +7,8 @@ import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Shader;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
@@ -17,7 +19,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** L'aperçu d'une séance : ce qu'on va nager, bloc par bloc, et « Nager ». */
+/** L'aperçu d'une séance : ce qu'on va nager, bloc par bloc, et « Nager ». Déjà commencée, elle se reprend ou se recommence. */
 public class Fiche extends Activity {
     @Override protected void onResume() {
         super.onResume();
@@ -29,27 +31,65 @@ public class Fiche extends Activity {
         }
         boolean reprise = s.avance(this) != null;
 
-        EcranDefilant ecran = new EcranDefilant(this, 32, 74);
-        ecran.page.addView(texte(s.titre, 24, Dessin.CLAIR, true, 24, 0, Gravity.CENTER_HORIZONTAL));
-        ecran.page.addView(texte(Dessin.nombre(s.m) + " m · " + s.duree, 14, Dessin.DOUX, false, 20, 5, Gravity.CENTER_HORIZONTAL));
-        ecran.page.addView(new Barre(this, s));
-        if (!s.materiel.isEmpty()) ecran.page.addView(texte(s.materiel, 13.5f, Dessin.BONNET, false, 26, 8, Gravity.CENTER_HORIZONTAL));
-        for (Seance.Bloc b : s.blocs) {
-            String m = Dessin.nombre(b.m) + "\u202fm";
-            SpannableString t = new SpannableString(b.titre + "  " + m);
-            t.setSpan(new ForegroundColorSpan(Dessin.EAU), t.length() - m.length(), t.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ecran.page.addView(texte(t, 22, Dessin.CLAIR, true, 20, 17, Gravity.START));
-            for (Seance.Ligne l : b.lignes) ecran.page.addView(texte(l.texte.replaceAll("(\\d) (s|m|min)\\b", "$1\u00a0$2"), 14, l.niveau > 0 ? Dessin.DOUX : 0xFFDCEBF2, false, 20 + 9 * l.niveau, 5, Gravity.START));
-        }
+        EcranDefilant ecran = apercu(this, s, reprise ? 84 : 74);
+        if (reprise) ecran.page.addView(recommencer(() -> partir(s, true)));
         FrameLayout tout = new FrameLayout(this);
         tout.addView(ecran);
-        tout.addView(new Bouton(this, reprise ? "Reprendre" : "Nager", () -> startActivity(new Intent(this, Nage.class).putExtra("id", s.id))));
+        tout.addView(new Bouton(this, reprise ? "Reprendre" : "Nager", () -> partir(s, false)));
         setContentView(tout);
         ecran.requestFocus();
     }
 
-    private TextView texte(CharSequence t, float taille, int couleur, boolean titre, float bord, float haut, int cote) {
-        TextView v = new TextView(this);
+    private void partir(Seance s, boolean debut) {
+        startActivity(new Intent(this, Depart.class).putExtra("id", s.id).putExtra(Nage.DEBUT, debut));
+    }
+
+    /** Tout en bas, après le dernier bloc : il ne prend pas la place de la séance. */
+    private View recommencer(Runnable action) {
+        TextView v = texte(this, "Recommencer", 22, Dessin.CLAIR, false, 0, 0, Gravity.CENTER);
+        v.setTypeface(Dessin.titre);
+        StateListDrawable fond = new StateListDrawable();
+        fond.addState(new int[] {android.R.attr.state_pressed}, pastille(Dessin.SURFACE));
+        fond.addState(new int[0], pastille(Dessin.SURFACE_2));
+        v.setBackground(fond);
+        v.setPadding(0, 0, 0, 0);
+        v.setOnClickListener(x -> action.run());
+        LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(Math.round(136 * Dessin.u), Math.round(39 * Dessin.u));
+        l.gravity = Gravity.CENTER_HORIZONTAL;
+        l.topMargin = Math.round(18 * Dessin.u);
+        v.setLayoutParams(l);
+        return v;
+    }
+
+    private static GradientDrawable pastille(int couleur) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(couleur);
+        g.setCornerRadius(20 * Dessin.u);
+        return g;
+    }
+
+    /** Toute la séance, bloc par bloc. Le numéro du bloc est l'étiquette (tag) de son titre. */
+    static EcranDefilant apercu(Context c, Seance s, float bas) {
+        EcranDefilant ecran = new EcranDefilant(c, 32, bas);
+        ecran.page.addView(texte(c, s.titre, 24, Dessin.CLAIR, true, 24, 0, Gravity.CENTER_HORIZONTAL));
+        ecran.page.addView(texte(c, Dessin.nombre(s.m) + " m · " + s.duree, 14, Dessin.DOUX, false, 20, 5, Gravity.CENTER_HORIZONTAL));
+        ecran.page.addView(new Barre(c, s));
+        if (!s.materiel.isEmpty()) ecran.page.addView(texte(c, s.materiel, 13.5f, Dessin.BONNET, false, 26, 8, Gravity.CENTER_HORIZONTAL));
+        for (int i = 0; i < s.blocs.length; i++) {
+            Seance.Bloc b = s.blocs[i];
+            String m = Dessin.nombre(b.m) + "\u202fm";
+            SpannableString t = new SpannableString(b.titre + "  " + m);
+            t.setSpan(new ForegroundColorSpan(Dessin.EAU), t.length() - m.length(), t.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            TextView tete = texte(c, t, 22, Dessin.CLAIR, true, 20, 17, Gravity.START);
+            tete.setTag(i);
+            ecran.page.addView(tete);
+            for (Seance.Ligne l : b.lignes) ecran.page.addView(texte(c, l.texte.replaceAll("(\\d) (s|m|min)\\b", "$1\u00a0$2"), 14, l.niveau > 0 ? Dessin.DOUX : 0xFFDCEBF2, false, 20 + 9 * l.niveau, 5, Gravity.START));
+        }
+        return ecran;
+    }
+
+    private static TextView texte(Context c, CharSequence t, float taille, int couleur, boolean titre, float bord, float haut, int cote) {
+        TextView v = new TextView(c);
         v.setText(t);
         v.setTypeface(titre ? Dessin.titreFort : Dessin.texte);
         v.setTextSize(0, taille * Dessin.u);
@@ -78,8 +118,8 @@ public class Fiche extends Activity {
     }
 
     /** « Nager » reste toujours sous le pouce ; la liste s'efface derrière lui. */
-    private static final class Bouton extends View {
-        private static final float HAUT = 160;
+    static class Bouton extends View {
+        static final float HAUT = 160;
         private final String nom;
         private final Runnable action;
         private final Paint ombre = new Paint();
@@ -94,6 +134,10 @@ public class Fiche extends Activity {
 
         @Override protected void onDraw(Canvas c) {
             c.drawRect(0, (HAUT - 26) * Dessin.u, getWidth(), getHeight(), ombre);
+            dessiner(c);
+        }
+
+        void dessiner(Canvas c) {
             Dessin.bouton(c, nom, HAUT, 103, Dessin.EAU, Dessin.SUR_EAU, isPressed());
         }
 

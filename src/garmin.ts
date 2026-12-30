@@ -5,12 +5,13 @@
 import { ICONE_CROIX, esc, metres, svg, typo } from "./commun.ts";
 import { derouler } from "./derouler.ts";
 import { fichiersDe, partiesDe, type Bassin, type Fichier } from "./fit.ts";
+import { bi } from "./langue.ts";
 import type { Seance } from "./types.ts";
 
 const ICONE_TELECHARGER = svg(`<path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/>`, 18);
 const CLE_BASSIN = "eswim-garmin-bassin";
 /** La liste officielle des montres qui suivent un entraînement de natation en piscine. */
-const LISTE_GARMIN = "https://support.garmin.com/fr-FR/?faq=lLvhWrmlMv0vGmyGpWjOX6";
+const LISTE_GARMIN = bi("https://support.garmin.com/fr-FR/", "https://support.garmin.com/en-US/") + "?faq=lLvhWrmlMv0vGmyGpWjOX6";
 
 /** « Montre Garmin » : la longueur du bassin, le fichier, et comment le mettre sur la montre. */
 export function ouvrirGarmin(s: Seance, version: string) {
@@ -28,45 +29,45 @@ export function ouvrirGarmin(s: Seance, version: string) {
   dlg.setAttribute("aria-labelledby", "garmin-titre");
   dlg.innerHTML = typo(`
     <div class="login-box">
-      <button type="button" class="fenetre-fermer" data-g="fermer" aria-label="Fermer">${ICONE_CROIX}</button>
-      <h2 id="garmin-titre" tabindex="-1">Sur ta montre Garmin</h2>
-      <p>Télécharge la séance, copie-la sur la montre avec son câble, et la montre te guide : les mètres, la nage et les repos.</p>
+      <button type="button" class="fenetre-fermer" data-g="fermer" aria-label="${bi("Fermer", "Close")}">${ICONE_CROIX}</button>
+      <h2 id="garmin-titre" tabindex="-1">${bi(`Sur ta montre Garmin`, `On your Garmin watch`)}</h2>
+      <p>${bi(`Télécharge la séance, copie-la sur la montre avec son câble, et la montre te guide : les mètres, la nage et les repos.`, `Download the workout, copy it to the watch with its cable, and the watch guides you: the meters, the stroke and the rests. The names of the sets are in French for now.`)}</p>
       ${
         doigt
-          ? `<p class="garmin-info"><b>Il te faut un ordinateur.</b> Garmin ne laisse pas ajouter ce fichier depuis un téléphone ou une tablette. Envoie-toi le lien de la séance et ouvre-le sur un ordinateur.</p>`
+          ? `<p class="garmin-info">${bi(`<b>Il te faut un ordinateur.</b> Garmin ne laisse pas ajouter ce fichier depuis un téléphone ou une tablette. Envoie-toi le lien de la séance et ouvre-le sur un ordinateur.`, `<b>You need a computer.</b> Garmin doesn't allow adding this file from a phone or a tablet. Send yourself the link to the workout and open it on a computer.`)}</p>`
           : ""
       }
       <details>
-        <summary>Est-ce que ma montre peut le faire ?</summary>
-        <p>Il faut une montre qui suit les <b>entraînements de natation en piscine</b>. C'est le cas des Swim 2, Forerunner 245, 255, 265, 570, 745, 945, 955, 965 et 970, fēnix 5 à 8, epix 2, Enduro, Instinct 1 et 2.</p>
-        <p>Ce n'est pas le cas des Forerunner 55, Venu 2 Plus et Venu Sq 2. Pour une autre montre, regarde <a href="${LISTE_GARMIN}" target="_blank" rel="noopener">la liste de Garmin</a>.</p>
+        <summary>${bi(`Est-ce que ma montre peut le faire ?`, `Can my watch do it?`)}</summary>
+        <p>${bi(`Il faut une montre qui suit les <b>entraînements de natation en piscine</b>. C'est le cas des Swim 2, Forerunner 245, 255, 265, 570, 745, 945, 955, 965 et 970, fēnix 5 à 8, epix 2, Enduro, Instinct 1 et 2.`, `You need a watch that follows <b>pool swim workouts</b>: Swim 2, Forerunner 245, 255, 265, 570, 745, 945, 955, 965 and 970, fēnix 5 to 8, epix 2, Enduro, Instinct 1 and 2.`)}</p>
+        <p>${bi("Ce n'est pas le cas des Forerunner 55, Venu 2 Plus et Venu Sq 2. Pour une autre montre, regarde", "The Forerunner 55, Venu 2 Plus and Venu Sq 2 can't. For any other watch, see")} <a href="${LISTE_GARMIN}" target="_blank" rel="noopener">${bi("la liste de Garmin", "Garmin's list")}</a>.</p>
       </details>
 
-      <h3 id="garmin-bassin">Ton bassin</h3>
+      <h3 id="garmin-bassin">${bi("Ton bassin", "Your pool")}</h3>
       <div class="garmin-choix" role="group" aria-labelledby="garmin-bassin">
-        <button type="button" class="opt" data-bassin="25">25 mètres</button>
-        <button type="button" class="opt" data-bassin="50">50 mètres</button>
+        <button type="button" class="opt" data-bassin="25">${bi("25 mètres", "25 meters")}</button>
+        <button type="button" class="opt" data-bassin="50">${bi("50 mètres", "50 meters")}</button>
       </div>
       <p class="garmin-alerte" id="garmin-alerte" role="status"></p>
       <div class="garmin-fichiers" id="garmin-fichiers"></div>
       <p class="compte-ok" id="garmin-ok" role="status"></p>
 
-      <h3>La mettre sur la montre</h3>
+      <h3>${bi(`La mettre sur la montre`, `Put it on the watch`)}</h3>
       <ol>
-        <li>Branche la montre à l'ordinateur avec son câble de charge.</li>
-        <li>Ouvre le dossier de la montre, puis <b>GARMIN</b>, puis <b>NewFiles</b>.
-          <small><b>Windows :</b> Explorateur de fichiers, « Ce PC », puis ta montre.</small>
-          <small><b>Mac :</b> la plupart des montres n'apparaissent pas dans le Finder. Ouvre la tienne avec <a href="https://openmtp.ganeshrvel.com/" target="_blank" rel="noopener">OpenMTP</a>, un logiciel gratuit.</small></li>
-        <li>Copie le fichier dans ce dossier, puis débranche la montre.</li>
-        <li>Sur la montre : <b>START</b>, <b>Nat. piscine</b>, <b>Options</b>, <b>Entraînements</b>. La séance est dans la liste.
-          <small>Sur une fēnix, garde le bouton MENU enfoncé pour voir « Entraînement ». Si la séance n'y est pas, redémarre la montre.</small></li>
+        <li>${bi(`Branche la montre à l'ordinateur avec son câble de charge.`, `Plug the watch into the computer with its charging cable.`)}</li>
+        <li>${bi(`Ouvre le dossier de la montre, puis <b>GARMIN</b>, puis <b>NewFiles</b>.`, `Open the watch's folder, then <b>GARMIN</b>, then <b>NewFiles</b>.`)}
+          <small>${bi(`<b>Windows :</b> Explorateur de fichiers, « Ce PC », puis ta montre.`, `<b>Windows:</b> File Explorer, “This PC”, then your watch.`)}</small>
+          <small>${bi("<b>Mac :</b> la plupart des montres n'apparaissent pas dans le Finder. Ouvre la tienne avec", "<b>Mac:</b> most watches don't show up in the Finder. Open yours with")} <a href="https://openmtp.ganeshrvel.com/" target="_blank" rel="noopener">OpenMTP</a>, ${bi("un logiciel gratuit", "a free app")}.</small></li>
+        <li>${bi(`Copie le fichier dans ce dossier, puis débranche la montre.`, `Copy the file into this folder, then unplug the watch.`)}</li>
+        <li>${bi(`Sur la montre : <b>START</b>, <b>Nat. piscine</b>, <b>Options</b>, <b>Entraînements</b>. La séance est dans la liste.`, `On the watch: <b>START</b>, <b>Pool Swim</b>, <b>Options</b>, <b>Workouts</b>. The workout is in the list.`)}
+          <small>${bi(`Sur une fēnix, garde le bouton MENU enfoncé pour voir « Entraînement ». Si la séance n'y est pas, redémarre la montre.`, `On a fēnix, hold the MENU button to see “Training”. If the workout isn't there, restart the watch.`)}</small></li>
       </ol>
 
-      <h3>Dans l'eau</h3>
+      <h3>${bi("Dans l'eau", "In the water")}</h3>
       <ul>
-        <li>Quand la séance donne un repos, la montre le compte. Sinon, elle passe toute seule à la suite.</li>
-        <li><b>Jambes et godille :</b> la montre compte les longueurs avec les bras. Pour ces séries, appuie sur <b>LAP</b> à chaque arrivée.</li>
-        <li>Si elle reste bloquée sur une série finie, appuie aussi sur <b>LAP</b>.</li>
+        <li>${bi(`Quand la séance donne un repos, la montre le compte. Sinon, elle passe toute seule à la suite.`, `When the workout gives a rest, the watch counts it down. Otherwise, it moves on by itself.`)}</li>
+        <li>${bi(`<b>Jambes et godille :</b> la montre compte les longueurs avec les bras. Pour ces séries, appuie sur <b>LAP</b> à chaque arrivée.`, `<b>Kick and sculling:</b> the watch counts lengths from your arms. For these sets, press <b>LAP</b> at each finish.`)}</li>
+        <li>${bi(`Si elle reste bloquée sur une série finie, appuie aussi sur <b>LAP</b>.`, `If it stays stuck on a finished set, press <b>LAP</b> too.`)}</li>
       </ul>
     </div>`);
   const ici = <T extends HTMLElement>(id: string) => dlg.querySelector<T>(`#garmin-${id}`)!;
@@ -78,11 +79,11 @@ export function ouvrirGarmin(s: Seance, version: string) {
     dlg.querySelectorAll<HTMLElement>("[data-bassin]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.bassin) === bassin)));
     const horsMur = partiesDe(derouler(s), bassin).flat().some((n) => (n.type === "fois" ? n.etapes : [n]).some((e) => e.type === "nage" && e.m % bassin));
     ici("alerte").textContent = [
-      horsMur ? `Certaines distances ne finissent pas au mur dans un bassin de ${bassin} m : à la fin, appuie sur LAP.` : "",
-      plusieurs ? `La séance est trop longue pour un seul entraînement : elle est en ${fichiers.length} parties, à lancer l'une après l'autre.` : "",
+      horsMur ? bi(`Certaines distances ne finissent pas au mur dans un bassin de ${bassin} m : à la fin, appuie sur LAP.`, `Some distances don't finish at the wall in a ${bassin} m pool: press LAP when you finish.`) : "",
+      plusieurs ? bi(`La séance est trop longue pour un seul entraînement : elle est en ${fichiers.length} parties, à lancer l'une après l'autre.`, `This workout is too long for a single file: it comes in ${fichiers.length} parts, to start one after the other.`) : "",
     ].filter(Boolean).join(" ");
     ici("fichiers").innerHTML = fichiers
-      .map((f, i) => `<button type="button" class="btn${doigt ? " btn-ghost" : ""}" data-fichier="${i}">${ICONE_TELECHARGER}<span>${plusieurs ? `Partie ${i + 1} · ${esc(metres(f.m))}` : "Télécharger le fichier"}</span></button>`)
+      .map((f, i) => `<button type="button" class="btn${doigt ? " btn-ghost" : ""}" data-fichier="${i}">${ICONE_TELECHARGER}<span>${plusieurs ? `${bi("Partie", "Part")} ${i + 1} · ${esc(metres(f.m))}` : bi("Télécharger le fichier", "Download the file")}</span></button>`)
       .join("");
   };
   afficher();
@@ -109,7 +110,7 @@ export function ouvrirGarmin(s: Seance, version: string) {
       a.download = f.nom;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-      ici("ok").textContent = `${f.nom} est dans tes téléchargements.`;
+      ici("ok").textContent = bi(`${f.nom} est dans tes téléchargements.`, `${f.nom} is in your downloads.`);
     }
   });
   // le bouton « Retour » du navigateur change la page derrière : la fenêtre ne doit pas rester dessus

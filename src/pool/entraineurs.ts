@@ -13,6 +13,7 @@
 
 import { allee, pxm, xEau, xPlage, yLigne, type Cote } from "./plage";
 import { TAU, angle, calque, clamp, clamp01, css, lerp, lisse, melange, pick, rand, rgb, type P2, type RGB, type Scene } from "./scene";
+import { bi } from "../langue";
 
 export type IdEntraineur = "lucas" | "bowman" | "eswim" | "gym";
 /** Les pas du cours d'aquagym : les nageurs les font dans l'eau, la prof les montre au bord. */
@@ -76,7 +77,7 @@ export const ENTRAINEURS: Record<IdEntraineur, Fiche> = {
     carrure: 1,
   },
   eswim: {
-    nom: "Coach ESWIM",
+    nom: bi("Coach ESWIM", "ESWIM coach"),
     disque: "#8fd3df",
     accent: "#1d5fd0",
     accentNuit: "#7ddcec",
@@ -87,7 +88,7 @@ export const ENTRAINEURS: Record<IdEntraineur, Fiche> = {
     carrure: 1,
   },
   gym: {
-    nom: "Coach Aquagym",
+    nom: bi("Coach Aquagym", "Aqua fitness coach"),
     disque: "#a58bf2",
     accent: "#c2187a",
     accentNuit: "#ff9fd2",

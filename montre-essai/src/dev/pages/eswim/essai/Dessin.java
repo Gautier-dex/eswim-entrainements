@@ -7,6 +7,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
@@ -21,15 +22,24 @@ final class Dessin {
         EAU = 0xFF7DDCEC, SUR_EAU = 0xFF04263A, BONNET = 0xFFFFD23F, ROUGE = 0xFFFF5A66;
 
     static Typeface titre, titreFort, texte, texteFort;
+    private static Drawable requin;
     static float u;
 
     static void preparer(Context c) {
         u = c.getResources().getDisplayMetrics().widthPixels / 216f;
         if (titre != null) return;
+        requin = c.getApplicationContext().getDrawable(dev.pages.eswim.essai.R.drawable.nageur);
         titre = Typeface.createFromAsset(c.getAssets(), "barlow-condensed-600.ttf");
         titreFort = Typeface.createFromAsset(c.getAssets(), "barlow-condensed-700.ttf");
         texte = new Typeface.Builder(c.getAssets(), "lexend.ttf").setFontVariationSettings("'wght' 400").build();
         texteFort = new Typeface.Builder(c.getAssets(), "lexend.ttf").setFontVariationSettings("'wght' 600").build();
+    }
+
+    /** Le requin du club, à la largeur voulue (en u), pour le poser dans un texte. */
+    static Drawable requin(float large) {
+        Drawable d = requin.getConstantState().newDrawable().mutate();
+        d.setBounds(0, 0, Math.round(large * u), Math.round(large * u * 10 / 17));
+        return d;
     }
 
     static int nage(String n) {
@@ -61,13 +71,31 @@ final class Dessin {
         return d >= r ? 0 : 2 * (float) Math.sqrt(r * r - d * d);
     }
 
-    /** Une ligne centrée, réduite s'il le faut pour tenir dans `large` u. Rend la taille retenue. */
-    static float centre(Canvas c, String t, float y, float taille, float large, Typeface f, int couleur) {
+    /** Une ligne au milieu du cadran, réduite s'il le faut pour tenir dans `large` u. */
+    static void centre(Canvas c, String t, float y, float taille, float large, Typeface f, int couleur) {
+        texte(c, t, 108, y, taille, large, f, couleur);
+    }
+
+    /** Pareil, centrée sur `x`. */
+    static void texte(Canvas c, String t, float x, float y, float taille, float large, Typeface f, int couleur) {
         TextPaint p = encre(f, taille, couleur);
         float l = p.measureText(t) / u;
-        if (l > large) p.setTextSize((taille *= large / l) * u);
-        c.drawText(t, (108 * u) - p.measureText(t) / 2, y * u, p);
-        return taille;
+        if (l > large) p.setTextSize(taille * large / l * u);
+        c.drawText(t, x * u - p.measureText(t) / 2, y * u, p);
+    }
+
+    /** Un nombre qui change sans arrêt : chaque chiffre garde la même place, pour ne pas trembler. */
+    static void chiffres(Canvas c, String t, float x, float y, float taille, float large, int couleur) {
+        TextPaint p = encre(titreFort, taille, couleur);
+        String gabarit = t.replaceAll("\\d", "0");
+        float l = p.measureText(gabarit) / u;
+        if (l > large) p.setTextSize(taille * large / l * u);
+        float gauche = x * u - p.measureText(gabarit) / 2;
+        for (int i = 0; i < t.length(); i++) {
+            float place = p.measureText(gabarit, i, i + 1);
+            c.drawText(t, i, i + 1, gauche + (place - p.measureText(t, i, i + 1)) / 2, y * u, p);
+            gauche += place;
+        }
     }
 
     /** Un texte sur plusieurs lignes, centré : la plus grande taille, de `max` à `min`, qui tient en `lignes`. */
@@ -102,7 +130,7 @@ final class Dessin {
     private static final RectF R = new RectF();
     private static final Paint P = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    /** `position` en mètres : les bouées derrière le nageur s'allument, son bonnet jaune avance. */
+    /** `position` en mètres : les bouées derrière le requin s'allument. */
     static void ligneDEau(Canvas c, int[] metres, int[] bouees, float position) {
         int n = 0, total = 0;
         for (int b : bouees) n += b;
@@ -130,12 +158,14 @@ final class Dessin {
             avant += metres[b];
         }
         if (position < total) {
-            double a = Math.toRadians(360 * angle(metres, bouees, position) / n - 90);
-            float x = (float) (108 + 101.5 * Math.cos(a)) * u, y = (float) (108 + 101.5 * Math.sin(a)) * u;
-            P.setColor(Color.BLACK);
-            c.drawCircle(x, y, 7.6f * u, P);
-            P.setColor(BONNET);
-            c.drawCircle(x, y, 5.6f * u, P);
+            float a = 360 * angle(metres, bouees, position) / n;
+            c.save();
+            c.rotate(a, 108 * u, 108 * u);
+            c.translate(108 * u, 8.6f * u);
+            if (a > 90 && a < 270) c.scale(1, -1); // en bas du cadran, il ne nage pas sur le dos
+            requin.setBounds(Math.round(-17 * u), Math.round(-10 * u), Math.round(17 * u), Math.round(10 * u));
+            requin.draw(c);
+            c.restore();
         }
     }
 
